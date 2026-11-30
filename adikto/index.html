@@ -2,7 +2,8 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Adikto Tattoo · Barcelona</title>
-<!-- Adikto v6 (Andy 30-nov): «parece de videojuego» → línea de webs de estudio reales (Monolith, Bang Bang, Kings Avenue).
+<!-- Adikto v7 (Andy+Gerard 30-nov): base v6 + efectos premium: el león se dibuja trazo a trazo (stencil) y se entinta, túnel de trabajos en profundidad, fotos que se revelan con mancha de tinta.
+     Adikto v6 (Andy 30-nov): «parece de videojuego» → línea de webs de estudio reales (Monolith, Bang Bang, Kings Avenue).
      Fotos reales de @adikto.tattoo y de cada tatuador, en HD (2000 px). Sin 3D. Logo en vector (redibujado del de Instagram). -->
 <link rel="icon" href="img/logo_adikto.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,8 +27,12 @@ img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--hueso);outline-offset:3px}
 /* foto que se enciende: en blanco y negro hasta que entra en pantalla */
 .foto{position:relative;overflow:hidden;background:var(--humo)}
-.foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.92);transform:scale(1.04);transition:filter 1.2s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.foto.vista img,.foto:hover img{filter:none;transform:scale(1)}
+.foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.8);transform:scale(1.08);
+  -webkit-mask:url(img/tinta.png) no-repeat var(--mx,50%) var(--my,50%)/0% auto;mask:url(img/tinta.png) no-repeat var(--mx,50%) var(--my,50%)/0% auto;
+  transition:-webkit-mask-size 1.5s cubic-bezier(.6,0,.2,1),mask-size 1.5s cubic-bezier(.6,0,.2,1),filter 1.4s ease .9s,transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.foto.vista img{-webkit-mask-size:420% auto;mask-size:420% auto;filter:none;transform:scale(1)}
+.foto.lista img{-webkit-mask:none;mask:none}
+.foto:nth-child(3n+1){--mx:20%;--my:80%}.foto:nth-child(3n+2){--mx:85%;--my:25%}.foto:nth-child(3n){--mx:40%;--my:10%}
 /* portada */
 .portada{position:relative;min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:0;margin-top:-70px}
 .portada .texto{position:relative;z-index:2;padding:140px clamp(16px,4vw,48px) 56px}
@@ -35,11 +40,26 @@ img{display:block;max-width:100%}
 .portada h1{font-family:"Big Shoulders Display";font-weight:900;font-size:clamp(44px,6vw,92px);line-height:.9;letter-spacing:.5px;margin-top:34px;max-width:12ch}
 .portada p{color:var(--gris);font-size:17px;margin-top:18px;max-width:42ch;line-height:1.55}
 .portada .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.portada .foto{position:absolute;right:0;top:0;bottom:0;width:58%}
-.portada .foto img{filter:grayscale(1) contrast(1.1) brightness(.85)}
-.portada .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tinta) 0%,rgba(9,8,13,.55) 30%,transparent 65%),linear-gradient(0deg,var(--tinta),transparent 30%)}
+.portada .foto{position:absolute;right:0;top:0;bottom:0;width:58%;background:var(--tinta)}
+.portada .foto img{--mx:46%;--my:30%;filter:contrast(1.05) brightness(.9);transform:none;transition:-webkit-mask-size 2.4s cubic-bezier(.5,0,.2,1),mask-size 2.4s cubic-bezier(.5,0,.2,1)}
+.portada .foto.entintada img{-webkit-mask-size:520% auto;mask-size:520% auto}
+#trazos{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity 2s ease}
+#trazos path{fill:none;stroke:#a98bff;stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px rgba(125,92,255,.9))}
+.portada .foto.entintada #trazos{opacity:.18}
+#aguja{position:absolute;z-index:2;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #a98bff,0 0 40px 10px rgba(125,92,255,.5);opacity:0;transition:opacity .4s}
+.portada .foto:after{z-index:3;content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tinta) 0%,rgba(9,8,13,.55) 30%,transparent 65%),linear-gradient(0deg,var(--tinta),transparent 30%)}
 .dato{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:13px;color:var(--gris)}
 .dato b{display:block;color:var(--hueso);font-size:15px;font-weight:800}
+/* túnel de trabajos en profundidad */
+#tunel{position:relative;height:420vh;padding:0}
+#tunel .escenario{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
+#tunel .camino{position:absolute;inset:0;transform-style:preserve-3d}
+#tunel .pieza{position:absolute;left:50%;top:50%;width:clamp(150px,19vw,300px);aspect-ratio:3/4;margin:calc(clamp(150px,19vw,300px)*-.666) 0 0 calc(clamp(150px,19vw,300px)*-.5);border-radius:6px;overflow:hidden;background:var(--humo);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#tunel .pieza img{width:100%;height:100%;object-fit:cover}
+#tunel .frase{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:5;pointer-events:none;padding:0 16px}
+#tunel .frase h2{font-family:"Big Shoulders Display";font-weight:900;font-size:clamp(48px,8.5vw,140px);line-height:.85;text-shadow:0 10px 60px #000,0 0 30px rgba(9,8,13,.8)}
+#tunel .frase p{color:var(--hueso);font-weight:600;margin-top:16px;text-shadow:0 2px 20px #000}
+#tunel .velo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,var(--tinta) 85%);z-index:4;pointer-events:none}
 /* secciones */
 section{padding:110px clamp(16px,4vw,48px)}
 .titulo{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:46px;border-bottom:1px solid var(--linea);padding-bottom:22px}
@@ -89,7 +109,7 @@ footer img{height:54px;width:auto;margin-bottom:10px}
   .estudio-txt,form{grid-template-columns:1fr}
   section{padding:80px 16px}
 }
-@media (prefers-reduced-motion:reduce){.foto img{transition:none;transform:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.foto img,.portada .foto img{transition:none;transform:none;-webkit-mask:none;mask:none;filter:none}#trazos,#aguja{display:none}#tunel{height:auto}#tunel .escenario{position:relative;height:auto;perspective:none}#tunel .camino{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:140px 16px 40px}#tunel .pieza{position:static;margin:0;width:auto;transform:none!important;opacity:1!important}#tunel .frase{position:absolute;top:30px;inset-inline:0;bottom:auto}html{scroll-behavior:auto}}
 </style></head><body>
 <div class="franja">Demo privada para Adikto Tattoo · fotos de vuestro Instagram</div>
 <header class="cab"><a class="logo" href="#"><img src="img/logo_adikto.svg" alt="Adikto Tattoo"></a>
@@ -98,7 +118,7 @@ footer img{height:54px;width:auto;margin-bottom:10px}
 
 <main>
 <div class="portada">
-  <div class="foto vista"><img src="img/hd/dsanty_1.webp" alt="León y cachorros en realismo, de D'Santy" fetchpriority="high"></div>
+  <div class="foto" id="lienzo"><img src="img/hd/dsanty_1.webp" alt="León y cachorros en realismo, de D'Santy" fetchpriority="high"><svg id="trazos" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span id="aguja"></span></div>
   <div class="texto">
     <img class="logo-grande" src="img/logo_adikto.svg" alt="Adikto Tattoo" width="588" height="314">
     <h1>Realismo y piezas grandes en Barcelona.</h1>
@@ -107,6 +127,11 @@ footer img{height:54px;width:auto;margin-bottom:10px}
     <div class="dato"><span><b>Martes a sábado</b>10:00 – 20:30</span><span><b>Walk-ins</b>bienvenidos</span><span><b>Barcelona</b><a href="https://maps.app.goo.gl/CwHYmdd Y7YUyeBC28" id="mapa">Cómo llegar</a></span></div>
   </div>
 </div>
+
+<section id="tunel" aria-label="Trabajos del estudio">
+  <div class="escenario"><div class="camino" id="camino"></div><div class="velo"></div>
+    <div class="frase"><div><h2 id="fraseT">Hecho a mano<br>en Barcelona.</h2><p id="fraseP">Sigue bajando: estos son trabajos reales del estudio.</p></div></div></div>
+</section>
 
 <section id="equipo">
   <div class="titulo"><h2>El equipo</h2><p>Cada tatuador con su estilo. Mira sus trabajos y reserva directamente con él o con ella.</p></div>
@@ -160,9 +185,52 @@ F.then(D=>{
   const sel=document.getElementById('tatuador'); EQUIPO.forEach(a=>sel.insertAdjacentHTML('beforeend',`<option>${a.nombre}</option>`));
   document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{sel.value=b.dataset.t}));
   // las fotos se encienden (pasan a color) cuando entran en pantalla
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.35});
-  document.querySelectorAll('.foto:not(.vista)').forEach(el=>io.observe(el));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('vista');setTimeout(()=>el.classList.add('lista'),1600);io.unobserve(el)}}),{threshold:.35});
+  document.querySelectorAll('.galeria .foto,.estudio-fotos .foto').forEach(el=>io.observe(el));
+  montarTunel(D);
 });
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// PORTADA: el stencil del león se dibuja trazo a trazo (como la máquina) y luego la tinta llena la piel
+fetch('img/lineas.svg').then(r=>r.text()).then(txt=>{
+  const svg=document.getElementById('trazos'), lienzo=document.getElementById('lienzo'), aguja=document.getElementById('aguja');
+  const doc=new DOMParser().parseFromString(txt,'image/svg+xml').documentElement;
+  svg.setAttribute('viewBox',doc.getAttribute('viewBox')); svg.innerHTML=doc.innerHTML;
+  if(quieto){lienzo.classList.add('entintada');return}
+  const ps=[...svg.querySelectorAll('path')], N=ps.length, DUR=3200;
+  const lon=ps.map(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;return l});
+  const t0=performance.now(); aguja.style.opacity=1;
+  (function paso(ahora){
+    const t=(ahora-t0)/DUR, hasta=Math.min(N,Math.floor(t*N));
+    for(let i=0;i<N;i++){const k=Math.max(0,Math.min(1,t*N-i));ps[i].style.strokeDashoffset=lon[i]*(1-k)}
+    const act=ps[Math.min(N-1,hasta)];
+    if(act&&t<1){const k=Math.max(0,Math.min(1,t*N-hasta)),pt=act.getPointAtLength(lon[Math.min(N-1,hasta)]*k),m=act.getScreenCTM(),r=lienzo.getBoundingClientRect();
+      if(m){aguja.style.left=(pt.x*m.a+m.e-r.left)+'px';aguja.style.top=(pt.y*m.d+m.f-r.top)+'px'}}
+    if(t<1)requestAnimationFrame(paso); else {aguja.style.opacity=0}
+    if(t>.8&&!lienzo.classList.contains('entintada')){lienzo.classList.add('entintada');setTimeout(()=>lienzo.classList.add('lista'),2600)}
+  })(t0);
+});
+// TÚNEL: las piezas flotan en profundidad y la cámara avanza con el scroll
+function montarTunel(D){
+  const fotos=[...D.dsanty,...D.mimi,...D.sebas,...(D.roland||[])], cam=document.getElementById('camino'), sec=document.getElementById('tunel');
+  const PASO=400, piezas=fotos.map((f,i)=>{
+    const el=document.createElement('div');el.className='pieza';el.innerHTML=`<img src="img/mini/${f.f}.webp" alt="Trabajo del estudio" loading="lazy" decoding="async">`;
+    const ang=i*2.39996, rad=1;cam.appendChild(el);return {el,ang,z:-i*PASO-300}});
+  const fin=piezas.length*PASO;
+  function pintar(){
+    const r=sec.getBoundingClientRect(), p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+    const W=innerWidth, H=innerHeight, ax=Math.min(W*.34,520), ay=Math.min(H*.3,300), avance=p*(fin+200);
+    for(const q of piezas){const z=q.z+avance, x=Math.cos(q.ang)*ax, y=Math.sin(q.ang)*ay;
+      const vis=z>-4200&&z<700; q.el.style.visibility=vis?'visible':'hidden'; if(!vis)continue;
+      q.el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${-x/ax*14}deg)`;
+      q.el.style.opacity=Math.min(1,(z+4200)/1400)*Math.min(1,(700-z)/350)}
+    document.getElementById('fraseT').style.opacity=1-Math.min(1,p*4)+Math.max(0,(p-.88)*8.3);
+    if(p>.86){document.getElementById('fraseT').innerHTML='Ahora elige<br>a tu tatuador.';document.getElementById('fraseP').textContent='Cuatro estilos, un estudio.'}
+    else{document.getElementById('fraseT').innerHTML='Hecho a mano<br>en Barcelona.';document.getElementById('fraseP').textContent='Sigue bajando: estos son trabajos reales del estudio.'}
+    document.getElementById('fraseP').style.opacity=document.getElementById('fraseT').style.opacity;
+  }
+  if(quieto)return;
+  let pend=false;addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;pintar()})}},{passive:true});addEventListener('resize',pintar);pintar();
+}
 document.getElementById('mapa').href='https://maps.app.goo.gl/CwHYmddY7YUyeBC28';
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
 </script></body></html>
