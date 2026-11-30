@@ -11,14 +11,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/logo_adikto.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/logo_adikto.svg" fetchpriority="high">
 <link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
 <body>
 <header class="cab" id="cab">
   <div class="franja">Demo privada para Adikto Tattoo · lo marcado <b>[ejemplo]</b> es de muestra hasta tener lo real</div>
   <div class="cab-barra">
-    <a class="logo" href="#intro" aria-label="Adikto Tattoo, inicio"><img src="img/logo_adikto.webp" alt="Adikto Tattoo" width="588" height="314"></a>
+    <a class="logo" href="#intro" aria-label="Adikto Tattoo, inicio"><img src="img/logo_adikto.svg" alt="Adikto Tattoo" width="588" height="314"></a>
     <nav class="cab-nav">
       <a href="#pasillo">Artistas</a>
       <a href="#agenda" class="btn btn-tinta">Reservar</a>
@@ -36,7 +37,7 @@
     <p class="ent-pre">Estudio de tatuajes · Barcelona</p>
     <div class="ent-pila">
     <h1 id="h1" class="ent-logo">
-      <img src="img/logo_adikto.webp" alt="Adikto Tattoo" width="588" height="314" fetchpriority="high">
+      <img src="img/logo_adikto.svg" alt="Adikto Tattoo" width="588" height="314" fetchpriority="high">
     </h1>
     <i class="gotita" aria-hidden="true"></i>
     <i class="onda" aria-hidden="true"></i>
@@ -46,13 +47,14 @@
   <div class="baja" aria-hidden="true">Desliza y entra al estudio</div>
 </section>
 
-<!-- 2. PASILLO: avanzas y aparecen los tatuadores (CSS 3D, translateZ ligado al scroll) -->
+<!-- 2. ALINEACIÓN (v4): como la presentación de un once. Figuras 3D en sombra (alineacion.js), una ficha por tatuador y el equipo junto -->
 <section class="pasillo" id="pasillo" aria-label="El equipo: D'Santy, Mimi y Roland">
   <div class="escena" id="escena">
-    <div class="fuga" aria-hidden="true"></div>
-    <div class="marcos" id="marcos" aria-hidden="true"></div>
+    <div class="luces" id="luces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="nombres" id="nombres" aria-hidden="true"></div>
+    <canvas class="lienzo" id="lienzo" aria-hidden="true"></canvas>
     <div class="artistas" id="artistas"></div>
-    <p class="guia" aria-hidden="true">Desliza · <span id="guiaN">1 / 4</span></p>
+    <p class="guia" aria-hidden="true"><span id="guiaN">01 / 04</span></p>
     <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
   </div>
 </section>
@@ -144,7 +146,7 @@
   <div class="caja pie-caja">
     <div><img class="pie-logo" src="img/logo_adikto.webp" alt="Adikto Tattoo" width="588" height="314" loading="lazy"><p>Barcelona<br>Martes a sábado · 10:00-20:30<br>Walk-ins bienvenidos</p></div>
     <div><p><a href="https://www.instagram.com/adikto.tattoo/" target="_blank" rel="noopener">Instagram @adikto.tattoo</a><br>Barcelona · citas por mensaje directo</p></div>
-    <div><p class="nota">Fotografía: @pbm_productions.</p><p><a href="panel.html" class="enlace-panel">Acceso tatuadores (demo) →</a></p></div>
+    <div><p class="nota">Fotografía: @pbm_productions. Siluetas 3D de muestra [ejemplo] (modelos de los ejemplos de three.js) hasta grabar al equipo.</p><p><a href="panel.html" class="enlace-panel">Acceso tatuadores (demo) →</a></p></div>
   </div>
 </footer>
 
@@ -191,5 +193,6 @@
 
 <script src="app.js"></script>
 <script src="web.js"></script>
+<script type="module" src="alineacion.js"></script>
 </body>
 </html>

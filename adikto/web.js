@@ -1,4 +1,4 @@
-/* web.js · Adikto demo · comportamiento de index.html v2.1 (28-nov: entrada sola sin botón, altavoz opcional, pasillo sin desborde; pasillo 3D de artistas, walk-in, agenda, formulario, antes/después)
+/* web.js · Adikto demo · comportamiento de index.html v4 (28-nov tarde: pasillo → «alineación» 3D en sombra con alineacion.js; v2.1: entrada sola sin botón, altavoz opcional, pasillo sin desborde; pasillo 3D de artistas, walk-in, agenda, formulario, antes/después)
    Entra: window.Adikto (app.js). Sale: la página viva. Se prueba con prueba_demo.py. */
 (function () {
   const A = window.Adikto;
@@ -90,17 +90,14 @@
     L.innerHTML = w.libres.map(t => '<div class="wk"><div><span class="punto"></span><b>' + esc(t.nombre) + '</b><small>Libre ' + w.franja.ini + '-' + w.franja.fin + ' · ven sin cita</small></div><a class="btn btn-borde" href="#agenda" data-ver="' + t.id + '">Agenda</a></div>').join('');
   }
 
-  /* ---------- 3. Pasillo recto: cada scroll avanza; D'Santy (izq.), Mimi (der.), Roland (izq.) y al final «Agenda de todos» ---------- */
-  // Siluetas neón de cuerpo entero (no hay fotos reales; nada de caras): gorra, moño y barba las distinguen.
-  const CUERPO = '<circle cx="60" cy="40" r="21"/><path d="M34 74q0-8 8-8h36q8 0 8 8l5 96q0 7-7 7h-7l-3 113H62l-2-96-2 96H46l-3-113h-7q-7 0-7-7z"/>';
-  const EXTRA = { dsanty: '<path d="M39 34q2-20 21-20t21 18l14 5q-10 4-56-1z"/>', mimi: '<circle cx="60" cy="13" r="9"/>', roland: '<path d="M45 48q15 22 30 0"/>' };
-  function silueta(id) {
-    return '<svg class="sil" viewBox="0 0 120 300" aria-hidden="true"><g fill="rgba(217,28,156,.07)" stroke="#ff4fc3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' + CUERPO + (EXTRA[id] || '') + '</g></svg>';
-  }
+  /* ---------- 3. Alineación (v4, 28-nov): presentación tipo once inicial ----------
+     Andy 28-nov: «como cuando empieza un partido… salen todos los jugadores… se cruzan de brazos… mirando a cámara»,
+     «sombra negra pero más grande, más de cerca, más en 3D», «sin tanto neón», «parar justamente en la ficha de cada tatuador».
+     Aquí: fichas, fondo de color fundido y el recorrido por scroll. Las figuras 3D las pinta alineacion.js leyendo t(). */
   const T = A.TATUADORES, N = T.length;
   function huecosDe(t) {
     const s = A.leer(), out = [];
-    A.semana().forEach(d => A.FRANJAS.forEach(f => { if (out.length < 4 && A.estado(A.clave(t.id, d.iso, f.ini), s) === 'libre') out.push(d.txt + ' ' + f.ini); }));
+    A.semana().forEach(d => A.FRANJAS.forEach(f => { if (out.length < 3 && A.estado(A.clave(t.id, d.iso, f.ini), s) === 'libre') out.push(d.txt + ' ' + f.ini); }));
     return out.map(h => '<li>' + esc(h) + '</li>').join('') || '<li class="nada">Sin huecos esta semana</li>';
   }
   function tablaTodos() {
@@ -112,107 +109,114 @@
     }).join('') + '</tr>').join('');
     return '<table class="tabla-todos"><caption class="sr">Primer hueco libre de cada tatuador por día</caption><thead>' + cab + '</thead><tbody>' + filas + '</tbody></table>';
   }
-  $('#artistas').innerHTML = T.map((t, i) => '<article class="artista ' + (i % 2 ? 'der' : 'izq') + '" id="art-' + t.id + '" data-i="' + i + '" aria-labelledby="n-' + t.id + '">' + silueta(t.id) + '<div class="tarjeta"><p class="par-num">0' + (i + 1) + ' / 0' + N + '</p><h2 class="par-nombre" id="n-' + t.id + '">' + esc(t.nombre) + '</h2><p class="par-estilo">' + esc(t.estilos.join(' · ')) + ' <span class="ej">[ejemplo] · huecos de la demo</span></p>' + (t.ig ? '<p class="par-ig"><a href="https://www.instagram.com/' + t.ig + '/" target="_blank" rel="noopener">@' + t.ig + '</a></p>' : '') + '<ul class="mini-huecos" data-huecos="' + t.id + '">' + huecosDe(t) + '</ul><a class="btn btn-tinta" href="#agenda" data-ver="' + t.id + '">Ver su agenda</a></div></article>').join('') +
-    '<article class="artista centro juntos" id="art-juntos" data-i="' + N + '" aria-labelledby="n-juntos"><div class="tarjeta"><div class="trio" aria-hidden="true">' + T.map(t => silueta(t.id)).join('') + '</div><p class="par-num">' + T.map(t => esc(t.nombre)).join(' · ') + '</p><h2 class="par-nombre" id="n-juntos">Agenda de todos</h2><p class="par-estilo">Primer hueco libre de cada uno, de martes a sábado.</p><div class="tabla-caja" id="tablaTodos">' + tablaTodos() + '</div><a class="btn btn-tinta" href="#agenda">Pedir cita</a></div></article>';
+  const dos = n => (n < 10 ? '0' : '') + n;
+  $('#artistas').innerHTML = T.map((t, i) => '<article class="artista" id="art-' + t.id + '" data-i="' + i + '" aria-labelledby="n-' + t.id + '"><div class="ficha">' +
+      '<p class="par-num"><b>' + dos(i + 1) + '</b><span>/ ' + dos(N) + ' · Tatuador</span></p>' +
+      '<h2 class="par-nombre" id="n-' + t.id + '">' + esc(t.nombre) + '</h2>' +
+      '<p class="par-estilo">' + esc(t.estilos.join(' · ')) + ' <span class="ej">[ejemplo]</span></p>' +
+      (t.ig ? '<p class="par-ig"><a href="https://www.instagram.com/' + t.ig + '/" target="_blank" rel="noopener">@' + t.ig + '</a></p>' : '') +
+      '<p class="par-sub">Próximos huecos <span class="ej">· demo</span></p><ul class="mini-huecos" data-huecos="' + t.id + '">' + huecosDe(t) + '</ul>' +
+      '<a class="btn btn-tinta" href="#agenda" data-ver="' + t.id + '">Ver su agenda</a></div></article>').join('') +
+    '<article class="artista juntos" id="art-juntos" data-i="' + N + '" aria-labelledby="n-juntos"><div class="ficha">' +
+      '<p class="par-num"><span>' + T.map(t => esc(t.nombre)).join(' · ') + '</span></p>' +
+      '<h2 class="par-nombre" id="n-juntos">Agenda de todos</h2>' +
+      '<p class="par-estilo">Primer hueco libre de cada uno, de martes a sábado.</p>' +
+      '<div class="tabla-caja" id="tablaTodos">' + tablaTodos() + '</div><a class="btn btn-tinta" href="#agenda">Pedir cita</a></div></article>';
+  $('#nombres').innerHTML = T.map(t => '<span>' + esc(t.nombre) + '</span>').join('') + '<span>Adikto</span>';
   addEventListener('adikto:cambio', () => { document.querySelectorAll('[data-huecos]').forEach(u => { u.innerHTML = huecosDe(A.tatuador(u.dataset.huecos)); }); });
   addEventListener('adikto:cambio', () => { $('#tablaTodos').innerHTML = tablaTodos(); });
 
   const pasillo = $('#pasillo'), arts = [...document.querySelectorAll('.artista')], barra = $('#progreso'), guiaN = $('#guiaN');
+  const nombres = [...document.querySelectorAll('#nombres span')], luces = [...document.querySelectorAll('#luces i')];
+  const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
   const vivo = !reducido && 'IntersectionObserver' in window;
-  const PASO = 1400;
-  const PARADAS = arts.map((_, i) => (i + 1) * PASO);
-  const FIN = PARADAS[PARADAS.length - 1];
-  // 28-nov 09:37 Andy: «no tienen que salir las líneas del pasillo» → sin marcos (antes cada 350 px de fondo).
-  const MARCOS = [];
-  const marcosEl = MARCOS.map(() => { const m = document.createElement('i'); m.className = 'marco'; $('#marcos').appendChild(m); return m; });
-  // Tramos: viaje (1) + parada quieta (0,75) por tarjeta; la cámara se para con la tarjeta delante.
-  const VIAJE = 1, QUIETO = 1.4, TOTAL = PARADAS.length * (VIAJE + QUIETO);
-  // 28-nov Andy: «movimiento menos evidente, menos cuadriculado» → curva seno (arranca y frena sin tirón) en vez de cúbica.
-  const suave = x => 0.5 - 0.5 * Math.cos(Math.PI * x);
-  const DELANTE = 130; // a cuánta distancia se para la cámara de la tarjeta
-  function camara(p) {
-    let u = p * TOTAL;
-    for (let i = 0; i < PARADAS.length; i++) {
-      const desde = i ? PARADAS[i - 1] - DELANTE : 0, hasta = PARADAS[i] - DELANTE;
-      if (u <= VIAJE) return { z: desde + (hasta - desde) * suave(u), parada: u > VIAJE * 0.92 ? i : -1 };
-      u -= VIAJE;
-      if (u <= QUIETO) return { z: hasta, parada: i };
-      u -= QUIETO;
-    }
-    return { z: FIN - DELANTE, parada: PARADAS.length - 1 };
+  if (vivo && webgl) document.documentElement.classList.add('vivo3d');
+  const K = arts.length;                      // paradas: 3 tatuadores + el equipo junto
+  const VIAJE = 1, QUIETO = 1.35, SEG = VIAJE + QUIETO, TOTAL = K * SEG;
+  const suave = x => x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x);   // arranca y frena sin tirón
+  // el recorrido empieza cuando la sección asoma (15 % de pantalla) (la 1.ª figura sale de la sombra mientras entras)
+  const inicio = () => pasillo.offsetTop - innerHeight * 0.85;
+  const fin = () => pasillo.offsetTop + pasillo.offsetHeight - innerHeight;
+  function objetivo(y) {
+    const u = Math.min(1, Math.max(0, (y - inicio()) / (fin() - inicio()))) * TOTAL;
+    const k = Math.min(K - 1, Math.floor(u / SEG)), d = u - k * SEG;
+    return d < VIAJE ? (k - 1) + suave(d / VIAJE) : k;
   }
-  let ultimaParada = -1, ancho = innerWidth;
-  function lado(el) { return el.classList.contains('izq') ? -1 : el.classList.contains('der') ? 1 : 0; }
-  function pintarPasillo() {
-    const r = pasillo.getBoundingClientRect(), total = pasillo.offsetHeight - innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / (total || 1)));
-    const cam = camara(p);
-    barra.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    const nAct = Math.min(arts.length, Math.floor(p * TOTAL / (VIAJE + QUIETO)) + 1);
-    if (guiaN.textContent !== nAct + ' / ' + arts.length) guiaN.textContent = nAct + ' / ' + arts.length;
-    const movil = ancho < 760, dx = movil ? 0 : Math.min(ancho * 0.07, 110), giro = movil ? 0 : 4;
-    arts.forEach((el, i) => {
-      const rel = cam.z - PARADAS[i];               // <0: aún delante · >0: ya la has pasado
-      const lejos = Math.max(0, -rel);
-      let o = rel > 0 ? 1 - rel / 200 : (i === 0 ? 1 : 1 - Math.max(0, lejos - 380) / 650); // solo se ve la tarjeta a la que vas (la 1.ª, desde el principio)
-      o = Math.max(0, Math.min(1, o));
-      const s = lado(el);
-      // al pasar de largo, la tarjeta se aparta hacia su pared
-      const fuera = rel > -DELANTE ? (rel + DELANTE) * 0.6 * (s || 0) : 0;
-      // CAUSA DEL DESBORDE (28-nov): lo ya pasado seguía en el DOM con visibility:hidden y translateZ por encima de la
-      // perspectiva (detrás de la cámara). visibility:hidden SÍ cuenta para el ancho desplazable y WebKit (Safari iOS)
-      // proyecta esas cajas enormes hacia los lados. Ahora: lo invisible sale del flujo (display:none) y z nunca pasa de 260 px.
-      const ver = o >= 0.01 && rel < 260;
-      el.style.display = ver ? '' : 'none';
-      if (!ver) { el.classList.remove('activo'); return; }
-      el.style.transform = 'translate3d(calc(-50% + ' + (s * dx + fuera).toFixed(1) + 'px),-50%,' + rel.toFixed(1) + 'px) rotateY(' + (-s * giro) + 'deg)';
+  // scroll en el que la ficha i está quieta delante (mitad de su tramo quieto); lo usan la prueba y las capturas
+  function posicion(i) { const u = i * SEG + VIAJE + QUIETO * 0.5; return Math.round(inicio() + (u / TOTAL) * (fin() - inicio())); }
+  function tramoQuieto(i) { const a = inicio(), L = fin() - a; return [a + (i * SEG + VIAJE) / TOTAL * L, a + ((i + 1) * SEG) / TOTAL * L]; }
+  let tObj = -1, tVer = -1, enVista = false, bucle = false, tPrev = 0;
+  window.AdiktoPasillo = { posicion, tramoQuieto, vivo: () => vivo, n: K, t: () => tVer, objetivo: () => tObj };
+
+  const tramo = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+  function pintar() {
+    const t = tVer;
+    arts.forEach((el, k) => {
+      const d = Math.abs(t - k), o = 1 - tramo(d, 0.1, 0.42);
+      el.style.display = o > 0.002 ? '' : 'none';
       el.style.opacity = o.toFixed(3);
-      el.style.zIndex = String(Math.max(1, Math.round(20000 + rel)));
-      el.style.visibility = 'visible';
-      el.classList.toggle('activo', Math.abs(rel + DELANTE) < 140);
+      el.style.setProperty('--y', (Math.max(-1, Math.min(1, k - t)) * 26).toFixed(1) + 'px');
+      el.classList.toggle('activo', o > 0.6);
     });
-    marcosEl.forEach((m, i) => {
-      const rel = cam.z - MARCOS[i];
-      let o = rel > -120 ? 1 - (rel + 120) / 220 : 1 - Math.max(0, -rel - 2200) / 1400;
-      o = Math.max(0, Math.min(1, o));
-      const ver = o >= 0.01 && rel < 260;
-      m.style.display = ver ? '' : 'none';
-      if (!ver) return;
-      m.style.transform = 'translate3d(-50%,-50%,' + rel.toFixed(1) + 'px)';
-      m.style.opacity = o.toFixed(3);
-      m.style.visibility = 'visible';
-    });
-    if (cam.parada !== ultimaParada) { if (cam.parada >= 0 && Sonido.activo) Sonido.zumbido(0.42, 0.5); ultimaParada = cam.parada; }
+    nombres.forEach((el, k) => { const o = 1 - tramo(Math.abs(t - k), 0.15, 0.6); el.style.opacity = o.toFixed(3); el.style.transform = 'translate3d(' + ((k - t) * 9).toFixed(2) + 'vw,0,0)'; });
+    luces.forEach((el, k) => { el.style.opacity = (1 - tramo(Math.abs(t - k), 0, 1)).toFixed(3); });
+    const p = (t + 1) / K;
+    barra.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(4) + ')';
+    const n = Math.max(1, Math.min(K, Math.round(t) + 1)), txt = dos(n) + ' / ' + dos(K);
+    if (guiaN.textContent !== txt) guiaN.textContent = txt;
+    const parada = Math.abs(t - Math.round(t)) < 0.02 ? Math.round(t) : -1;
+    if (parada !== pintar.ult) { if (parada >= 0 && Sonido.activo) Sonido.zumbido(0.42, 0.5); pintar.ult = parada; }
   }
-  // Scroll en el que la cámara está parada delante de la tarjeta i (lo usan la prueba y las capturas).
-  function posicion(i) {
-    const total = pasillo.offsetHeight - innerHeight;
-    const u = i * (VIAJE + QUIETO) + VIAJE + QUIETO * 0.5;
-    return Math.round(pasillo.offsetTop + Math.min(1, u / TOTAL) * total);
+  // seguimiento con inercia: lo que se ve persigue al scroll (sin saltos ni cuadrícula)
+  function paso(ahora) {
+    const dt = Math.min(0.1, (ahora - (tPrev || ahora)) / 1000); tPrev = ahora;
+    tVer += (tObj - tVer) * (1 - Math.exp(-dt * 7.5));
+    if (Math.abs(tObj - tVer) < 0.0008) tVer = tObj;
+    pintar();
+    if (tVer !== tObj && enVista) requestAnimationFrame(paso); else { bucle = false; tPrev = 0; }
   }
-  window.AdiktoPasillo = { posicion, vivo: () => vivo, n: arts.length };
-  // 28-nov Andy: «que pare justamente en la ficha de cada tatuador». El imán CSS (scroll-snap) atrapaba la rueda (revisor-web, vuelta 1).
-  // Ahora: tramo quieto largo por ficha + al soltar el scroll en el último 35 % de un viaje, termina de llegar SOLO hacia delante.
-  let dir = 1, ultY = scrollY, t0 = 0;
+  function mover() { tObj = objetivo(scrollY); if (!bucle) { bucle = true; requestAnimationFrame(paso); } }
+
+  /* Parar en la ficha sin atrapar la rueda: no hay scroll-snap ni preventDefault. Cada ficha tiene un tramo quieto largo
+     (1,35 veces el tramo de viaje). Solo si sueltas a medio viaje, 240 ms después la página termina de llegar a la ficha más
+     cercana en la dirección en que ibas (máx. 650 ms). Cualquier rueda, toque o tecla cancela ese ajuste al instante. */
+  let dir = 1, ultY = scrollY, tQuieto = 0, ajuste = null;
+  function cancelar() { if (ajuste) { cancelAnimationFrame(ajuste.raf); ajuste = null; } }
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, cancelar, { passive: true, capture: true }));
   function asentar() {
-    const total = pasillo.offsetHeight - innerHeight, y = scrollY - pasillo.offsetTop;
-    if (y <= 0 || y >= total) return;
-    const u = y / total * TOTAL, seg = VIAJE + QUIETO, k = Math.floor(u / seg), dentro = u - k * seg;
-    if (dentro >= VIAJE || k >= arts.length) return;          // ya está quieta delante de una ficha
-    const frac = dentro / VIAJE;
-    let destino = null;
-    if (dir > 0 && frac > 0.65) destino = posicion(k);         // casi llegando a la ficha k
-    else if (dir < 0 && frac < 0.35 && k > 0) destino = posicion(k - 1); // subiendo, casi de vuelta en la anterior
-    if (destino !== null && Math.abs(destino - scrollY) > 4) scrollTo({ top: destino, behavior: 'smooth' });
+    if (!vivo || ajuste) return;
+    const y = scrollY, a = inicio(), L = fin() - a;
+    if (y <= a + 2 || y >= fin() - 2) return;
+    const u = (y - a) / L * TOTAL, k = Math.floor(u / SEG), d = u - k * SEG;
+    if (d >= VIAJE || k >= K) return;                       // ya está quieta delante de una ficha
+    const frac = d / VIAJE;
+    let i = null;
+    if (dir > 0) i = frac > 0.3 ? k : k - 1; else i = frac < 0.7 ? k - 1 : k;
+    if (i < 0) return;                                      // antes de la 1.ª ficha: libre
+    const [q0, q1] = tramoQuieto(i), destino = Math.round(dir > 0 ? q0 + (q1 - q0) * 0.12 : q1 - (q1 - q0) * 0.12);
+    const desde = y, dist = destino - desde; if (Math.abs(dist) < 3) return;
+    const dur = Math.min(650, 280 + Math.abs(dist) * 0.6), t0 = performance.now();
+    ajuste = { raf: 0 };
+    const f = ahora => {
+      if (!ajuste) return;
+      const k2 = Math.min(1, (ahora - t0) / dur), e = 1 - Math.pow(1 - k2, 3);
+      window.scrollTo({ top: desde + dist * e, behavior: 'instant' });
+      if (k2 < 1) ajuste.raf = requestAnimationFrame(f); else ajuste = null;
+    };
+    ajuste.raf = requestAnimationFrame(f);
   }
+  window.AdiktoPasillo.ajustando = () => !!ajuste;
+
   if (vivo) {
     pasillo.classList.add('vivo');
-    let enVista = false, pend2 = false;
-    new IntersectionObserver(es => { enVista = es[0].isIntersecting; if (enVista) pintarPasillo(); }).observe(pasillo);
-    addEventListener('scroll', () => { if (enVista && !pend2) { pend2 = true; requestAnimationFrame(() => { pend2 = false; pintarPasillo(); }); } }, { passive: true });
-    addEventListener('resize', () => { ancho = innerWidth; pintarPasillo(); });
-    addEventListener('scroll', () => { const y = scrollY; if (y !== ultY) dir = y > ultY ? 1 : -1; ultY = y; clearTimeout(t0); if (enVista) t0 = setTimeout(asentar, 220); }, { passive: true });
-    pintarPasillo();
+    new IntersectionObserver(es => { enVista = es[0].isIntersecting; if (enVista) mover(); }, { rootMargin: '30% 0px' }).observe(pasillo);
+    addEventListener('scroll', () => {
+      const y = scrollY; if (y !== ultY && !ajuste) dir = y > ultY ? 1 : -1; ultY = y;
+      if (enVista) mover();
+      clearTimeout(tQuieto); if (enVista && !ajuste) tQuieto = setTimeout(asentar, 240);
+    }, { passive: true });
+    addEventListener('resize', mover);
+    tObj = tVer = objetivo(scrollY); pintar();
   }
 
   /* ---------- 4. Agenda ---------- */
