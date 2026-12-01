@@ -4,106 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Grisáceos Ink · Reserva tu cita</title>
+<title>Grisáceos Ink · Solo tú y yo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
-  --rosa:#d4639f; --rosa-suave:#f6dbe9; --naranja:#f4a24f; --tinta:#3b3340;
-  --gris:#efeaf1; --gris-2:#cfc6d4; --blanco:#ffffff; --verde:#3f9b6e;
-  --r:18px;
+  --rosa:#d4639f; --rosa-suave:#f8e1ee; --naranja:#f4a24f; --tinta:#3b3340;
+  --gris:#f1edf3; --gris-2:#d5ccda; --lila:#b9a7e0; --blanco:#ffffff; --verde:#3f9b6e;
+  --lcd:#c9d6b0; --lcd-tinta:#2f3a24;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',system-ui,sans-serif;color:var(--tinta);background:var(--blanco);line-height:1.55;font-size:17px}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--tinta);background:var(--blanco);line-height:1.6;font-size:17px}
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:6px}
 .aviso{background:var(--tinta);color:#fff;font-size:13px;text-align:center;padding:7px 16px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.mano{font-family:'Caveat',cursive;color:var(--naranja);font-size:27px;line-height:1.1;display:block}
+h2{font-family:'Titan One',cursive;font-weight:400;color:var(--rosa);font-size:clamp(30px,6.5vw,50px);line-height:1.05;margin:2px 0 14px}
+section{padding:66px 0}
 
-/* cabecera */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--gris)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-family:'Titan One',cursive;color:var(--rosa);font-size:22px;letter-spacing:.5px;text-decoration:none}
-nav a{margin-left:22px;text-decoration:none;font-size:15px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--gris)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Titan One',cursive;color:var(--rosa);font-size:21px;text-decoration:none}
+nav a{margin-left:20px;text-decoration:none;font-size:15px}
 nav a.cta-mini{background:var(--rosa);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700}
 @media(max-width:640px){nav a:not(.cta-mini){display:none}}
 
-/* portada */
-.hero{padding:26px 0 10px;text-align:center}
-.hero img{width:100%;max-width:980px;margin:0 auto}
-.hero p.lema{font-size:19px;max-width:560px;margin:10px auto 22px}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--rosa);color:#fff;border:0;border-radius:999px;padding:15px 28px;font:700 17px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 0 #a94b7e;transition:transform .12s, box-shadow .12s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a94b7e}
 .btn.sec{background:#fff;color:var(--tinta);border:2px solid var(--tinta);box-shadow:0 5px 0 var(--tinta)}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
-.datos-rapidos{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:22px 0 8px;font-size:14px;color:#6b6070}
 
-/* secciones */
-section{padding:64px 0}
-h2{font-family:'Titan One',cursive;font-weight:400;color:var(--rosa);font-size:clamp(30px,6vw,48px);line-height:1.05;margin-bottom:10px}
-.mano{font-family:'Caveat',cursive;color:var(--naranja);font-size:26px;display:block;margin-bottom:2px}
-.sub{max-width:560px;color:#5c5262;margin-bottom:28px}
+/* portada */
+.hero{padding:22px 0 8px;text-align:center}
+.hero img{width:100%;max-width:960px;margin:0 auto}
+.hero .hola{max-width:600px;margin:6px auto 22px;font-size:19px}
+.hero .hola b{color:var(--rosa)}
+
+/* solo tú y yo */
+.tuyyo{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center}
+.tuyyo img{border-radius:22px;transform:rotate(-2deg);box-shadow:8px 8px 0 var(--rosa-suave)}
+.tuyyo p{margin-bottom:14px;max-width:520px}
+.promesas{list-style:none;display:grid;gap:10px;margin-top:18px}
+.promesas li{display:flex;gap:12px;align-items:flex-start;background:var(--gris);border-radius:14px;padding:12px 14px;font-size:16px}
+.promesas li span{font-size:20px;line-height:1.2}
+.tuyyo>*{min-width:0}
+section{overflow-x:clip}
+@media(max-width:760px){.tuyyo{grid-template-columns:minmax(0,1fr)}.tuyyo img{width:92%;max-width:420px;margin:0 auto}}
+
+/* historia */
+.historia{background:var(--rosa-suave)}
+.historia .cita{font-family:'Caveat',cursive;font-size:clamp(28px,5.4vw,40px);line-height:1.2;color:var(--tinta);max-width:760px}
+.historia .cita em{font-style:normal;color:var(--rosa)}
+.historia p.firma{margin-top:14px;color:#6b6070}
 
 /* portfolio */
 .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.galeria figure{border-radius:var(--r);overflow:hidden;background:var(--gris);aspect-ratio:9/14}
+.galeria figure{border-radius:18px;overflow:hidden;background:var(--gris);aspect-ratio:9/14}
 .galeria img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .galeria figure:hover img{transform:scale(1.04)}
 @media(max-width:760px){.galeria{grid-template-columns:repeat(2,1fr)}}
 
 /* reserva */
 #reservar{background:var(--gris)}
-.reserva{background:#fff;border-radius:26px;padding:28px;box-shadow:0 2px 0 var(--gris-2);max-width:760px;margin:0 auto}
-.pasos{display:flex;gap:6px;margin-bottom:24px}
-.pasos span{flex:1;height:7px;border-radius:9px;background:var(--gris)}
-.pasos span.ok{background:var(--rosa)}
+.cab-reserva{text-align:center;margin-bottom:26px}
+.cab-reserva p{max-width:520px;margin:0 auto;color:#5c5262}
+.reserva{display:grid;grid-template-columns:170px 1fr;gap:26px;background:#fff;border-radius:28px;padding:28px;max-width:820px;margin:0 auto;box-shadow:0 3px 0 var(--gris-2)}
+@media(max-width:700px){.reserva{grid-template-columns:1fr;padding:22px}}
+
+/* tamagotchi de progreso */
+.tama{width:150px;margin:0 auto;text-align:center}
+.huevo{width:150px;height:176px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:linear-gradient(160deg,#f7c6df,var(--rosa));display:grid;place-items:center;position:relative;box-shadow:inset -10px -12px 0 rgba(0,0,0,.08)}
+.lcd{width:86px;height:72px;background:var(--lcd);border-radius:10px;border:5px solid #fff;font-family:'VT323',monospace;color:var(--lcd-tinta);display:grid;place-items:center;line-height:1;padding-top:2px}
+.lcd .bicho{font-size:26px;white-space:nowrap}
+.lcd .txt{font-size:16px}
+.botones{position:absolute;bottom:20px;display:flex;gap:10px}
+.botones i{width:13px;height:13px;border-radius:50%;background:#fff;opacity:.9}
+.tama small{display:block;margin-top:10px;font-family:'VT323',monospace;font-size:19px;color:#7a6f80}
+@media(max-width:700px){.tama{display:flex;align-items:center;gap:14px;width:auto;justify-content:center}.huevo{width:96px;height:112px}.lcd{width:58px;height:48px;border-width:4px}.lcd .bicho{font-size:20px}.lcd .txt{font-size:12px}.botones{bottom:11px;gap:7px}.botones i{width:9px;height:9px}.tama small{margin:0}}
+
 .paso{display:none}
 .paso.activo{display:block;animation:entra .25s ease}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.paso.activo{animation:none}.galeria img{transition:none}}
 .paso h3{font-size:22px;margin-bottom:4px}
-.paso .ayuda{color:#7a6f80;font-size:15px;margin-bottom:18px}
+.paso .ayuda{color:#7a6f80;font-size:15.5px;margin-bottom:16px}
 .etq{font-weight:700;font-size:15px;margin:18px 0 8px;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--gris-2);background:#fff;border-radius:999px;padding:9px 15px;font:500 15px 'DM Sans',sans-serif;cursor:pointer;color:var(--tinta)}
 .chip small{color:#8a7f8f;margin-left:4px}
 .chip[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa-suave)}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tarjeta{border:2px solid var(--gris-2);background:#fff;border-radius:18px;padding:14px 12px;text-align:left;cursor:pointer;font:15px 'DM Sans',sans-serif;color:var(--tinta)}
+.tarjeta b{display:block;font-size:16px;margin:4px 0 2px}
+.tarjeta .ico{font-size:24px}
+.tarjeta[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa-suave)}
+@media(max-width:520px){.tarjetas{grid-template-columns:1fr}.tarjeta{display:grid;grid-template-columns:34px 1fr;column-gap:8px;padding:11px 12px}.tarjeta .ico{grid-row:span 2;align-self:center}.tarjeta b{margin:0}}
+.nota-carla{display:none;margin-top:14px;background:#fff7ee;border:2px dashed var(--naranja);border-radius:16px;padding:14px 16px;font-size:15.5px}
+.nota-carla.si{display:block}
+.nota-carla .mano{font-size:23px;margin-bottom:4px}
 textarea,input[type=text],input[type=tel]{width:100%;border:2px solid var(--gris-2);border-radius:14px;padding:13px 14px;font:16px 'DM Sans',sans-serif;color:var(--tinta);background:#fff}
-textarea{min-height:92px;resize:vertical}
+textarea{min-height:88px;resize:vertical}
 textarea:focus,input:focus{border-color:var(--rosa);outline:none}
-.subir{display:flex;align-items:center;gap:14px;border:2px dashed var(--gris-2);border-radius:14px;padding:14px;cursor:pointer}
-.subir img{width:62px;height:62px;object-fit:cover;border-radius:10px;display:none}
-.nav-pasos{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:10px}
+.subir{display:flex;align-items:center;gap:14px;border:2px dashed var(--gris-2);border-radius:14px;padding:13px;cursor:pointer;font-size:15px}
+.subir img{width:58px;height:58px;object-fit:cover;border-radius:10px;display:none}
+.nav-pasos{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px}
 .volver{background:none;border:0;font:500 15px 'DM Sans',sans-serif;color:#7a6f80;cursor:pointer;text-decoration:underline}
-
 .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.dia{border:2px solid var(--gris-2);border-radius:14px;background:#fff;padding:8px 0;text-align:center;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--tinta)}
-.dia b{display:block;font-size:19px}
-.dia small{font-size:12px;color:#8a7f8f;text-transform:lowercase}
+.dia{border:2px solid var(--gris-2);border-radius:14px;background:#fff;padding:7px 0;text-align:center;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--tinta)}
+.dia b{display:block;font-size:18px}
+.dia small{font-size:12px;color:#8a7f8f}
 .dia[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 .dia[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa-suave)}
 .horas{display:flex;flex-wrap:wrap;gap:8px}
 .vacio{color:#8a7f8f;font-size:15px}
-
-.resumen{background:var(--gris);border-radius:16px;padding:16px 18px;margin:6px 0 4px;font-size:15px}
+.calma{font-size:14px;color:#7a6f80;margin-top:10px}
+.resumen{background:var(--gris);border-radius:16px;padding:14px 16px;margin-top:6px;font-size:15px}
 .resumen div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--gris-2)}
 .resumen div:last-child{border:0}
-.resumen dt{color:#7a6f80}
-.listo{text-align:center;padding:10px 0}
-.listo .sello{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;color:#fff;font-size:38px}
-.wa{background:#e9f6ef;border-radius:16px;padding:14px 16px;text-align:left;margin:18px auto 0;max-width:430px;font-size:15px}
-.wa b{color:var(--verde)}
+.resumen dt{color:#7a6f80;flex:none}
+.resumen dd{text-align:right}
+.listo{text-align:center}
+.wa{background:#e9f6ef;border-radius:16px 16px 16px 4px;padding:14px 16px;text-align:left;margin:16px auto 0;max-width:440px;font-size:15.5px}
+.wa b{color:var(--verde);display:block;margin-bottom:4px}
+.friends{margin-top:20px;font-family:'Caveat',cursive;font-size:22px;color:#7a6f80}
 
 /* info */
-.info{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
-.info img{border-radius:var(--r)}
-.info dl div{padding:12px 0;border-bottom:1px solid var(--gris)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.info img{border-radius:20px}
+.info dl div{padding:11px 0;border-bottom:1px solid var(--gris)}
 .info dt{font-weight:700}
 @media(max-width:760px){.info{grid-template-columns:1fr}}
-footer{padding:28px 0 90px;font-size:13px;color:#8a7f8f;text-align:center}
+footer{padding:26px 0 92px;font-size:13px;color:#8a7f8f;text-align:center}
 .flotante{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:none}
 @media(max-width:640px){.flotante{display:inline-flex}}
 </style>
@@ -115,26 +150,48 @@ footer{padding:28px 0 90px;font-size:13px;color:#8a7f8f;text-align:center}
   <div class="wrap">
     <a class="logo" href="#">GRISÁCEOS INK</a>
     <nav>
+      <a href="#tuyyo">Solo tú y yo</a>
       <a href="#trabajos">Trabajos</a>
-      <a href="#estudio">El estudio</a>
-      <a class="cta-mini" href="#reservar">Reservar cita</a>
+      <a class="cta-mini" href="#reservar">Pedir cita</a>
     </nav>
   </div>
 </header>
 
 <main>
 <div class="hero wrap">
-  <img src="img/grisaceos-ink-fine-line-tattoo-valencia-desk.png" alt="Grisáceos Ink, estudio de tatuajes fine line en Valencia">
-  <p class="lema">Tatuajes de línea fina en Valencia: pequeños, finos y elegantes. Elige tu idea, tu día y tu hora en menos de un minuto.</p>
-  <a class="btn" href="#reservar">Reservar mi cita ✦</a>
-  <div class="datos-rapidos"><span>C/ Poeta Mas y Ros 33, Valencia</span><span>Con cita previa</span><span>@grisaceos.ink</span></div>
+  <img src="img/grisaceos-ink-fine-line-tattoo-valencia-desk.png" alt="Carla, de Grisáceos Ink, sonriendo con un teléfono rosa">
+  <p class="hola">Soy <b>Carla</b> y Grisáceos Ink soy solo yo. Tatuajes de línea fina, pequeños y delicados, en un estudio tranquilo de Valencia donde <b>estaremos solo tú y yo</b>.</p>
+  <a class="btn" href="#reservar">Cuéntame tu idea ✦</a>
 </div>
+
+<section id="tuyyo">
+  <div class="wrap tuyyo">
+    <img loading="lazy" src="img/grisaceos-ink-estudio-tatuajes-valencia11.jpg" alt="Carla en su estudio, rodeada de decoración de los 90 y 2000">
+    <div>
+      <span class="mano">aquí no te va a «tocar» nadie</span>
+      <h2>Solo tú y yo</h2>
+      <p>Desde el primer mensaje hasta que te explico los cuidados, soy yo. Cojo pocas citas al día para que cada sesión vaya con calma, sin prisas ni agobios.</p>
+      <ul class="promesas">
+        <li><span>☁︎</span><div><b>Sin prisas.</b> Pocas citas al día, todo el tiempo que necesites.</div></li>
+        <li><span>♡</span><div><b>Privacidad total.</b> En el estudio estamos únicamente tú y yo.</div></li>
+        <li><span>✎</span><div><b>Tu diseño, hecho por mí.</b> Me cuentas la idea y la dibujo para ti.</div></li>
+        <li><span>☆</span><div><b>Furbys, Tamagotchis y Superpop.</b> Un estudio con alma millennial.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="historia">
+  <div class="wrap">
+    <p class="cita">«Yo misma decía que no me quería tatuar. Hasta que descubrí que existían los tatuajes <em>pequeños, finos y delicados</em>… y tardé tres años en encontrar a alguien que los hiciera.»</p>
+    <p class="firma">Por eso abrí Grisáceos Ink: para quien, como yo, nunca se había imaginado con un tatuaje.</p>
+  </div>
+</section>
 
 <section id="trabajos">
   <div class="wrap">
-    <span class="mano">fine line, hecho con mimo</span>
-    <h2>Trabajos del estudio</h2>
-    <p class="sub">Mariposas, flores, letras y piezas mini. Si te gusta alguno, pulsa «Reservar» y cuéntame tu idea.</p>
+    <span class="mano">cute people get tats here!</span>
+    <h2>Lo que hago</h2>
     <div class="galeria">
       <figure><img loading="lazy" src="img/tatuaje-mariposas-microrealistas.jpg" alt="Mariposas microrrealistas en el brazo"></figure>
       <figure><img loading="lazy" src="img/girasol-tatuaje-fine-line.jpg" alt="Girasol de línea fina en el antebrazo"></figure>
@@ -150,75 +207,81 @@ footer{padding:28px 0 90px;font-size:13px;color:#8a7f8f;text-align:center}
 
 <section id="reservar">
   <div class="wrap">
-    <div style="text-align:center">
-      <span class="mano">sin formularios eternos</span>
-      <h2>Reserva tu cita</h2>
-      <p class="sub" style="margin:0 auto 26px">Tres pasos. Al final te llega la confirmación por WhatsApp.</p>
+    <div class="cab-reserva">
+      <span class="mano">tranqui, sin formularios eternos</span>
+      <h2>Cuéntame tu idea</h2>
+      <p>Me lo cuentas en tres pasos, eliges cuándo te viene bien y te escribo yo por WhatsApp.</p>
     </div>
 
     <div class="reserva" aria-live="polite">
-      <div class="pasos" aria-hidden="true"><span class="ok"></span><span></span><span></span><span></span></div>
+      <div class="tama" aria-hidden="true">
+        <div class="huevo"><div class="lcd"><span class="bicho" id="bicho">(˘ᵕ˘)</span><span class="txt" id="lcdtxt">1/3</span></div><div class="botones"><i></i><i></i><i></i></div></div>
+        <small id="tamatxt">cuidando tu idea…</small>
+      </div>
 
-      <!-- paso 1 -->
-      <div class="paso activo" data-paso="1">
-        <h3>1. Tu idea</h3>
-        <p class="ayuda">Cuéntame qué te quieres tatuar. Si tienes una foto de referencia, súbela.</p>
-        <span class="etq" id="l-tam">Tamaño</span>
-        <div class="chips" role="group" aria-labelledby="l-tam" data-campo="tamano">
-          <button class="chip" type="button" aria-pressed="false" data-v="Mini">Mini <small>hasta 3 cm</small></button>
-          <button class="chip" type="button" aria-pressed="false" data-v="Pequeño">Pequeño <small>3-7 cm</small></button>
-          <button class="chip" type="button" aria-pressed="false" data-v="Mediano">Mediano <small>7-12 cm</small></button>
-          <button class="chip" type="button" aria-pressed="false" data-v="No lo sé">No lo sé</button>
+      <div>
+        <!-- paso 1 -->
+        <div class="paso activo" data-paso="1">
+          <h3>¿Qué te apetece?</h3>
+          <p class="ayuda">No hace falta que lo tengas claro del todo.</p>
+          <div class="tarjetas" role="group" aria-label="Qué te apetece" data-campo="tipo">
+            <button class="tarjeta" type="button" aria-pressed="false" data-v="Tengo una idea"><span class="ico">✎</span><b>Tengo una idea</b>La dibujo para ti</button>
+            <button class="tarjeta" type="button" aria-pressed="false" data-v="Un diseño de tus flash"><span class="ico">✿</span><b>Uno de tus flash</b>De mis plantillas</button>
+            <button class="tarjeta" type="button" aria-pressed="false" data-v="La máquina de bolas sorpresa"><span class="ico">◉</span><b>¡Sorpresa!</b>La máquina de bolas</button>
+          </div>
+          <span class="etq" id="l-pri">¿Es tu primer tatuaje?</span>
+          <div class="chips" role="group" aria-labelledby="l-pri" data-campo="primero">
+            <button class="chip" type="button" aria-pressed="false" data-v="Sí">Sí, el primero</button>
+            <button class="chip" type="button" aria-pressed="false" data-v="No">No, ya tengo alguno</button>
+          </div>
+          <div class="nota-carla" id="nota-carla"><span class="mano">psst, de Carla:</span>¡Qué ilusión! Yo también tenía miedo con el primero. La línea fina es delicada y vamos a ir con calma: te explico todo antes de empezar y paramos cuando lo necesites.</div>
+          <label class="etq" for="idea">Cuéntamelo con tus palabras</label>
+          <textarea id="idea" placeholder="Ej.: algo pequeñito en la muñeca que recuerde a mi abuela, me encantan las flores"></textarea>
+          <span class="etq">Foto de inspiración (opcional)</span>
+          <label class="subir" for="ref"><img id="ref-prev" alt="Tu inspiración"><span id="ref-txt">Sube una foto o un pantallazo de Pinterest</span></label>
+          <input id="ref" type="file" accept="image/*" hidden>
+          <div class="nav-pasos"><span></span><button class="btn" type="button" data-sig disabled>¿Cuándo te viene bien? →</button></div>
         </div>
-        <span class="etq" id="l-zona">Zona</span>
-        <div class="chips" role="group" aria-labelledby="l-zona" data-campo="zona">
-          <button class="chip" type="button" aria-pressed="false" data-v="Muñeca">Muñeca</button>
-          <button class="chip" type="button" aria-pressed="false" data-v="Antebrazo">Antebrazo</button>
-          <button class="chip" type="button" aria-pressed="false" data-v="Brazo">Brazo</button>
-          <button class="chip" type="button" aria-pressed="false" data-v="Costillas">Costillas</button>
-          <button class="chip" type="button" aria-pressed="false" data-v="Tobillo">Tobillo</button>
-          <button class="chip" type="button" aria-pressed="false" data-v="Otra">Otra</button>
+
+        <!-- paso 2 -->
+        <div class="paso" data-paso="2">
+          <h3>¿Cuándo te viene bien?</h3>
+          <p class="ayuda">Solo ves los huecos que me quedan libres, dentro de mi horario.</p>
+          <div class="dias" id="dias"></div>
+          <span class="etq">Hora</span>
+          <div class="horas" id="horas"><span class="vacio">Elige un día primero.</span></div>
+          <p class="calma">Cojo pocas citas al día para no ir con prisas, por eso hay pocos huecos.</p>
+          <div class="nav-pasos"><button class="volver" type="button" data-ant>← Volver</button><button class="btn" type="button" data-sig disabled>Último paso →</button></div>
         </div>
-        <label class="etq" for="idea">Tu idea</label>
-        <textarea id="idea" placeholder="Ej.: dos mariposas pequeñas en el brazo, como la de tu Instagram"></textarea>
-        <span class="etq">Foto de referencia (opcional)</span>
-        <label class="subir" for="ref"><img id="ref-prev" alt="Tu referencia"><span id="ref-txt">Pulsa para subir una foto</span></label>
-        <input id="ref" type="file" accept="image/*" hidden>
-        <div class="nav-pasos"><span></span><button class="btn" type="button" data-sig disabled>Elegir día →</button></div>
-      </div>
 
-      <!-- paso 2 -->
-      <div class="paso" data-paso="2">
-        <h3>2. Día y hora</h3>
-        <p class="ayuda">Solo salen los huecos libres dentro del horario del estudio.</p>
-        <div class="dias" id="dias"></div>
-        <span class="etq">Hora</span>
-        <div class="horas" id="horas"><span class="vacio">Elige un día primero.</span></div>
-        <div class="nav-pasos"><button class="volver" type="button" data-ant>← Volver</button><button class="btn" type="button" data-sig disabled>Mis datos →</button></div>
-      </div>
+        <!-- paso 3 -->
+        <div class="paso" data-paso="3">
+          <h3>¿Cómo te llamas?</h3>
+          <p class="ayuda">Te escribo yo por WhatsApp para hablar de tu diseño.</p>
+          <label class="etq" for="nombre">Nombre</label>
+          <input id="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre">
+          <label class="etq" for="tel">WhatsApp</label>
+          <input id="tel" type="tel" autocomplete="tel" placeholder="600 000 000">
+          <span class="etq" id="l-idioma">¿En qué idioma hablamos?</span>
+          <div class="chips" role="group" aria-labelledby="l-idioma" data-campo="idioma">
+            <button class="chip" type="button" aria-pressed="true" data-v="Español">Español</button>
+            <button class="chip" type="button" aria-pressed="false" data-v="Valencià">Valencià</button>
+            <button class="chip" type="button" aria-pressed="false" data-v="English">English</button>
+          </div>
+          <dl class="resumen" id="resumen"></dl>
+          <div class="nav-pasos"><button class="volver" type="button" data-ant>← Volver</button><button class="btn" type="button" data-sig disabled>Enviar a Carla ✦</button></div>
+        </div>
 
-      <!-- paso 3 -->
-      <div class="paso" data-paso="3">
-        <h3>3. Tus datos</h3>
-        <p class="ayuda">Para confirmarte la cita por WhatsApp.</p>
-        <label class="etq" for="nombre">Nombre</label>
-        <input id="nombre" type="text" autocomplete="name" placeholder="Tu nombre">
-        <label class="etq" for="tel">WhatsApp</label>
-        <input id="tel" type="tel" autocomplete="tel" placeholder="600 000 000">
-        <span class="etq">Resumen</span>
-        <dl class="resumen" id="resumen"></dl>
-        <div class="nav-pasos"><button class="volver" type="button" data-ant>← Volver</button><button class="btn" type="button" data-sig disabled>Solicitar cita ✦</button></div>
-      </div>
-
-      <!-- paso 4 -->
-      <div class="paso" data-paso="4">
-        <div class="listo">
-          <div class="sello">✓</div>
-          <h3 id="listo-t">¡Cita solicitada!</h3>
-          <p class="ayuda" id="listo-d"></p>
-          <div class="wa"><b>WhatsApp · Grisáceos Ink</b><br><span id="wa-txt"></span></div>
-          <p class="ayuda" style="margin-top:18px">En la web de verdad, esto llegaría a la agenda del estudio y el mensaje saldría solo.</p>
-          <button class="btn sec" type="button" id="otra">Hacer otra prueba</button>
+        <!-- paso 4 -->
+        <div class="paso" data-paso="4">
+          <div class="listo">
+            <h3 id="listo-t">¡Recibido!</h3>
+            <p class="ayuda" id="listo-d"></p>
+            <div class="wa"><b>Carla · Grisáceos Ink</b><span id="wa-txt"></span></div>
+            <p class="friends">«¿Tú sabías que lo hacían con agujas?» — Phoebe, Friends</p>
+            <p class="ayuda" style="margin-top:14px">En la web de verdad, esto le llegaría a Carla a su agenda y el mensaje saldría solo.</p>
+            <button class="btn sec" type="button" id="otra">Probar otra vez</button>
+          </div>
         </div>
       </div>
     </div>
@@ -227,57 +290,61 @@ footer{padding:28px 0 90px;font-size:13px;color:#8a7f8f;text-align:center}
 
 <section id="estudio">
   <div class="wrap info">
-    <img loading="lazy" src="img/grisaceos-ink-estudio-tatuajes-valencia11.jpg" alt="El estudio de Grisáceos Ink por dentro">
+    <img loading="lazy" src="img/grisaceos-ink-estudio-tatuajes-valencia03.jpg" alt="El estudio de Grisáceos Ink por dentro">
     <div>
       <span class="mano">te espero aquí</span>
       <h2>El estudio</h2>
       <dl>
         <div><dt>Dirección</dt><dd>Calle Poeta Mas y Ros 33, 46022 Valencia · metro Amistat (L5 y L7)</dd></div>
         <div><dt>Horario (con cita previa)</dt><dd>Lunes de 17 a 20:30 · Martes a viernes de 11 a 13:30 y de 17 a 20:30 · Sábados de 11 a 13:30</dd></div>
+        <div><dt>Hablo</dt><dd>Español, valencià y English</dd></div>
         <div><dt>Instagram</dt><dd>@grisaceos.ink</dd></div>
       </dl>
-      <p style="margin-top:22px"><a class="btn" href="#reservar">Reservar cita ✦</a></p>
     </div>
   </div>
 </section>
 </main>
 
-<footer>Fotos, horario y dirección: grisaceos.com · Demo de reserva hecha por Clipeya para enseñársela a Grisáceos Ink</footer>
-<a class="btn flotante" href="#reservar">Reservar cita ✦</a>
+<footer>Textos, fotos, horario y dirección: grisaceos.com · Demo de reserva hecha por Clipeya para enseñársela a Carla</footer>
+<a class="btn flotante" href="#reservar">Cuéntame tu idea ✦</a>
 
 <script>
 (() => {
-  const st = {tamano:'', zona:'', idea:'', dia:null, hora:''};
+  const st = {tipo:'', primero:'', idea:'', dia:null, hora:'', idioma:'Español'};
   const pasos = [...document.querySelectorAll('.paso')];
-  const barras = [...document.querySelectorAll('.pasos span')];
   let actual = 0;
-  const ir = n => { pasos[actual].classList.remove('activo'); actual = n; pasos[n].classList.add('activo');
-    barras.forEach((b,i)=>b.classList.toggle('ok', i<=n)); if (n===2) resumen(); };
+  const caras = ['(˘ᵕ˘)','(･ᴗ･)','(ᵔᵕᵔ)','♡ᵔᴥᵔ♡'];
+  const textos = ['cuidando tu idea…','buscando hueco…','casi está…','¡a Carla le encanta!'];
+  const tama = n => { document.getElementById('bicho').textContent = caras[n];
+    document.getElementById('lcdtxt').textContent = n<3 ? (n+1)+'/3' : '¡listo!';
+    document.getElementById('tamatxt').textContent = textos[n]; };
+  const ir = n => { pasos[actual].classList.remove('activo'); actual = n; pasos[n].classList.add('activo'); tama(n); if (n===2) resumen(); };
   const sig = () => pasos[actual].querySelector('[data-sig]');
   const valida = () => {
-    if (actual===0) sig().disabled = !(st.tamano && st.zona);
+    if (actual===0) sig().disabled = !(st.tipo && st.primero);
     if (actual===1) sig().disabled = !(st.dia && st.hora);
     if (actual===2) sig().disabled = !(document.getElementById('nombre').value.trim().length>1 && document.getElementById('tel').value.replace(/\D/g,'').length>=9);
   };
   document.querySelectorAll('[data-sig]').forEach(b=>b.addEventListener('click',()=>{ if (actual===2) fin(); ir(actual+1); valida(); }));
   document.querySelectorAll('[data-ant]').forEach(b=>b.addEventListener('click',()=>{ ir(actual-1); valida(); }));
-
-  document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
-    const c=e.target.closest('.chip'); if(!c) return;
-    g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===c)); st[g.dataset.campo]=c.dataset.v; valida(); }));
+  document.querySelectorAll('[data-campo]').forEach(g=>g.addEventListener('click',e=>{
+    const c=e.target.closest('button'); if(!c) return;
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===c)); st[g.dataset.campo]=c.dataset.v;
+    if (g.dataset.campo==='primero') document.getElementById('nota-carla').classList.toggle('si', st.primero==='Sí');
+    if (actual===2) resumen(); valida(); }));
   document.getElementById('idea').addEventListener('input',e=>st.idea=e.target.value);
   document.getElementById('ref').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return;
     const p=document.getElementById('ref-prev'); p.src=URL.createObjectURL(f); p.style.display='block'; document.getElementById('ref-txt').textContent=f.name; });
   ['nombre','tel'].forEach(id=>document.getElementById(id).addEventListener('input',valida));
 
-  // horario real del estudio (grisaceos.com/contacto): 0=domingo
+  // horario real (grisaceos.com/contacto). 0 = domingo. Citas de 1 h 30 min.
   const HOR = {1:[['17:00','20:30']],2:[['11:00','13:30'],['17:00','20:30']],3:[['11:00','13:30'],['17:00','20:30']],
                4:[['11:00','13:30'],['17:00','20:30']],5:[['11:00','13:30'],['17:00','20:30']],6:[['11:00','13:30']]};
   const DS=['dom','lun','mar','mié','jue','vie','sáb'], MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  const huecos = d => { const out=[]; (HOR[d.getDay()]||[]).forEach(([a,b])=>{ let [h,m]=a.split(':').map(Number); const [hb,mb]=b.split(':').map(Number);
-      while (h*60+m+60 <= hb*60+mb) { out.push(String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')); m+=60; if(m>=60){h+=Math.floor(m/60);m%=60;} } });
-    // huecos de ejemplo ocupados, para que se vea real
-    return out.filter((_,i)=> (d.getDate()+i)%3 !== 0); };
+  const min = s => { const [h,m]=s.split(':').map(Number); return h*60+m; };
+  const hhmm = n => String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  const huecos = d => { const out=[]; (HOR[d.getDay()]||[]).forEach(([a,b])=>{ for (let t=min(a); t+90<=min(b); t+=90) out.push(hhmm(t)); });
+    return out.filter((_,i)=> (d.getDate()+i)%3 !== 1); }; // huecos ocupados de ejemplo
   const dias=document.getElementById('dias'), horas=document.getElementById('horas');
   const hoy=new Date(); hoy.setHours(0,0,0,0);
   for (let i=1;i<=14;i++){ const d=new Date(hoy); d.setDate(hoy.getDate()+i);
@@ -289,14 +356,22 @@ footer{padding:28px 0 90px;font-size:13px;color:#8a7f8f;text-align:center}
     dias.appendChild(b); }
   const pintaHoras = d => { horas.innerHTML=''; huecos(d).forEach(h=>{ const c=document.createElement('button'); c.type='button'; c.className='chip'; c.textContent=h; c.setAttribute('aria-pressed','false');
       c.addEventListener('click',()=>{ horas.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c)); st.hora=h; valida(); }); horas.appendChild(c); }); };
-  const fecha = () => st.dia ? `${DS[st.dia.getDay()]} ${st.dia.getDate()} de ${MS[st.dia.getMonth()]} a las ${st.hora}` : '';
+  const fecha = (l='Español') => { if (!st.dia) return ''; const d=st.dia;
+    if (l==='Valencià') return `${['dg','dl','dt','dc','dj','dv','ds'][d.getDay()]} ${d.getDate()} de ${['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'][d.getMonth()]} a les ${st.hora}`;
+    if (l==='English') return `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]} ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]} at ${st.hora}`;
+    return `${DS[d.getDay()]} ${d.getDate()} de ${MS[d.getMonth()]} a las ${st.hora}`; };
+  const limpia = s => s.replace(/[<>&]/g,'');
   const resumen = () => { document.getElementById('resumen').innerHTML =
-    `<div><dt>Tatuaje</dt><dd>${st.tamano} · ${st.zona}</dd></div><div><dt>Cita</dt><dd>${fecha()}</dd></div>` +
-    (st.idea ? `<div><dt>Idea</dt><dd>${st.idea.replace(/[<>&]/g,'')}</dd></div>` : ''); };
-  const fin = () => { const n=document.getElementById('nombre').value.trim().split(' ')[0].replace(/[<>&]/g,'');
-    document.getElementById('listo-t').textContent=`¡Hecho, ${n}!`;
-    document.getElementById('listo-d').textContent=`Tu cita para el ${fecha()} está solicitada.`;
-    document.getElementById('wa-txt').textContent=`Hola ${n} ✨ Tengo tu cita del ${fecha()} para un tatuaje ${st.tamano.toLowerCase()} en ${st.zona.toLowerCase()}. Te escribo en cuanto revise tu idea. ¡Nos vemos en Poeta Mas y Ros 33!`; };
+    `<div><dt>Qué</dt><dd>${st.tipo}${st.primero==='Sí'?' · primer tatuaje':''}</dd></div><div><dt>Cuándo</dt><dd>${fecha()}</dd></div><div><dt>Idioma</dt><dd>${st.idioma}</dd></div>` +
+    (st.idea ? `<div><dt>Idea</dt><dd>${limpia(st.idea)}</dd></div>` : ''); };
+  const fin = () => { const n=limpia(document.getElementById('nombre').value.trim().split(' ')[0]);
+    document.getElementById('listo-t').textContent=`¡Recibido, ${n}!`;
+    document.getElementById('listo-d').textContent=`Te he guardado el ${fecha()}.`;
+    const txt = {
+      'Español': `¡Hola ${n}! ✨ Soy Carla, de Grisáceos. Te guardo el ${fecha()}. ${st.primero==='Sí'?'Qué ilusión que tu primer tatuaje sea conmigo. ':''}Esta semana te paso una propuesta de diseño y la vamos ajustando hasta que te encante.`,
+      'Valencià': `Hola ${n}! ✨ Sóc la Carla, de Grisáceos. Et guarde el ${fecha('Valencià')}. Aquesta setmana et passe una proposta de disseny i l'ajustem fins que t'encante.`,
+      'English': `Hi ${n}! ✨ It's Carla from Grisáceos. Your slot is saved: ${fecha('English')}. I'll send you a design proposal this week and we'll tweak it until you love it.`}[st.idioma];
+    document.getElementById('wa-txt').textContent = txt; };
   document.getElementById('otra').addEventListener('click',()=>location.reload());
   const flot=document.querySelector('.flotante');
   new IntersectionObserver(([e])=>flot.style.visibility=e.isIntersecting?'hidden':'visible',{threshold:.05}).observe(document.getElementById('reservar'));
