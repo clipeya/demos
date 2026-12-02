@@ -132,9 +132,9 @@ a.fila:hover,button.fila:hover{background:#f6f6f3}
 .leyenda{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
 .leyenda span{display:flex;align-items:center;gap:5px}
 .leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.mes{display:grid;grid-template-columns:repeat(7,1fr);background:var(--linea);gap:1px;border:1px solid var(--linea);border-radius:var(--r);overflow:hidden}
+.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--linea);gap:1px;border:1px solid var(--linea);border-radius:var(--r);overflow:hidden}
 .mes .dsem{background:#000;color:#fff;font-size:12px;font-weight:700;padding:6px;text-align:center}
-.dia{background:#fff;min-height:108px;padding:6px;display:flex;flex-direction:column;gap:3px;border:0;text-align:left;align-items:stretch}
+.dia{min-width:0;background:#fff;min-height:108px;padding:6px;display:flex;flex-direction:column;gap:3px;border:0;text-align:left;align-items:stretch}
 .dia:hover{background:#fafaf7}
 .dia.fuera{background:#f6f6f3;color:#aaa}
 .dia .num{font-weight:800;font-size:13px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
@@ -558,7 +558,7 @@ function vSocio(id){
      '<div><dt>Nacimiento</dt><dd>'+fcorta(s.nac)+' '+s.nac.slice(0,4)+' ('+edad(s.nac)+' años)</dd></div>'+
      '<div><dt>Grupo</dt><dd><select id="grupo" style="max-width:220px">'+["Sin asignar"].concat(D.ajustes.grupos).map(function(g){return '<option'+(g===s.grupo?' selected':'')+'>'+esc(g)+'</option>'}).join("")+'</select></dd></div>'+
      '<div><dt>Cuota</dt><dd>'+esc(s.cuota)+(precio(s.cuota)!=null?' · '+euros(precio(s.cuota)):' · <span class="dato">[precio: falta]</span>')+'</dd></div>'+
-     '<div><dt>Talla equipación</dt><dd>'+esc(s.talla)+' <span class="dato">[tallas reales: falta]</span></dd></div>'+
+     '<div><dt>Talla equipación</dt><dd>'+(s.talla.indexOf("[")>=0?datos(s.talla):esc(s.talla)+' <span class="dato">[tallas reales: falta]</span>')+'</dd></div>'+
      '<div><dt>Tutor/a</dt><dd>'+esc(s.tutor)+'<br>'+esc(s.tel)+'<br>'+esc(s.email)+'</dd></div>'+
      '<div><dt>Consentimiento</dt><dd>Firmado en el alta ('+fcorta(s.alta)+')</dd></div>'+
      '<div><dt>Socio desde</dt><dd>'+fcorta(s.alta)+' '+s.alta.slice(0,4)+'</dd></div></dl></section>';
