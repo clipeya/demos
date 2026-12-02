@@ -92,8 +92,10 @@ nav a.tel .ll{display:none}@media(max-width:760px){nav a.tel .ll{display:inline}
 .resumen .msg{background:#fff;border-radius:10px;padding:10px 12px;font-size:14px;color:#29433a;margin-top:8px}
 
 @media(max-width:900px){
-  .hero .foto{bottom:auto;height:560px}
-  .hero .foto img{object-position:42% 58%}
+  .hero .foto{bottom:auto;height:520px}
+  .hero .foto picture,.hero .foto img{display:block;width:100%;height:100%}
+  .hero .foto img{object-position:45% 50%}
+  .hero .eti{font-size:11.5px;letter-spacing:.12em}
   .hero .foto::after{background:linear-gradient(180deg,rgba(20,50,102,.1) 0%,rgba(20,50,102,.35) 40%,rgba(20,50,102,.92) 82%,#143266 100%)}
   .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:250px;gap:28px}
 }
@@ -232,7 +234,7 @@ footer.pie img{height:26px;width:auto}
 </header>
 
 <section class="hero">
-  <div class="foto"><img src="img/cristal.jpg" alt="El logo de Fiosan en el cristal de la consulta, al atardecer" fetchpriority="high"></div>
+  <div class="foto"><picture><source media="(max-width:900px)" srcset="img/cristal_m.jpg"><img src="img/cristal.jpg" alt="El logo de Fiosan en el cristal de la consulta, al atardecer" fetchpriority="high"></picture></div>
   <div class="wrap">
     <div>
       <span class="eti" style="color:#ffe2bd">Fisioteràpia i osteopatia · Terrassa</span>
