@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clínica Osteopática Granollers · Osteopatía, fisioterapia y bienestar</title>
+<meta name="description" content="Clínica Osteopática Granollers. Plaça de la Corona, 8, 3ª planta. Osteopatía, fisioterapia, acupuntura, psicología, bienestar y clases.">
+<link rel="icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petroleo:#005F71; --petroleo-2:#00677C; --hondo:#004857; --turquesa:#0290AC; --claro:#00B6CC;
+  --carbon:#2E3033; --gris:#F8F8F8; --gris-2:#EEEEEE; --texto:#3b4246; --suave:#666666;
+  --hueso:#F6F3EE; --menta:#E3F3F5; --blanco:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',system-ui,sans-serif;color:var(--texto);background:var(--hueso);line-height:1.6;font-size:17.5px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,select{font:inherit}
+:focus-visible{outline:3px solid var(--claro);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:'Red Hat Display',sans-serif;color:var(--hondo);line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(30px,6.2vw,50px);font-weight:700;margin-bottom:14px}
+h2 em{font-style:normal;color:var(--turquesa)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.eti{display:inline-flex;align-items:center;gap:9px;font-family:'Red Hat Display',sans-serif;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--turquesa);margin-bottom:12px}
+.eti i{width:9px;height:9px;border-radius:50%;background:var(--claro);box-shadow:0 0 0 4px rgba(0,182,204,.18)}
+section{padding:80px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 24px;font-family:'Red Hat Display',sans-serif;font-weight:700;font-size:16.5px;cursor:pointer;text-decoration:none;transition:transform .15s, box-shadow .15s, background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.pri{background:var(--petroleo);color:#fff;box-shadow:0 12px 26px -12px rgba(0,95,113,.8)}
+.btn.pri:hover{background:var(--hondo)}
+.btn.sec{background:#fff;color:var(--hondo);border:1.5px solid #d9dfe0}
+.btn.sec svg.wa{color:#1faf5a}
+
+.aviso{background:var(--carbon);color:#d7dadd;font-size:12.5px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--gris-2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+header .marca img{height:42px;width:auto}
+nav{display:flex;align-items:center;gap:22px}
+nav a{text-decoration:none;font-size:15.5px;font-weight:600;color:var(--hondo)}
+nav a.tel{background:var(--petroleo);color:#fff;padding:9px 16px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+nav a.tel .ll{display:none}
+@media(max-width:860px){nav a:not(.tel){display:none}}
+@media(max-width:560px){nav a.tel .num{display:none}nav a.tel .ll{display:inline}header .marca img{height:36px}}
+
+/* HERO */
+.hero{padding:44px 0 70px;background:linear-gradient(180deg,#fff 0%,var(--hueso) 100%);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-140px;top:-120px;width:520px;height:520px;border-radius:50%;background:var(--menta);z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero .wrap>*{min-width:0}
+.hero h1{font-size:clamp(38px,7.6vw,66px);font-weight:800;margin:4px 0 18px}
+.hero h1 span{color:var(--turquesa)}
+.hero .intro{font-size:19px;max-width:540px;color:var(--suave)}
+.hero .intro b{color:var(--hondo)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chips span{background:#fff;border:1px solid var(--gris-2);border-radius:999px;padding:6px 13px;font-size:14.5px;font-weight:600;color:var(--hondo)}
+.hero .acc{display:flex;gap:10px;flex-wrap:wrap}
+.google{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:15px;color:var(--suave)}
+.google b{font-family:'Red Hat Display',sans-serif;font-size:22px;color:var(--hondo)}
+.google .est{color:#f5b301;letter-spacing:1px}
+
+.foto-hero{position:relative}
+.foto-hero .marco{border-radius:220px 220px 28px 28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 70px -40px rgba(0,72,87,.6)}
+.foto-hero .marco img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.foto-hero .sello{position:absolute;left:-26px;bottom:34px;background:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);max-width:270px}
+.foto-hero .sello img{width:44px;height:44px}
+.foto-hero .sello b{display:block;font-family:'Red Hat Display',sans-serif;color:var(--hondo);font-size:16px;line-height:1.2}
+.foto-hero .sello small{color:var(--suave);font-size:13.5px}
+.foto-hero .abierto{position:absolute;right:16px;top:20px;background:rgba(255,255,255,.95);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--hondo);display:flex;gap:8px;align-items:center}
+.foto-hero .abierto i{width:9px;height:9px;border-radius:50%;background:#a7b0b3}
+.foto-hero .abierto.si i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
+@media(max-width:900px){
+  .hero{padding-top:26px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:34px}
+  .foto-hero{max-width:460px;width:100%;margin:0 auto}
+  .foto-hero .sello{left:12px;bottom:14px}
+  .foto-hero .marco{aspect-ratio:5/4;border-radius:160px 160px 24px 24px}
+  .chips{display:none}
+  .hero .acc{margin-top:22px}
+  .hero .intro{font-size:17.5px}
+}
+
+/* reserva */
+.reserva-sec{padding:0;margin-top:-30px;position:relative;z-index:2}
+.reserva{background:var(--petroleo);color:#fff;border-radius:28px;padding:28px;display:grid;grid-template-columns:.75fr 2.25fr;gap:30px;box-shadow:0 30px 60px -30px rgba(0,72,87,.7)}
+.reserva>*{min-width:0}
+.reserva h2{color:#fff;font-size:clamp(28px,4vw,36px)}
+.reserva .sub{color:#c9e6eb;font-size:16px}
+.reserva .sub a{color:#fff;font-weight:700}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paso{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px}
+.paso .lab{display:block;font-family:'Red Hat Display',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#9fe3ee;margin-bottom:9px}
+.opc{display:flex;flex-wrap:wrap;gap:7px}
+.opc button{border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:7px 13px;font-size:15px;cursor:pointer;font-weight:600}
+.opc button[aria-pressed="true"]{background:#fff;color:var(--hondo);border-color:#fff}
+.paso select{width:100%;padding:11px 12px;border-radius:12px;border:0;font-size:16px;color:var(--hondo);background:#fff}
+.dias{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.dia{flex:none;width:56px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:14px;padding:7px 0;text-align:center;cursor:pointer}
+.dia b{display:block;font-family:'Red Hat Display',sans-serif;font-size:20px;line-height:1.1}
+.dia small{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.dia[aria-pressed="true"]{background:#fff;color:var(--hondo);border-color:#fff}
+.pasos>*{min-width:0}
+.paso.ancho{grid-column:1/-1}
+.final{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.final .btn{background:var(--claro);color:var(--hondo)}
+.final .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.final small{color:#c9e6eb;font-size:14px}
+.resumen{grid-column:1/-1;display:none;background:#fff;color:var(--texto);border-radius:16px;padding:14px 16px;font-size:15.5px}
+.resumen.ver{display:block}
+.resumen .msg{background:var(--menta);border-radius:12px;padding:10px 12px;margin-top:8px;color:var(--hondo)}
+@media(max-width:900px){.reserva{grid-template-columns:minmax(0,1fr);padding:22px;gap:18px}.pasos{grid-template-columns:minmax(0,1fr)}}
+
+/* servicios */
+.cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.cab p{max-width:440px;color:var(--suave)}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.area{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--gris-2);transition:transform .2s, box-shadow .2s}
+.area:hover{transform:translateY(-3px);box-shadow:0 22px 40px -28px rgba(0,72,87,.6)}
+.area figure{aspect-ratio:16/10;overflow:hidden;position:relative}
+.area figure img{width:100%;height:100%;object-fit:cover}
+.area figure figcaption{position:absolute;left:14px;bottom:12px;background:var(--petroleo);color:#fff;font-family:'Red Hat Display',sans-serif;font-weight:800;letter-spacing:.06em;font-size:15px;padding:6px 12px;border-radius:10px}
+.area .cuerpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.area ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.area li{background:var(--gris);border:1px solid var(--gris-2);border-radius:10px;padding:5px 10px;font-size:15px;color:var(--hondo)}
+.area li small{display:block;font-size:12.5px;color:var(--suave)}
+.area button{margin-top:auto;align-self:flex-start;background:none;border:0;border-bottom:2px solid var(--claro);color:var(--hondo);font-weight:700;padding:0 0 2px;cursor:pointer}
+@media(max-width:980px){.areas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.areas{grid-template-columns:minmax(0,1fr)}}
+
+/* quiénes somos */
+.somos{background:#fff}
+.somos .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center}
+.somos .wrap>*{min-width:0}
+.somos p{color:var(--suave);margin-bottom:14px}
+.somos p b{color:var(--hondo)}
+.galeria{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:10px}
+.galeria img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.galeria .g1{grid-column:span 3;grid-row:span 3}
+.galeria .g2{grid-column:span 3;grid-row:span 2}
+.galeria .g3{grid-column:span 3;grid-row:span 2}
+.galeria .g4{grid-column:span 2;grid-row:span 2}
+.galeria .g5{grid-column:span 2;grid-row:span 2}
+.galeria .g6{grid-column:span 2;grid-row:span 2}
+@media(max-width:900px){.somos .wrap{grid-template-columns:minmax(0,1fr)}.galeria{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.galeria img{grid-column:auto!important;grid-row:auto!important}.galeria .g1{grid-row:span 2!important}.galeria .g6{grid-column:span 2!important}}
+
+/* equipo */
+.equipo .tira{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:8px}
+.equipo figure{background:#ebe8e3;border-radius:22px;overflow:hidden;aspect-ratio:3/4}
+.equipo figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.equipo .nota{color:var(--suave);font-size:15px;margin-top:14px}
+@media(max-width:900px){.equipo .tira{grid-template-columns:repeat(3,1fr)}}
+
+/* reseñas */
+.resenas{background:var(--hondo);color:#fff;position:relative;overflow:hidden}
+.resenas::after{content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.04)}
+.resenas h2{color:#fff}
+.resenas .eti{color:#9fe3ee}
+.nota-g{display:flex;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.nota-g .num{font-family:'Red Hat Display',sans-serif;font-size:66px;font-weight:300;line-height:1}
+.nota-g .est{color:#ffc93c;font-size:22px;letter-spacing:2px}
+.nota-g p{color:#b7d9df;font-size:15px}
+.carril{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;position:relative;z-index:1}
+.res{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.res .est{color:#ffc93c;letter-spacing:2px}
+.res p{color:#eef6f7;font-size:16.5px}
+.res footer{margin-top:auto;font-size:14px;color:#a7cbd2}
+.res footer b{display:block;color:#fff}
+.frases{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.frases span{background:rgba(0,182,204,.16);border:1px solid rgba(0,182,204,.35);border-radius:999px;padding:7px 14px;font-size:15px;color:#e5fafd}
+@media(max-width:760px){.carril{grid-template-columns:minmax(0,1fr)}}
+
+/* mutuas */
+.mutuas{padding:46px 0;background:#fff}
+.mutuas .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mutuas h3{font-size:24px}
+.mutuas p{color:var(--suave);font-size:15.5px}
+.logos{display:flex;gap:16px;align-items:center}
+.logos img{height:74px;width:auto;border-radius:12px;border:1px solid var(--gris-2)}
+
+/* dónde */
+.donde .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.donde .wrap>*{min-width:0}
+.horario{background:#fff;border-radius:22px;border:1px solid var(--gris-2);overflow:hidden;margin-top:10px}
+.horario div{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--gris-2)}
+.horario div:last-child{border-bottom:0}
+.horario div.hoy{background:var(--menta);font-weight:700;color:var(--hondo)}
+.horario .cerr{color:#a0a6a9}
+.contacto{display:grid;gap:10px;margin-top:20px}
+.contacto a,.contacto span{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:16.5px;color:var(--hondo)}
+.contacto .ico{width:40px;height:40px;border-radius:12px;background:var(--menta);display:grid;place-items:center;flex:none;color:var(--petroleo)}
+.contacto .ico svg{width:20px;height:20px}
+.ubica{position:relative;display:block;border-radius:28px;overflow:hidden;min-height:520px;text-decoration:none;color:#fff}
+.ubica>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ubica:hover>img{transform:scale(1.03)}
+.ubica::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,72,87,0) 35%,rgba(0,72,87,.92) 100%)}
+.ubica .txt{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;color:#d4eef2;font-size:15.5px}
+.ubica .txt b{display:block;font-family:'Red Hat Display',sans-serif;font-size:25px;color:#fff}
+.ubica .txt em{display:table;font-style:normal;margin-top:12px;background:#fff;color:var(--hondo);font-weight:700;padding:10px 16px;border-radius:999px}
+@media(max-width:900px){.donde .wrap{grid-template-columns:minmax(0,1fr)}.ubica{min-height:420px}}
+
+.cierre{background:var(--petroleo);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cierre img.ico-fondo{position:absolute;right:-60px;top:-50px;width:300px;opacity:.08}
+.cierre h2{color:#fff}
+.cierre p{color:#c9e6eb;max-width:540px;margin:0 auto 24px}
+.cierre .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cierre .btn.blanco{background:#fff;color:var(--hondo)}
+.cierre .btn.borde{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+
+footer.pie{background:var(--carbon);color:#b9bdc1;font-size:14.5px;padding:34px 0 110px}
+footer.pie .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer.pie img{height:40px;width:auto}
+footer.pie a{color:#fff}
+@media(min-width:761px){footer.pie{padding-bottom:34px}}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--gris-2)}
+.barra a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 6px;border-radius:14px;font-family:'Red Hat Display',sans-serif;font-weight:700;font-size:15px;text-decoration:none;color:var(--hondo);background:var(--gris)}
+.barra a.pri{background:var(--petroleo);color:#fff;flex:1.3}
+.barra svg{width:18px;height:18px}
+@media(max-width:760px){.barra{display:flex}}
+
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+.rev.si{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Propuesta de web preparada por Clipeya para Clínica Osteopática Granollers · la reserva es de prueba, no envía nada</div>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="Clínica Osteopática Granollers, inicio"><img src="img/logo.png" alt="Clínica Osteopàtica Granollers" width="656" height="224"></a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#clinica">La clínica</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+      <a class="tel" href="tel:+34628675311"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="num">628 675 311</span><span class="ll">Llamar</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eti"><i></i>Plaça de la Corona · Granollers</span>
+      <h1>Una vida más saludable, <span>sin dolor y con mayor energía</span></h1>
+      <p class="intro">En <b>Clínica Osteopática Granollers</b> un equipo de profesionales de fisioterapia, osteopatía, psicología, acupuntura y terapias de bienestar trabaja de forma personalizada para darte el tratamiento que necesitas.</p>
+      <div class="chips"><span>Osteopatía</span><span>Fisioterapia</span><span>Acupuntura</span><span>Podología</span><span>Psicología</span><span>Bienestar</span><span>Clases</span></div>
+      <div class="acc">
+        <a class="btn pri" href="#reservar">Pedir cita</a>
+        <a class="btn sec" href="https://wa.me/34628675311" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a>
+      </div>
+      <div class="google"><b>4,7</b><span class="est">★★★★★</span><span>80 reseñas en Google</span></div>
+    </div>
+    <div class="foto-hero">
+      <div class="marco"><img src="img/recepcion.jpg" alt="Recepción de la Clínica Osteopática Granollers" fetchpriority="high"></div>
+      <span class="abierto" id="abierto"><i></i><span id="abiertoTxt">Lun a vie · 9:00–20:00</span></span>
+      <div class="sello"><img src="img/icono.png" alt=""><div><b>Plaça de la Corona, 8</b><small>3ª planta · Granollers</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reserva-sec" id="reservar">
+  <div class="wrap">
+    <div class="reserva">
+      <div>
+        <h2>Pide tu cita en un minuto</h2>
+        <p class="sub">Elige qué necesitas y cuándo te va bien. Te confirmamos por WhatsApp. ¿Dudas? <a href="tel:+34628675311">Llámanos antes</a>.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <span class="lab">1 · Área</span>
+          <div class="opc" id="areas" role="group" aria-label="Área"></div>
+        </div>
+        <div class="paso">
+          <label class="lab" for="servicio">2 · Tratamiento</label>
+          <select id="servicio"></select>
+        </div>
+        <div class="paso ancho">
+          <span class="lab">3 · Día</span>
+          <div class="dias" id="dias" role="group" aria-label="Día"></div>
+        </div>
+        <div class="paso">
+          <span class="lab">4 · Franja</span>
+          <div class="opc" id="franjas" role="group" aria-label="Franja">
+            <button type="button" data-f="por la mañana (9:00–14:00)" aria-pressed="false">Mañana · 9–14 h</button>
+            <button type="button" data-f="por la tarde (14:00–20:00)" aria-pressed="false">Tarde · 14–20 h</button>
+          </div>
+        </div>
+        <div class="final">
+          <button class="btn" id="pedir" disabled>Pedir cita por WhatsApp</button>
+          <small>o llama al <a href="tel:+34938701234" style="color:#fff">938 70 12 34</a> / <a href="tel:+34628675311" style="color:#fff">628 675 311</a></small>
+        </div>
+        <div class="resumen" id="resumen" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="cab rev">
+      <div><span class="eti"><i></i>Nuestros servicios</span><h2>Todo en una <em>misma clínica</em></h2></div>
+      <p>Osteopatía, fisioterapia, acupuntura, podología, psicología, bienestar y clases con fisioterapeuta.</p>
+    </div>
+    <div class="areas">
+      <article class="area rev"><figure><img src="img/s_osteo.jpg" alt="Tratamiento de osteopatía a un bebé" loading="lazy"><figcaption>OSTEOPATÍA</figcaption></figure><div class="cuerpo"><ul><li>Osteopatía adultos</li><li>Osteopatía para bebés o pediátrica</li><li>Osteopatía para Embarazadas</li><li>Osteopatía Deportiva</li></ul><button data-a="0">Pedir cita de osteopatía</button></div></article>
+      <article class="area rev"><figure><img src="img/s_fisio.jpg" alt="Tratamiento con INDIBA en la espalda" loading="lazy"><figcaption>FISIOTERAPIA</figcaption></figure><div class="cuerpo"><ul><li>Fisioterapia Deportiva</li><li>Fisioterapia Para La Mujer<small>Preparto · Postparto</small></li><li>INDIBA ACTIV THERAPY</li><li>Fisioterapia Respiratoria</li><li>Drenaje Linfático</li><li>Descarga de piernas</li></ul><button data-a="1">Pedir cita de fisioterapia</button></div></article>
+      <article class="area rev"><figure><img src="img/s_acu.jpg" alt="Sesión de acupuntura" loading="lazy"><figcaption>ACUPUNTURA</figcaption></figure><div class="cuerpo"><ul><li>Auriculoterapia</li><li>Bye Bye Alergias</li><li>Moxa</li><li>Ventosas</li></ul><p style="font-size:15px;color:var(--suave)"><b style="color:var(--hondo)">Podología:</b> Estudio Biomecánico de la Pisada</p><button data-a="2">Pedir cita de acupuntura</button></div></article>
+      <article class="area rev"><figure><img src="img/s_psico.jpg" alt="Consulta de psicología en la clínica" loading="lazy" style="object-position:50% 40%"><figcaption>PSICOLOGÍA</figcaption></figure><div class="cuerpo"><ul><li>Terapia Individual</li><li>Terapia de pareja</li><li>Terapia Familiar</li><li>Terapia Infantil y Adolescente</li></ul><button data-a="3">Pedir cita de psicología</button></div></article>
+      <article class="area rev"><figure><img src="img/s_bien.jpg" alt="Masaje con piedras calientes" loading="lazy"><figcaption>BIENESTAR</figcaption></figure><div class="cuerpo"><ul><li>Masaje Relajante</li><li>Masaje Piedras Calientes</li><li>Reflexología Podal</li><li>Reiki</li></ul><button data-a="4">Pedir cita de bienestar</button></div></article>
+      <article class="area rev"><figure><img src="img/s_clases.jpg" alt="Clase con fisioterapeuta y pelota" loading="lazy"><figcaption>CLASES</figcaption></figure><div class="cuerpo"><ul><li>Gimnasia Abdominal Hipopresiva</li><li>Hipopresivos Baby &amp; Mum</li><li>Pilates suelo</li><li>Pilates para Embarazadas</li><li>Hipopresivos Metodo Caufriez</li></ul><button data-a="5">Reservar una clase</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="somos" id="clinica">
+  <div class="wrap">
+    <div class="rev">
+      <span class="eti"><i></i>Quiénes somos</span>
+      <h2>Un enfoque <em>integral</em>, en el centro de Granollers</h2>
+      <p>En <b>Clínica Osteopática Granollers</b> nos dedicamos a mejorar tu bienestar físico y emocional a través de un enfoque integral. Contamos con un equipo de profesionales especializados en fisioterapia, osteopatía, psicología, acupuntura y diversas terapias de bienestar, que trabajan de forma personalizada para ofrecerte el mejor tratamiento según tus necesidades.</p>
+      <p><b>Nuestro objetivo</b> es ayudarte a alcanzar una vida más saludable, sin dolor y con mayor energía. Ya sea que busques aliviar molestias musculares, mejorar tu salud emocional, o simplemente relajarte y cuidar de tu cuerpo, en nuestra clínica encontrarás el tratamiento adecuado para ti.</p>
+    </div>
+    <div class="galeria rev">
+      <img class="g1" src="img/sala6.jpg" alt="Sala de tratamiento con equipo INDIBA" loading="lazy">
+      <img class="g2" src="img/escalera.jpg" alt="Zona de espera y escalera de la clínica" loading="lazy">
+      <img class="g3" src="img/sala2.jpg" alt="Consulta con camilla" loading="lazy">
+      <img class="g4" src="img/sala7.jpg" alt="Sala de tratamiento" loading="lazy">
+      <img class="g5" src="img/sala4.jpg" alt="Sala de tratamiento" loading="lazy">
+      <img class="g6" src="img/sala1.jpg" alt="Sala de clases y tratamiento" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="equipo">
+  <div class="wrap">
+    <div class="rev"><span class="eti"><i></i>Nuestro equipo</span><h2>Las caras que <em>te van a atender</em></h2></div>
+    <div class="tira rev">
+      <figure><img src="img/eq1.jpg" alt="Profesional del equipo" loading="lazy"></figure>
+      <figure><img src="img/eq2.jpg" alt="Profesional del equipo" loading="lazy"></figure>
+      <figure><img src="img/eq3.jpg" alt="Profesional del equipo" loading="lazy"></figure>
+      <figure><img src="img/eq4.jpg" alt="Profesional del equipo" loading="lazy"></figure>
+      <figure><img src="img/eq5.jpg" alt="Profesional del equipo" loading="lazy"></figure>
+      <figure><img src="img/eq6.jpg" alt="Profesional del equipo" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="resenas" id="opiniones">
+  <div class="wrap">
+    <span class="eti"><i></i>Opiniones en Google</span>
+    <h2>Lo que cuentan los pacientes</h2>
+    <div class="nota-g"><span class="num">4,7</span><div><div class="est">★★★★★</div><p>80 reseñas en Google</p></div></div>
+    <div class="carril">
+      <article class="res rev"><span class="est">★★★★★</span><p>«Mi hermana me regaló un vale para un masaje postparto y tuve la suerte de que me atendiera Marta. Desde el primer momento fue súper simpática, agradable y profesional. Me hizo sentir muy cómoda y salí encantada y relajada. Sin duda, una experiencia maravillosa y un trato de 10. ¡La recomiendo 100%! ✨»</p><footer><b>Ibtissam nouichi</b>Google · hace 2 meses</footer></article>
+      <article class="res rev"><span class="est">★★★★★</span><p>«Llegué a la Clínica con una lesión en el abdomen complicada. Noelia me ha estado atendiendo durante meses y no puedo estar más contenta con el resultado. Ha sido super profesional y muy paciente. Me ha enseñado a reeducar la manera en la que respiraba para volver a hacer deporte correctamente mientras haciamos tratamiento con INDIVA y ejercicios en casa. Muy contenta con todo. Gracias!»</p><footer><b>ines garcia magaz</b>Google · hace 6 meses</footer></article>
+      <article class="res rev"><span class="est">★★★★★</span><p>«Llevo años tratándome en esta clínica y siempre un trato brutal. Lo recomiendo, si tienes alguna duda puedes llamar antes de ir a la cita. Muy profesionales. De 10!»</p><footer><b>Víctor López</b>Google · hace 5 meses</footer></article>
+      <article class="res rev"><span class="est">★★★★★</span><p>«He realizado pilates para embarazadas con la profesora Noelia y ha sido una maravilla asistir durante mi embarazo con ella y con las alumnas!! Han sido ratos de aprender muchos ejercicios con pelota, pesas, gomas y también ratos muy amenos y divertidos!! Se han adaptado muy bien, cuando tenías un día más cansado o iva avanzando los trimestres. Sin duda, le recomiendo a cualquiera que pruebe estás clases porque están geniales!! Y me siento preparada para tener un parto mejor y poder hacer rutinas en casa con la pelota. Un placer 💖🫶»</p><footer><b>Laia Garrido Emilio</b>Google · hace 11 meses</footer></article>
+    </div>
+    <div class="frases"><span>"Una gran profesional y su trato personal merecen un 10!"</span><span>"Siempre he tenido molestias cervicales, pinchazos,...y descubrirla fué magia."</span></div>
+  </div>
+</section>
+
+<section class="mutuas">
+  <div class="wrap">
+    <div><h3>Mutuas</h3><p>Trabajamos con estas mutuas. Pregúntanos por la tuya.</p></div>
+    <div class="logos"><img src="img/axa.jpg" alt="AXA" loading="lazy"><img src="img/lamutua.jpg" alt="La Mútua de Granollers" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="donde" id="contacto">
+  <div class="wrap">
+    <div class="rev">
+      <span class="eti"><i></i>Horario y contacto</span>
+      <h2>De lunes a viernes, <em>de 9 a 20 h</em></h2>
+      <div class="horario" id="horario">
+        <div data-d="1"><span>Lunes</span><span>9:00–20:00</span></div>
+        <div data-d="2"><span>Martes</span><span>9:00–20:00</span></div>
+        <div data-d="3"><span>Miércoles</span><span>9:00–20:00</span></div>
+        <div data-d="4"><span>Jueves</span><span>9:00–20:00</span></div>
+        <div data-d="5"><span>Viernes</span><span>9:00–20:00</span></div>
+        <div data-d="6"><span>Sábado</span><span class="cerr">Cerrado</span></div>
+        <div data-d="0"><span>Domingo</span><span class="cerr">Cerrado</span></div>
+      </div>
+      <div class="contacto">
+        <a href="tel:+34628675311"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>628 675 311</a>
+        <a href="tel:+34938701234"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>938 70 12 34</a>
+        <a href="mailto:info@osteopatiagranollers.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>info@osteopatiagranollers.com</a>
+      </div>
+    </div>
+    <a class="ubica rev" href="https://www.google.com/maps/place/Cl%C3%ADnica+Osteop%C3%A1tica+Granollers/@41.6058764,2.2879531,17z/data=!3m1!4b1!4m6!3m5!1s0x12a4c7c42ce43a6b:0x847a67016021fe39!8m2!3d41.6058764!4d2.2879531!16s%2Fg%2F1hc4xx81s?hl=es" target="_blank" rel="noopener"><img src="img/portal.jpg" alt="Portal de la Plaça de la Corona, 8" loading="lazy"><span class="txt"><b>Plaça de la Corona, 8 · 3ª planta</b>08402 Granollers, Barcelona<em>Cómo llegar en Google Maps →</em></span></a>
+  </div>
+</section>
+
+<section class="cierre">
+  <img class="ico-fondo" src="img/logo_blanco.png" alt="">
+  <div class="wrap">
+    <h2>¿Por dónde empezamos?</h2>
+    <p>Cuéntanos qué te pasa y te orientamos hacia el tratamiento adecuado.</p>
+    <div class="acc">
+      <a class="btn blanco" href="#reservar">Pedir cita</a>
+      <a class="btn borde" href="https://wa.me/34628675311" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="wrap">
+    <img src="img/logo_blanco.png" alt="Clínica Osteopàtica Granollers" width="656" height="224">
+    <span>Plaça de la Corona, 8, 3ª planta · Granollers · <a href="tel:+34938701234" style="white-space:nowrap">938 70 12 34</a> · <a href="tel:+34628675311" style="white-space:nowrap">628 675 311</a></span>
+    <span>Demo de web · Clipeya</span>
+  </div>
+</footer>
+
+<div class="barra">
+  <a href="tel:+34628675311"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
+  <a href="https://wa.me/34628675311" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a>
+  <a class="pri" href="#reservar">Pedir cita</a>
+</div>
+
+<script>
+(function(){
+  const AREAS=[
+    ['Osteopatía',['Osteopatía adultos','Osteopatía para bebés o pediátrica','Osteopatía para Embarazadas','Osteopatía Deportiva']],
+    ['Fisioterapia',['Fisioterapia Deportiva','Fisioterapia Para La Mujer · Preparto','Fisioterapia Para La Mujer · Postparto','INDIBA ACTIV THERAPY','Fisioterapia Respiratoria','Drenaje Linfático','Descarga de piernas']],
+    ['Acupuntura',['Auriculoterapia','Bye Bye Alergias','Moxa','Ventosas','Estudio Biomecánico de la Pisada (Podología)']],
+    ['Psicología',['Terapia Individual','Terapia de pareja','Terapia Familiar','Terapia Infantil y Adolescente']],
+    ['Bienestar',['Masaje Relajante','Masaje Piedras Calientes','Reflexología Podal','Reiki']],
+    ['Clases',['Gimnasia Abdominal Hipopresiva','Hipopresivos Baby & Mum','Pilates suelo','Pilates para Embarazadas','Hipopresivos Metodo Caufriez']]
+  ];
+  const caja=document.getElementById('areas'),sel=document.getElementById('servicio');
+  let area=0,dia=null,franja=null;
+  function pintaArea(i){area=i;caja.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));sel.innerHTML=AREAS[i][1].map(s=>'<option>'+s.replace(/&/g,'&amp;')+'</option>').join('');}
+  AREAS.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>pintaArea(i);caja.appendChild(b);});
+  pintaArea(0);
+
+  const TZ='Europe/Madrid';
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value; const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g('weekday')]; const min=(+g('hour'))*60+(+g('minute'));
+  const ab=document.getElementById('abierto'),abT=document.getElementById('abiertoTxt');
+  if(wd>=1&&wd<=5&&min>=540&&min<1200){ab.classList.add('si');abT.textContent='Abierto ahora · hasta las 20:00';}
+  else if(wd>=1&&wd<=5&&min<540){abT.textContent='Abre hoy a las 9:00';}
+  else{abT.textContent='Cerrado ahora · lun a vie 9–20 h';}
+  const f=document.querySelector('#horario [data-d="'+wd+'"]'); if(f) f.classList.add('hoy');
+
+  const dias=document.getElementById('dias');
+  const nom=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],mes=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  let d=new Date(),c=0;
+  while(c<10){ if(d.getDay()>=1&&d.getDay()<=5){
+    const t=nom[d.getDay()]+' '+d.getDate()+' '+mes[d.getMonth()];
+    const b=document.createElement('button');b.type='button';b.className='dia';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<small>'+nom[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+mes[d.getMonth()]+'</small>';
+    b.onclick=()=>{dias.querySelectorAll('.dia').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');dia=t;listo();};
+    dias.appendChild(b);c++;}
+    d=new Date(d.getTime()+864e5);}
+  document.querySelectorAll('#franjas button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#franjas button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');franja=b.dataset.f;listo();});
+  const pedir=document.getElementById('pedir'),res=document.getElementById('resumen');
+  function listo(){pedir.disabled=!(dia&&franja);}
+  pedir.onclick=()=>{
+    const msg='Hola, me gustaría pedir cita de '+AREAS[area][0]+' («'+sel.value+'») el '+dia+', '+franja+'. ¡Gracias!';
+    res.innerHTML='<b>Así llegaría tu petición por WhatsApp al 628 675 311:</b><div class="msg">'+msg.replace(/</g,'&lt;')+'</div><p style="font-size:13.5px;color:#666;margin-top:8px">En la web real este botón abre WhatsApp con el mensaje ya escrito. En esta demo no se envía nada.</p>';
+    res.classList.add('ver');
+  };
+  document.querySelectorAll('.area button').forEach(b=>b.onclick=()=>{pintaArea(+b.dataset.a);document.getElementById('reservar').scrollIntoView({behavior:'smooth',block:'start'});});
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target);}}),{threshold:.1});
+  document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll('.rev').forEach(el=>el.classList.add('si')),2500);
+})();
+</script>
+</body>
+</html>
