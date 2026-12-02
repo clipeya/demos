@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FisioArts · Fisioteràpia avançada i especialitats · Sabadell</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Rubik:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#3A9490; --teal-2:#2f7d79; --fosc:#1D4341; --groc:#FFD855;
+  --text:#333333; --suau:#5d6b6a; --fons:#F9F9F9; --blanc:#ffffff; --linia:#dfe9e8; --menta:#e8f3f2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Rubik',system-ui,sans-serif;color:var(--text);background:var(--fons);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--groc);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--fosc);line-height:1.12}
+h2{font-size:clamp(28px,6vw,44px);margin:4px 0 14px;letter-spacing:-.01em}
+.ma{font-family:'Caveat',cursive;color:var(--teal);font-size:26px;line-height:1;display:block}
+section{padding:64px 0;overflow-x:clip;scroll-margin-top:64px}
+.punts{height:6px;width:120px;background:radial-gradient(circle,var(--teal) 2.2px,transparent 2.6px) 0 0/12px 6px repeat-x;margin:10px 0 18px}
+
+.aviso{background:var(--fosc);color:#d8ecea;font-size:13px;text-align:center;padding:7px 14px}
+
+header{position:sticky;top:0;z-index:30;background:rgba(249,249,249,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linia)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:46px;height:46px}
+.marca span{font:600 15px/1.15 'Poppins',sans-serif;color:var(--fosc)}
+.marca small{display:block;font:400 12px 'Rubik',sans-serif;color:var(--suau)}
+nav{display:flex;align-items:center;gap:22px}
+nav a{text-decoration:none;font-size:15px;color:var(--fosc)}
+nav a.pill{background:var(--teal);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;white-space:nowrap}
+@media(max-width:820px){nav a:not(.pill){display:none}}
+@media(max-width:380px){.marca small{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:14px 24px;font:600 16px 'Poppins',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--teal);color:#fff;box-shadow:0 8px 22px -10px rgba(29,67,65,.6)}
+.btn.pri:hover{background:var(--teal-2)}
+.btn.blanc{background:#fff;color:var(--fosc);border:1.5px solid var(--linia)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn[disabled]{opacity:.38;cursor:not-allowed;transform:none}
+
+/* HERO */
+.hero{padding:26px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.hero .kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.hero h1{font-size:clamp(34px,7.6vw,60px);margin:12px 0 16px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--teal);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:radial-gradient(circle,var(--teal) 2.2px,transparent 2.6px) 0 0/11px 6px repeat-x;opacity:.7}
+.hero p.sub{font-size:18px;color:var(--suau);max-width:520px}
+.botons{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.estrelles{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:#fff;border:1px solid var(--linia);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;color:var(--fosc)}
+.estrelles b{color:#e2a400;letter-spacing:1px}
+.foto-hero{position:relative}
+.foto-hero img.gran{border-radius:28px 28px 28px 120px;aspect-ratio:4/3.4;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(29,67,65,.45)}
+.foto-hero .segell{position:absolute;right:-8px;bottom:-22px;background:#fff;border-radius:20px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 36px -18px rgba(29,67,65,.5);max-width:260px}
+.foto-hero .segell img{width:44px;height:44px}
+.foto-hero .segell span{font-size:13.5px;line-height:1.35;color:var(--fosc)}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:34px}
+  .foto-hero{order:-1}
+  .foto-hero img.gran{border-radius:22px 22px 22px 70px}
+  .foto-hero .segell{right:10px;bottom:-18px}
+  .botons .btn{flex:1 1 auto}
+}
+
+/* RESERVA */
+#reserva{background:var(--fosc);color:#e4f1f0;padding:56px 0}
+#reserva .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+#reserva h2{color:#fff}
+#reserva .ma{color:var(--groc)}
+#reserva .intro p{color:#b9d6d3;max-width:420px}
+.directe{margin-top:22px;display:grid;gap:10px;max-width:380px}
+.directe a{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 16px;text-decoration:none;color:#fff}
+.directe a svg{width:22px;height:22px;flex:none;color:var(--groc)}
+.directe a small{display:block;color:#a9cbc8;font-size:13px}
+.caixa{background:#fff;color:var(--text);border-radius:26px;padding:24px;box-shadow:0 30px 70px -30px rgba(0,0,0,.55);min-width:0}
+.progres{display:flex;gap:6px;margin-bottom:18px}
+.progres i{flex:1;height:5px;border-radius:9px;background:var(--linia);transition:background .3s}
+.progres i.on{background:var(--teal)}
+.pas{display:none}
+.pas.actiu{display:block;animation:entra .3s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pas h3{font-size:21px;margin-bottom:4px}
+.pas .ajuda{color:var(--suau);font-size:15px;margin-bottom:14px}
+.opcions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.opcio{text-align:left;background:var(--fons);border:1.5px solid var(--linia);border-radius:14px;padding:11px 13px;font:500 15px/1.3 'Rubik',sans-serif;color:var(--fosc);cursor:pointer;transition:border-color .15s,background .15s}
+.opcio small{display:block;font-weight:400;font-size:12.5px;color:var(--suau);margin-top:2px}
+.opcio[aria-pressed="true"]{border-color:var(--teal);background:var(--menta);box-shadow:inset 0 0 0 1px var(--teal)}
+.opcio.ample{grid-column:1/-1}
+.dies{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.dia{flex:none;width:62px;border:1.5px solid var(--linia);background:#fff;border-radius:14px;padding:8px 0;text-align:center;cursor:pointer;font-family:'Rubik';color:var(--fosc)}
+.dia small{display:block;font-size:11.5px;color:var(--suau);text-transform:uppercase}
+.dia b{font:600 20px 'Poppins'}
+.dia[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dia[aria-pressed="true"] small{color:#d9efed}
+.dia:disabled{opacity:.35;cursor:not-allowed}
+.etq{display:block;font-weight:600;font-size:14px;color:var(--fosc);margin:14px 0 7px}
+.hores{display:flex;flex-wrap:wrap;gap:7px}
+.hora{border:1.5px solid var(--linia);background:#fff;border-radius:10px;padding:7px 11px;font:500 14.5px 'Rubik';color:var(--fosc);cursor:pointer}
+.hora small{color:var(--suau);font-size:12px}
+.hora[aria-pressed="true"]{background:var(--fosc);border-color:var(--fosc);color:#fff}
+.hora[aria-pressed="true"] small{color:#cfe6e4}
+.buit{color:var(--suau);font-size:14.5px}
+input[type=text],input[type=tel]{width:100%;border:1.5px solid var(--linia);border-radius:12px;padding:12px 14px;font:16px 'Rubik';color:var(--fosc);background:var(--fons)}
+input:focus{outline:none;border-color:var(--teal);background:#fff}
+.xips{display:flex;flex-wrap:wrap;gap:8px}
+.peu-pas{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.enrere{background:none;border:0;color:var(--suau);font:500 15px 'Rubik';cursor:pointer;padding:8px 4px}
+.resum{background:var(--menta);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14.5px}
+.resum div{display:flex;gap:10px}
+.resum dt{color:var(--suau);min-width:62px}
+.resum dd{color:var(--fosc);font-weight:500}
+.wa{background:#e7f8ee;border-radius:16px 16px 16px 4px;padding:12px 14px;margin:14px 0;font-size:15px;color:#20352f;position:relative}
+.wa b{display:block;font-size:12.5px;color:#1f8a4c;margin-bottom:3px}
+.nota-demo{font-size:13px;color:var(--suau);margin-top:6px}
+@media(max-width:860px){#reserva .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.caixa{padding:20px 16px}}
+@media(max-width:360px){.opcions{grid-template-columns:minmax(0,1fr)}}
+
+/* METODE */
+.metode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.fase{background:#fff;border:1px solid var(--linia);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.fase img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.fase .cos{padding:22px 22px 24px}
+.fase .num{font:700 13px 'Poppins';color:var(--teal);letter-spacing:.12em}
+.fase h3{font-size:24px;margin:4px 0 8px}
+.fase p{color:var(--suau)}
+.llista{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.llista li{background:var(--menta);color:var(--fosc);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
+@media(max-width:760px){.metode{grid-template-columns:minmax(0,1fr)}}
+
+/* SERVEIS */
+#serveis{background:#fff}
+.serveis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.servei{border-radius:22px;background:var(--fons);border:1px solid var(--linia);padding:20px;display:flex;flex-direction:column;gap:8px}
+.servei .ico{width:46px;height:46px;border-radius:14px;background:var(--teal);display:grid;place-items:center;color:#fff}
+.servei .ico svg{width:24px;height:24px}
+.servei h3{font-size:17px;letter-spacing:.01em}
+.servei ul{list-style:none;font-size:15px;color:var(--suau)}
+.servei li{padding:4px 0;border-top:1px dashed var(--linia)}
+.servei li:first-child{border-top:0}
+.info-curta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.info-curta div{display:flex;gap:12px;align-items:flex-start;background:var(--menta);border-radius:18px;padding:14px 16px;font-size:15.5px;color:var(--fosc)}
+.info-curta svg{width:22px;height:22px;flex:none;color:var(--teal);margin-top:2px}
+@media(max-width:980px){.serveis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.serveis,.info-curta{grid-template-columns:minmax(0,1fr)}}
+
+/* CLASSES */
+.classes{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.collage img{border-radius:20px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.collage img:nth-child(2){margin-top:34px}
+.horari{background:#fff;border:1px solid var(--linia);border-radius:24px;padding:8px 20px;margin-top:18px}
+.horari .fila{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--linia)}
+.horari .fila:first-child{border-top:0}
+.horari dt{font:600 15px 'Poppins';color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
+.horari dd span{display:block;font-size:15.5px}
+.horari dd b{color:var(--fosc)}
+.petit{font-size:14px;color:var(--suau);margin-top:10px}
+@media(max-width:860px){.classes{grid-template-columns:minmax(0,1fr)}.collage{order:2}}
+
+/* EQUIP */
+#equip{background:var(--menta)}
+.equip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.persona{background:#fff;border-radius:24px;overflow:hidden}
+.persona img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#e9e9e9}
+.persona div{padding:14px 16px 18px}
+.persona h3{font-size:17px}
+.persona p{font-size:14.5px;color:var(--suau);line-height:1.4;margin-top:3px}
+.persona .bio{display:inline-block;margin-top:8px;font-size:12.5px;background:var(--menta);color:var(--fosc);border-radius:8px;padding:3px 8px}
+@media(max-width:900px){.equip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.persona div{padding:12px 12px 14px}.persona h3{font-size:15.5px}.persona p{font-size:13.5px}}
+
+/* RESSENYES */
+.cap-ress{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.nota-g{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linia);border-radius:18px;padding:12px 18px}
+.nota-g strong{font:700 34px 'Poppins';color:var(--fosc)}
+.nota-g span{font-size:14px;color:var(--suau);line-height:1.3}
+.nota-g b{color:#e2a400;letter-spacing:1px;display:block}
+.ressenyes{columns:3 300px;column-gap:16px;margin-top:26px}
+.ress{break-inside:avoid;background:#fff;border:1px solid var(--linia);border-radius:22px;padding:20px;margin-bottom:16px}
+.ress .est{color:#e2a400;letter-spacing:2px;font-size:15px}
+.ress p{margin:8px 0 12px;color:var(--fosc);font-size:16px}
+.ress footer{font-size:13.5px;color:var(--suau)}
+.ress footer b{color:var(--text)}
+
+/* CENTRE */
+#centre{background:#fff}
+.galeria{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px;margin-top:24px}
+.galeria img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.galeria img:first-child{grid-row:1/3}
+.dades{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.dades dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linia)}
+.dades dt{font-weight:600;color:var(--fosc)}
+.dades dd{color:var(--text)}
+.dades table{border-collapse:collapse;width:100%}
+.dades td{padding:3px 0}
+.dades td:last-child{text-align:right}
+.mapa{background:var(--fosc);color:#dcefed;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.mapa h3{color:#fff;font-size:20px}
+.mapa .btn{align-self:flex-start}
+.mapa img{width:90px;border-radius:12px}
+@media(max-width:860px){.galeria{grid-template-columns:1fr 1fr;grid-template-rows:220px 150px 150px}.galeria img:first-child{grid-column:1/3;grid-row:1}.dades{grid-template-columns:minmax(0,1fr)}.dades dl div{grid-template-columns:92px 1fr}}
+
+footer.peu{background:var(--fosc);color:#a9cbc8;font-size:13.5px;padding:26px 0 90px;text-align:center}
+footer.peu img{width:54px;margin:0 auto 10px}
+.flotant{opacity:0;pointer-events:none;position:fixed;right:14px;bottom:14px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:opacity .2s}
+.flotant svg{width:30px;height:30px;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="aviso">Demo preparada per Clipeya per a FisioArts · la reserva és de prova, no envia res</div>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#"><img src="img/logo-fisioarts.png" alt="Logo FisioArts"><span>FisioArts<small>Fisioteràpia avançada · Sabadell</small></span></a>
+    <nav>
+      <a href="#metode">Com treballem</a>
+      <a href="#serveis">Què fem</a>
+      <a href="#classes">Classes</a>
+      <a href="#equip">Equip</a>
+      <a href="#centre">On som</a>
+      <a class="pill" href="#reserva">Demana hora</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick">Fisioteràpia avançada i especialitats</span>
+      <h1>Primer entenem què et passa. <em>Després,</em> et tractem.</h1>
+      <p class="sub">Diagnòstic diferencial amb ecografia, tecnologia avançada, osteopatia i classes dirigides d’exercici terapèutic, a La Creu Alta de Sabadell.</p>
+      <div class="botons">
+        <a class="btn pri" href="#reserva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Reserva la teva hora</a>
+        <a class="btn blanc" href="https://wa.me/34606754296" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>WhatsApp</a>
+        <a class="btn blanc" href="tel:+34606754296"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>606 75 42 96</a>
+      </div>
+      <div class="estrelles"><b>★★★★★</b> 5,0 a Google · 22 ressenyes</div>
+    </div>
+    <div class="foto-hero">
+      <img class="gran" src="img/recepcio-fisioarts.jpg" alt="Recepció de FisioArts amb el logo a la paret" fetchpriority="high">
+      <div class="segell"><img src="img/logo-fisioarts.png" alt=""><span><b>Cristina Barbero</b><br>Fisioterapeuta i propietària</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserva" aria-labelledby="t-reserva">
+  <div class="wrap">
+    <div class="intro">
+      <span class="ma">sense trucades ni esperes</span>
+      <h2 id="t-reserva">Demana hora en 3 passos</h2>
+      <p>Tria què necessites, el dia i l’hora que et van bé dins del nostre horari, i et confirmem per WhatsApp.</p>
+      <div class="directe">
+        <a href="https://wa.me/34606754296" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span>Prefereixes escriure’ns?<small>WhatsApp 606 75 42 96</small></span></a>
+        <a href="tel:+34606754296"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Truca’ns<small>Dilluns a divendres, de 9 a 21 h</small></span></a>
+      </div>
+    </div>
+
+    <div class="caixa" aria-live="polite">
+      <div class="progres" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+      <div class="pas actiu" data-pas="1">
+        <h3>Què necessites?</h3>
+        <p class="ajuda">Si no ho tens clar, tria la primera: per això fem diagnòstic.</p>
+        <div class="opcions" data-camp="servei">
+          <button class="opcio ample" type="button" aria-pressed="false" data-v="Diagnòstic diferencial">No sé què em passa<small>Diagnòstic diferencial · Ecografia</small></button>
+          <button class="opcio" type="button" aria-pressed="false" data-v="Punció seca / Electròlisi / Neuromodulació">Especialitats<small>Punció seca · Electròlisi · Neuromodulació</small></button>
+          <button class="opcio" type="button" aria-pressed="false" data-v="Tecnologia avançada">Tecnologia avançada<small>INDIBA® Activ · MagRex · Ones de Xoc</small></button>
+          <button class="opcio" type="button" aria-pressed="false" data-v="Osteopatia">Osteopatia<small>Sessió d’1 hora</small></button>
+          <button class="opcio" type="button" aria-pressed="false" data-v="Classes dirigides">Classes dirigides<small>Força+ · Hipopressius · Mobilitat</small></button>
+        </div>
+        <div class="peu-pas"><span></span><button class="btn pri" type="button" data-seg disabled>Tria dia i hora →</button></div>
+      </div>
+
+      <div class="pas" data-pas="2">
+        <h3>Quin dia et va bé?</h3>
+        <p class="ajuda" id="ajuda-dia">Dilluns a divendres, de 9 a 21 h. Sessions d’1 hora.</p>
+        <div class="dies" id="dies"></div>
+        <span class="etq">Hora</span>
+        <div class="hores" id="hores"><span class="buit">Tria primer un dia.</span></div>
+        <div class="peu-pas"><button class="enrere" type="button" data-ant>← Enrere</button><button class="btn pri" type="button" data-seg disabled>Últim pas →</button></div>
+      </div>
+
+      <div class="pas" data-pas="3">
+        <h3>Com et diem?</h3>
+        <p class="ajuda">Et confirmem la cita per WhatsApp.</p>
+        <label class="etq" for="nom">Nom</label>
+        <input id="nom" type="text" autocomplete="given-name" placeholder="El teu nom">
+        <label class="etq" for="tel">Telèfon (WhatsApp)</label>
+        <input id="tel" type="tel" autocomplete="tel" placeholder="600 000 000">
+        <span class="etq">És la primera vegada que vens?</span>
+        <div class="xips" data-camp="primera">
+          <button class="hora" type="button" aria-pressed="false" data-v="Sí">Sí, primera visita</button>
+          <button class="hora" type="button" aria-pressed="false" data-v="No">No, ja hi he estat</button>
+        </div>
+        <dl class="resum" id="resum"></dl>
+        <div class="peu-pas"><button class="enrere" type="button" data-ant>← Enrere</button><button class="btn pri" type="button" data-seg disabled>Confirmar hora</button></div>
+      </div>
+
+      <div class="pas" data-pas="4">
+        <h3 id="ok-t">Hora reservada!</h3>
+        <p class="ajuda" id="ok-d"></p>
+        <div class="wa"><b>FisioArts</b><span id="wa-txt"></span></div>
+        <p class="nota-demo">A la web real, la cita entraria directament a la vostra agenda i aquest missatge sortiria sol.</p>
+        <div class="peu-pas"><span></span><button class="btn blanc" type="button" id="altra">Provar-ho de nou</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="metode">
+  <div class="wrap">
+    <span class="ma">la nostra manera de treballar</span>
+    <h2>Dos passos, en aquest ordre</h2>
+    <div class="punts"></div>
+    <div class="metode">
+      <article class="fase">
+        <img loading="lazy" src="img/ecografia.jpg" alt="Aitor Carrillo fent una ecografia a una pacient">
+        <div class="cos">
+          <span class="num">01 · ENTENEM</span>
+          <h3>Diagnòstic diferencial</h3>
+          <p>Abans de tractar, busquem l’origen del problema. Valorem amb ecografia per saber què passa de veritat.</p>
+          <ul class="llista"><li>Diagnòstic diferencial</li><li>Ecografia</li></ul>
+        </div>
+      </article>
+      <article class="fase">
+        <img loading="lazy" src="img/indiba-activ.jpg" alt="Alba Xiberta aplicant INDIBA a una pacient">
+        <div class="cos">
+          <span class="num">02 · TRACTEM</span>
+          <h3>Especialitats i tecnologia avançada</h3>
+          <p>Amb el diagnòstic clar, triem la tècnica que necessites, combinant el tracte humà i la tecnologia.</p>
+          <ul class="llista"><li>Punció seca</li><li>Electròlisi percutànea</li><li>Neuromodulació</li><li>INDIBA® Activ</li><li>Magnetoteràpia Superinductiva MagRex</li><li>Ones de Xoc</li><li>Osteopatia</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="serveis">
+  <div class="wrap">
+    <span class="ma">què fem a FisioArts?</span>
+    <h2>Els nostres serveis</h2>
+    <div class="serveis">
+      <div class="servei">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8v6M8 11h6"/></svg></div>
+        <h3>Diagnòstic diferencial i especialitats</h3>
+        <ul><li>Diagnòstic diferencial · Ecografia</li><li>Punció seca</li><li>Electròlisi percutànea</li><li>Neuromodulació</li></ul>
+      </div>
+      <div class="servei">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Tecnologia avançada</h3>
+        <ul><li>INDIBA® Activ</li><li>Magnetoteràpia Superinductiva MagRex</li><li>Ones de Xoc</li></ul>
+      </div>
+      <div class="servei">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 21v-6a5 5 0 0 1 10 0v6M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></div>
+        <h3>Osteopatia</h3>
+        <ul><li>Sessions d’1 hora</li></ul>
+      </div>
+      <div class="servei">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg></div>
+        <h3>Classes grupals</h3>
+        <ul><li>Força+</li><li>Hipopressius</li><li>Mobilitat i exercici de força funcional</li></ul>
+      </div>
+    </div>
+    <div class="info-curta">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Les sessions són d’1 hora. Algunes sessions intenses d’INDIBA o magnetoteràpia són de 30 minuts.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><span>Si la teva mútua t’ho cobreix, et podem facilitar la factura.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="wrap classes">
+    <div class="collage">
+      <img loading="lazy" src="img/classe-sala.jpg" alt="Classe dirigida a la sala d’exercici de FisioArts">
+      <img loading="lazy" src="img/classe-forca.jpg" alt="Classe de Força+ amb manuelles">
+    </div>
+    <div>
+      <span class="ma">horari setmanal · curs 2026-2027</span>
+      <h2>Classes dirigides d’exercici terapèutic</h2>
+      <dl class="horari">
+        <div class="fila"><dt>Dilluns</dt><dd><span><b>10:15 h</b> · Força+</span><span><b>18 h</b> · Mobilitat - força</span><span><b>19:15 h</b> · Hipopressius</span></dd></div>
+        <div class="fila"><dt>Dimarts</dt><dd><span><b>19:15 h</b> · Força+</span></dd></div>
+        <div class="fila"><dt>Dimecres</dt><dd><span><b>13:30 h</b> · Mobilitat i força amb mindfulness</span></dd></div>
+        <div class="fila"><dt>Dijous</dt><dd><span><b>18 h</b> · Hipopressius</span><span><b>19:15 h</b> · Mobilitat - força</span></dd></div>
+      </dl>
+      <p class="petit">Durada: 1 h. Pots reservar la teva plaça des del formulari de dalt.</p>
+      <div class="botons"><a class="btn pri" href="#reserva">Reserva una classe</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="equip">
+  <div class="wrap">
+    <span class="ma">qui som</span>
+    <h2>L’equip</h2>
+    <div class="equip">
+      <div class="persona"><img loading="lazy" src="img/cristina-barbero.jpg" alt="Cristina Barbero"><div><h3>Cristina Barbero</h3><p>Fisioterapeuta i propietària de FisioArts</p><span class="bio">21 anys de fisioteràpia · 10 anys de consulta pròpia</span></div></div>
+      <div class="persona"><img loading="lazy" src="img/aitor-carrillo.jpg" alt="Aitor Carrillo"><div><h3>Aitor Carrillo</h3><p>Fisioterapeuta especialista en dolor crònic i diagnòstic diferencial</p></div></div>
+      <div class="persona"><img loading="lazy" src="img/alba-xiberta.jpg" alt="Alba Xiberta"><div><h3>Alba Xiberta</h3><p>Fisioterapeuta especialista en arts escèniques</p></div></div>
+      <div class="persona"><img loading="lazy" src="img/daniel-pantaleon.jpg" alt="Daniel Pantaleón"><div><h3>Daniel Pantaleón</h3><p>Fisioterapeuta especialista en teràpia manual ortopèdica</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ressenyes">
+  <div class="wrap">
+    <div class="cap-ress">
+      <div><span class="ma">què diuen de nosaltres?</span><h2>Ressenyes reals de Google</h2></div>
+      <div class="nota-g"><strong>5,0</strong><span><b>★★★★★</b>22 ressenyes a Google</span></div>
+    </div>
+    <div class="ressenyes">
+      <article class="ress"><div class="est">★★★★★</div><p>«Como deportista que compite fué todo un acierto acudir a Fisioarts tanto para el tratamiento de mis lesiones, como para las preparaciones precarrera y el mantenimiento. Basta un par de sesiones con el equipo para apreciar que saben lo que hacen y que aman su trabajo, además de estar a la última en tratamientos y tecnología. 100% recomendados.»</p><footer><b>Sergio De La Cruz</b> · Google</footer></article>
+      <article class="ress"><div class="est">★★★★★</div><p>«Estic encantada amb ells.- Són uns professionals excel·lents. Molt i molt recomanable.- S'han convertit, des de fa temps, amb els meus físios de capçalera»</p><footer><b>Neus Caparrós Ruiz</b> · Google</footer></article>
+      <article class="ress"><div class="est">★★★★★</div><p>«Experiencia de 10!<br>Un trato excelente y mucha profesionalidad.<br>100% recomendable!»</p><footer><b>EvaA!!</b> · Google</footer></article>
+      <article class="ress"><div class="est">★★★★★</div><p>«Atenció humana i professional a parts iguals. Un plaer anar-hi sempre.»</p><footer><b>Marta Perez Gonzalez</b> · Google</footer></article>
+      <article class="ress"><div class="est">★★★★★</div><p>«El otro día tuve la suerte de utilizar el espacio de FisioArts para un ensayo de Cuerpo y Voz y sólo tengo buenas palabras. El trato de la responsable fue excelente y el espacio de trabajo es cálido, acogedor y muy bien equipado y decorado. Gracias!»</p><footer><b>Christian Montenegro</b> · Google</footer></article>
+      <article class="ress"><div class="est">★★★★★</div><p>«Experiència magnífica i 100% recomanable amb grans professionals.»</p><footer><b>Judith Ruiz Hernandez</b> · Google</footer></article>
+    </div>
+  </div>
+</section>
+
+<section id="centre">
+  <div class="wrap">
+    <span class="ma">vine a conèixer-nos</span>
+    <h2>El centre</h2>
+    <div class="galeria">
+      <img loading="lazy" src="img/hola-fisioarts.jpg" alt="Entrada de FisioArts amb el cartell Hola!">
+      <img loading="lazy" src="img/sala-espera.jpg" alt="Sala d’espera">
+      <img loading="lazy" src="img/sala-exercici.jpg" alt="Sala d’exercici amb material">
+      <img loading="lazy" src="img/raco-relax.jpg" alt="Racó amb tovalloles i làmpada de sal">
+      <img loading="lazy" src="img/placa-collegi-indiba.jpg" alt="Placa del Col·legi de Fisioterapeutes de Catalunya i de centre INDIBA Activ">
+    </div>
+    <div class="dades">
+      <dl>
+        <div><dt>Adreça</dt><dd>Avinguda Onze de setembre, 116, 08208, La Creu Alta, Sabadell</dd></div>
+        <div><dt>Horari</dt><dd><table><tr><td>Dilluns a divendres</td><td>9:00 – 21:00</td></tr><tr><td>Dissabte i diumenge</td><td>Tancat</td></tr></table></dd></div>
+        <div><dt>Telèfon</dt><dd><a href="tel:+34606754296">606 75 42 96</a> · també WhatsApp</dd></div>
+        <div><dt>Correu</dt><dd><a href="mailto:hola@fisioarts.cat">hola@fisioarts.cat</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/fisioartscristinabarbero/" target="_blank" rel="noopener">@fisioartscristinabarbero</a></dd></div>
+      </dl>
+      <div class="mapa">
+        <img src="img/logo-fisioarts.png" alt="">
+        <h3>Ens trobaràs a La Creu Alta</h3>
+        <p>Av. Onze de Setembre, 116 · Sabadell</p>
+        <a class="btn blanc" href="https://www.google.com/maps/place/FisioArts+-+Fisioter%C3%A0pia+avan%C3%A7ada/@41.5540906,2.1036656,17z/data=!3m1!4b1!4m6!3m5!1s0x12a4950382723b63:0xa75743cb0251954d!8m2!3d41.5540906!4d2.1036656!16s%2Fg%2F11c48_9qqx?hl=ca" target="_blank" rel="noopener">Com arribar-hi</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="peu">
+  <img src="img/logo-fisioarts.png" alt="FisioArts">
+  Textos, fotos, serveis, horari i ressenyes: web fisioarts.net, Instagram i fitxa de Google de FisioArts.<br>Demo feta per Clipeya per ensenyar-la a FisioArts.
+</footer>
+<a class="flotant" href="https://wa.me/34606754296" target="_blank" rel="noopener" aria-label="Escriu-nos per WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<script>
+(() => {
+  const st = {servei:'', dia:null, hora:'', primera:''};
+  const passos = [...document.querySelectorAll('.pas')];
+  const barres = [...document.querySelectorAll('.progres i')];
+  let act = 0;
+  const seg = () => passos[act].querySelector('[data-seg]');
+  const ves = n => { passos[act].classList.remove('actiu'); act = n; passos[n].classList.add('actiu');
+    barres.forEach((b,i)=>b.classList.toggle('on', i<=Math.min(n,2))); if (n===1) pintaDies(); if (n===2) resum(); };
+  const valida = () => {
+    if (act===0) seg().disabled = !st.servei;
+    if (act===1) seg().disabled = !(st.dia && st.hora);
+    if (act===2) seg().disabled = !(nom.value.trim().length>1 && tel.value.replace(/\D/g,'').length>=9 && st.primera);
+  };
+  const nom = document.getElementById('nom'), tel = document.getElementById('tel');
+  document.querySelectorAll('[data-seg]').forEach(b=>b.addEventListener('click',()=>{ if(act===2) fi(); ves(act+1); valida(); }));
+  document.querySelectorAll('[data-ant]').forEach(b=>b.addEventListener('click',()=>{ ves(act-1); valida(); }));
+  document.querySelectorAll('[data-camp]').forEach(g=>g.addEventListener('click',e=>{
+    const c=e.target.closest('button'); if(!c) return;
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===c));
+    st[g.dataset.camp]=c.dataset.v;
+    if (g.dataset.camp==='servei'){ st.dia=null; st.hora=''; }
+    if (act===2) resum(); valida(); }));
+  [nom,tel].forEach(i=>i.addEventListener('input',valida));
+
+  // Horari real (fitxa de Google): dl-dv 9-21 h. Sessions d'1 h.
+  // Classes dirigides: horari del cartell curs 2026-2027.
+  const CLASSES = {1:[['10:15','Força+'],['18:00','Mobilitat - força'],['19:15','Hipopressius']],2:[['19:15','Força+']],
+                   3:[['13:30','Mobilitat i força amb mindfulness']],4:[['18:00','Hipopressius'],['19:15','Mobilitat - força']]};
+  const DS=['dg','dl','dt','dc','dj','dv','ds'], DL=['diumenge','dilluns','dimarts','dimecres','dijous','divendres','dissabte'];
+  const MS=['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'];
+  const MSL=['de gener','de febrer','de març','d’abril','de maig','de juny','de juliol','d’agost','de setembre','d’octubre','de novembre','de desembre'];
+  const esClasse = () => st.servei==='Classes dirigides';
+  const slots = d => { const w=d.getDay();
+    if (esClasse()) return (CLASSES[w]||[]).map(([h,n])=>({h,n}));
+    if (w===0||w===6) return [];
+    const o=[]; for(let h=9;h<=20;h++) o.push({h:String(h).padStart(2,'0')+':00'}); return o; };
+  const dies=document.getElementById('dies'), hores=document.getElementById('hores');
+  const pintaDies = () => {
+    document.getElementById('ajuda-dia').textContent = esClasse() ? 'Classes de dilluns a dijous, segons l’horari setmanal. Durada: 1 h.' : 'Dilluns a divendres, de 9 a 21 h. Sessions d’1 hora.';
+    dies.innerHTML=''; hores.innerHTML='<span class="buit">Tria primer un dia.</span>';
+    const avui=new Date(); avui.setHours(0,0,0,0);
+    for(let i=1;i<=14;i++){ const d=new Date(avui); d.setDate(avui.getDate()+i);
+      const b=document.createElement('button'); b.type='button'; b.className='dia';
+      b.setAttribute('aria-pressed', st.dia && st.dia.getTime()===d.getTime());
+      b.setAttribute('aria-label', `${DL[d.getDay()]} ${d.getDate()} ${MSL[d.getMonth()]}`);
+      b.innerHTML=`<small>${DS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MS[d.getMonth()]}</small>`;
+      if(!slots(d).length) b.disabled=true;
+      b.addEventListener('click',()=>{ dies.querySelectorAll('.dia').forEach(x=>x.setAttribute('aria-pressed',x===b)); st.dia=d; st.hora=''; pintaHores(d); valida(); });
+      dies.appendChild(b); }
+    if (st.dia) pintaHores(st.dia);
+  };
+  const pintaHores = d => { hores.innerHTML='';
+    slots(d).forEach(s=>{ const c=document.createElement('button'); c.type='button'; c.className='hora';
+      c.innerHTML = s.n ? `${s.h} <small>· ${s.n}</small>` : s.h; c.setAttribute('aria-pressed', st.hora===(s.n?`${s.h} (${s.n})`:s.h));
+      c.addEventListener('click',()=>{ hores.querySelectorAll('.hora').forEach(x=>x.setAttribute('aria-pressed',x===c)); st.hora = s.n?`${s.h} (${s.n})`:s.h; valida(); });
+      hores.appendChild(c); }); };
+  const data = () => st.dia ? `${DL[st.dia.getDay()]} ${st.dia.getDate()} ${MSL[st.dia.getMonth()]}, a les ${st.hora}` : '';
+  const net = s => s.replace(/[<>&]/g,'');
+  const resum = () => { document.getElementById('resum').innerHTML =
+    `<div><dt>Què</dt><dd>${st.servei}</dd></div><div><dt>Quan</dt><dd>${data()}</dd></div>`; };
+  const fi = () => { const n = net(nom.value.trim().split(' ')[0]);
+    document.getElementById('ok-t').textContent = `Hora reservada, ${n}!`;
+    document.getElementById('ok-d').textContent = `${st.servei} · ${data()}.`;
+    document.getElementById('wa-txt').textContent = `Hola ${n}! Et confirmem ${esClasse()?'la plaça a la classe':'la cita'} del ${data()} a FisioArts (Av. Onze de Setembre, 116). Si necessites canviar-la, respon a aquest missatge.`;
+  };
+  document.getElementById('altra').addEventListener('click',()=>{ Object.assign(st,{servei:'',dia:null,hora:'',primera:''});
+    document.querySelectorAll('[aria-pressed="true"]').forEach(x=>x.setAttribute('aria-pressed','false')); nom.value=''; tel.value=''; ves(0); valida(); });
+
+  const flot=document.querySelector('.flotant');
+  const vis={hero:true,reserva:false};
+  const pinta=()=>{ const amaga=vis.hero||vis.reserva; flot.style.opacity=amaga?'0':'1'; flot.style.pointerEvents=amaga?'none':'auto'; };
+  const obs=new IntersectionObserver(es=>{ es.forEach(e=>vis[e.target.dataset.obs]=e.isIntersecting); pinta(); },{threshold:.05});
+  const h=document.querySelector('.hero'); h.dataset.obs='hero'; obs.observe(h);
+  const r=document.getElementById('reserva'); r.dataset.obs='reserva'; obs.observe(r);
+})();
+</script>
+</body>
+</html>
