@@ -203,7 +203,8 @@ input:focus{outline:none;border-color:var(--teal);background:#fff}
 .dades dd{color:var(--text)}
 .dades table{border-collapse:collapse;width:100%}
 .dades td{padding:3px 0}
-.dades td:last-child{text-align:right}
+.dades td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+@media(max-width:520px){.dades tr{display:block;padding:3px 0}.dades td{display:block;padding:0}.dades td:last-child{text-align:left;padding-left:0;font-weight:500;color:var(--fosc)}}
 .mapa{background:var(--fosc);color:#dcefed;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .mapa h3{color:#fff;font-size:20px}
 .mapa .btn{align-self:flex-start}
