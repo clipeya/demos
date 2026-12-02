@@ -178,10 +178,17 @@ nav a.tel .ll{display:none}@media(max-width:760px){nav a.tel .ll{display:inline}
 .horario .cerr{color:#a2a7b4}
 .dir{margin-top:18px;font-size:16px}
 .dir b{font-family:'Outfit',sans-serif;color:var(--marino);font-size:18px;display:block}
-.mapa{border-radius:24px;overflow:hidden;border:1px solid var(--linea);background:#e6e8ec;min-height:380px}
-.mapa iframe{width:100%;height:440px;border:0;display:block}
+.mapa{position:relative;display:block;border-radius:24px;overflow:hidden;min-height:420px;text-decoration:none;color:#fff;background:var(--marino)}
+.mapa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:grayscale(.4);transition:transform .6s}
+.mapa:hover>img{transform:scale(1.04)}
+.mapa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,50,102,.2),rgba(20,50,102,.92))}
+.mapa .pin{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:2;width:84px;height:84px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(12,130,179,.25)}
+.mapa .pin img{width:46px;rotate:45deg}
+.mapa .txt{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;font-size:15px;color:#cfd9ee}
+.mapa .txt b{display:block;font-family:'Outfit',sans-serif;font-size:24px;color:#fff;font-weight:600}
+.mapa .txt em{display:inline-block;font-style:normal;margin-top:12px;background:#fff;color:var(--marino);font-weight:700;padding:10px 16px;border-radius:12px}
 .acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-@media(max-width:900px){.donde .wrap{grid-template-columns:minmax(0,1fr)}.mapa iframe{height:320px}}
+@media(max-width:900px){.donde .wrap{grid-template-columns:minmax(0,1fr)}.mapa{min-height:340px}}
 
 /* cierre */
 .cierre{background:var(--grad);color:#fff;text-align:center}
@@ -347,7 +354,7 @@ footer.pie img{height:26px;width:auto}
         <a class="btn wa" href="tel:+34633562964">Llamar</a>
       </div>
     </div>
-    <div class="mapa rev"><iframe title="Mapa de Fiosan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=41.5792559,2.0171803&z=17&output=embed"></iframe></div>
+    <a class="mapa rev" href="https://www.google.com/maps/place/Fiosan/@41.5792559,2.0171803,17z/data=!4m6!3m5!1s0x12a492ca656c0001:0xe8bb059660d89520!8m2!3d41.5792559!4d2.0171803!16s%2Fg%2F11f8msfq8m?hl=es" target="_blank" rel="noopener"><img src="img/fachada.jpg" alt="" loading="lazy"><span class="pin"><img src="img/mano_blanco.png" alt=""></span><span class="txt"><b>Ctra. de Matadepera, 305</b>08225 Terrassa · a pie de calle<em>Abrir la ruta en Google Maps →</em></span></a>
   </div>
 </section>
 
