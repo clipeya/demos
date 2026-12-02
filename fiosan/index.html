@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fiosan · Fisioteràpia i Osteopatia · Terrassa</title>
+<meta name="description" content="Fiosan, fisioterapia y osteopatía en Terrassa. Ctra. de Matadepera, 305.">
+<link rel="icon" href="img/mano.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marino:#143266; --azul:#0C82B3; --oscuro:#103973; --crema:#F4F3F1; --blanco:#fff;
+  --tinta:#1b2540; --suave:#5d6784; --linea:#e3e2de; --sol:#E7A04B; --verde:#1f9d63;
+  --grad:linear-gradient(135deg,#0C82B3 0%,#103973 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:'Outfit',sans-serif;color:var(--marino);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(30px,6.4vw,48px);font-weight:600;margin-bottom:14px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eti{font-family:'Outfit',sans-serif;font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--azul);display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.eti::before{content:"";width:22px;height:2px;background:var(--grad);border-radius:2px}
+section{padding:76px 0}
+
+.aviso{background:var(--marino);color:#cfd9ee;font-size:12.5px;text-align:center;padding:7px 16px}
+
+header{position:sticky;top:0;z-index:30;background:rgba(244,243,241,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+header .marca img{height:30px;width:auto}
+nav{display:flex;align-items:center;gap:22px}
+nav a{text-decoration:none;font-size:15px;color:var(--marino);font-weight:600}
+nav a.tel{background:var(--marino);color:#fff;padding:9px 16px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+@media(max-width:760px){nav a:not(.tel){display:none}nav a.tel .num{display:none}}
+nav a.tel .ll{display:none}@media(max-width:760px){nav a.tel .ll{display:inline}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:15px 22px;font-family:'Outfit',sans-serif;font-weight:600;font-size:17px;cursor:pointer;text-decoration:none;transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px rgba(12,130,179,.7)}
+.btn.wa{background:#fff;color:var(--marino);border:1.5px solid var(--linea)}
+.btn.wa svg{color:#1faf5a}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* HERO */
+.hero{position:relative;padding:0;background:var(--marino);color:#fff;overflow:hidden}
+.hero .foto{position:absolute;inset:0}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:46% 62%}
+.hero .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,50,102,.9) 0%,rgba(20,50,102,.55) 38%,rgba(20,50,102,.15) 62%,rgba(20,50,102,.55) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;padding-top:90px;padding-bottom:56px;min-height:640px}
+.hero h1{color:#fff;font-size:clamp(40px,9vw,64px);font-weight:600;margin:6px 0 18px}
+.hero .wrap>*{min-width:0}
+.hero h1 span{font-weight:300;display:block;font-size:.52em;letter-spacing:.02em;color:#ffe2bd;margin-top:6px}
+.hero .lema{font-family:'Outfit',sans-serif;font-weight:300;font-size:clamp(18px,3.6vw,22px);max-width:520px;color:#e7edf8;border-left:3px solid var(--sol);padding-left:14px}
+.hero .lema small{display:block;font-family:'Nunito Sans',sans-serif;font-size:13px;color:#b8c6e2;margin-top:6px}
+.notas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.nota{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:14px;backdrop-filter:blur(6px)}
+.nota .est{color:#ffc65c;letter-spacing:1px}
+.estado .punto{width:9px;height:9px;border-radius:50%;background:#9aa6bf}
+.estado.abierto .punto{background:#3ee08f;box-shadow:0 0 0 4px rgba(62,224,143,.25)}
+
+/* tarjeta reserva */
+.reserva{background:#fff;color:var(--tinta);border-radius:24px;padding:24px;box-shadow:0 30px 60px -25px rgba(0,0,0,.55)}
+.reserva h2{font-size:26px;margin-bottom:4px}
+.reserva .sub{color:var(--suave);font-size:15px;margin-bottom:16px}
+.paso{margin-bottom:14px}
+.paso label,.paso .lab{display:block;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--marino);margin-bottom:7px}
+.paso select{width:100%;padding:13px 14px;border:1.5px solid var(--linea);border-radius:12px;background:#fafaf8;color:var(--tinta);font-size:16px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23143266' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.dia{flex:none;width:58px;border:1.5px solid var(--linea);background:#fafaf8;border-radius:12px;padding:8px 0;text-align:center;cursor:pointer;color:var(--tinta)}
+.dia b{display:block;font-family:'Outfit',sans-serif;font-size:20px;color:var(--marino);line-height:1.1}
+.dia small{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--suave)}
+.dia[aria-pressed="true"]{border-color:var(--azul);background:#e8f4fa;box-shadow:inset 0 0 0 1px var(--azul)}
+.franjas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.franja{border:1.5px solid var(--linea);background:#fafaf8;border-radius:12px;padding:10px;cursor:pointer;text-align:left;color:var(--tinta)}
+.franja b{display:block;font-family:'Outfit',sans-serif;color:var(--marino)}
+.franja small{color:var(--suave);font-size:13px}
+.franja[aria-pressed="true"]{border-color:var(--azul);background:#e8f4fa;box-shadow:inset 0 0 0 1px var(--azul)}
+.reserva .btn.pri{width:100%;margin-top:6px}
+.reserva .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.alt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--suave)}
+.alt a{color:var(--azul);font-weight:700;text-decoration:none}
+.resumen{display:none;margin-top:14px;background:#eef7ee;border:1px dashed #9ccfb0;border-radius:14px;padding:14px;font-size:15px}
+.resumen.ver{display:block}
+.resumen p+p{margin-top:6px}
+.resumen .msg{background:#fff;border-radius:10px;padding:10px 12px;font-size:14px;color:#29433a;margin-top:8px}
+
+@media(max-width:900px){
+  .hero .foto{bottom:auto;height:560px}
+  .hero .foto img{object-position:42% 58%}
+  .hero .foto::after{background:linear-gradient(180deg,rgba(20,50,102,.1) 0%,rgba(20,50,102,.35) 40%,rgba(20,50,102,.92) 82%,#143266 100%)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:250px;gap:28px}
+}
+
+/* tira */
+.tira{background:#fff;border-bottom:1px solid var(--linea)}
+.tira .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:26px;padding-bottom:26px}
+.tira div{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--suave)}
+.tira b{display:block;color:var(--marino);font-family:'Outfit',sans-serif;font-size:17px}
+.tira .ico{width:42px;height:42px;border-radius:12px;background:#e8f4fa;display:grid;place-items:center;flex:none;color:var(--azul)}
+.tira .ico svg{width:22px;height:22px}
+@media(max-width:760px){.tira .wrap{grid-template-columns:1fr;gap:14px}}
+
+/* servicios */
+.cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.cab p{max-width:430px;color:var(--suave)}
+.servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.serv{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .2s, box-shadow .2s}
+.serv:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(20,50,102,.45)}
+.serv h3{font-size:21px;font-weight:600;padding-right:40px}
+.serv .precio{font-family:'Outfit',sans-serif;font-size:28px;font-weight:500;color:var(--azul);margin-top:auto}
+.serv .precio small{font-size:14px;color:var(--suave);font-weight:400}
+.serv .marca-agua{position:absolute;right:-10px;top:-8px;width:74px;opacity:.09}
+.serv button{align-self:flex-start;background:none;border:0;color:var(--marino);font-weight:700;cursor:pointer;padding:0;font-size:15px;border-bottom:2px solid var(--azul)}
+.serv.dest{background:var(--grad);color:#fff;border:0}
+.serv.dest h3,.serv.dest .precio,.serv.dest button{color:#fff}
+.serv.dest .precio small{color:#cfe6f3}
+.serv.dest button{border-color:#fff}
+.serv.dest .marca-agua{opacity:.18;filter:brightness(10)}
+.serv .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--azul)}
+.serv.dest .tag{color:#ffe2bd}
+.fuente{font-size:13px;color:var(--suave);margin-top:16px}
+.serv.ancho{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 22px}
+.serv.ancho h3{padding-right:0}
+.serv.ancho .precio{margin-top:0}
+.serv.ancho button{margin-left:auto}
+@media(max-width:900px){.servicios{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.serv.ancho{flex-direction:column;align-items:flex-start}.serv.ancho button{margin-left:0}}
+@media(max-width:560px){.servicios{grid-template-columns:1fr}}
+
+/* clínica */
+.clinica{background:#fff}
+.clinica .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+.clinica figure{border-radius:24px;overflow:hidden;position:relative}
+.clinica figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.clinica figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--marino);font-weight:600}
+.equipo{display:grid;gap:14px;margin-top:22px}
+.pro{display:flex;gap:14px;align-items:flex-start;background:var(--crema);border-radius:18px;padding:16px}
+.pro .ini{width:50px;height:50px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:'Outfit',sans-serif;font-weight:600;font-size:18px;flex:none}
+.pro b{font-family:'Outfit',sans-serif;font-size:18px;color:var(--marino);display:block}
+.pro span{font-size:14px;color:var(--suave)}
+.pro q{display:block;font-size:15px;margin-top:6px;color:var(--tinta);font-style:italic}
+.clinica>.wrap>*{min-width:0}
+@media(max-width:900px){.clinica .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* reseñas */
+.resenas{background:var(--marino);color:#fff;position:relative;overflow:hidden}
+.resenas h2{color:#fff}
+.resenas .eti{color:#8fd0ee}
+.resenas .eti::before{background:#8fd0ee}
+.resenas .mano-fondo{position:absolute;right:-60px;top:-30px;width:360px;opacity:.06}
+.nota-g{display:flex;align-items:center;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.nota-g .num{font-family:'Outfit',sans-serif;font-size:64px;font-weight:300;line-height:1}
+.nota-g .est{color:#ffc65c;font-size:22px;letter-spacing:2px}
+.nota-g p{color:#b8c6e2;font-size:15px}
+.carril{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(290px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.res{scroll-snap-align:start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.res .est{color:#ffc65c;letter-spacing:2px}
+.res p{font-size:16px;color:#eef2fa}
+.res footer{margin-top:auto;font-size:14px;color:#a9b8d6}
+.res footer b{color:#fff;display:block}
+@media(min-width:1100px){.carril{grid-auto-flow:row;grid-template-columns:repeat(6,1fr)}.res{grid-column:span 2}.res:nth-child(-n+2){grid-column:span 3}}
+
+/* horario + mapa */
+.donde .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.donde .wrap>*{min-width:0}
+.horario{background:#fff;border-radius:20px;border:1px solid var(--linea);overflow:hidden;margin-top:8px}
+.horario div{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--linea);font-size:16px}
+.horario div:last-child{border-bottom:0}
+.horario div.hoy{background:#e8f4fa;font-weight:700;color:var(--marino)}
+.horario span:last-child{text-align:right}
+.horario .cerr{color:#a2a7b4}
+.dir{margin-top:18px;font-size:16px}
+.dir b{font-family:'Outfit',sans-serif;color:var(--marino);font-size:18px;display:block}
+.mapa{border-radius:24px;overflow:hidden;border:1px solid var(--linea);background:#e6e8ec;min-height:380px}
+.mapa iframe{width:100%;height:440px;border:0;display:block}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:900px){.donde .wrap{grid-template-columns:minmax(0,1fr)}.mapa iframe{height:320px}}
+
+/* cierre */
+.cierre{background:var(--grad);color:#fff;text-align:center}
+.cierre h2{color:#fff}
+.cierre p{max-width:520px;margin:0 auto 24px;color:#dcecf7}
+.cierre .acc{justify-content:center}
+.cierre .btn.blanco{background:#fff;color:var(--marino)}
+.cierre .btn.borde{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+
+footer.pie{background:#0d2148;color:#a9b8d6;font-size:14px;padding:34px 0 110px}
+footer.pie .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer.pie img{height:26px;width:auto}
+@media(min-width:761px){footer.pie{padding-bottom:34px}}
+
+/* barra móvil */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--linea)}
+.barra a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 6px;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;text-decoration:none;color:var(--marino);background:var(--crema)}
+.barra a.pri{background:var(--grad);color:#fff;flex:1.3}
+.barra svg{width:18px;height:18px}
+@media(max-width:760px){.barra{display:flex}}
+
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+.rev.si{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Propuesta de web preparada por Clipeya para Fiosan · la reserva es de prueba, no envía nada</div>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="Fiosan, inicio"><img src="img/logo_h.png" alt="Fiosan" width="427" height="67"></a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#clinica">La consulta</a>
+      <a href="#resenas">Opiniones</a>
+      <a href="#donde">Horario</a>
+      <a class="tel" href="tel:+34633562964"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="num">633 56 29 64</span><span class="ll">Llamar</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="foto"><img src="img/cristal.jpg" alt="El logo de Fiosan en el cristal de la consulta, al atardecer" fetchpriority="high"></div>
+  <div class="wrap">
+    <div>
+      <span class="eti" style="color:#ffe2bd">Fisioteràpia i osteopatia · Terrassa</span>
+      <h1>Fisioterapia y osteopatía<span>con nombre y apellidos</span></h1>
+      <p class="lema">«Consulta de fisioteràpia i osteopatia dirigida al pacient que requereix una atenció personalitzada»<small>— Fiosan</small></p>
+      <div class="notas">
+        <span class="nota"><span class="est">★★★★★</span> 5,0 en Google · 24 reseñas</span>
+        <span class="nota estado" id="estado"><span class="punto"></span><span id="estadoTxt">Lun a vie · 9–12 y 15–20 h</span></span>
+      </div>
+    </div>
+
+    <div class="reserva" id="reservar">
+      <h2>Pide tu cita</h2>
+      <p class="sub">Elige qué necesitas y cuándo te va bien. Te confirmamos por WhatsApp.</p>
+      <div class="paso">
+        <label for="servicio">1 · Servicio</label>
+        <select id="servicio">
+          <option>Primera visita fisioterapia · 55 €</option>
+          <option>Primera visita Osteopatía · 55 €</option>
+          <option>Fisioterapia · 50 € - 60 €</option>
+          <option>Osteopatía · 50 €</option>
+          <option>Fisioterapia-osteopatía · 50 €</option>
+          <option>Visita Sucesiva de Fisioterapia y Osteopatía · 50 €</option>
+          <option>Magnetoterapia · 35 €</option>
+        </select>
+      </div>
+      <div class="paso">
+        <span class="lab">2 · Día</span>
+        <div class="dias" id="dias" role="group" aria-label="Elige día"></div>
+      </div>
+      <div class="paso">
+        <span class="lab">3 · Franja</span>
+        <div class="franjas" role="group" aria-label="Elige franja">
+          <button type="button" class="franja" data-f="Mañana (9:00–12:00)" aria-pressed="false"><b>Mañana</b><small>9:00 – 12:00</small></button>
+          <button type="button" class="franja" data-f="Tarde (15:00–20:00)" aria-pressed="false"><b>Tarde</b><small>15:00 – 20:00</small></button>
+        </div>
+      </div>
+      <button class="btn pri" id="pedir" disabled>Pedir cita por WhatsApp</button>
+      <div class="resumen" id="resumen" aria-live="polite"></div>
+      <div class="alt"><span>¿Prefieres hablar? <a href="tel:+34633562964">Llama al 633 56 29 64</a></span><a href="https://www.doctoralia.es/clinicas/fiosan" target="_blank" rel="noopener">Reserva en Doctoralia →</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="tira">
+  <div class="wrap">
+    <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><b>Ctra. de Matadepera, 305</b>08225 Terrassa</span></div>
+    <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Lunes a viernes</b>9:00–12:00 y 15:00–20:00</span></div>
+    <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.2 1.3-7L2 9.4l7-.9z"/></svg></span><span><b>5,0 en Google</b>24 reseñas · 255 opiniones en Doctoralia</span></div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="cab rev">
+      <div><span class="eti">Servicios y precios</span><h2>Qué hacemos en Fiosan</h2></div>
+      <p>Fisioterapia y osteopatía. Precios claros desde el primer día, para que sepas lo que pagas antes de venir.</p>
+    </div>
+    <div class="servicios">
+      <article class="serv dest rev"><img class="marca-agua" src="img/mano_blanco.png" alt=""><span class="tag">Si es tu primera vez</span><h3>Primera visita fisioterapia</h3><div class="precio">55 €</div><button data-s="0">Pedir esta cita</button></article>
+      <article class="serv dest rev"><img class="marca-agua" src="img/mano_blanco.png" alt=""><span class="tag">Si es tu primera vez</span><h3>Primera visita Osteopatía</h3><div class="precio">55 €</div><button data-s="1">Pedir esta cita</button></article>
+      <article class="serv rev"><img class="marca-agua" src="img/mano.png" alt=""><span class="tag">Fisioterapia</span><h3>Fisioterapia</h3><div class="precio">50 € - 60 €</div><button data-s="2">Pedir esta cita</button></article>
+      <article class="serv rev"><img class="marca-agua" src="img/mano.png" alt=""><span class="tag">Osteopatía</span><h3>Osteopatía</h3><div class="precio">50 €</div><button data-s="3">Pedir esta cita</button></article>
+      <article class="serv rev"><img class="marca-agua" src="img/mano.png" alt=""><span class="tag">Combinado</span><h3>Fisioterapia-osteopatía</h3><div class="precio">50 €</div><button data-s="4">Pedir esta cita</button></article>
+      <article class="serv rev"><img class="marca-agua" src="img/mano.png" alt=""><span class="tag">Seguimiento</span><h3>Visita Sucesiva de Fisioterapia y Osteopatía</h3><div class="precio">50 €</div><button data-s="5">Pedir esta cita</button></article>
+      <article class="serv ancho rev"><img class="marca-agua" src="img/mano.png" alt=""><span class="tag">Complemento</span><h3>Magnetoterapia</h3><div class="precio">35 €</div><button data-s="6">Pedir esta cita</button></article>
+    </div>
+  </div>
+</section>
+
+<section class="clinica" id="clinica">
+  <div class="wrap">
+    <figure class="rev"><img src="img/fachada.jpg" alt="Fachada de Fiosan, Fisioteràpia i Osteopatia, en la Ctra. de Matadepera" loading="lazy"><figcaption>Ctra. de Matadepera, 305 · Terrassa</figcaption></figure>
+    <div class="rev">
+      <span class="eti">La consulta</span>
+      <h2>Dos profesionales que siguen tu caso</h2>
+      <p style="color:var(--suave)">Una consulta pequeña, a pie de calle, con dos profesionales que hacen el tratamiento y el seguimiento de principio a fin.</p>
+      <div class="equipo">
+        <div class="pro"><span class="ini">JC</span><div><b>Jordi Carrillo López</b><span>Fisioterapeuta y osteópata</span><q>Se involucra al 100% en el caso y tanto en el tratamiento como el seguimiento te da mucha confianza en la recuperación.</q><span>— Jaume Leiva, en Google</span></div></div>
+        <div class="pro"><span class="ini">MC</span><div><b>Marta Clua Segarra</b><q>Cuando te trata se nota que estás en buenas manos.</q><span>— Jorge Catedra, en Google</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="resenas" id="resenas">
+  <img class="mano-fondo" src="img/mano_blanco.png" alt="">
+  <div class="wrap">
+    <span class="eti">Opiniones reales</span>
+    <h2>Lo que dicen los pacientes</h2>
+    <div class="nota-g"><span class="num">5,0</span><div><div class="est">★★★★★</div><p>24 reseñas en Google · 255 opiniones en Doctoralia</p></div></div>
+    <div class="carril">
+      <article class="res"><span class="est">★★★★★</span><p>«Jordi es un gran profesional y experimentado. Me ha recuperado de varias lesiones. Trato al cliente excepcional, recomendado 100%.»</p><footer><b>Isaac Maldonado Gonzalvez</b>Google · hace 3 años</footer></article>
+      <article class="res"><span class="est">★★★★★</span><p>«Unos genios ambos. El trato es excelente!!! Recomendables»</p><footer><b>Marcos Oyola Alonso</b>Google · hace 7 meses</footer></article>
+      <article class="res"><span class="est">★★★★★</span><p>«Jordi es un gran profesional, se involucra al 100% en el caso y tanto en el tratamiento como el seguimiento te da mucha confianza en la recuperación.»</p><footer><b>Jaume Leiva</b>Google · hace 3 años</footer></article>
+      <article class="res"><span class="est">★★★★★</span><p>«Encantada. Lugar encantador y personas profesionales. Marta una persona que se le nota que tiene experiencia. Vamos que repetirá las veces que haga falta.»</p><footer><b>all 0409</b>Google · hace 2 años</footer></article>
+      <article class="res"><span class="est">★★★★★</span><p>«Marta tiene una amplia trayectoria profesional en fisioterapia deportiva de alto nivel. Cuando te trata se nota que estás en buenas manos.»</p><footer><b>Jorge Catedra</b>Google · hace 2 años</footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="donde" id="donde">
+  <div class="wrap">
+    <div class="rev">
+      <span class="eti">Horario y cómo llegar</span>
+      <h2>Mañanas y tardes, de lunes a viernes</h2>
+      <div class="horario" id="horario">
+        <div data-d="1"><span>Lunes</span><span>9:00–12:00 · 15:00–20:00</span></div>
+        <div data-d="2"><span>Martes</span><span>9:00–12:00 · 15:00–20:00</span></div>
+        <div data-d="3"><span>Miércoles</span><span>9:00–12:00 · 15:00–20:00</span></div>
+        <div data-d="4"><span>Jueves</span><span>9:00–12:00 · 15:00–20:00</span></div>
+        <div data-d="5"><span>Viernes</span><span>9:00–12:00 · 15:00–20:00</span></div>
+        <div data-d="6"><span>Sábado</span><span class="cerr">Cerrado</span></div>
+        <div data-d="0"><span>Domingo</span><span class="cerr">Cerrado</span></div>
+      </div>
+      <p class="dir"><b>Fiosan</b>Ctra. de Matadepera, 305<br>08225 Terrassa, Barcelona</p>
+      <div class="acc">
+        <a class="btn pri" href="https://www.google.com/maps/place/Fiosan/@41.5792559,2.0171803,17z/data=!4m6!3m5!1s0x12a492ca656c0001:0xe8bb059660d89520!8m2!3d41.5792559!4d2.0171803!16s%2Fg%2F11f8msfq8m?hl=es" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn wa" href="tel:+34633562964">Llamar</a>
+      </div>
+    </div>
+    <div class="mapa rev"><iframe title="Mapa de Fiosan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=41.5792559,2.0171803&z=17&output=embed"></iframe></div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <h2>¿Te duele algo? Empieza por una primera visita</h2>
+    <p>Cuéntanos qué te pasa y buscamos hueco por la mañana o por la tarde.</p>
+    <div class="acc">
+      <a class="btn blanco" href="#reservar">Pedir cita</a>
+      <a class="btn borde" href="https://wa.me/34633562964" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="wrap">
+    <img src="img/logo_h_blanco.png" alt="Fiosan" width="427" height="67">
+    <span>Ctra. de Matadepera, 305 · 08225 Terrassa · <a href="tel:+34633562964" style="white-space:nowrap">633 56 29 64</a></span>
+    <span>Demo de web · Clipeya</span>
+  </div>
+</footer>
+
+<div class="barra">
+  <a href="tel:+34633562964"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
+  <a href="https://wa.me/34633562964" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a>
+  <a class="pri" href="#reservar">Pedir cita</a>
+</div>
+
+<script>
+(function(){
+  const TZ='Europe/Madrid';
+  const ahora=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g('weekday')];return {wd,min:(+g('hour'))*60+(+g('minute'))}};
+  const n=ahora();
+  const lab=n.wd>=1&&n.wd<=5;
+  const abierto=lab&&((n.min>=540&&n.min<720)||(n.min>=900&&n.min<1200));
+  const est=document.getElementById('estado'),txt=document.getElementById('estadoTxt');
+  if(abierto){est.classList.add('abierto');txt.textContent=n.min<720?'Abierto ahora · hasta las 12:00':'Abierto ahora · hasta las 20:00';}
+  else if(lab&&n.min<540){txt.textContent='Abre hoy a las 9:00';}
+  else if(lab&&n.min>=720&&n.min<900){txt.textContent='Abre esta tarde a las 15:00';}
+  else{txt.textContent='Cerrado ahora · lun a vie 9–12 y 15–20 h';}
+  const fila=document.querySelector('#horario [data-d="'+n.wd+'"]'); if(fila) fila.classList.add('hoy');
+
+  // días laborables próximos
+  const dias=document.getElementById('dias');
+  const nom=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const mes=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  let d=new Date(); let c=0; let elegidoDia=null, elegidaFranja=null;
+  while(c<10){ if(d.getDay()>=1&&d.getDay()<=5){
+      const b=document.createElement('button'); b.type='button'; b.className='dia'; b.setAttribute('aria-pressed','false');
+      const txtDia=nom[d.getDay()]+' '+d.getDate()+' '+mes[d.getMonth()];
+      b.dataset.t=txtDia; b.innerHTML='<small>'+nom[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+mes[d.getMonth()]+'</small>';
+      b.onclick=()=>{dias.querySelectorAll('.dia').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');elegidoDia=txtDia;listo();};
+      dias.appendChild(b); c++; }
+    d=new Date(d.getTime()+864e5); }
+  document.querySelectorAll('.franja').forEach(f=>f.onclick=()=>{document.querySelectorAll('.franja').forEach(x=>x.setAttribute('aria-pressed','false'));f.setAttribute('aria-pressed','true');elegidaFranja=f.dataset.f;listo();});
+  const pedir=document.getElementById('pedir'),res=document.getElementById('resumen'),sel=document.getElementById('servicio');
+  function listo(){pedir.disabled=!(elegidoDia&&elegidaFranja);}
+  pedir.onclick=()=>{
+    const s=sel.value.split(' · ')[0];
+    const msg='Hola Fiosan, me gustaría pedir cita para «'+s+'» el '+elegidoDia+', por la '+elegidaFranja.toLowerCase()+'. ¡Gracias!';
+    res.innerHTML='<p><b>Así te llegaría la petición por WhatsApp</b> al 633 56 29 64:</p><div class="msg">'+msg.replace(/</g,'&lt;')+'</div><p style="font-size:13px;color:#4c6b5c;margin-top:8px">En la web real este botón abre WhatsApp con el mensaje ya escrito. En esta demo no se envía nada.</p>';
+    res.classList.add('ver');
+  };
+  document.querySelectorAll('.serv button').forEach(b=>b.onclick=()=>{sel.selectedIndex=+b.dataset.s;document.getElementById('reservar').scrollIntoView({behavior:'smooth',block:'center'});});
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll('.rev').forEach(el=>el.classList.add('si')),2500);
+})();
+</script>
+</body>
+</html>
