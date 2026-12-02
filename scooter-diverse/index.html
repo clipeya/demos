@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Scooter Diverse Terrassa (demo)</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#000; --rojo:#de2e30; --rojo-osc:#bf1717; --blanco:#fff;
+  --hormigon:#e9e9e6; --gris:#6b6b6b; --linea:#cfcfcb; --dato:#ffe14d;
+  --wide:"wdth" 125; --narrow:"wdth" 75;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--hormigon);color:var(--negro);font:400 17px/1.55 "Archivo",system-ui,sans-serif;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+.dato{background:var(--dato);color:#000;font-weight:700;padding:0 .3em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-stretch:normal}
+h1,h2,h3{font-variation-settings:var(--wide);font-weight:850;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(30px,7vw,56px);max-width:16ch}
+h3{font-size:20px;line-height:1.15}
+.sub{font-size:18px;max-width:56ch;color:#222;margin-top:14px}
+section{padding:72px 0;scroll-margin-top:60px}
+@media(min-width:900px){section{padding:110px 0}}
+
+/* aviso de demo */
+.aviso{background:var(--dato);color:#000;font-size:13.5px;line-height:1.35;padding:8px 16px;text-align:center}
+
+/* cabecera */
+.cab{position:sticky;top:0;z-index:40;background:#000;color:#fff}
+.cab .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.marca img{width:38px;height:38px}
+.marca b{font-variation-settings:"wdth" 100;font-weight:850;font-size:15px;line-height:1;white-space:nowrap}
+@media(min-width:420px){.marca b{font-variation-settings:var(--wide);font-size:16px}}
+.marca small{display:block;font-weight:500;font-size:12px;color:#bdbdbd;margin-top:3px;font-variation-settings:"wdth" 100}
+.cab nav{display:flex;gap:2px;align-items:center;flex:none}
+.cab nav a{font-size:14px;font-weight:650;text-decoration:none;padding:8px 8px;border-radius:999px;white-space:nowrap}
+.cab nav a.alta{background:var(--rojo);color:#fff;padding:9px 14px}
+.cab nav .solo-desk{display:none}
+@media(min-width:900px){.cab nav .solo-desk{display:inline-block}.cab nav a:hover{background:#222}.cab nav a.alta:hover{background:var(--rojo-osc)}}
+
+/* ====== PORTADA: el limbo ====== */
+.limbo{position:relative;background:radial-gradient(120% 80% at 50% 38%,#262626 0%,#0c0c0c 55%,#000 100%);color:#fff;overflow:hidden;padding:28px 0 40px}
+.limbo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.limbo .wrap{position:relative}
+.titular{text-align:center;max-width:760px;margin:0 auto}
+.titular h1{font-size:clamp(34px,9.4vw,76px)}
+.titular p{color:#cfcfcf;font-size:16.5px;margin:12px auto 0;max-width:44ch}
+.escena{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"v v" "a b" "c d" "e f";gap:8px 10px;margin-top:8px}
+@media(min-width:900px){
+  .escena{grid-template-columns:1fr 1fr 1fr 1fr;grid-template-areas:"a v v b" "c v v d" "e v v f";gap:30px 24px;min-height:760px;margin-top:10px}
+}
+.centro{grid-area:v;justify-self:center;align-self:center;width:min(78vw,330px);aspect-ratio:1;position:relative}
+@media(min-width:900px){.centro{width:min(36vw,440px)}}
+.centro video,.centro img{width:100%;height:100%;object-fit:cover;border-radius:50%;
+  -webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
+.pista{text-align:center;color:#a8a8a8;font-size:14px;margin-top:14px}
+
+/* objetos flotantes */
+.obj{position:relative;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 4px;min-height:170px;-webkit-tap-highlight-color:transparent}
+.obj .cosa{position:relative;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),filter .35s;animation:flota var(--dur,6s) ease-in-out infinite;animation-delay:var(--del,0s);filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.obj .etiqueta{background:#fff;color:#000;font-weight:800;font-variation-settings:"wdth" 112;font-size:14.5px;line-height:1.1;padding:7px 12px;border-radius:12px;transform:rotate(var(--rot,-3deg));box-shadow:0 6px 0 rgba(0,0,0,.35);white-space:nowrap}
+.obj:hover .cosa,.obj.activo .cosa,.obj:focus-visible .cosa{transform:scale(1.1) rotate(-2deg);filter:drop-shadow(0 26px 30px rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(222,46,48,.35))}
+@keyframes flota{0%,100%{translate:0 0;rotate:var(--r1,-4deg)}50%{translate:0 -12px;rotate:var(--r2,3deg)}}
+@media(min-width:900px){.obj{min-height:0;padding:0}}
+.o-a{grid-area:a}.o-b{grid-area:b}.o-c{grid-area:c}.o-d{grid-area:d}.o-e{grid-area:e}.o-f{grid-area:f}
+@media(min-width:900px){.o-a{translate:30px 0}.o-b{translate:-30px 0}.o-c{translate:-40px 0}.o-d{translate:40px 0}.o-e{translate:30px 0}.o-f{translate:-30px 0}}
+
+/* cada cosa */
+.c-lineas{width:118px}
+.c-lineas img{width:100%}
+.c-foto{width:112px;background:#fff;padding:6px 6px 22px;border-radius:2px}
+.c-foto img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.c-medalla{width:112px;display:flex;flex-direction:column;align-items:center}
+.c-medalla .cinta{width:46px;height:44px;background:linear-gradient(90deg,var(--rojo) 0 45%,#fff 45% 55%,var(--rojo) 55%);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
+.c-medalla .disco{width:96px;height:96px;border-radius:50%;padding:6px;background:conic-gradient(from 20deg,#f7e08a,#b8922c,#f7e08a,#9c7a22,#f7e08a);margin-top:-6px}
+.c-medalla .disco img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.c-carnet{width:132px;aspect-ratio:1.58;background:#fff;color:#000;border-radius:9px;padding:9px;display:grid;grid-template-columns:34px 1fr;gap:4px 8px;align-content:start;border-top:6px solid var(--rojo)}
+.c-carnet img{width:34px;height:34px;grid-row:span 2}
+.c-carnet b{font-size:11px;line-height:1.1;font-variation-settings:var(--wide)}
+.c-carnet span{font-size:9.5px;color:#555;line-height:1.1}
+.c-carnet i{grid-column:1/-1;height:6px;background:#e6e6e6;border-radius:3px;margin-top:5px;display:block}
+.c-carnet i+i{width:60%;margin-top:3px}
+.c-papeles{width:118px;height:120px;position:relative}
+.c-papeles .hoja{position:absolute;inset:0;background:#fff;border-radius:3px;padding:14px 12px;box-shadow:0 2px 0 #ddd}
+.c-papeles .hoja:nth-child(1){transform:rotate(-9deg) translate(-8px,6px);background:#f1f1f1}
+.c-papeles .hoja:nth-child(2){transform:rotate(5deg) translate(6px,2px);background:#f7f7f7}
+.c-papeles .hoja:nth-child(3) i{display:block;height:5px;background:#d9d9d9;border-radius:3px;margin-bottom:9px}
+.c-papeles .hoja:nth-child(3) i:nth-child(2){width:70%}.c-papeles .hoja:nth-child(3) i:nth-child(4){width:50%}
+.c-papeles .lapiz{position:absolute;width:16px;height:110px;right:-6px;bottom:-14px;transform:rotate(32deg);background:linear-gradient(90deg,#f3b81c 0 33%,#e0a10c 33% 66%,#f3b81c 66%);border-radius:3px 3px 0 0}
+.c-papeles .lapiz::before{content:"";position:absolute;bottom:-18px;left:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:18px solid #f1d3a0}
+.c-papeles .lapiz::after{content:"";position:absolute;top:-14px;left:0;width:16px;height:14px;background:#f09aa3;border-radius:4px 4px 0 0;box-shadow:inset 0 -4px 0 #c8c8c8}
+.c-bocadillo{width:110px;height:96px;background:#fff;color:var(--rojo);border-radius:48% 52% 50% 46%;display:grid;place-items:center;font-size:58px;font-weight:900;font-variation-settings:var(--wide);position:relative}
+.c-bocadillo::after{content:"";position:absolute;bottom:-12px;left:22px;border-left:10px solid transparent;border-right:14px solid transparent;border-top:22px solid #fff;transform:rotate(18deg)}
+@media(min-width:900px){
+  .c-lineas{width:160px}.c-foto{width:136px}.c-medalla{width:150px}.c-medalla .disco{width:130px;height:130px}
+  .c-carnet{width:180px;padding:12px;grid-template-columns:44px 1fr}.c-carnet img{width:44px;height:44px}.c-carnet b{font-size:14px}.c-carnet span{font-size:11.5px}
+  .c-papeles{width:150px;height:150px}.c-bocadillo{width:140px;height:122px;font-size:76px}
+}
+
+/* vista previa */
+.vista{position:fixed;z-index:60;left:16px;right:16px;bottom:16px;background:#fff;color:#000;border-radius:16px;padding:12px;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transform:translateY(14px) scale(.97);transition:opacity .22s,transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.vista.abierta{opacity:1;pointer-events:auto;transform:none}
+.vista img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:#111}
+.vista h3{font-size:18px}
+.vista p{font-size:14.5px;line-height:1.35;color:#333;margin-top:4px}
+.vista .ir{display:inline-block;margin-top:9px;background:var(--rojo);color:#fff;font-weight:750;font-size:14.5px;text-decoration:none;padding:8px 14px;border-radius:999px;border:0;cursor:pointer}
+.vista .cerrar{position:absolute;top:6px;right:8px;background:none;border:0;font-size:22px;line-height:1;padding:6px;cursor:pointer;color:#777}
+@media(hover:hover) and (pointer:fine){
+  .vista{position:absolute;left:0;right:auto;bottom:auto;top:0;width:300px;grid-template-columns:1fr;padding:10px}
+  .vista img{width:100%;height:170px}
+  .vista .cerrar{display:none}
+}
+
+/* ====== quiénes ====== */
+.quienes{background:var(--hormigon)}
+.q-grid{display:grid;gap:28px;margin-top:34px}
+@media(min-width:900px){.q-grid{grid-template-columns:1.25fr 1fr;align-items:start;gap:48px}}
+.q-grid figure{position:relative}
+.q-grid figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+figcaption{font-size:13.5px;color:var(--gris);margin-top:8px}
+.hechos{list-style:none;display:grid;gap:0;border-top:2px solid #000}
+.hechos li{padding:16px 0;border-bottom:1px solid var(--linea);display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.hechos li svg{width:22px;height:22px;margin-top:2px;color:var(--rojo)}
+.hechos b{display:block;font-variation-settings:"wdth" 110;font-weight:800}
+.aaron{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;margin-top:22px;background:#fff;padding:12px;border-radius:12px}
+.aaron img{width:92px;height:92px;object-fit:cover;object-position:50% 20%;border-radius:50%}
+.aaron p{font-size:15px;line-height:1.4}
+.ig{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--rojo);padding-bottom:2px}
+.tira{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.tira img{height:260px;width:auto;flex:none;scroll-snap-align:start;border-radius:4px}
+@media(min-width:900px){.tira img{height:340px}}
+
+/* ====== cuotas ====== */
+.cuotas{background:#000;color:#fff}
+.cuotas .sub{color:#cfcfcf}
+.planes{display:grid;gap:16px;margin-top:36px}
+@media(min-width:800px){.planes{grid-template-columns:1fr 1fr;gap:24px}}
+.plan{background:#fff;color:#000;border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.plan.anual{background:var(--rojo);color:#fff}
+.plan h3{font-size:28px}
+.plan .precio{font-size:22px;font-weight:800;font-variation-settings:"wdth" 110}
+.plan ul{list-style:none;display:grid;gap:8px;font-size:16px}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--rojo)}
+.plan.anual li::before{background:#fff}
+.plan .btn{margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#000;color:#fff;font-weight:750;text-decoration:none;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;font-size:16px;min-height:48px}
+.plan.anual .btn{background:#000}
+.btn.rojo{background:var(--rojo)}
+.btn.blanco{background:#fff;color:#000}
+.nota{font-size:14px;color:#a9a9a9;margin-top:18px;max-width:60ch}
+
+/* ====== entrenos ====== */
+.ent-grid{display:grid;gap:28px;margin-top:34px}
+@media(min-width:900px){.ent-grid{grid-template-columns:1fr 1fr;gap:48px;align-items:start}}
+.ficha-dl{display:grid;border-top:2px solid #000}
+.ficha-dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--linea)}
+.ficha-dl dt{font-weight:800;font-variation-settings:"wdth" 110}
+.fotos2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fotos2 img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.fotos2 img:first-child{margin-top:28px}
+
+/* ====== podios ====== */
+.podios{background:#fff}
+.muro{columns:2 160px;column-gap:10px;margin-top:34px}
+@media(min-width:900px){.muro{columns:3}}
+.muro figure{break-inside:avoid;margin-bottom:10px}
+.muro img{width:100%;border-radius:4px}
+.entrevistas{display:grid;gap:12px;margin-top:44px}
+@media(min-width:800px){.entrevistas{grid-template-columns:repeat(3,1fr)}}
+.entrevista{aspect-ratio:9/12;max-height:380px;border-radius:14px;background:#111 center/cover;position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:16px}
+.entrevista::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.85))}
+.entrevista div{position:relative}
+.entrevista .play{position:absolute;top:50%;left:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center}
+.entrevista .play::after{content:"";border-left:16px solid rgba(255,255,255,.8);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.pronto{display:inline-block;background:#fff;color:#000;font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+
+/* ====== preguntas ====== */
+.faq{margin-top:30px;border-top:2px solid #000;max-width:820px}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:750;font-size:18px;line-height:1.3;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;font-weight:400;color:var(--rojo);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:#222}
+.bot{margin-top:26px;background:#fff;border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start;max-width:820px}
+.bot svg{flex:none;width:28px;height:28px;color:var(--rojo)}
+
+/* ====== alta ====== */
+.alta{background:#fff}
+.alta-grid{display:grid;gap:30px}
+@media(min-width:960px){.alta-grid{grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}.alta-grid>aside{position:sticky;top:90px}}
+.alta aside img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+form{display:grid;gap:26px}
+fieldset{border:0;display:grid;gap:12px}
+legend{font-weight:850;font-variation-settings:var(--wide);font-size:18px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+legend span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#000;color:#fff;font-size:14px;flex:none}
+.opc{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;border:2px solid #000;border-radius:12px;padding:14px;cursor:pointer}
+.opc input{width:20px;height:20px;margin-top:2px;accent-color:var(--rojo)}
+.opc b{display:block;font-variation-settings:"wdth" 110}
+.opc small{display:block;color:#444;font-size:14.5px;line-height:1.35}
+.opc:has(input:checked){border-color:var(--rojo);background:#fff3f3}
+label.campo{display:grid;gap:6px;font-weight:650;font-size:15px}
+.campo input,.campo select{width:100%;border:2px solid #000;border-radius:10px;padding:12px 14px;font-size:16px;background:#fff;min-height:50px;font-weight:400}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(222,46,48,.2)}
+.dos{display:grid;gap:12px}
+@media(min-width:560px){.dos{grid-template-columns:1fr 1fr}}
+.docs{border:2px dashed #000;border-radius:12px;padding:14px;display:grid;gap:14px;background:#f6f6f4}
+.doc{display:grid;gap:8px}
+.doc b{font-size:15.5px}
+.doc .fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.doc input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.doc label.subir{background:#000;color:#fff;font-weight:750;font-size:14.5px;padding:10px 14px;border-radius:999px;cursor:pointer}
+.doc input:focus-visible+label.subir{outline:3px solid var(--rojo);outline-offset:3px}
+.doc .nombre{font-size:14px;color:#555;overflow-wrap:anywhere;min-width:0;flex:1}
+.doc .nombre.ok{color:#0a7a3b;font-weight:650}
+.consent{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:15px;line-height:1.4;align-items:start}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--rojo)}
+.error{color:var(--rojo-osc);font-weight:650;font-size:14.5px;display:none}
+.error.ver{display:block}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.linea{background:#fff;color:#000;border:2px solid #000}
+.letra{font-size:13.5px;color:#666}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.modal.ver{display:flex}
+@media(min-width:700px){.modal{align-items:center}}
+.caja{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:20px;max-height:calc(100dvh - 32px);overflow:auto}
+.caja h3{font-size:22px}
+.noti{margin:16px 0;background:#f2f2f0;border-radius:14px;padding:14px;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.noti img{width:40px;height:40px}
+.noti p{font-size:14.5px;line-height:1.4}
+.noti .t{font-weight:800}
+.noti .h{color:#777;font-size:12.5px}
+
+/* whatsapp */
+.wa{transition:opacity .25s,transform .25s;position:fixed;right:16px;bottom:16px;z-index:50;background:#1f9d55;color:#fff;border:0;border-radius:999px;padding:12px 16px 12px 14px;display:flex;align-items:center;gap:8px;font-weight:750;font-size:14.5px;box-shadow:0 10px 24px rgba(0,0,0,.3);cursor:pointer;max-width:calc(100vw - 32px)}
+.wa svg{width:22px;height:22px;flex:none}
+.wa.oculto{opacity:0;pointer-events:none;transform:translateY(20px)}
+.toast{position:fixed;left:16px;right:16px;bottom:80px;z-index:90;background:#000;color:#fff;padding:12px 14px;border-radius:12px;font-size:14.5px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;max-width:420px;margin:0 auto}
+.toast.ver{opacity:1}
+
+footer{background:#000;color:#bdbdbd;padding:40px 0 100px;font-size:14.5px}
+footer .wrap{display:grid;gap:14px}
+footer img{width:56px}
+footer a{color:#fff}
+
+/* ====== PANEL ====== */
+#panel{display:none;min-height:100vh;background:#f2f2f0}
+body.en-panel #panel{display:block}
+body.en-panel #web{display:none}
+.p-cab{background:#000;color:#fff}
+.p-cab .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:10px}
+.p-cab b{font-variation-settings:var(--wide);font-weight:850;font-size:15px}
+.p-cab a{font-size:14px;font-weight:650;text-decoration:none;background:#222;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.p-aviso{background:var(--dato);font-size:14px;padding:10px 16px;text-align:center;font-weight:650}
+.p-cuerpo{padding-top:24px;padding-bottom:100px}
+.p-cuerpo h1{font-size:clamp(28px,7vw,44px)}
+.p-res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.p-res div{background:#fff;border-radius:12px;padding:12px}
+.p-res b{display:block;font-size:26px;font-variation-settings:var(--wide)}
+.p-res span{font-size:13px;color:#555}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filtros button{border:2px solid #000;background:#fff;border-radius:999px;padding:6px 14px;font-weight:650;font-size:14px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:#000;color:#fff}
+.socios{list-style:none;display:grid;gap:8px}
+.socio{background:#fff;border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;cursor:pointer;border:2px solid transparent;text-align:left;width:100%}
+.socio:hover{border-color:#000}
+.socio.nuevo{border-color:var(--rojo)}
+.socio b{font-size:16.5px}
+.socio .m{font-size:14px;color:#555;grid-column:1}
+.chip{font-size:12.5px;font-weight:750;padding:3px 9px;border-radius:999px;background:#eee;white-space:nowrap}
+.chip.ok{background:#dff3e6;color:#0a6a33}
+.chip.falta{background:#fde7e7;color:#a11}
+.chip.new{background:var(--rojo);color:#fff}
+.volver{display:inline-block;margin-bottom:14px;font-weight:650}
+.ficha{background:#fff;border-radius:16px;padding:20px;margin-top:16px;display:grid;gap:0}
+.ficha dl{display:grid}
+.ficha dl div{padding:12px 0;border-bottom:1px solid #eee;display:grid;gap:2px}
+@media(min-width:700px){.ficha dl div{grid-template-columns:200px 1fr;gap:14px}}
+.ficha dt{font-weight:800;font-size:14px;font-variation-settings:"wdth" 110}
+.ficha dd{overflow-wrap:anywhere}
+.p-docs{display:grid;gap:10px;margin-top:18px}
+@media(min-width:700px){.p-docs{grid-template-columns:1fr 1fr}}
+.p-doc{background:#f2f2f0;border-radius:12px;padding:14px;display:grid;gap:8px}
+.p-doc .btn{justify-self:start;min-height:40px;padding:9px 16px;font-size:14.5px}
+.p-doc small{color:#666;overflow-wrap:anywhere}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="web">
+<div class="aviso">Demo de Clipeya para el club. Lo marcado en <span class="dato">amarillo</span> son datos que faltan de Aaron.</div>
+<header class="cab">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/logo.png" alt="" width="38" height="38"><span><b>Scooter Diverse</b><small>Filial de Terrassa</small></span></a>
+    <nav aria-label="Principal">
+      <a class="solo-desk" href="#quienes">El club</a>
+      <a class="solo-desk" href="#cuotas">Cuotas</a>
+      <a class="solo-desk" href="#entrenos">Entrenos</a>
+      <a class="solo-desk" href="#podios">Podios</a>
+      <a class="solo-desk" href="#preguntas">Preguntas</a>
+      <a href="#panel">Panel</a>
+      <a class="alta" href="#alta">Hazte socio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="limbo" id="inicio" style="padding-top:34px">
+  <div class="wrap">
+    <div class="titular">
+      <h1>Escuela de scooter freestyle en Terrassa</h1>
+      <p>Club sin ánimo de lucro. Entrenos en grupo cada semana y competición con la camiseta del club.</p>
+    </div>
+    <div class="escena" id="escena">
+      <div class="centro">
+        <video id="clip" src="img/clip.mp4" poster="img/clip-poster.jpg" muted loop playsinline preload="metadata" aria-label="Logo de Scooter Diverse girando"></video>
+      </div>
+      <button class="obj o-a" data-ir="#quienes" data-img="img/equipo.jpg" data-t="Qué es el club" data-p="Club sin ánimo de lucro, entrenos grupales y competición." style="--dur:6.5s;--del:-1s;--rot:-4deg">
+        <span class="cosa c-lineas"><img src="img/lineas.png" alt="" width="170" height="185"></span>
+        <span class="etiqueta">Qué es el club</span>
+      </button>
+      <button class="obj o-b" data-ir="#entrenos" data-img="img/rail-esportcat.jpg" data-t="Entrenos" data-p="Días, horas, edades y niveles de la filial." style="--dur:5.8s;--del:-3s;--rot:3deg;--r1:5deg;--r2:-3deg">
+        <span class="cosa c-foto"><img src="img/air-1.jpg" alt="" width="150" height="200"></span>
+        <span class="etiqueta">Entrenos</span>
+      </button>
+      <button class="obj o-c" data-ir="#cuotas" data-img="img/grupo.jpg" data-t="Cuotas" data-p="Mensual para entrenar. Anual para competir con el club." style="--dur:7s;--del:-2s;--rot:-2deg">
+        <span class="cosa c-carnet"><img src="img/logo.png" alt=""><b>Carnet de socio</b><span>Scooter Diverse Terrassa</span><i></i><i></i></span>
+        <span class="etiqueta">Cuotas</span>
+      </button>
+      <button class="obj o-d" data-ir="#podios" data-img="img/podio-1.jpg" data-t="Podios" data-p="Medallas en pruebas FCP y Esportcat. Entrevistas próximamente." style="--dur:6.2s;--del:-4s;--rot:4deg;--r1:3deg;--r2:-5deg">
+        <span class="cosa c-medalla"><span class="cinta"></span><span class="disco"><img src="img/medalla-1.jpg" alt=""></span></span>
+        <span class="etiqueta">Podios</span>
+      </button>
+      <button class="obj o-e" data-ir="#alta" data-img="img/manual.jpg" data-t="Inscripciones" data-p="Alta online: cuota, datos del rider y documentos." style="--dur:6.8s;--del:-.5s;--rot:-3deg">
+        <span class="cosa c-papeles"><span class="hoja"></span><span class="hoja"></span><span class="hoja"><i></i><i></i><i></i><i></i></span><span class="lapiz"></span></span>
+        <span class="etiqueta">Inscripciones</span>
+      </button>
+      <button class="obj o-f" data-ir="#preguntas" data-img="img/rider-casco.jpg" data-t="Preguntas" data-p="Lo que siempre preguntan las familias." style="--dur:5.5s;--del:-2.5s;--rot:2deg;--r1:-2deg;--r2:4deg">
+        <span class="cosa c-bocadillo" aria-hidden="true">?</span>
+        <span class="etiqueta">Preguntas</span>
+      </button>
+      <div class="vista" id="vista" role="dialog" aria-live="polite" aria-label="Vista previa">
+        <button class="cerrar" type="button" aria-label="Cerrar vista previa">×</button>
+        <img id="v-img" alt="">
+        <div><h3 id="v-t"></h3><p id="v-p"></p><a class="ir" id="v-ir" href="#">Entrar</a></div>
+      </div>
+    </div>
+    <p class="pista" id="pista">Pasa el ratón por encima para ver cada apartado. Pulsa para entrar.</p>
+  </div>
+</section>
+
+<section class="quienes" id="quienes">
+  <div class="wrap">
+    <h2>Un club de riders, no una empresa</h2>
+    <p class="sub">Scooter Diverse es un club deportivo sin ánimo de lucro. Esta es su filial de Terrassa: entrenamos en grupo cada semana y vamos juntos a competir.</p>
+    <div class="q-grid">
+      <figure>
+        <img src="img/equipo.jpg" alt="Riders del club con la camiseta de Scooter Diverse" loading="lazy" width="1100" height="733">
+        <figcaption>Riders con la camiseta del club.</figcaption>
+      </figure>
+      <div>
+        <ul class="hechos">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Terrassa</b>Pista: <span class="dato">[dato de Aaron]</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg><div><b>Entrenos en grupo</b>Cada semana, con la cuota mensual.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3h8v5a4 4 0 0 1-8 0V3zM12 12v4M8 21h8M10 16h4"/></svg><div><b>Competición</b>Podios en pruebas de la FCP y de Esportcat.</div></li>
+        </ul>
+        <div class="aaron">
+          <img src="img/aaron.jpg" alt="Aaron con la camiseta del club" loading="lazy" width="92" height="92">
+          <p><b>Aaron</b>, entrenador de la filial. <span class="dato">[presentación de Aaron: dato de Aaron]</span></p>
+        </div>
+        <a class="ig" href="https://www.instagram.com/sct.diverse.cat/" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          @sct.diverse.cat en Instagram</a>
+      </div>
+    </div>
+    <div class="tira" tabindex="0" aria-label="Fotos del club en la pista">
+      <img src="img/air-2.jpg" alt="Rider del club en el aire en un bowl" loading="lazy" width="260" height="260">
+      <img src="img/agora-baranda.jpg" alt="Rider bajando una barandilla" loading="lazy" width="390" height="260">
+      <img src="img/rail-escaleras.jpg" alt="Rider en una barandilla de escaleras" loading="lazy" width="173" height="260">
+      <img src="img/fcp-grind.jpg" alt="Rider en una prueba FCP" loading="lazy" width="173" height="260">
+      <img src="img/air-3.jpg" alt="Rider haciendo un truco en el bowl" loading="lazy" width="173" height="260">
+      <img src="img/agora-air.jpg" alt="Rider saltando sobre la rampa" loading="lazy" width="390" height="260">
+      <img src="img/esportcat-celebra.jpg" alt="Rider celebrando en una prueba de Esportcat" loading="lazy" width="173" height="260">
+    </div>
+  </div>
+</section>
+
+<section class="cuotas" id="cuotas">
+  <div class="wrap">
+    <h2>Dos cuotas, según lo que quieras hacer</h2>
+    <p class="sub">Se elige al darse de alta.</p>
+    <div class="planes">
+      <article class="plan">
+        <h3>Mensual</h3>
+        <p class="precio"><span class="dato">[dato de Aaron]</span> € al mes</p>
+        <ul><li>Para quien viene a los entrenos grupales semanales.</li><li>Horario: <span class="dato">[dato de Aaron]</span></li></ul>
+        <a class="btn rojo" href="#alta" data-plan="mensual">Alta con cuota mensual</a>
+      </article>
+      <article class="plan anual">
+        <h3>Anual</h3>
+        <p class="precio"><span class="dato">[dato de Aaron]</span> € al año</p>
+        <ul><li>Solo para competir con el club.</li><li>Equipación del club.</li><li>Representar al club e ir a sus eventos.</li></ul>
+        <a class="btn" href="#alta" data-plan="anual">Alta con cuota anual</a>
+      </article>
+    </div>
+    <p class="nota">El pago domiciliado llegará en una segunda fase. Forma de pago actual: <span class="dato">[dato de Aaron]</span></p>
+  </div>
+</section>
+
+<section class="entrenos" id="entrenos">
+  <div class="wrap">
+    <h2>Entrenos en Terrassa</h2>
+    <p class="sub">Sesiones en grupo cada semana, para quien tiene la cuota mensual.</p>
+    <div class="ent-grid">
+      <dl class="ficha-dl">
+        <div><dt>Días</dt><dd><span class="dato">[dato de Aaron]</span></dd></div>
+        <div><dt>Horario</dt><dd><span class="dato">[dato de Aaron]</span></dd></div>
+        <div><dt>Edades</dt><dd><span class="dato">[dato de Aaron]</span></dd></div>
+        <div><dt>Niveles</dt><dd><span class="dato">[dato de Aaron]</span></dd></div>
+        <div><dt>Lugar</dt><dd>Terrassa, <span class="dato">[pista: dato de Aaron]</span></dd></div>
+        <div><dt>Material</dt><dd><span class="dato">[casco y protecciones: dato de Aaron]</span></dd></div>
+        <div><dt>Tallas</dt><dd><span class="dato">[tabla de tallas de la equipación: dato de Aaron]</span></dd></div>
+      </dl>
+      <div class="fotos2">
+        <img src="img/rail-esportcat.jpg" alt="Rider en una barandilla en una prueba de Esportcat" loading="lazy" width="733" height="1100">
+        <img src="img/rider-casco.jpg" alt="Rider del club sonriendo con casco y camiseta del club" loading="lazy" width="733" height="1100">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="podios" id="podios">
+  <div class="wrap">
+    <h2>Los que entrenaron el año pasado, al podio</h2>
+    <p class="sub">Medallas en pruebas de la FCP y de Esportcat, con la camiseta del club.</p>
+    <div class="muro">
+      <figure><img src="img/podio-1.jpg" alt="Podio de una prueba FCP con tres riders" loading="lazy" width="1100" height="734"><figcaption>Podio en una prueba FCP.</figcaption></figure>
+      <figure><img src="img/medalla-1.jpg" alt="Rider joven con medalla y camiseta del club" loading="lazy" width="825" height="1100"></figure>
+      <figure><img src="img/podio-3.jpg" alt="Riders del club con medallas y trofeo" loading="lazy" width="825" height="1100"><figcaption>Medallas con la camiseta del club.</figcaption></figure>
+      <figure><img src="img/podio-2.jpg" alt="Podio de una prueba FCP" loading="lazy" width="825" height="1100"></figure>
+      <figure><img src="img/medalla-2.jpg" alt="Riders jóvenes con medalla" loading="lazy" width="825" height="1100"></figure>
+      <figure><img src="img/grupo.jpg" alt="Grupo de riders en una competición" loading="lazy" width="825" height="1100"></figure>
+    </div>
+    <h3 style="margin-top:48px;font-size:24px">Ellos lo cuentan</h3>
+    <div class="entrevistas">
+      <div class="entrevista" style="background-image:url(img/medalla-1.jpg)"><span class="play" aria-hidden="true"></span><div><span class="pronto">Próximamente</span><p>Entrevista a un rider que subió a podio.</p></div></div>
+      <div class="entrevista" style="background-image:url(img/podio-3.jpg)"><span class="play" aria-hidden="true"></span><div><span class="pronto">Próximamente</span><p>Ronda de medallas con la camiseta del club.</p></div></div>
+      <div class="entrevista" style="background-image:url(img/aaron.jpg)"><span class="play" aria-hidden="true"></span><div><span class="pronto">Próximamente</span><p>Aaron explica cómo son los entrenos.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="preguntas" id="preguntas">
+  <div class="wrap">
+    <h2>Lo que preguntan las familias</h2>
+    <div class="faq">
+      <details><summary>¿A partir de qué edad pueden entrenar?</summary><p><span class="dato">[dato de Aaron]</span></p></details>
+      <details><summary>¿Qué días y a qué hora son los entrenos?</summary><p><span class="dato">[dato de Aaron]</span></p></details>
+      <details><summary>¿Cuánto cuesta y cómo se paga?</summary><p>Mensual: <span class="dato">[dato de Aaron]</span> € al mes. Anual: <span class="dato">[dato de Aaron]</span> € al año. Forma de pago: <span class="dato">[dato de Aaron]</span></p></details>
+      <details><summary>¿Qué diferencia hay entre la cuota mensual y la anual?</summary><p>La mensual es para venir a los entrenos grupales de cada semana. La anual es solo para competir con el club: incluye la equipación, representar al club e ir a sus eventos.</p></details>
+      <details><summary>¿Hace falta traer scooter, casco y protecciones?</summary><p><span class="dato">[dato de Aaron]</span></p></details>
+      <details><summary>¿Se puede venir a probar un día antes de apuntarse?</summary><p><span class="dato">[dato de Aaron]</span></p></details>
+    </div>
+    <div class="bot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg>
+      <p><b>Próximamente:</b> un asistente que responde al momento horarios, precios y tallas, y te agenda una llamada con Aaron para lo demás.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alta" id="alta">
+  <div class="wrap alta-grid">
+    <aside>
+      <h2>Hazte socio</h2>
+      <p class="sub">Rellena el alta y sube los dos documentos. Aaron lo tendrá todo en la ficha de tu hijo o hija.</p>
+      <img src="img/manual.jpg" alt="Rider del club en la pista" loading="lazy" width="734" height="1100" style="margin-top:22px">
+    </aside>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend><span>1</span>Cuota</legend>
+        <label class="opc"><input type="radio" name="cuota" value="Mensual" required><span><b>Mensual</b><small>Entrenos grupales semanales. <span class="dato">[importe: dato de Aaron]</span></small></span></label>
+        <label class="opc"><input type="radio" name="cuota" value="Anual"><span><b>Anual</b><small>Solo competición con el club: equipación, representar al club y sus eventos. <span class="dato">[importe: dato de Aaron]</span></small></span></label>
+      </fieldset>
+      <fieldset>
+        <legend><span>2</span>El rider</legend>
+        <label class="campo">Nombre y apellidos<input name="rider" autocomplete="off" required></label>
+        <div class="dos">
+          <label class="campo">Fecha de nacimiento<input type="date" name="nac" required max="2026-12-02"></label>
+          <label class="campo">Talla de equipación<select name="talla" required><option value="">Elige talla</option><option>Infantil [tallas: dato de Aaron]</option><option>Adulto [tallas: dato de Aaron]</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>3</span>Padre, madre o tutor</legend>
+        <label class="campo">Nombre y apellidos<input name="tutor" autocomplete="off" required></label>
+        <div class="dos">
+          <label class="campo">Teléfono<input type="tel" name="tel" inputmode="tel" autocomplete="off" required></label>
+          <label class="campo">Email<input type="email" name="email" autocomplete="off" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>4</span>Documentos</legend>
+        <div class="docs">
+          <div class="doc"><b>Tarjeta sanitaria</b><div class="fila"><input type="file" id="d1" name="sanitaria" accept=".pdf,image/png,image/jpeg"><label class="subir" for="d1">Subir archivo</label><span class="nombre" id="n1">Ningún archivo (PDF, JPG o PNG)</span></div></div>
+          <div class="doc"><b>Ficha federativa</b><div class="fila"><input type="file" id="d2" name="federativa" accept=".pdf,image/png,image/jpeg"><label class="subir" for="d2">Subir archivo</label><span class="nombre" id="n2">Ningún archivo (PDF, JPG o PNG)</span></div></div>
+        </div>
+      </fieldset>
+      <label class="consent"><input type="checkbox" name="ok" required><span>Soy el padre, la madre o el tutor legal y doy mi consentimiento para que el club guarde estos datos y documentos para gestionar el alta.</span></label>
+      <p class="error" id="err" role="alert"></p>
+      <div class="acciones">
+        <button class="btn rojo" type="submit">Enviar alta</button>
+        <button class="btn linea" type="button" id="rellenar">Rellenar con datos de prueba</button>
+      </div>
+      <p class="letra">Demo: al enviar no sale nada de este móvil, solo verás cómo le llegaría a Aaron. Pago: <span class="dato">[pendiente de decidir]</span>. Los documentos irían a una carpeta privada del club, no a la web.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Scooter Diverse" width="56" height="56">
+    <p>Scooter Diverse, filial de Terrassa. Club deportivo sin ánimo de lucro.</p>
+    <p>Instagram: <a href="https://www.instagram.com/sct.diverse.cat/" target="_blank" rel="noopener">@sct.diverse.cat</a>. Email: <span class="dato">[dato de Aaron]</span></p>
+    <p>Demo preparada por Clipeya.</p>
+  </div>
+</footer>
+</div>
+
+<!-- ====== PANEL DE AARON (simulado) ====== -->
+<div id="panel">
+  <div class="p-cab"><div class="wrap"><b>Panel del club</b><a href="#inicio">Volver a la web</a></div></div>
+  <div class="p-aviso">Demo con datos de prueba. Así vería Aaron las altas que entran por la web.</div>
+  <div class="wrap p-cuerpo" id="p-cuerpo"></div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="caja">
+    <h3 id="m-t">Así le llegaría a Aaron</h3>
+    <div class="noti"><img src="img/logo.png" alt=""><div><p class="t" id="m-1"></p><p id="m-2"></p><p class="h">Ahora mismo, en su panel</p></div></div>
+    <p style="font-size:15px">La ficha queda creada con los datos y los dos documentos. No se ha enviado nada: es una demo.</p>
+    <div class="acciones" style="margin-top:16px"><a class="btn rojo" href="#" id="m-ir">Ver la ficha en el panel</a><button class="btn linea" type="button" id="m-cerrar">Cerrar</button></div>
+  </div>
+</div>
+
+<button class="wa oculto" id="wa" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Escríbenos <span class="dato" style="font-size:12px">[WhatsApp del club]</span></button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var raton=matchMedia('(hover: hover) and (pointer: fine)');
+
+  /* vídeo del logo: solo se reproduce si no hay reducción de movimiento */
+  var clip=$('#clip');
+  if(!reduce){clip.autoplay=true;var p=clip.play();if(p&&p.catch)p.catch(function(){});}
+
+  /* ---------- portada: objetos flotantes con vista previa ---------- */
+  var vista=$('#vista'), escena=$('#escena'), actual=null;
+  if(!raton.matches) $('#pista').textContent='Toca un objeto para ver qué hay dentro. Vuelve a tocarlo o pulsa Entrar.';
+  function abrir(o){
+    actual=o; $$('.obj').forEach(function(x){x.classList.toggle('activo',x===o)});
+    $('#v-img').src=o.dataset.img; $('#v-t').textContent=o.dataset.t; $('#v-p').textContent=o.dataset.p;
+    $('#v-ir').href=o.dataset.ir; $('#v-ir').textContent='Entrar';
+    if(raton.matches){
+      var er=escena.getBoundingClientRect(), r=o.getBoundingClientRect(), w=300;
+      var cx=r.left-er.left+r.width/2, x=cx>er.width/2?r.left-er.left-w+10:r.right-er.left-10, y=r.top-er.top+r.height/2-150;
+      x=Math.max(0,Math.min(x,er.width-w)); y=Math.min(y,er.height-310);
+      vista.style.left=x+'px'; vista.style.top=Math.max(0,y)+'px';
+    }
+    vista.classList.add('abierta');
+  }
+  function cerrar(){actual=null;vista.classList.remove('abierta');$$('.obj').forEach(function(x){x.classList.remove('activo')})}
+  function ir(sel){cerrar();var t=$(sel);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'});history.replaceState(null,'',sel)}
+  var tCerrar;
+  $$('.obj').forEach(function(o){
+    o.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){clearTimeout(tCerrar);abrir(o)}});
+    o.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){tCerrar=setTimeout(cerrar,250)}});
+    o.addEventListener('focus',function(){if(raton.matches)abrir(o)});
+    o.addEventListener('click',function(){
+      if(raton.matches||actual===o){ir(o.dataset.ir)}else{abrir(o)}
+    });
+  });
+  vista.addEventListener('pointerenter',function(){clearTimeout(tCerrar)});
+  vista.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')tCerrar=setTimeout(cerrar,250)});
+  $('.cerrar',vista).addEventListener('click',cerrar);
+  $('#v-ir').addEventListener('click',function(e){e.preventDefault();ir(this.getAttribute('href'))});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){cerrar();cerrarModal()}});
+  document.addEventListener('click',function(e){if(actual&&!e.target.closest('.obj')&&!e.target.closest('#vista'))cerrar()});
+  var wa=$('#wa');function verWa(){wa.classList.toggle('oculto',document.body.classList.contains('en-panel')||$('#inicio').getBoundingClientRect().bottom>window.innerHeight*0.35)}
+  window.addEventListener('scroll',verWa,{passive:true});verWa();
+  window.addEventListener('scroll',function(){if(actual&&!raton.matches&&$('#inicio').getBoundingClientRect().bottom<200)cerrar()},{passive:true});
+
+  /* preseleccionar cuota desde los botones de cuotas */
+  $$('[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+    var v=a.dataset.plan==='anual'?'Anual':'Mensual'; $$('input[name=cuota]').forEach(function(r){r.checked=r.value===v});
+  })});
+
+  /* WhatsApp sin número */
+  var toast=$('#toast'),tt;
+  function aviso(t){toast.textContent=t;toast.classList.add('ver');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('ver')},3200)}
+  $('#wa').addEventListener('click',function(){aviso('Aquí irá el WhatsApp del club. Falta el número: dato de Aaron.')});
+
+  /* ---------- formulario de alta (simulado) ---------- */
+  var form=$('#form'), err=$('#err');
+  function nombreArchivo(inp,span){var f=inp.files&&inp.files[0];span.textContent=f?f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB)':'Ningún archivo (PDF, JPG o PNG)';span.classList.toggle('ok',!!f)}
+  [['#d1','#n1'],['#d2','#n2']].forEach(function(p){$(p[0]).addEventListener('change',function(){nombreArchivo(this,$(p[1]))})});
+
+  function archivoPrueba(nombre,texto){
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#f2f2f0"/><text x="50%" y="45%" font-family="Arial" font-size="30" text-anchor="middle">'+texto+'</text><text x="50%" y="58%" font-family="Arial" font-size="20" fill="#777" text-anchor="middle">Documento de prueba (demo)</text></svg>';
+    return new File([svg],nombre,{type:'image/svg+xml'});
+  }
+  $('#rellenar').addEventListener('click',function(){
+    $$('input[name=cuota]')[0].checked=true;
+    form.rider.value='Rider Prueba Demo'; form.nac.value='2014-05-10'; form.talla.selectedIndex=1;
+    form.tutor.value='Tutor Prueba'; form.tel.value='600 000 000'; form.email.value='prueba@ejemplo.com'; form.ok.checked=true;
+    try{
+      [['#d1','#n1','tarjeta-sanitaria-prueba.svg','Tarjeta sanitaria'],['#d2','#n2','ficha-federativa-prueba.svg','Ficha federativa']].forEach(function(d){
+        var dt=new DataTransfer(); dt.items.add(archivoPrueba(d[2],d[3])); $(d[0]).files=dt.files; nombreArchivo($(d[0]),$(d[1]));
+      });
+    }catch(e){aviso('Rellenado. Sube tú los dos documentos (este navegador no deja ponerlos solos).')}
+    err.classList.remove('ver');
+  });
+
+  var socios=[
+    {id:'p1',rider:'Rider Prueba Uno',nac:'2013-03-14',cuota:'Anual',talla:'Adulto [tallas: dato de Aaron]',tutor:'Tutor Prueba Uno',tel:'600 000 001',email:'prueba1@ejemplo.com',alta:'2026-11-18T18:05',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.pdf'},{n:'Ficha federativa',f:'federativa-prueba.pdf'}]},
+    {id:'p2',rider:'Rider Prueba Dos',nac:'2015-09-02',cuota:'Mensual',talla:'Infantil [tallas: dato de Aaron]',tutor:'Tutor Prueba Dos',tel:'600 000 002',email:'prueba2@ejemplo.com',alta:'2026-11-21T10:42',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.jpg'},{n:'Ficha federativa',f:null}]},
+    {id:'p3',rider:'Rider Prueba Tres',nac:'2012-01-27',cuota:'Mensual',talla:'Adulto [tallas: dato de Aaron]',tutor:'Tutor Prueba Tres',tel:'600 000 003',email:'prueba3@ejemplo.com',alta:'2026-11-25T20:17',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.png'},{n:'Ficha federativa',f:'federativa-prueba.pdf'}]},
+    {id:'p4',rider:'Rider Prueba Cuatro',nac:'2016-06-11',cuota:'Mensual',talla:'Infantil [tallas: dato de Aaron]',tutor:'Tutor Prueba Cuatro',tel:'600 000 004',email:'prueba4@ejemplo.com',alta:'2026-11-29T09:30',docs:[{n:'Tarjeta sanitaria',f:null},{n:'Ficha federativa',f:null}]}
+  ];
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var falta=[];
+    if(!form.querySelector('input[name=cuota]:checked'))falta.push('la cuota');
+    ['rider','nac','talla','tutor','tel'].forEach(function(n){if(!form[n].value.trim())falta.push({rider:'el nombre del rider',nac:'la fecha de nacimiento',talla:'la talla',tutor:'el nombre del tutor',tel:'el teléfono'}[n])});
+    if(!/^\S+@\S+\.\S+$/.test(form.email.value.trim()))falta.push('un email válido');
+    if(!$('#d1').files.length)falta.push('la tarjeta sanitaria');
+    if(!$('#d2').files.length)falta.push('la ficha federativa');
+    if(!form.ok.checked)falta.push('el consentimiento');
+    if(falta.length){err.textContent='Falta '+falta.join(', ')+'.';err.classList.add('ver');err.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
+    err.classList.remove('ver');
+    var docs=[['Tarjeta sanitaria','#d1'],['Ficha federativa','#d2']].map(function(d){var f=$(d[1]).files[0];return {n:d[0],f:f.name,url:URL.createObjectURL(f),kb:Math.max(1,Math.round(f.size/1024))}});
+    var s={id:'n'+Date.now(),nuevo:true,rider:form.rider.value.trim(),nac:form.nac.value,cuota:form.querySelector('input[name=cuota]:checked').value,talla:form.talla.value,tutor:form.tutor.value.trim(),tel:form.tel.value.trim(),email:form.email.value.trim(),alta:(function(d){d=new Date(d.getTime()-d.getTimezoneOffset()*60000);return d.toISOString().slice(0,16)})(new Date()),docs:docs};
+    socios=socios.filter(function(x){return !x.nuevo}); socios.unshift(s);
+    $('#m-1').textContent='Nueva alta: '+s.rider;
+    $('#m-2').textContent='Cuota '+s.cuota.toLowerCase()+', '+edad(s.nac)+' años. Tutor: '+s.tutor+'. 2 de 2 documentos subidos.';
+    $('#m-ir').href='#panel/'+s.id;
+    abrirModal();
+  });
+  var modal=$('#modal');
+  function abrirModal(){modal.classList.add('ver');$('#m-ir').focus()}
+  function cerrarModal(){modal.classList.remove('ver')}
+  $('#m-cerrar').addEventListener('click',cerrarModal);
+  $('#m-ir').addEventListener('click',cerrarModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)cerrarModal()});
+
+  /* ---------- panel ---------- */
+  function edad(n){var d=new Date(n),h=new Date('2026-12-02');var a=h.getFullYear()-d.getFullYear();if(h<new Date(h.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fecha(iso){var p=iso.split('T'),f=p[0].split('-');return f[2]+'/'+f[1]+'/'+f[0]+(p[1]?' a las '+p[1]:'')}
+  function nDocs(s){return s.docs.filter(function(d){return d.f}).length}
+  var filtro='Todos';
+  function lista(){
+    var c=$('#p-cuerpo'), m=socios.filter(function(s){return s.cuota==='Mensual'}).length;
+    var vis=socios.filter(function(s){return filtro==='Todos'||s.cuota===filtro});
+    c.innerHTML='<h1>Socios de la filial</h1>'+
+      '<div class="p-res"><div><b>'+socios.length+'</b><span>socios</span></div><div><b>'+m+'</b><span>mensual</span></div><div><b>'+(socios.length-m)+'</b><span>anual</span></div></div>'+
+      '<div class="filtros" role="group" aria-label="Filtrar por cuota">'+['Todos','Mensual','Anual'].map(function(f){return '<button type="button" aria-pressed="'+(f===filtro)+'" data-f="'+f+'">'+f+'</button>'}).join('')+'</div>'+
+      '<ul class="socios">'+vis.map(function(s){var n=nDocs(s);return '<li><a class="socio'+(s.nuevo?' nuevo':'')+'" href="#panel/'+s.id+'" style="text-decoration:none"><b>'+esc(s.rider)+'</b>'+(s.nuevo?'<span class="chip new">Nueva alta</span>':'<span class="chip '+(n===2?'ok':'falta')+'">'+n+' de 2 docs</span>')+'<span class="m">'+s.cuota+', '+edad(s.nac)+' años. Alta el '+fecha(s.alta).split(' a las')[0]+'</span></a></li>'}).join('')+'</ul>'+
+      (socios.some(function(s){return s.nuevo})?'':'<p class="letra" style="margin-top:16px">Prueba a enviar un alta desde la web: aparecerá aquí arriba con sus documentos.</p>');
+    $$('.filtros button',c).forEach(function(b){b.addEventListener('click',function(){filtro=b.dataset.f;lista()})});
+  }
+  function prueba(d){
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#f2f2f0"/><text x="50%" y="45%" font-family="Arial" font-size="30" text-anchor="middle">'+d.n+'</text><text x="50%" y="58%" font-family="Arial" font-size="20" fill="#777" text-anchor="middle">Documento de prueba (demo)</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  function ficha(id){
+    var s=socios.filter(function(x){return x.id===id})[0]; if(!s){lista();return}
+    $('#p-cuerpo').innerHTML='<a class="volver" href="#panel">Todos los socios</a><h1>'+esc(s.rider)+'</h1>'+
+      '<div class="ficha"><dl>'+
+      '<div><dt>Edad</dt><dd>'+edad(s.nac)+' años (nacimiento '+fecha(s.nac)+')</dd></div>'+
+      '<div><dt>Cuota</dt><dd>'+(s.cuota==='Mensual'?'Mensual, entrenos grupales semanales':'Anual, competición con el club')+'</dd></div>'+
+      '<div><dt>Talla de equipación</dt><dd>'+esc(s.talla).replace(/\[(.+?)\]/,'<span class="dato">[$1]</span>')+'</dd></div>'+
+      '<div><dt>Tutor</dt><dd>'+esc(s.tutor)+'<br>'+esc(s.tel)+'<br>'+esc(s.email)+'</dd></div>'+
+      '<div><dt>Consentimiento</dt><dd>Sí, firmado en el alta el '+fecha(s.alta)+'</dd></div>'+
+      '<div><dt>Pago</dt><dd><span class="dato">[pago: pendiente de decidir]</span></dd></div>'+
+      '</dl><div class="p-docs">'+s.docs.map(function(d){
+        if(!d.f)return '<div class="p-doc"><b>'+d.n+'</b><span class="chip falta" style="justify-self:start">Pendiente de subir</span></div>';
+        var u=d.url||prueba(d);
+        return '<div class="p-doc"><b>'+d.n+'</b><a class="btn" href="'+u+'" target="_blank" rel="noopener">Ver documento</a><small>'+esc(d.f)+(d.kb?' ('+d.kb+' KB)':'')+'</small></div>'}).join('')+
+      '</div></div>';
+  }
+  function ruta(){
+    var h=location.hash;
+    if(h.indexOf('#panel')===0){document.body.classList.add('en-panel');var id=h.split('/')[1];if(id)ficha(id);else lista();window.scrollTo(0,0)}
+    else if(document.body.classList.contains('en-panel')){document.body.classList.remove('en-panel');var t=h&&$(h);if(t)setTimeout(function(){t.scrollIntoView()},0)}
+    verWa();
+  }
+  window.addEventListener('hashchange',ruta); ruta();
+})();
+</script>
+</body>
+</html>
