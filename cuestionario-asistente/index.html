@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="es">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asistente de WhatsApp Clipeya</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: una pregunta-bloque por pantalla, columna estrecha de móvil, banda negra de marca arriba y barra de pasos fija abajo */
+:root {
+  --band: #0B0B0C; --band-fg: #F4F6EE; --lime: #C6FF3D; --on-lime: #0B0B0C;
+  --bg: #F3F4EE; --card: #FFFFFF; --fg: #111310; --muted: #5A5F55; --line: #D7DACF;
+  --focus: #5A7D00; --pend: #8A5A00; --pend-bg: #FFF3D6; --ok: #2F6B00; --err: #A3261B;
+  --f-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --f-body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r: 12px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F100D; --card: #191B16; --fg: #EDEFE7; --muted: #A2A898; --line: #30332B;
+  --focus: #C6FF3D; --pend: #F2C46B; --pend-bg: #3A2E12; --ok: #A6E35A; --err: #FF8A7E; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F100D; --card: #191B16; --fg: #EDEFE7; --muted: #A2A898; --line: #30332B;
+  --focus: #C6FF3D; --pend: #F2C46B; --pend-bg: #3A2E12; --ok: #A6E35A; --err: #FF8A7E; color-scheme: dark }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band) }
+.wrap { max-width: 560px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.band { background: var(--band); color: var(--band-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+header.band .wrap { padding-block: 18px 22px; display: grid; gap: 14px }
+.brand { display: flex; align-items: center; gap: 10px }
+.brand img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 1px #3A3C35 }
+.brand b { font: 22px/1 var(--f-display); letter-spacing: .5px }
+.brand span { font: 700 10px/1 var(--f-mono); letter-spacing: 1.5px; background: var(--lime); color: var(--on-lime); padding: 4px 6px; border-radius: 4px }
+header h1 { font: 28px/1.1 var(--f-display); margin: 0; text-wrap: balance }
+header p { margin: 0; color: #C9CDBF; font-size: 15px; max-width: 46ch }
+
+.progress { height: 6px; background: #2A2C26; border-radius: 3px; overflow: hidden }
+.progress i { display: block; height: 100%; width: 0; background: var(--lime); transition: width .25s }
+.steplabel { font: 500 12px/1 var(--f-mono); letter-spacing: 1px; text-transform: uppercase; color: #C9CDBF; display: flex; justify-content: space-between }
+
+main .wrap { padding-block: 22px 120px }
+section.step { display: grid; gap: 18px }
+section.step > h2 { font: 22px/1.2 var(--f-display); margin: 0; text-wrap: balance }
+.lead { margin: -8px 0 0; color: var(--muted) }
+
+.field { display: grid; gap: 6px }
+.field > label, .field > .lbl { font-weight: 600; font-size: 15px }
+.hint { font-size: 13px; color: var(--muted) }
+input[type=text], input[type=tel], input[type=url], textarea, select {
+  width: 100%; font: inherit; color: var(--fg); background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 10px; padding: 11px 12px; }
+textarea { min-height: 84px; resize: vertical }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, .opt:focus-within {
+  outline: 3px solid var(--focus); outline-offset: 2px }
+::placeholder { color: var(--muted); opacity: .75 }
+
+.opts { display: grid; gap: 8px }
+.opt { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); padding: 12px 14px; cursor: pointer }
+.opt input { margin-top: 4px; accent-color: var(--on-lime); width: 18px; height: 18px; flex: none }
+.opt:has(input:checked) { border-color: var(--fg); box-shadow: inset 4px 0 0 var(--lime) }
+.opt b { display: block; font-weight: 600 }
+.opt small { color: var(--muted); font-size: 13px }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px }
+
+.rows { display: grid; gap: 10px }
+.row { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); padding: 12px; display: grid; gap: 8px }
+.row .top { display: grid; grid-template-columns: 1fr 34%; gap: 8px }
+.row .del { justify-self: end; background: none; border: 0; color: var(--muted); font: 500 13px var(--f-body); padding: 4px; cursor: pointer; text-decoration: underline }
+.add { justify-self: start; background: none; border: 1.5px dashed var(--muted); color: var(--fg); border-radius: 10px; padding: 10px 14px; font: 600 14px var(--f-body); cursor: pointer }
+
+.days { display: grid; gap: 8px }
+.day { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: center }
+.day > span { font-weight: 600; font-size: 14px }
+.day .prev { grid-column: 2; font: 500 12px/1.4 var(--f-mono); color: var(--muted); min-width: 0; overflow-wrap: anywhere }
+.day .prev.bad { color: var(--err) }
+
+.note { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); padding: 12px 14px; font-size: 14px; color: var(--muted) }
+.note strong { color: var(--fg) }
+
+nav.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1.5px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 5 }
+nav.bar .wrap { padding-block: 12px; display: flex; gap: 10px }
+.btn { font: 700 16px var(--f-body); border-radius: 12px; padding: 13px 18px; border: 1.5px solid var(--fg); background: var(--card); color: var(--fg); cursor: pointer }
+.btn.primary { flex: 1; background: var(--lime); color: var(--on-lime); border-color: var(--lime) }
+.btn[disabled] { opacity: .4; cursor: default }
+
+.summary { display: grid; gap: 14px }
+.kpi { display: flex; gap: 10px; flex-wrap: wrap }
+.chip { font: 600 13px var(--f-mono); padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card) }
+.chip.pend { background: var(--pend-bg); color: var(--pend); border-color: transparent }
+.chip.ok { color: var(--ok) }
+.sheet { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); padding: 4px 14px }
+.sheet dl { margin: 0; display: grid }
+.sheet div { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.sheet div:last-child { border-bottom: 0 }
+.sheet dt { font: 500 11px var(--f-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted) }
+.sheet dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+mark.p { background: var(--pend-bg); color: var(--pend); padding: 0 4px; border-radius: 4px; font: 600 13px var(--f-mono) }
+.send { display: grid; gap: 10px; background: var(--band); color: var(--band-fg); border-radius: var(--r); padding: 16px }
+.send h3 { margin: 0; font: 18px/1.2 var(--f-display) }
+.send p { margin: 0; color: #C9CDBF; font-size: 14px }
+.send .btn.primary { width: 100% }
+.send .btn.ghost { background: transparent; color: var(--band-fg); border-color: #555 }
+.send textarea { font: 12px/1.4 var(--f-mono); min-height: 120px; background: #17181A; color: #E8EADF; border-color: #333 }
+.toast { font: 600 14px var(--f-body); color: var(--lime) }
+details summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted) }
+details[open] summary { margin-bottom: 8px }
+@media (prefers-reduced-motion: reduce) { .progress i { transition: none } }
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="brand"><img src="data:image/png;base64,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" alt="" width="34" height="34"><b>CLIPEYA</b><span>AI LAB</span></div>
+    <h1>Tu asistente de WhatsApp</h1>
+    <p>Contesta con tus palabras. Lo que no sepas, déjalo en blanco: el asistente no se lo inventará y pasará la pregunta a tu equipo.</p>
+    <div class="steplabel"><span id="stepname">Empezamos</span><span id="stepcount">1 / 10</span></div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+</header>
+
+<main><div class="wrap"><form id="f" autocomplete="off" novalidate>
+
+<section class="step" data-name="Empezamos">
+  <h2>¿Qué tipo de negocio tienes?</h2>
+  <p class="lead">Así te hacemos solo las preguntas que te tocan. Se tarda unos 10 minutos y se guarda solo en este móvil mientras rellenas.</p>
+  <div class="opts" id="tipos"></div>
+  <div class="field"><label for="contacto_nombre">Tu nombre</label><input type="text" id="contacto_nombre" data-k="contacto.nombre"></div>
+  <div class="field"><label for="contacto_tel">Tu teléfono, por si tenemos dudas</label><input type="tel" id="contacto_tel" data-k="contacto.telefono" inputmode="tel"></div>
+  <details><summary>¿Ya lo empezaste en otro móvil? Pega aquí el mensaje</summary>
+    <div class="field"><textarea id="importar" placeholder="Pega aquí el mensaje que copiaste al terminar"></textarea>
+    <button type="button" class="add" id="btn-importar">Cargar respuestas</button><span class="hint" id="importar-msg" role="status"></span></div>
+  </details>
+</section>
+
+<section class="step" data-name="Tu negocio" hidden>
+  <h2>Tu negocio</h2>
+  <div class="field"><label for="nombre">Nombre del negocio</label><input type="text" id="nombre" data-k="nombre"></div>
+  <div class="field"><label for="que_es">¿Qué hacéis, en una o dos frases?</label><textarea id="que_es" data-k="que_es" placeholder="Como se lo contarías a alguien que no os conoce"></textarea></div>
+  <div class="field"><label for="direccion">Dirección</label><input type="text" id="direccion" data-k="direccion" placeholder="Calle, número, código postal y ciudad"></div>
+  <div class="field"><label for="como_llegar">Cómo llegar o aparcar</label><input type="text" id="como_llegar" data-k="como_llegar"><span class="hint">Opcional.</span></div>
+  <div class="field"><label for="telefono">Teléfono que puede dar el asistente</label><input type="tel" id="telefono" data-k="telefono" inputmode="tel"></div>
+  <div class="grid2">
+    <div class="field"><label for="web">Web</label><input type="url" id="web" data-k="web" inputmode="url"></div>
+    <div class="field"><label for="redes">Instagram u otras redes</label><input type="text" id="redes" data-k="redes"></div>
+  </div>
+</section>
+
+<section class="step" data-name="Horario" hidden>
+  <h2 id="h-horario">Horario</h2>
+  <div class="field"><label for="horario">¿Qué días y a qué horas?</label><textarea id="horario" data-k="horario" placeholder="Lunes a viernes de 9:30 a 14:00 y de 17:00 a 20:30. Sábados de 10:00 a 14:00."></textarea></div>
+  <div class="field"><label for="cierres">Festivos, vacaciones o cierres</label><textarea id="cierres" data-k="cierres" placeholder="Cerramos en agosto. Domingos y festivos cerrado."></textarea></div>
+</section>
+
+<section class="step" data-name="Precios" hidden>
+  <h2 id="h-catalogo">Productos y precios</h2>
+  <p class="lead" id="catalogo-ayuda">Lo que más te preguntan. No hace falta todo.</p>
+  <div class="rows" id="catalogo"></div>
+  <button type="button" class="add" id="add-catalogo">+ Añadir otro</button>
+  <p class="hint">Si un precio cambia a menudo, déjalo en blanco: el asistente dirá que lo confirma el equipo.</p>
+</section>
+
+<section class="step" data-name="Lo que preguntan" hidden>
+  <h2>Lo que más te preguntan</h2>
+  <div id="detalles" class="rows" style="gap:16px"></div>
+  <h2 style="font-size:18px;margin-top:8px">Otras preguntas típicas</h2>
+  <p class="lead">Te dejamos algunas de ejemplo. Contesta las que te sirvan y borra las que no.</p>
+  <div class="rows" id="faq"></div>
+  <button type="button" class="add" id="add-faq">+ Añadir pregunta</button>
+</section>
+
+<section class="step" data-name="Reservas" hidden>
+  <h2>¿Reservas o encargos por WhatsApp?</h2>
+  <div class="opts" id="modos">
+    <label class="opt"><input type="radio" name="modo" value="agenda" data-k="reservas.modo"><span><b>Sí, que el asistente reserve</b><small>Citas, clases de prueba o mesas en los huecos que me digas. Solo reserva cuando el cliente confirma.</small></span></label>
+    <label class="opt"><input type="radio" name="modo" value="encargos" data-k="reservas.modo"><span><b>Sí, que tome el pedido y me lo pase</b><small>Apunta los datos del encargo y dice que lo confirmamos nosotros.</small></span></label>
+    <label class="opt"><input type="radio" name="modo" value="externo" data-k="reservas.modo"><span><b>Sí, pero se hace en otro sitio</b><small>Un enlace de reservas, una web o un teléfono.</small></span></label>
+    <label class="opt"><input type="radio" name="modo" value="no" data-k="reservas.modo"><span><b>No</b><small>Solo información.</small></span></label>
+  </div>
+  <div id="m-agenda" class="step" hidden>
+    <div class="field"><label for="res_que">¿Qué se reserva?</label><input type="text" id="res_que" data-k="reservas.que" placeholder="Clase de prueba, cita, mesa…"></div>
+    <div class="field"><label for="res_dur">¿Cuánto dura cada hueco?</label>
+      <select id="res_dur" data-k="reservas.duracion"><option value="15">15 min</option><option value="20">20 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1 hora y media</option><option value="120">2 horas</option></select></div>
+    <div class="field"><span class="lbl">¿Qué horas se pueden reservar cada semana?</span><span class="hint">Escribe tramos como 10:00-14:00, 17:00-20:00, o horas sueltas como 17:30. Deja vacío el día que no.</span>
+      <div class="days" id="dias"></div></div>
+  </div>
+  <div id="m-encargos" class="step" hidden>
+    <div class="field"><label for="enc_que">¿Qué se puede encargar?</label><input type="text" id="enc_que" data-k="reservas.que" placeholder="Tartas, cestas, pedidos para recoger…"></div>
+    <div class="field"><label for="enc_datos">¿Qué datos tiene que pedir?</label><textarea id="enc_datos" data-k="reservas.datos">Nombre, teléfono, qué quiere, cantidad y día de recogida</textarea></div>
+    <div class="field"><label for="enc_ant">¿Con cuánta antelación?</label><input type="text" id="enc_ant" data-k="reservas.antelacion" placeholder="Por ejemplo, 48 horas"></div>
+  </div>
+  <div id="m-externo" class="step" hidden>
+    <div class="field"><label for="ext">¿Dónde se reserva o se encarga?</label><input type="text" id="ext" data-k="reservas.enlace" placeholder="Enlace o teléfono"></div>
+  </div>
+</section>
+
+<section class="step" data-name="Límites" hidden>
+  <h2>Lo que NO debe contestar</h2>
+  <p class="lead">Marca lo que prefieres llevar tú. El asistente lo pasará a la persona que digas abajo.</p>
+  <div class="opts" id="limites"></div>
+  <div class="field"><label for="no_otro">Algo más que no deba contestar</label><textarea id="no_otro" data-k="no_contestar_otro" placeholder="Una cosa por línea"></textarea></div>
+  <h2 style="font-size:18px;margin-top:8px">¿A quién lo pasa?</h2>
+  <div class="field"><label for="der_nombre">Nombre</label><input type="text" id="der_nombre" data-k="derivar.nombre"></div>
+  <div class="field"><label for="der_tel">Teléfono o WhatsApp que puede dar al cliente</label><input type="tel" id="der_tel" data-k="derivar.telefono" inputmode="tel"></div>
+  <div class="field"><label for="der_cuando">¿Cuándo suele contestar?</label><input type="text" id="der_cuando" data-k="derivar.cuando" placeholder="Por ejemplo, de lunes a viernes por la tarde"></div>
+</section>
+
+<section class="step" data-name="Tono" hidden>
+  <h2>¿Cómo quieres que hable?</h2>
+  <div class="opts" id="tonos"></div>
+  <div class="field"><span class="lbl">Idiomas en los que puede contestar</span>
+    <div class="grid2" id="idiomas"></div></div>
+  <div class="field"><label for="asistente">¿Le ponemos nombre al asistente?</label><input type="text" id="asistente" data-k="nombre_asistente"><span class="hint">Opcional.</span></div>
+  <div class="field"><label for="otros">¿Algo más que deba saber?</label><textarea id="otros" data-k="otros_datos" placeholder="Promociones fijas, normas del local, cosas que siempre explicas…"></textarea></div>
+</section>
+
+<section class="step" data-name="WhatsApp" hidden>
+  <h2>El número de WhatsApp</h2>
+  <div class="field"><label for="wa">¿En qué número quieres el asistente?</label><input type="tel" id="wa" data-k="whatsapp.numero" inputmode="tel" placeholder="+34 …"></div>
+  <div class="field"><span class="lbl">Ese número, ¿cómo lo usas hoy?</span>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="uso" value="app" data-k="whatsapp.uso"><span><b>En la app normal de WhatsApp</b></span></label>
+    <label class="opt"><input type="radio" name="uso" value="business" data-k="whatsapp.uso"><span><b>En WhatsApp Business</b></span></label>
+    <label class="opt"><input type="radio" name="uso" value="nuevo" data-k="whatsapp.uso"><span><b>Es un número nuevo o sin WhatsApp</b></span></label>
+    <label class="opt"><input type="radio" name="uso" value="nose" data-k="whatsapp.uso"><span><b>No lo sé</b></span></label>
+  </div></div>
+  <div class="field"><label for="wa_dia">¿Cuántos mensajes de WhatsApp recibís al día, más o menos?</label><input type="text" id="wa_dia" data-k="whatsapp.mensajes_dia" placeholder="Por ejemplo, unos 20"></div>
+  <div class="field"><label for="wa_quien">¿Quién los contesta hoy?</label><input type="text" id="wa_quien" data-k="whatsapp.quien_contesta" placeholder="Por ejemplo, yo desde el móvil cuando puedo"></div>
+  <p class="note"><strong>No toques nada todavía.</strong> Antes de conectar el número lo revisamos contigo, para que no pierdas tus chats.</p>
+</section>
+
+<section class="step" data-name="Listo" hidden>
+  <h2>Esto es lo que sabrá tu asistente</h2>
+  <div class="summary">
+    <div class="kpi" id="kpi"></div>
+    <div class="sheet"><dl id="resumen"></dl></div>
+    <div class="send">
+      <h3>Envíanoslo por WhatsApp</h3>
+      <p>Pulsa copiar y pégalo tal cual en tu chat con Clipeya. Con eso dejamos tu asistente montado.</p>
+      <button type="button" class="btn primary" id="btn-copiar">Copiar mis respuestas</button>
+      <span class="toast" id="copiado" role="status"></span>
+      <button type="button" class="btn ghost" id="btn-descargar" hidden>Descargar archivo</button>
+      <details><summary style="color:#C9CDBF">Ver el texto</summary><textarea id="salida" readonly></textarea></details>
+    </div>
+    <p class="hint">Lo que sale en amarillo como pendiente no lo contestará el asistente: lo pasará a tu equipo. Puedes volver atrás y completarlo cuando quieras.</p>
+  </div>
+</section>
+
+</form></div></main>
+
+<nav class="bar"><div class="wrap">
+  <button type="button" class="btn" id="atras">Atrás</button>
+  <button type="button" class="btn primary" id="siguiente">Siguiente</button>
+</div></nav>
+
+<script id="logica">
+/* Lógica pura del cuestionario -> ficha del agente. Sin DOM: la usan la página y los tests (node). */
+var P = "[PENDIENTE]";
+var DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
+var DIAS_TXT = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+var TIPOS = {
+  tienda: { nombre: "Tienda", desc: "Vendes productos en un local o por encargo",
+    horario: "Horario de la tienda",
+    catalogo: { clave: "productos", titulo: "Productos y precios", ayuda: "Lo que más te preguntan. No hace falta todo el catálogo.", ej: ["Nombre del producto", "Precio", "Formato, peso, origen…"] },
+    detalles: [["envios", "¿Hacéis envíos? ¿A dónde y cuánto cuestan?"], ["recogida", "¿Se puede encargar y pasar a recoger?"], ["pago", "Formas de pago"], ["devoluciones", "Cambios y devoluciones"], ["online", "¿Tenéis tienda online? Enlace"]],
+    faq: ["¿Tenéis este producto ahora mismo?", "¿Abrís en festivos?", "¿Hacéis cestas o lotes de regalo?", "¿Se puede aparcar cerca?"],
+    indicaciones: ["Si preguntan si queda un producto concreto, no lo asegures: di que lo confirma el equipo."] },
+  club: { nombre: "Club o academia", desc: "Clases, entrenamientos o cursos con grupos",
+    horario: "Horario de clases o entrenamientos",
+    catalogo: { clave: "grupos_y_clases", titulo: "Grupos, clases y cuotas", ayuda: "Un grupo por fila: para quién es, cuándo es y cuánto cuesta.", ej: ["Nombre del grupo", "Cuota", "Edades, días y horas"] },
+    detalles: [["edades", "¿A partir de qué edad? ¿Hay grupos de adultos?"], ["prueba", "¿Hay clase de prueba? ¿Cuesta algo?"], ["inscripcion", "¿Cómo se apunta alguien? (matrícula, papeles, seguro)"], ["material", "¿Qué material hace falta? ¿Lo deja el club?"], ["lluvia_faltas", "¿Qué pasa si llueve o si se falta a una clase?"], ["pago", "Forma de pago de las cuotas"]],
+    faq: ["No lo ha probado nunca, ¿puede venir?", "¿Los padres pueden quedarse a mirar?", "¿Hay competiciones o exhibiciones?", "¿Hacéis campus en vacaciones?"],
+    indicaciones: ["Quien escribe suele ser un padre o una madre.", "Pide la edad y el nivel del niño o la niña antes de recomendar un grupo.", "Seguridad, lesiones o salud: deriva al equipo."] },
+  restaurante: { nombre: "Restaurante o bar", desc: "Comidas, cenas, menú o comida para llevar",
+    horario: "Horario de cocina y de sala",
+    catalogo: { clave: "carta", titulo: "Carta, menús y precios", ayuda: "Menús y platos por los que más preguntan.", ej: ["Menú o plato", "Precio", "Qué incluye, qué días"] },
+    detalles: [["mesa", "¿Se reserva mesa? ¿Para cuántas personas como máximo?"], ["llevar", "¿Comida para llevar o a domicilio?"], ["alergias", "Alérgenos y opciones sin gluten, vegetarianas o veganas"], ["grupos", "Grupos, celebraciones y eventos"], ["pago", "Formas de pago"]],
+    faq: ["¿Tenéis terraza?", "¿Se admiten perros?", "¿Hay menú infantil?", "¿Hay parking cerca?"],
+    indicaciones: ["Alergias e intolerancias: da solo lo que diga la ficha y recomienda confirmarlo con el personal."] },
+  citas: { nombre: "Servicios con cita", desc: "Peluquería, estética, clínica, taller, reformas…",
+    horario: "Horario de atención",
+    catalogo: { clave: "servicios", titulo: "Servicios y precios", ayuda: "Los servicios que más te piden.", ej: ["Servicio", "Precio", "Duración y qué incluye"] },
+    detalles: [["cancelar", "¿Cómo se cancela o se cambia una cita? ¿Con cuánta antelación?"], ["primera", "¿Qué hay que saber para la primera visita?"], ["domicilio", "¿Vais a domicilio? ¿A qué zona?"], ["pago", "Formas de pago"], ["garantia", "Garantía o revisión incluida"]],
+    faq: ["¿Atendéis sin cita?", "¿Cuánto dura?", "¿Hacéis presupuesto sin compromiso?"],
+    indicaciones: ["No des diagnósticos ni consejos profesionales: deriva al equipo."] },
+  otro: { nombre: "Otro tipo de negocio", desc: "Cuéntanos con tus palabras",
+    horario: "Horario",
+    catalogo: { clave: "productos_y_servicios", titulo: "Productos o servicios y precios", ayuda: "Lo que más te preguntan.", ej: ["Producto o servicio", "Precio", "Detalle"] },
+    detalles: [["pago", "Formas de pago"]],
+    faq: ["¿Dónde estáis?", "¿Cuánto cuesta?"],
+    indicaciones: [] }
+};
+var LIMITES = [
+  ["precios_fuera", "Precios o servicios que no estén en esta ficha"],
+  ["descuentos", "Descuentos, rebajas o regateos"],
+  ["quejas", "Quejas y reclamaciones"],
+  ["salud_legal", "Temas de salud o legales"],
+  ["pagos", "Pagos, devoluciones de dinero o facturas"]
+];
+var TONOS = {
+  cercano: ["Cercano", "Tutea, como alguien del equipo", "Tutea y habla cercano, como alguien del equipo."],
+  formal: ["Formal", "Trata de usted", "Trata de usted, con un tono educado y profesional."],
+  alegre: ["Alegre", "Cercano y con algún emoji", "Tono alegre y cercano; puedes usar algún emoji, como mucho uno por mensaje."],
+  sobrio: ["Directo", "Breve y sin emojis", "Tono directo y breve, sin emojis."]
+};
+var IDIOMAS = { es: "español", ca: "catalán", gl: "gallego", eu: "euskera", en: "inglés", fr: "francés" };
+var USOS = { app: "Lo usa hoy en la app normal de WhatsApp", business: "Lo usa hoy en WhatsApp Business", nuevo: "Número nuevo o sin WhatsApp", nose: "No lo sabe" };
+
+function txt(x) { return (x === undefined || x === null) ? "" : String(x).trim(); }
+function val(x) { var t = txt(x); return t ? t : P; }
+function lineas(x) { return txt(x).split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean); }
+function dos(n) { return (n < 10 ? "0" : "") + n; }
+
+/* "10:00-14:00, 17:30" -> {horas:[...], errores:[...]} con huecos de 'dur' minutos */
+function parseHoras(texto, dur) {
+  dur = parseInt(dur, 10) || 30;
+  var out = {}, errores = [];
+  var trozos = txt(texto).toLowerCase().split(/[,;\n]|\s+y\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  var H = "(\\d{1,2})(?:[:.h](\\d{2}))?\\s*h?";
+  var reRango = new RegExp("^(?:de\\s+)?" + H + "\\s*(?:-|–|a)\\s*" + H + "$"), reHora = new RegExp("^" + H + "$");
+  function min(h, m) { h = parseInt(h, 10); m = parseInt(m || "0", 10); return (h > 23 || m > 59) ? NaN : h * 60 + m; }
+  function hhmm(t) { return dos(Math.floor(t / 60)) + ":" + dos(t % 60); }
+  trozos.forEach(function (t) {
+    var m = t.match(reRango), s;
+    if (m) {
+      var a = min(m[1], m[2]), b = min(m[3], m[4]);
+      if (isNaN(a) || isNaN(b) || b - a < dur) { errores.push(t); return; }
+      for (s = a; s + dur <= b; s += dur) out[hhmm(s)] = 1;
+      return;
+    }
+    m = t.match(reHora);
+    if (m && !isNaN(min(m[1], m[2]))) { out[hhmm(min(m[1], m[2]))] = 1; return; }
+    errores.push(t);
+  });
+  return { horas: Object.keys(out).sort(), errores: errores };
+}
+
+function construirFicha(r, hoy) {
+  r = r || {};
+  var t = TIPOS[r.tipo] || TIPOS.otro, res = r.reservas || {}, der = r.derivar || {}, wa = r.whatsapp || {}, co = r.contacto || {};
+  var nombre = val(r.nombre), errores = [], indic = [];
+
+  var catalogo = (r.catalogo || []).filter(function (x) { return txt(x.nombre) || txt(x.precio) || txt(x.detalle); })
+    .map(function (x) { var o = { nombre: val(x.nombre), precio: val(x.precio) }; if (txt(x.detalle)) o.detalle = txt(x.detalle); return o; });
+  if (!catalogo.length) catalogo = [{ nombre: P, precio: P }];
+
+  var detalles = {};
+  t.detalles.forEach(function (d) { detalles[d[1]] = val((r.detalles || {})[d[0]]); });
+
+  var faq = (r.faq || []).filter(function (x) { return txt(x.pregunta); })
+    .map(function (x) { return { pregunta: txt(x.pregunta), respuesta: val(x.respuesta) }; });
+
+  var reservas, modo = txt(res.modo);
+  if (modo === "agenda") reservas = { modo: "El asistente reserva en la agenda cuando el cliente confirma.", que_se_reserva: val(res.que), duracion_de_cada_hueco: (parseInt(res.duracion, 10) || 30) + " min" };
+  else if (modo === "encargos") reservas = { modo: "El asistente toma los datos del pedido o encargo y lo pasa al equipo, que lo confirma.", que_se_encarga: val(res.que), datos_a_pedir: val(res.datos), antelacion: val(res.antelacion) };
+  else if (modo === "externo") reservas = { modo: "Las reservas o encargos se hacen por otra vía.", donde: val(res.enlace) };
+  else if (modo === "no") reservas = { modo: "No se hacen reservas ni encargos por WhatsApp." };
+  else reservas = { modo: P };
+
+  var noContestar = (r.no_contestar || []).map(function (k) { for (var i = 0; i < LIMITES.length; i++) if (LIMITES[i][0] === k) return LIMITES[i][1]; return txt(k); }).filter(Boolean)
+    .concat(lineas(r.no_contestar_otro));
+
+  var idiomas = (r.idiomas && r.idiomas.length ? r.idiomas : ["es"]).map(function (k) { return IDIOMAS[k] || txt(k); }).filter(Boolean);
+
+  /* Indicaciones: cómo se comporta (no son datos del negocio) */
+  if (TONOS[r.tono]) indic.push(TONOS[r.tono][2]);
+  if (txt(r.nombre_asistente)) indic.push("Si te preguntan cómo te llamas, eres " + txt(r.nombre_asistente) + ", el asistente de " + nombre + ".");
+  idiomas.forEach(function (i) { if (i !== "español") indic.push("Si te escriben en " + i + ", contesta en " + i + "."); });
+  indic = indic.concat(t.indicaciones);
+  if (modo === "agenda") indic.push("Puedes reservar " + (txt(res.que) || "citas") + " con las herramientas de agenda. Si no hay huecos, toma nombre y teléfono y di que el equipo le escribe.");
+  else if (modo === "encargos") indic.push("No reservas en agenda. Si alguien quiere un pedido o encargo, pide: " + (txt(res.datos) || "nombre, teléfono, qué quiere y para cuándo") + ". Di que el equipo lo confirma; nunca lo des por confirmado.");
+  else if (modo === "externo") indic.push("Las reservas y encargos no los haces tú: indica " + (txt(res.enlace) ? "dónde hacerlo: " + txt(res.enlace) : "que contacten con el equipo") + ".");
+  else if (modo === "no") indic.push("No se hacen reservas ni encargos por WhatsApp: no uses las herramientas de reserva.");
+  if (noContestar.length) indic.push("No contestes sobre: " + noContestar.join("; ") + ". En esos casos, deriva.");
+  if (txt(der.telefono)) indic.push("Cuando derives, da este contacto: " + (txt(der.nombre) ? txt(der.nombre) + ", " : "") + txt(der.telefono) + (txt(der.cuando) ? " (suele contestar " + txt(der.cuando) + ")" : "") + ".");
+  else indic.push("Cuando derives, di que una persona del equipo le escribirá" + (txt(der.nombre) ? " (" + txt(der.nombre) + ")" : "") + ".");
+
+  var negocio = {
+    _aviso: "Ficha generada con el cuestionario de Clipeya el " + hoy + ". [PENDIENTE] = el negocio aun no lo ha dado: el asistente no lo inventa y deriva. [SIN CONFIRMAR] = dato por confirmar con el negocio.",
+    tipo_negocio: t.nombre,
+    nombre: nombre,
+    que_es: val(r.que_es),
+    direccion: val(r.direccion),
+    como_llegar: val(r.como_llegar),
+    contacto_publico: { telefono: val(r.telefono), web: val(r.web), redes: val(r.redes) },
+    horario: val(r.horario),
+    festivos_y_cierres: val(r.cierres)
+  };
+  negocio[t.catalogo.clave] = catalogo;
+  negocio.detalles = detalles;
+  negocio.preguntas_frecuentes = faq;
+  negocio.reservas_y_encargos = reservas;
+  negocio.no_contestar = noContestar.length ? noContestar : [P];
+  negocio.derivar_a = { nombre: val(der.nombre), telefono: val(der.telefono), cuando_contesta: val(der.cuando) };
+  negocio.tono = TONOS[r.tono] ? TONOS[r.tono][0] : P;
+  negocio.idiomas = idiomas;
+  if (txt(r.otros_datos)) negocio.otros_datos = txt(r.otros_datos);
+  negocio.indicaciones = indic;
+  negocio.no_tenemos = ["Cualquier dato marcado [PENDIENTE]: di que no lo tienes y deriva" + (txt(der.nombre) ? " a " + txt(der.nombre) : " al equipo") + "."];
+
+  var agenda = null;
+  if (modo === "agenda") {
+    var semana = {}, dur = parseInt(res.duracion, 10) || 30;
+    DIAS.forEach(function (d) {
+      var p = parseHoras((res.horas || {})[d], dur);
+      if (p.horas.length) semana[d] = p.horas;
+      p.errores.forEach(function (e) { errores.push(d + ": no entiendo «" + e + "»"); });
+    });
+    var vacia = !Object.keys(semana).length;
+    agenda = { _aviso: (vacia ? "[PENDIENTE] Sin huecos: el asistente no puede reservar hasta que se pongan. " : "") +
+      "Generada con el cuestionario de Clipeya el " + hoy + ". 'semana' = huecos de " + dur + " min que se repiten cada semana; 'cerrado' = dias sin huecos (AAAA-MM-DD).",
+      semana: semana, libres: {}, cerrado: [], reservas: [] };
+  }
+  return { formato: "clipeya-bot-ficha", version: 1, generado: hoy, negocio: negocio, agenda: agenda,
+    instalacion: { whatsapp_numero: val(wa.numero), whatsapp_uso_actual: USOS[wa.uso] || P, whatsapp_mensajes_dia: val(wa.mensajes_dia), whatsapp_quien_contesta: val(wa.quien_contesta), quien_rellena: { nombre: val(co.nombre), telefono: val(co.telefono) } },
+    errores: errores, respuestas: r };
+}
+
+function contarPendientes(o) {
+  if (typeof o === "string") return o.indexOf(P.slice(0, -1)) >= 0 ? 1 : 0;
+  if (o && typeof o === "object") return Object.keys(o).reduce(function (n, k) { return k === "_aviso" ? n : n + contarPendientes(o[k]); }, 0);
+  return 0;
+}
+
+function textoParaEnviar(ficha) {
+  return "Ficha del asistente de WhatsApp de " + ficha.negocio.nombre + " (cuestionario Clipeya)\n" +
+    "No borres nada de este mensaje.\n\n" + JSON.stringify(ficha);
+}
+
+if (typeof module !== "undefined") module.exports = { TIPOS: TIPOS, DIAS: DIAS, P: P, parseHoras: parseHoras, construirFicha: construirFicha, contarPendientes: contarPendientes, textoParaEnviar: textoParaEnviar };
+</script>
+
+<script>
+(function () {
+  var CLAVE = "clipeya-bot-cuestionario-v1";
+  var form = document.getElementById("f");
+  var pasos = Array.prototype.slice.call(document.querySelectorAll("section.step[data-name]"));
+  var r = { tipo: "", catalogo: [{}, {}, {}], detalles: {}, faq: [], reservas: { modo: "", duracion: "30", horas: {}, datos: "Nombre, teléfono, qué quiere, cantidad y día de recogida" }, no_contestar: [], idiomas: ["es"], derivar: {}, whatsapp: {}, contacto: {} };
+  var actual = 0, faqTocada = false;
+
+  try { var g = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (g && g.r) { r = g.r; actual = g.paso || 0; faqTocada = !!g.faqTocada; } } catch (e) {}
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify({ r: r, paso: actual, faqTocada: faqTocada })); } catch (e) {} }
+
+  function get(path) { return path.split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, r); }
+  function set(path, v) { var ks = path.split("."), o = r; ks.slice(0, -1).forEach(function (k) { if (!o[k] || typeof o[k] !== "object") o[k] = {}; o = o[k]; }); o[ks[ks.length - 1]] = v; }
+  function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* Opciones fijas */
+  var tipos = document.getElementById("tipos");
+  Object.keys(TIPOS).forEach(function (k) {
+    tipos.appendChild(el("label", { class: "opt" }, '<input type="radio" name="tipo" value="' + k + '" data-k="tipo"><span><b>' + TIPOS[k].nombre + "</b><small>" + TIPOS[k].desc + "</small></span>"));
+  });
+  var lim = document.getElementById("limites");
+  LIMITES.forEach(function (l) { lim.appendChild(el("label", { class: "opt" }, '<input type="checkbox" value="' + l[0] + '" data-list="no_contestar"><span><b>' + l[1] + "</b></span>")); });
+  var tonos = document.getElementById("tonos");
+  Object.keys(TONOS).forEach(function (k) { tonos.appendChild(el("label", { class: "opt" }, '<input type="radio" name="tono" value="' + k + '" data-k="tono"><span><b>' + TONOS[k][0] + "</b><small>" + TONOS[k][1] + "</small></span>")); });
+  var idi = document.getElementById("idiomas");
+  Object.keys(IDIOMAS).forEach(function (k) { idi.appendChild(el("label", { class: "opt" }, '<input type="checkbox" value="' + k + '" data-list="idiomas"><span><b>' + IDIOMAS[k].charAt(0).toUpperCase() + IDIOMAS[k].slice(1) + "</b></span>")); });
+  var dias = document.getElementById("dias");
+  DIAS.forEach(function (d, i) {
+    var w = el("div", { class: "day" }, '<span>' + DIAS_TXT[i] + '</span><input type="text" id="h_' + d + '" data-k="reservas.horas.' + d + '" placeholder="—"><span class="prev" id="p_' + d + '"></span>');
+    dias.appendChild(w);
+  });
+
+  /* Partes que dependen del tipo */
+  function pintarTipo() {
+    var t = TIPOS[r.tipo] || TIPOS.otro;
+    document.getElementById("h-horario").textContent = t.horario;
+    document.getElementById("h-catalogo").textContent = t.catalogo.titulo;
+    document.getElementById("catalogo-ayuda").textContent = t.catalogo.ayuda;
+    var det = document.getElementById("detalles"); det.innerHTML = "";
+    t.detalles.forEach(function (d) {
+      det.appendChild(el("div", { class: "field" }, '<label for="d_' + d[0] + '">' + esc(d[1]) + '</label><textarea id="d_' + d[0] + '" data-k="detalles.' + d[0] + '"></textarea>'));
+    });
+    if (!faqTocada) r.faq = t.faq.map(function (q) { return { pregunta: q, respuesta: "" }; });
+    pintarFilas();
+    cargarValores();
+  }
+  function pintarFilas() {
+    var t = TIPOS[r.tipo] || TIPOS.otro, ej = t.catalogo.ej;
+    var cat = document.getElementById("catalogo"); cat.innerHTML = "";
+    if (!r.catalogo || !r.catalogo.length) r.catalogo = [{}];
+    r.catalogo.forEach(function (x, i) {
+      var row = el("div", { class: "row" }, '<div class="top"><input type="text" id="c' + i + 'n" data-k="catalogo.' + i + '.nombre" placeholder="' + esc(ej[0]) + '" aria-label="Nombre"><input type="text" id="c' + i + 'p" data-k="catalogo.' + i + '.precio" placeholder="' + esc(ej[1]) + '" aria-label="Precio"></div><input type="text" id="c' + i + 'd" data-k="catalogo.' + i + '.detalle" placeholder="' + esc(ej[2]) + '" aria-label="Detalle">' + (r.catalogo.length > 1 ? '<button type="button" class="del" data-del="catalogo" data-i="' + i + '">Quitar</button>' : ""));
+      cat.appendChild(row);
+    });
+    var faq = document.getElementById("faq"); faq.innerHTML = "";
+    (r.faq || []).forEach(function (x, i) {
+      faq.appendChild(el("div", { class: "row" }, '<input type="text" id="q' + i + 'p" data-k="faq.' + i + '.pregunta" placeholder="Pregunta" aria-label="Pregunta"><textarea id="q' + i + 'r" data-k="faq.' + i + '.respuesta" placeholder="Tu respuesta" aria-label="Respuesta"></textarea><button type="button" class="del" data-del="faq" data-i="' + i + '">Quitar</button>'));
+    });
+    cargarValores();
+  }
+  function cargarValores() {
+    form.querySelectorAll("[data-k]").forEach(function (i) {
+      var v = get(i.getAttribute("data-k"));
+      if (i.type === "radio") i.checked = (v === i.value);
+      else if (v !== undefined && v !== null) i.value = v;
+      else if (i.tagName !== "SELECT" && !i.defaultValue) i.value = "";
+    });
+    form.querySelectorAll("[data-list]").forEach(function (i) { i.checked = (r[i.getAttribute("data-list")] || []).indexOf(i.value) >= 0; });
+    verModo(); verHoras();
+  }
+  function verModo() {
+    ["agenda", "encargos", "externo"].forEach(function (m) {
+      var caja = document.getElementById("m-" + m), activo = r.reservas.modo === m;
+      caja.hidden = !activo;
+      caja.querySelectorAll("input,textarea,select").forEach(function (i) { i.disabled = !activo; });
+    });
+  }
+  function verHoras() {
+    DIAS.forEach(function (d) {
+      var p = parseHoras((r.reservas.horas || {})[d], r.reservas.duracion), s = document.getElementById("p_" + d);
+      s.className = "prev" + (p.errores.length ? " bad" : "");
+      s.textContent = p.errores.length ? "No entiendo: " + p.errores.join(", ") : (p.horas.length ? p.horas.length + " huecos: " + p.horas.join(" ") : "");
+    });
+  }
+
+  function alCambiar(e) {
+    var i = e.target, k = i.getAttribute("data-k"), l = i.getAttribute("data-list");
+    if (k) {
+      if (i.type === "radio") { if (i.checked) set(k, i.value); } else set(k, i.value);
+      if (/^faq\./.test(k)) faqTocada = true;
+      if (k === "tipo") pintarTipo();
+      if (k === "reservas.modo") verModo();
+      if (/^reservas\.(horas|duracion)/.test(k)) verHoras();
+    }
+    if (l) { var arr = r[l] = r[l] || []; var at = arr.indexOf(i.value); if (i.checked && at < 0) arr.push(i.value); if (!i.checked && at >= 0) arr.splice(at, 1); }
+    guardar();
+  }
+  form.addEventListener("input", alCambiar);
+  form.addEventListener("change", alCambiar);  /* algunos móviles solo avisan con change en radios y selects */
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]"); if (!b) return;
+    var lista = b.getAttribute("data-del"); r[lista].splice(+b.getAttribute("data-i"), 1);
+    if (lista === "faq") faqTocada = true;
+    pintarFilas(); guardar();
+  });
+  document.getElementById("add-catalogo").onclick = function () { r.catalogo.push({}); pintarFilas(); guardar(); };
+  document.getElementById("add-faq").onclick = function () { r.faq.push({ pregunta: "", respuesta: "" }); faqTocada = true; pintarFilas(); guardar(); };
+  document.getElementById("btn-importar").onclick = function () {
+    var m = document.getElementById("importar-msg"), s = document.getElementById("importar").value, a = s.indexOf("{"), b = s.lastIndexOf("}");
+    try { var o = JSON.parse(s.slice(a, b + 1)); if (!o.respuestas) throw 0; r = o.respuestas; faqTocada = true; pintarTipo(); guardar(); m.textContent = "Respuestas cargadas."; }
+    catch (e) { m.textContent = "No reconozco ese texto. Pega el mensaje completo que copiaste al terminar."; }
+  };
+
+  /* Resumen final */
+  function hoyISO() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function marcar(v) { return esc(v).replace(/\[PENDIENTE[^\]]*\]/g, function (x) { return '<mark class="p">' + x.slice(1, -1).toLowerCase() + "</mark>"; }); }
+  function plano(v) {
+    if (Array.isArray(v)) return v.map(function (x) { return typeof x === "object" ? Object.keys(x).map(function (k) { return x[k]; }).join(" · ") : x; }).join("\n");
+    if (v && typeof v === "object") return Object.keys(v).map(function (k) { return k.replace(/_/g, " ") + ": " + v[k]; }).join("\n");
+    return v;
+  }
+  function pintarResumen() {
+    var f = construirFicha(r, hoyISO()), n = f.negocio, t = TIPOS[r.tipo] || TIPOS.otro, pend = contarPendientes(n);
+    var filas = [["Negocio", n.nombre + "\n" + n.que_es], ["Dirección", n.direccion], ["Horario", n.horario + "\nCierres: " + n.festivos_y_cierres],
+      [t.catalogo.titulo, plano(n[t.catalogo.clave])], ["Lo que preguntan", Object.keys(n.detalles).map(function (k) { return k + "\n→ " + n.detalles[k]; }).join("\n\n")],
+      ["Preguntas típicas", n.preguntas_frecuentes.map(function (x) { return x.pregunta + "\n→ " + x.respuesta; }).join("\n\n") || "—"],
+      ["Reservas y encargos", plano(n.reservas_y_encargos) + (f.agenda ? "\nHuecos: " + (Object.keys(f.agenda.semana).map(function (d) { return d + " " + f.agenda.semana[d].length; }).join(", ") || "[PENDIENTE]") : "")],
+      ["No contesta", plano(n.no_contestar)], ["Lo pasa a", plano(n.derivar_a)], ["Tono", n.tono + " · " + n.idiomas.join(", ")], ["WhatsApp", f.instalacion.whatsapp_numero + "\n" + f.instalacion.whatsapp_uso_actual + "\nMensajes al día: " + f.instalacion.whatsapp_mensajes_dia + "\nLos contesta: " + f.instalacion.whatsapp_quien_contesta]];
+    document.getElementById("resumen").innerHTML = filas.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + marcar(x[1]) + "</dd></div>"; }).join("");
+    document.getElementById("kpi").innerHTML = (pend ? '<span class="chip pend">' + pend + " pendientes</span>" : '<span class="chip ok">Todo completo</span>') +
+      (f.errores.length ? '<span class="chip pend">Revisa las horas de reserva</span>' : "");
+    document.getElementById("salida").value = textoParaEnviar(f);
+    return f;
+  }
+  document.getElementById("btn-copiar").onclick = function () {
+    var s = document.getElementById("salida"), ok = document.getElementById("copiado");
+    function aMano() { s.closest("details").open = true; s.focus(); s.select(); ok.textContent = "Selecciona todo el texto y cópialo."; }
+    try { navigator.clipboard.writeText(s.value).then(function () { ok.textContent = "Copiado. Ahora pégalo en el chat de WhatsApp con Clipeya."; }, aMano); } catch (e) { aMano(); }
+  };
+  var bajar = document.getElementById("btn-descargar");
+  if (window.self === window.top) bajar.hidden = false;
+  bajar.onclick = function () {
+    var f = pintarResumen(), nombre = (txt(r.nombre) || "negocio").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(f, null, 2)], { type: "application/json" }));
+    a.download = "ficha_" + nombre + ".json"; document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  /* Navegación */
+  function ir(i) {
+    actual = Math.max(0, Math.min(pasos.length - 1, i));
+    pasos.forEach(function (p, j) { p.hidden = j !== actual; });
+    document.getElementById("stepname").textContent = pasos[actual].getAttribute("data-name");
+    document.getElementById("stepcount").textContent = (actual + 1) + " / " + pasos.length;
+    document.getElementById("bar").style.width = ((actual + 1) / pasos.length * 100) + "%";
+    document.getElementById("atras").disabled = actual === 0;
+    var sig = document.getElementById("siguiente");
+    sig.textContent = actual === pasos.length - 2 ? "Ver resumen" : "Siguiente";
+    sig.hidden = actual === pasos.length - 1;
+    if (actual === pasos.length - 1) pintarResumen();
+    guardar(); window.scrollTo(0, 0);
+  }
+  document.getElementById("atras").onclick = function () { ir(actual - 1); };
+  document.getElementById("siguiente").onclick = function () { ir(actual + 1); };
+
+  pintarTipo(); ir(actual);
+  window.cuestionario = { estado: function () { return r; }, ficha: function () { return pintarResumen(); }, ir: ir };
+})();
+</script>
