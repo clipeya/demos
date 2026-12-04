@@ -169,6 +169,10 @@ header{position:absolute;left:0;right:0;top:0;z-index:8;display:flex;align-items
 footer{background:#07111d;color:var(--acero);font-size:13px;padding:28px 20px calc(env(safe-area-inset-bottom) + 28px)}
 footer .cont{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){#pista b:after{animation:none}#portada h1 span i,#casa,#rejilla{transition:none}}
+.encargo{margin-top:26px;display:grid;gap:12px;max-width:640px}
+.encargo label{font-weight:600}
+.encargo textarea{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;resize:vertical}
+.encargo button.pedir{justify-self:start;border:0;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -215,6 +219,12 @@ footer .cont{max-width:880px;margin:0 auto;display:flex;justify-content:space-be
     <h2>¿Qué arreglamos en tu casa?</h2>
     <p class="entr">Elige el trabajo y escríbenos. Si hace falta te pedimos fotos y te pasamos el presupuesto.</p>
     <ul class="trabajos" id="lista"></ul>
+    <form class="encargo" id="encargo">
+      <label for="necesito">¿Es otra cosa? Cuéntanos qué necesitas</label>
+      <textarea id="necesito" rows="3" placeholder="Ej.: cambiar el plato de ducha por uno de obra y poner un enchufe nuevo en la cocina"></textarea>
+      <button class="pedir" type="submit"><span>Pedir presupuesto por WhatsApp</span><em><svg><use href="#waIco"/></svg></em></button>
+      <p class="nota">Sin precios cerrados: cada trabajo se presupuesta a medida y sin compromiso.</p>
+    </form>
   </div>
 </section>
 
@@ -226,7 +236,7 @@ footer .cont{max-width:880px;margin:0 auto;display:flex;justify-content:space-be
       <article class="persona"><div class="foto-p"><span class="rellenar">Por rellenar</span><span>Foto de Haytam<small>De cara o medio cuerpo, con buena luz</small></span></div><h3>Haytam</h3><a href="tel:+34663419911">663 41 99 11</a></article>
       <article class="persona"><div class="foto-p"><span class="rellenar">Por rellenar</span><span>Foto de Aaron<small>De cara o medio cuerpo, con buena luz</small></span></div><h3>Aaron</h3><a href="tel:+34623184295">623 18 42 95</a></article>
     </div>
-    <p class="hacemos">Electricidad · Agua · Gas · Aire acondicionado · Baños · Cocinas · Reformas integrales · Jardines</p>
+    <p class="hacemos">Electricidad · Agua · Aire acondicionado · Baños · Cocinas · Reformas integrales · Jardines</p>
     <ul class="sellos"><li>Trabajo profesional</li><li>Plazos cumplidos</li><li>Presupuestos sin compromiso</li><li>Experiencia y dedicación</li></ul>
   </div>
 </section>
@@ -264,10 +274,10 @@ footer .cont{max-width:880px;margin:0 auto;display:flex;justify-content:space-be
   </div>
 </section>
 
-<footer><div class="cont"><span>Cobari Solutions. Electricidad y fontanería</span><span class="pie-rellenar"><span class="rellenar">Por rellenar</span> Zona de trabajo y horario</span></div></footer>
+<footer><div class="cont"><span>Cobari Solutions. Electricidad y fontanería</span><span>Terrassa y Barcelona · sin servicio de urgencias · horario: <span class="rellenar">Por rellenar</span></span></div></footer>
 
 <script>
-const TEL = '34663419911';            // por confirmar con Haytam
+const TEL = '34623184295';            // Haytam 4-dic: de momento el de Aaron; luego se añade el suyo
 const wa = t => 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(t);
 // textos: los de la demo de Gerard, de ejemplo hasta tener los reales
 const R = [
@@ -533,6 +543,7 @@ casa.addEventListener('load', pintar);
 ajustar();
 // entrada: rejilla, marco de cobre y casa, una sola vez
 requestAnimationFrame(() => setTimeout(() => esc.classList.add('lista'), 60));
+document.getElementById('encargo').addEventListener('submit', e => { e.preventDefault(); const tx = document.getElementById('necesito').value.trim(); window.open(wa(tx ? 'Hola, quiero pedir presupuesto: ' + tx : 'Hola, quiero pedir presupuesto.'), '_blank', 'noopener'); });
 </script>
 </body>
 </html>
