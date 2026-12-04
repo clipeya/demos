@@ -317,7 +317,7 @@ function semilla(){
       docs:{sanitaria:i%7!==3,federativa:i%5!==2},notas:[],consent:true};
   });
   socios.push({id:"s17",nombre:"Gael Ortiz (prueba)",ini:"GO",nac:"2014-04-08",grupo:"Iniciación",cuota:"Mensual",talla:"M",tutor:"Tutor/a de Gael",tel:"600 000 117",email:"familia17@ejemplo.com",alta:"2026-11-29",estado:"solicitud",docs:{sanitaria:true,federativa:true},notas:[],consent:true});
-  socios.push({id:"s18",nombre:"Noa Ibáñez (prueba)",ini:"NI",nac:"2016-02-19",grupo:"Iniciación",cuota:"Mensual",talla:"XS",tutor:"Tutor/a de Noa",tel:"600 000 118",email:"familia18@ejemplo.com",alta:"2026-11-27",estado:"revision",docs:{sanitaria:true,federativa:false},notas:[{t:"Falta la ficha federativa. Le he escrito a la madre.",f:"2026-11-28"}],consent:true});
+  socios.push({id:"s18",nombre:"Noa Ibáñez (prueba)",ini:"NI",nac:"2016-02-19",grupo:"Iniciación",cuota:"Mensual",talla:"XS",tutor:"Tutor/a de Noa",tel:"600 000 118",email:"familia18@ejemplo.com",alta:"2026-11-27",estado:"revision",docs:{sanitaria:false,federativa:false},notas:[{t:"Falta la tarjeta sanitaria. Le he escrito a la madre.",f:"2026-11-28"}],consent:true});
   socios.push({id:"s19",nombre:"Ian Lozano (prueba)",ini:"IL",nac:"2011-10-30",grupo:"Avanzado",cuota:"Anual",talla:"L",tutor:"Tutor/a de Ian",tel:"600 000 119",email:"familia19@ejemplo.com",alta:"2026-11-24",estado:"pago",docs:{sanitaria:true,federativa:true},notas:[],consent:true});
 
   var pagos=[];
@@ -356,10 +356,12 @@ function semilla(){
       {de:"cli",t:"Hola! Mi hijo tiene 9 años y nunca ha montado en scooter de saltos, ¿puede apuntarse?",h:"09:10"},
       {de:"bot",t:"¡Hola! Sí, claro: el grupo de Iniciación es para empezar desde cero. Entrena [días y horas: falta]. ¿Quieres que te pase el enlace para hacer el alta?",h:"09:10"},
       {de:"cli",t:"Sí porfa",h:"09:11"},
-      {de:"bot",t:"Aquí lo tienes: scooterdiverse.com/#alta. Te pedirá la tarjeta sanitaria y la ficha federativa. Si tienes cualquier duda, me dices.",h:"09:12"}]},
+      {de:"bot",t:"Aquí lo tienes: scooterdiverse.com/#alta. Te pedirá la tarjeta sanitaria; la licencia federativa la tramita el club. Si tienes cualquier duda, me dices.",h:"09:12"}]},
     {id:"c2",nombre:"Padre de Noa (prueba)",tel:"600 000 118",estado:"derivado",hora:"Ayer",leido:false,msgs:[
-      {de:"cli",t:"Buenas, no sé dónde se saca la ficha federativa",h:"20:41"},
-      {de:"bot",t:"Te lo paso a Aaron para que te explique cómo sacarla, que depende de la federación. Te contesta él en cuanto pueda.",h:"20:41"}]},
+      {de:"cli",t:"Buenas, ¿tengo que sacar yo la ficha federativa de Noa?",h:"20:40"},
+      {de:"bot",t:"No hace falta: la licencia federativa la tramita el club cuando Noa está dada de alta.",h:"20:40"},
+      {de:"cli",t:"Vale. ¿Y puede venir a probar un día antes?",h:"20:41"},
+      {de:"bot",t:"Eso te lo confirma Aaron. Se lo paso y te contesta él en cuanto pueda.",h:"20:41"}]},
     {id:"c3",nombre:"Consulta nueva (prueba)",tel:"600 000 203",estado:"bot",hora:"Lun",leido:true,msgs:[
       {de:"cli",t:"¿Cuánto cuesta la cuota mensual?",h:"18:02"},
       {de:"bot",t:"La cuota mensual cuesta [precio: falta] e incluye los entrenos de tu grupo. ¿Te cuento los horarios?",h:"18:02"}]},
@@ -371,7 +373,7 @@ function semilla(){
   return {v:1,socios:socios,pagos:pagos,eventos:ev,convs:convs,
     ajustes:{mensual:"",anual:"",grupos:["Iniciación","Avanzado","Competición"],recordatorio:"Hola, te recordamos que la cuota de {mes} de {rider} está pendiente. Gracias, Scooter Diverse."},
     tareas:[{id:"t1",t:"Pedir tallas de la equipación al proveedor",hecha:false},{id:"t2",t:"Confirmar inscripción de la competición del 13",hecha:false},{id:"t3",t:"Subir fotos del último entreno a Instagram",hecha:true}],
-    actividad:[{t:"Ian Lozano (prueba) ha subido sus 2 documentos",f:"24 nov"},{t:"Nueva alta por la web: Noa Ibáñez (prueba)",f:"27 nov"},{t:"Nueva alta por la web: Gael Ortiz (prueba)",f:"29 nov"}]};
+    actividad:[{t:"Ian Lozano (prueba) ha subido su tarjeta sanitaria",f:"24 nov"},{t:"Nueva alta por la web: Noa Ibáñez (prueba)",f:"27 nov"},{t:"Nueva alta por la web: Gael Ortiz (prueba)",f:"29 nov"}]};
 }
 function nomMes(m){return MESES[Number(m.slice(5,7))-1]}
 function dsem(f){var d=new Date(f+"T12:00:00");return (d.getDay()+6)%7}
@@ -400,7 +402,7 @@ function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}}
 function soc(id){return D.socios.filter(function(s){return s.id===id})[0]}
 function activos(){return D.socios.filter(function(s){return s.estado==="activo"})}
 function pendientesMes(){return D.pagos.filter(function(p){return p.estado!=="pagado"})}
-function nDocs(s){return (s.docs.sanitaria?1:0)+(s.docs.federativa?1:0)}
+function nDocs(s){return s.docs.sanitaria?1:0}
 function precio(tipo){var v=tipo==="Anual"?D.ajustes.anual:D.ajustes.mensual;return v?Number(v):null}
 function euros(n){return n.toLocaleString("es-ES",{minimumFractionDigits:0,maximumFractionDigits:2})+" €"}
 
@@ -433,7 +435,7 @@ function marcarMenu(s){
 function vHoy(){
   var evHoy=D.eventos.filter(function(e){return e.fecha===HOY}), prox=D.eventos.filter(function(e){return e.fecha>HOY}).sort(ordEv).slice(0,4);
   var altas=D.socios.filter(function(s){return s.estado!=="activo"});
-  var sinDocs=activos().filter(function(s){return nDocs(s)<2});
+  var sinDocs=activos().filter(function(s){return nDocs(s)<1});
   var pend=pendientesMes(), noLeidos=D.convs.filter(function(c){return !c.leido});
   var h='<div class="cabecera"><div><h1>Buenos días, Aaron</h1><p>'+flarga(HOY).replace(/^./,function(c){return c.toUpperCase()})+'</p></div><div class="acciones"><button class="btn rojo" type="button" data-nuevo-ev>Nuevo evento</button><button class="btn linea" type="button" data-nuevo-socio>Añadir socio</button></div></div>';
   h+='<div class="kpis"><a class="kpi" href="#socios"><b>'+activos().length+'</b><span>socios activos</span></a>'+
@@ -444,7 +446,7 @@ function vHoy(){
   h+='<section class="carta"><div class="tit"><h2>Hoy en el club</h2><a href="#calendario">Calendario</a></div>'+(evHoy.length?'<ul class="lista">'+evHoy.map(filaEv).join("")+'</ul>':'<p class="vacio">Hoy no hay entrenos. Próximo: '+(prox[0]?esc(prox[0].titulo)+', '+flarga(prox[0].fecha):'nada en el calendario')+'.</p>')+'</section>';
   h+='<section class="carta"><div class="tit"><h2>Pendiente de hacer</h2></div><ul class="lista">'+
      altas.map(function(s){var e=ESTADOS.filter(function(x){return x[0]===s.estado})[0][1];return '<li><a class="fila" href="#socio/'+s.id+'"><span class="av r">'+esc(s.ini)+'</span><span class="p">'+esc(s.nombre)+'</span><span class="chip '+(s.nuevo?"rojo":"av2")+'">'+(s.nuevo?"Nueva alta":esc(e))+'</span><span class="m">Alta: '+esc(e.toLowerCase())+'</span></a></li>'}).join("")+
-     sinDocs.slice(0,3).map(function(s){return '<li><a class="fila" href="#socio/'+s.id+'"><span class="av">'+esc(s.ini)+'</span><span class="p">'+esc(s.nombre)+'</span><span class="chip mal">'+nDocs(s)+' de 2 docs</span><span class="m">Le falta '+(s.docs.sanitaria?'la ficha federativa':'la tarjeta sanitaria')+'</span></a></li>'}).join("")+
+     sinDocs.slice(0,3).map(function(s){return '<li><a class="fila" href="#socio/'+s.id+'"><span class="av">'+esc(s.ini)+'</span><span class="p">'+esc(s.nombre)+'</span><span class="chip mal">'+(nDocs(s)?'Tarjeta sanitaria':'Falta la tarjeta')+'</span><span class="m">Le falta la tarjeta sanitaria</span></a></li>'}).join("")+
      D.tareas.map(function(t){return '<li class="tarea'+(t.hecha?' hecha':'')+'"><input type="checkbox" data-tarea="'+t.id+'"'+(t.hecha?' checked':'')+' aria-label="Hecha"><span class="p">'+esc(t.t)+'</span><span></span></li>'}).join("")+
      '</ul><form id="f-tarea" style="display:flex;gap:8px;margin-top:10px"><input type="text" name="t" placeholder="Añadir una tarea" aria-label="Nueva tarea"><button class="btn peq" type="submit">Añadir</button></form></section>';
   h+='</div><div class="rejilla">';
@@ -518,7 +520,7 @@ function vEvento(id){
   var h='<a href="#calendario" class="suave" style="font-weight:650">‹ Calendario</a><div class="cabecera" style="margin-top:8px"><div><span class="chip '+({entreno:"",competicion:"mal",evento:"mo",campus:"az"}[e.tipo])+'">'+TIPOS[e.tipo]+'</span><h1 style="margin-top:6px">'+esc(e.titulo)+'</h1><p>'+flarga(e.fecha).replace(/^./,function(c){return c.toUpperCase()})+', de '+esc(e.hora)+' a '+esc(e.fin||"—")+'</p></div>'+
     '<div class="acciones"><button class="btn wa" type="button" id="ev-wa">Avisar al grupo</button><button class="btn linea" type="button" id="ev-borrar">Quitar evento</button></div></div>';
   h+='<div class="rejilla dos"><section class="carta"><div class="tit"><h2>Pasar lista</h2><span class="chip '+(vinieron?'ok':'')+'" id="cont">'+vinieron+' de '+lista.length+'</span></div><ul class="lista">'+
-    lista.map(function(s){return '<li class="tarea"><input type="checkbox" data-asis="'+s.id+'"'+(e.asis[s.id]?' checked':'')+' aria-label="Ha venido '+esc(s.nombre)+'"><a class="p" href="#socio/'+s.id+'" style="text-decoration:none">'+esc(s.nombre)+'</a><span class="chip '+(nDocs(s)<2?'mal':'')+'">'+(nDocs(s)<2?'Faltan docs':esc(s.grupo))+'</span></li>'}).join("")+
+    lista.map(function(s){return '<li class="tarea"><input type="checkbox" data-asis="'+s.id+'"'+(e.asis[s.id]?' checked':'')+' aria-label="Ha venido '+esc(s.nombre)+'"><a class="p" href="#socio/'+s.id+'" style="text-decoration:none">'+esc(s.nombre)+'</a><span class="chip '+(nDocs(s)<1?'mal':'')+'">'+(nDocs(s)<1?'Faltan docs':esc(s.grupo))+'</span></li>'}).join("")+
     '</ul></section><section class="carta"><h2>Detalles</h2><dl class="datos" style="margin-top:8px"><div><dt>Grupo</dt><dd>'+esc(e.grupo)+'</dd></div><div><dt>Lugar</dt><dd>'+datos(e.lugar)+'</dd></div><div><dt>Horario</dt><dd>'+esc(e.hora)+' – '+esc(e.fin||"")+'</dd></div><div><dt>Convocados</dt><dd>'+lista.length+' riders</dd></div></dl></section></div>';
   $("#main").innerHTML=h;
   $$("[data-asis]").forEach(function(c){c.onchange=function(){e.asis[c.dataset.asis]=c.checked;guardar();var v=lista.filter(function(s){return e.asis[s.id]}).length;$("#cont").textContent=v+" de "+lista.length;$("#cont").className="chip "+(v?"ok":"")}});
@@ -533,12 +535,12 @@ function vSocios(){
   var pendIds={};pendientesMes().forEach(function(p){pendIds[p.socio]=p.estado});
   var vis=activos().filter(function(s){
     if(qSoc&&(s.nombre+" "+s.tutor+" "+s.tel).toLowerCase().indexOf(qSoc.toLowerCase())<0)return false;
-    if(fSoc==="Todos")return true; if(fSoc==="Faltan docs")return nDocs(s)<2; if(fSoc==="Cuota pendiente")return !!pendIds[s.id]; return s.grupo===fSoc;
+    if(fSoc==="Todos")return true; if(fSoc==="Faltan docs")return nDocs(s)<1; if(fSoc==="Cuota pendiente")return !!pendIds[s.id]; return s.grupo===fSoc;
   });
   var h='<div class="cabecera"><div><h1>Socios</h1><p>'+activos().length+' riders activos · '+activos().filter(function(s){return s.cuota==="Mensual"}).length+' con cuota mensual · '+activos().filter(function(s){return s.cuota==="Anual"}).length+' con anual</p></div><div class="acciones"><button class="btn rojo" type="button" data-nuevo-socio>Añadir socio</button></div></div>';
   h+='<input class="buscar" type="search" id="q" placeholder="Buscar por nombre, tutor o teléfono" value="'+esc(qSoc)+'" aria-label="Buscar socio"><div class="filtros" style="margin-top:12px" role="group" aria-label="Filtrar">'+filtros.map(function(f){return '<button type="button" aria-pressed="'+(f===fSoc)+'" data-f="'+esc(f)+'">'+esc(f)+'</button>'}).join("")+'</div>';
   h+='<section class="carta" style="padding:6px 14px"><table class="tabla"><thead><tr><th>Rider</th><th>Grupo</th><th>Edad</th><th>Cuota</th><th>Documentos</th><th>Este mes</th></tr></thead><tbody>'+
-    (vis.length?vis.map(function(s){var p=pendIds[s.id];return '<tr data-ir="#socio/'+s.id+'" style="cursor:pointer"><td><a href="#socio/'+s.id+'" style="font-weight:700;text-decoration:none">'+esc(s.nombre)+'</a><div class="suave" style="font-size:13px">'+esc(s.tutor)+' · '+esc(s.tel)+'</div></td><td data-l="Grupo">'+esc(s.grupo)+'</td><td data-l="Edad">'+edad(s.nac)+' años</td><td data-l="Cuota">'+esc(s.cuota)+'</td><td><span class="chip '+(nDocs(s)===2?'ok':'mal')+'">'+nDocs(s)+' de 2</span></td><td><span class="chip '+(p==="vencido"?'mal':p?'av2':'ok')+'">'+(p==="vencido"?'Vencida':p?'Pendiente':'Al día')+'</span></td></tr>'}).join(""):'<tr><td class="vacio" colspan="6">Nadie con ese filtro.</td></tr>')+'</tbody></table></section>';
+    (vis.length?vis.map(function(s){var p=pendIds[s.id];return '<tr data-ir="#socio/'+s.id+'" style="cursor:pointer"><td><a href="#socio/'+s.id+'" style="font-weight:700;text-decoration:none">'+esc(s.nombre)+'</a><div class="suave" style="font-size:13px">'+esc(s.tutor)+' · '+esc(s.tel)+'</div></td><td data-l="Grupo">'+esc(s.grupo)+'</td><td data-l="Edad">'+edad(s.nac)+' años</td><td data-l="Cuota">'+esc(s.cuota)+'</td><td><span class="chip '+(nDocs(s)===1?'ok':'mal')+'">'+(nDocs(s)?'Al día':'Falta tarjeta')+'</span></td><td><span class="chip '+(p==="vencido"?'mal':p?'av2':'ok')+'">'+(p==="vencido"?'Vencida':p?'Pendiente':'Al día')+'</span></td></tr>'}).join(""):'<tr><td class="vacio" colspan="6">Nadie con ese filtro.</td></tr>')+'</tbody></table></section>';
   $("#main").innerHTML=h;
   $("#q").oninput=function(){qSoc=this.value;var pos=this.selectionStart;vSocios();var q=$("#q");q.focus();q.setSelectionRange(pos,pos)};
   $$("[data-f]").forEach(function(b){b.onclick=function(){fSoc=b.dataset.f;vSocios()}});
@@ -564,7 +566,7 @@ function vSocio(id){
      '<div><dt>Tutor/a</dt><dd>'+esc(s.tutor)+'<br>'+esc(s.tel)+'<br>'+esc(s.email)+'</dd></div>'+
      '<div><dt>Consentimiento</dt><dd>Firmado en el alta ('+fcorta(s.alta)+')</dd></div>'+
      '<div><dt>Socio desde</dt><dd>'+fcorta(s.alta)+' '+s.alta.slice(0,4)+'</dd></div></dl></section>';
-  h+='<section class="carta"><h2>Documentos</h2><div class="docs" style="margin-top:10px">'+[["sanitaria","Tarjeta sanitaria"],["federativa","Ficha federativa"]].map(function(d){
+  h+='<section class="carta"><h2>Documentos</h2><div class="docs" style="margin-top:10px">'+[["sanitaria","Tarjeta sanitaria"]].map(function(d){
        return '<div class="doc"><b>'+d[1]+'</b>'+(s.docs[d[0]]?'<span class="chip ok" style="justify-self:start">Subido</span><button class="btn peq linea" type="button" data-ver-doc="'+d[1]+'">Ver documento</button>':'<span class="chip mal" style="justify-self:start">Falta</span><button class="btn peq" type="button" data-pedir="'+d[1]+'">Pedirlo por WhatsApp</button>')+'</div>'}).join("")+'</div></section>';
   h+='</div><div class="rejilla">';
   h+='<section class="carta"><h2>Asistencia</h2>'+(pct==null?'<p class="vacio">Aún no ha tenido entrenos.</p>':'<p style="margin:8px 0 6px"><b style="font-size:26px">'+pct+' %</b> <span class="suave">· vino a '+vino+' de '+evPas.length+' entrenos este mes</span></p><div class="barra-prog"><i style="width:'+pct+'%"></i></div>')+'</section>';
@@ -580,7 +582,7 @@ function vSocio(id){
 }
 function avanzar(s){
   var i=ESTADOS.map(function(e){return e[0]}).indexOf(s.estado);
-  if(s.estado==="revision"&&nDocs(s)<2&&!confirm("Le falta un documento. ¿Pasarlo igualmente?"))return;
+  if(s.estado==="revision"&&nDocs(s)<1&&!confirm("Le falta la tarjeta sanitaria. ¿Pasarlo igualmente?"))return;
   s.estado=ESTADOS[i+1][0];
   if(s.estado==="activo"){
     if(s.grupo==="Sin asignar")s.grupo=D.ajustes.grupos[0];
@@ -599,7 +601,7 @@ function nuevoSocio(){
     '<div class="acciones"><button class="btn rojo" type="submit">Añadir</button><button class="btn linea" type="button" data-cerrar>Cancelar</button></div></form>',
   function(c){$("#f-soc",c).onsubmit=function(e){e.preventDefault();var f=this,n=f.nombre.value.trim();
     var s={id:"s"+Date.now(),nombre:n,ini:n.split(/\s+/).map(function(x){return x[0]}).slice(0,2).join("").toUpperCase(),nac:f.nac.value,grupo:f.grupo.value,cuota:f.cuota.value,talla:f.talla.value,tutor:f.tutor.value.trim(),tel:f.tel.value.trim(),email:"—",alta:HOY,estado:"revision",docs:{sanitaria:false,federativa:false},notas:[],consent:false};
-    D.socios.unshift(s);D.actividad.unshift({t:"Socio añadido a mano: "+n,f:"Ahora"});guardar();cerrarModal();location.hash="#socio/"+s.id;aviso("Añadido. Falta que suba sus 2 documentos.")}});
+    D.socios.unshift(s);D.actividad.unshift({t:"Socio añadido a mano: "+n,f:"Ahora"});guardar();cerrarModal();location.hash="#socio/"+s.id;aviso("Añadido. Falta que suba su tarjeta sanitaria.")}});
 }
 
 /* ---------- ALTAS (embudo) ---------- */
@@ -610,7 +612,7 @@ function vAltas(){
     if(e[0]==="activo")cs=cs.filter(function(s){return s.alta>="2026-11-01"});
     return '<div class="col" data-col="'+e[0]+'"><h3>'+e[1]+'<span class="chip">'+cs.length+'</span></h3>'+cs.map(function(s){
       return '<div class="tarj'+(s.nuevo?' nuevo':'')+'" draggable="'+(e[0]!=="activo")+'" data-id="'+s.id+'"><b>'+esc(s.nombre)+'</b><span class="m">'+edad(s.nac)+' años · '+esc(s.cuota)+' · '+(s.web?'desde la web':'a mano')+'</span>'+
-        '<div class="acciones"><span class="chip '+(nDocs(s)===2?'ok':'mal')+'">'+nDocs(s)+' de 2 docs</span>'+(s.nuevo?'<span class="chip rojo">Nueva</span>':'')+'</div>'+
+        '<div class="acciones"><span class="chip '+(nDocs(s)===1?'ok':'mal')+'">'+(nDocs(s)?'Tarjeta sanitaria':'Falta la tarjeta')+'</span>'+(s.nuevo?'<span class="chip rojo">Nueva</span>':'')+'</div>'+
         '<div class="acciones"><a class="btn peq linea" href="#socio/'+s.id+'">Abrir</a>'+(e[0]!=="activo"?'<button class="btn peq" type="button" data-av="'+s.id+'">'+(e[0]==="pago"?'Pagado':'Avanzar')+' ›</button>':'')+'</div></div>'}).join("")+
       (e[0]==="activo"?'<p class="suave" style="font-size:13px;padding:4px">Altas cerradas este mes y el anterior.</p>':'')+'</div>'}).join("")+'</div>';
   $("#main").innerHTML=h;

@@ -480,6 +480,7 @@ body.en-panel #web{display:none}
       <details><summary>¿Cuánto cuesta y cómo se paga?</summary><p>Mensual: <span class="dato">[falta]</span> € al mes. Anual: <span class="dato">[falta]</span> € al año. Forma de pago: <span class="dato">[falta]</span></p></details>
       <details><summary>¿Qué diferencia hay entre la cuota mensual y la anual?</summary><p>La mensual es para venir a los entrenos grupales de cada semana. La anual es solo para competir con el club: incluye la equipación, representar al club e ir a sus eventos.</p></details>
       <details><summary>¿Hace falta traer scooter, casco y protecciones?</summary><p><span class="dato">[falta]</span></p></details>
+      <details><summary>¿Tengo que sacar yo la licencia federativa?</summary><p>No. La licencia federativa la tramita el club cuando te das de alta; tú no tienes que hacer nada.</p></details>
       <details><summary>¿Se puede venir a probar un día antes de apuntarse?</summary><p><span class="dato">[falta]</span></p></details>
     </div>
     <div class="bot">
@@ -493,7 +494,7 @@ body.en-panel #web{display:none}
   <div class="wrap alta-grid">
     <aside>
       <h2>Hazte socio</h2>
-      <p class="sub">Rellena el alta y sube los dos documentos. Aaron lo tendrá todo en la ficha de tu hijo o hija.</p>
+      <p class="sub">Rellena el alta y sube la tarjeta sanitaria; la licencia federativa la tramita el club. Aaron lo tendrá todo en la ficha de tu hijo o hija.</p>
       <img src="img/manual.jpg" alt="Rider del club en la pista" loading="lazy" width="734" height="1100" style="margin-top:22px">
     </aside>
     <form id="form" novalidate>
@@ -522,7 +523,7 @@ body.en-panel #web{display:none}
         <legend><span>4</span>Documentos</legend>
         <div class="docs">
           <div class="doc"><b>Tarjeta sanitaria</b><div class="fila"><input type="file" id="d1" name="sanitaria" accept=".pdf,image/png,image/jpeg"><label class="subir" for="d1">Subir archivo</label><span class="nombre" id="n1">Ningún archivo (PDF, JPG o PNG)</span></div></div>
-          <div class="doc"><b>Ficha federativa</b><div class="fila"><input type="file" id="d2" name="federativa" accept=".pdf,image/png,image/jpeg"><label class="subir" for="d2">Subir archivo</label><span class="nombre" id="n2">Ningún archivo (PDF, JPG o PNG)</span></div></div>
+          <p class="letra">La licencia federativa no tienes que traerla: la tramita el club al hacer el alta.</p>
         </div>
       </fieldset>
       <label class="consent"><input type="checkbox" name="ok" required><span>Soy el padre, la madre o el tutor legal y doy mi consentimiento para que el club guarde estos datos y documentos para gestionar el alta.</span></label>
@@ -558,7 +559,7 @@ body.en-panel #web{display:none}
   <div class="caja">
     <h3 id="m-t">Así le llegaría a Aaron</h3>
     <div class="noti"><img src="img/logo.png" alt=""><div><p class="t" id="m-1"></p><p id="m-2"></p><p class="h">Ahora mismo, en su panel</p></div></div>
-    <p style="font-size:15px">La ficha queda creada con los datos y los dos documentos. No se ha enviado nada: es una demo.</p>
+    <p style="font-size:15px">La ficha queda creada con los datos y la tarjeta sanitaria. No se ha enviado nada: es una demo.</p>
     <div class="acciones" style="margin-top:16px"><a class="btn rojo" href="#" id="m-ir">Ver la ficha en el panel</a><button class="btn linea" type="button" id="m-cerrar">Cerrar</button></div>
   </div>
 </div>
@@ -625,7 +626,7 @@ body.en-panel #web{display:none}
   /* ---------- formulario de alta (simulado) ---------- */
   var form=$('#form'), err=$('#err');
   function nombreArchivo(inp,span){var f=inp.files&&inp.files[0];span.textContent=f?f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB)':'Ningún archivo (PDF, JPG o PNG)';span.classList.toggle('ok',!!f)}
-  [['#d1','#n1'],['#d2','#n2']].forEach(function(p){$(p[0]).addEventListener('change',function(){nombreArchivo(this,$(p[1]))})});
+  [['#d1','#n1']].forEach(function(p){$(p[0]).addEventListener('change',function(){nombreArchivo(this,$(p[1]))})});
 
   function archivoPrueba(nombre,texto){
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#f2f2f0"/><text x="50%" y="45%" font-family="Arial" font-size="30" text-anchor="middle">'+texto+'</text><text x="50%" y="58%" font-family="Arial" font-size="20" fill="#777" text-anchor="middle">Documento de prueba (demo)</text></svg>';
@@ -636,18 +637,18 @@ body.en-panel #web{display:none}
     form.rider.value='Rider Prueba Demo'; form.nac.value='2014-05-10'; form.talla.selectedIndex=1;
     form.tutor.value='Tutor Prueba'; form.tel.value='600 000 000'; form.email.value='prueba@ejemplo.com'; form.ok.checked=true;
     try{
-      [['#d1','#n1','tarjeta-sanitaria-prueba.svg','Tarjeta sanitaria'],['#d2','#n2','ficha-federativa-prueba.svg','Ficha federativa']].forEach(function(d){
+      [['#d1','#n1','tarjeta-sanitaria-prueba.svg','Tarjeta sanitaria']].forEach(function(d){
         var dt=new DataTransfer(); dt.items.add(archivoPrueba(d[2],d[3])); $(d[0]).files=dt.files; nombreArchivo($(d[0]),$(d[1]));
       });
-    }catch(e){aviso('Rellenado. Sube tú los dos documentos (este navegador no deja ponerlos solos).')}
+    }catch(e){aviso('Rellenado. Sube tú la tarjeta sanitaria (este navegador no deja ponerlos solos).')}
     err.classList.remove('ver');
   });
 
   var socios=[
-    {id:'p1',rider:'Rider Prueba Uno',nac:'2013-03-14',cuota:'Anual',talla:'Adulto [tallas: falta]',tutor:'Tutor Prueba Uno',tel:'600 000 001',email:'prueba1@ejemplo.com',alta:'2026-11-18T18:05',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.pdf'},{n:'Ficha federativa',f:'federativa-prueba.pdf'}]},
-    {id:'p2',rider:'Rider Prueba Dos',nac:'2015-09-02',cuota:'Mensual',talla:'Infantil [tallas: falta]',tutor:'Tutor Prueba Dos',tel:'600 000 002',email:'prueba2@ejemplo.com',alta:'2026-11-21T10:42',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.jpg'},{n:'Ficha federativa',f:null}]},
-    {id:'p3',rider:'Rider Prueba Tres',nac:'2012-01-27',cuota:'Mensual',talla:'Adulto [tallas: falta]',tutor:'Tutor Prueba Tres',tel:'600 000 003',email:'prueba3@ejemplo.com',alta:'2026-11-25T20:17',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.png'},{n:'Ficha federativa',f:'federativa-prueba.pdf'}]},
-    {id:'p4',rider:'Rider Prueba Cuatro',nac:'2016-06-11',cuota:'Mensual',talla:'Infantil [tallas: falta]',tutor:'Tutor Prueba Cuatro',tel:'600 000 004',email:'prueba4@ejemplo.com',alta:'2026-11-29T09:30',docs:[{n:'Tarjeta sanitaria',f:null},{n:'Ficha federativa',f:null}]}
+    {id:'p1',rider:'Rider Prueba Uno',nac:'2013-03-14',cuota:'Anual',talla:'Adulto [tallas: falta]',tutor:'Tutor Prueba Uno',tel:'600 000 001',email:'prueba1@ejemplo.com',alta:'2026-11-18T18:05',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.pdf'}]},
+    {id:'p2',rider:'Rider Prueba Dos',nac:'2015-09-02',cuota:'Mensual',talla:'Infantil [tallas: falta]',tutor:'Tutor Prueba Dos',tel:'600 000 002',email:'prueba2@ejemplo.com',alta:'2026-11-21T10:42',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.jpg'}]},
+    {id:'p3',rider:'Rider Prueba Tres',nac:'2012-01-27',cuota:'Mensual',talla:'Adulto [tallas: falta]',tutor:'Tutor Prueba Tres',tel:'600 000 003',email:'prueba3@ejemplo.com',alta:'2026-11-25T20:17',docs:[{n:'Tarjeta sanitaria',f:'sanitaria-prueba.png'}]},
+    {id:'p4',rider:'Rider Prueba Cuatro',nac:'2016-06-11',cuota:'Mensual',talla:'Infantil [tallas: falta]',tutor:'Tutor Prueba Cuatro',tel:'600 000 004',email:'prueba4@ejemplo.com',alta:'2026-11-29T09:30',docs:[{n:'Tarjeta sanitaria',f:null}]}
   ];
 
   form.addEventListener('submit',function(e){
@@ -657,11 +658,11 @@ body.en-panel #web{display:none}
     ['rider','nac','talla','tutor','tel'].forEach(function(n){if(!form[n].value.trim())falta.push({rider:'el nombre del rider',nac:'la fecha de nacimiento',talla:'la talla',tutor:'el nombre del tutor',tel:'el teléfono'}[n])});
     if(!/^\S+@\S+\.\S+$/.test(form.email.value.trim()))falta.push('un email válido');
     if(!$('#d1').files.length)falta.push('la tarjeta sanitaria');
-    if(!$('#d2').files.length)falta.push('la ficha federativa');
+   
     if(!form.ok.checked)falta.push('el consentimiento');
     if(falta.length){err.textContent='Falta '+falta.join(', ')+'.';err.classList.add('ver');err.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
     err.classList.remove('ver');
-    var docs=[['Tarjeta sanitaria','#d1'],['Ficha federativa','#d2']].map(function(d){var f=$(d[1]).files[0];return {n:d[0],f:f.name,url:URL.createObjectURL(f),kb:Math.max(1,Math.round(f.size/1024))}});
+    var docs=[['Tarjeta sanitaria','#d1']].map(function(d){var f=$(d[1]).files[0];return {n:d[0],f:f.name,url:URL.createObjectURL(f),kb:Math.max(1,Math.round(f.size/1024))}});
     var s={id:'n'+Date.now(),nuevo:true,rider:form.rider.value.trim(),nac:form.nac.value,cuota:form.querySelector('input[name=cuota]:checked').value,talla:form.talla.value,tutor:form.tutor.value.trim(),tel:form.tel.value.trim(),email:form.email.value.trim(),alta:(function(d){d=new Date(d.getTime()-d.getTimezoneOffset()*60000);return d.toISOString().slice(0,16)})(new Date()),docs:docs};
     socios=socios.filter(function(x){return !x.nuevo}); socios.unshift(s);
     $('#m-1').textContent='Nueva alta: '+s.rider;
@@ -689,7 +690,7 @@ body.en-panel #web{display:none}
     c.innerHTML='<h1>Socios de la filial</h1>'+
       '<div class="p-res"><div><b>'+socios.length+'</b><span>socios</span></div><div><b>'+m+'</b><span>mensual</span></div><div><b>'+(socios.length-m)+'</b><span>anual</span></div></div>'+
       '<div class="filtros" role="group" aria-label="Filtrar por cuota">'+['Todos','Mensual','Anual'].map(function(f){return '<button type="button" aria-pressed="'+(f===filtro)+'" data-f="'+f+'">'+f+'</button>'}).join('')+'</div>'+
-      '<ul class="socios">'+vis.map(function(s){var n=nDocs(s);return '<li><a class="socio'+(s.nuevo?' nuevo':'')+'" href="#panel/'+s.id+'" style="text-decoration:none"><b>'+esc(s.rider)+'</b>'+(s.nuevo?'<span class="chip new">Nueva alta</span>':'<span class="chip '+(n===2?'ok':'falta')+'">'+n+' de 2 docs</span>')+'<span class="m">'+s.cuota+', '+edad(s.nac)+' años. Alta el '+fecha(s.alta).split(' a las')[0]+'</span></a></li>'}).join('')+'</ul>'+
+      '<ul class="socios">'+vis.map(function(s){var n=nDocs(s);return '<li><a class="socio'+(s.nuevo?' nuevo':'')+'" href="#panel/'+s.id+'" style="text-decoration:none"><b>'+esc(s.rider)+'</b>'+(s.nuevo?'<span class="chip new">Nueva alta</span>':'<span class="chip '+(n===1?'ok':'falta')+'">'+(n===1?'Tarjeta sanitaria subida':'Falta la tarjeta sanitaria')+'</span>')+'<span class="m">'+s.cuota+', '+edad(s.nac)+' años. Alta el '+fecha(s.alta).split(' a las')[0]+'</span></a></li>'}).join('')+'</ul>'+
       (socios.some(function(s){return s.nuevo})?'':'<p class="letra" style="margin-top:16px">Prueba a enviar un alta desde la web: aparecerá aquí arriba con sus documentos.</p>');
     $$('.filtros button',c).forEach(function(b){b.addEventListener('click',function(){filtro=b.dataset.f;lista()})});
   }
