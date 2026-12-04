@@ -305,6 +305,28 @@ body.en-panel #web{display:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ====== asistente ====== */
+.asis-btn{position:fixed;right:16px;bottom:74px;z-index:51;background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:12px 16px 12px 14px;display:flex;align-items:center;gap:8px;font-weight:750;font-size:14.5px;box-shadow:0 10px 24px rgba(0,0,0,.3);cursor:pointer;transition:opacity .25s,transform .25s}
+.asis-btn svg{width:20px;height:20px}
+.asis-btn.oculto{opacity:0;pointer-events:none;transform:translateY(20px)}
+.asis{position:fixed;right:16px;bottom:16px;z-index:95;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 32px));background:#fff;color:#000;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+.asis.abierto{display:flex}
+.asis-cab{background:#000;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.asis-cab b{display:block;font-size:16px}.asis-cab small{color:#bbb;font-size:12.5px}
+.asis-cab button{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+.asis-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--hormigon)}
+.m{max-width:86%;padding:10px 12px;border-radius:14px;font-size:15px;line-height:1.4}
+.m.yo{align-self:flex-end;background:#000;color:#fff;border-bottom-right-radius:4px}
+.m.club{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.m.club a,.m.club button.lnk{color:var(--rojo);font-weight:750;background:none;border:0;padding:0;font-size:inherit;cursor:pointer;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0;background:#fff}
+.chips button{background:#fff;border:1.5px solid #000;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:650;cursor:pointer}
+.chips button:hover{background:#000;color:#fff}
+.asis form{display:flex;gap:8px;padding:10px 14px 14px;background:#fff}
+.asis input{flex:1;border:1.5px solid #000;border-radius:999px;padding:10px 14px;font-size:16px;font-family:inherit}
+.asis form button{background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:750;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.asis-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -485,7 +507,7 @@ body.en-panel #web{display:none}
     </div>
     <div class="bot">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg>
-      <p><b>Próximamente:</b> un asistente que responde al momento horarios, precios y tallas, y te agenda una llamada con Aaron para lo demás.</p>
+      <p><b>¿Tienes otra duda?</b> El asistente del club te contesta al momento. <button type="button" class="lnk-asis" style="background:none;border:0;padding:0;color:var(--rojo);font-weight:750;text-decoration:underline;cursor:pointer;font-size:inherit">Pregúntale</button></p>
     </div>
   </div>
 </section>
@@ -565,6 +587,13 @@ body.en-panel #web{display:none}
 </div>
 
 <button class="wa oculto" id="wa" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Escríbenos <span class="dato" style="font-size:12px">[WhatsApp del club]</span></button>
+<button class="asis-btn oculto" id="asis-btn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4V5z"/></svg>Pregunta</button>
+<div class="asis" id="asis" role="dialog" aria-label="Asistente del club">
+  <div class="asis-cab"><div><b>Asistente Scooter Diverse</b><small>Contesta al momento, las 24 h</small></div><button type="button" id="asis-x" aria-label="Cerrar">×</button></div>
+  <div class="asis-msgs" id="asis-msgs" aria-live="polite"></div>
+  <div class="chips" id="asis-chips"></div>
+  <form id="asis-f"><input id="asis-in" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Tu pregunta"><button type="submit">Enviar</button></form>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -722,6 +751,51 @@ body.en-panel #web{display:none}
     verWa();
   }
   window.addEventListener('hashchange',ruta); ruta();
+})();
+</script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var caja=$('#asis'),btn=$('#asis-btn'),msgs=$('#asis-msgs'),chips=$('#asis-chips'),inp=$('#asis-in');
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ')}
+  var faq=[].slice.call(document.querySelectorAll('#preguntas .faq details')).map(function(d){return {q:d.querySelector('summary').textContent,a:d.querySelector('p').innerHTML}});
+  function a(i,l){var t=faq[i]?faq[i].a:'';return (l&&/^<span/.test(t))?l+' '+t:t}
+  var temas=[
+    {k:['edad','anos','nino','nina','pequeno','hijo','hija','minima'],r:function(){return a(0,'Edad mínima para entrenar:')}},
+    {k:['horario','hora','dia','dias','cuando','entreno','entrenos','entrenan','semana'],r:function(){return a(1,'Días y horario de los entrenos:')}},
+    {k:['cuesta','precio','cuota','pagar','pago','cuanto','tarifa','dinero','euros','mensualidad'],r:function(){return a(2)}},
+    {k:['diferencia','mensual','anual','competir','competicion','equipacion'],r:function(){return a(3)}},
+    {k:['scooter','patinete','casco','protecciones','material','traer','alquilar'],r:function(){return a(4,'Material que hay que traer:')}},
+    {k:['licencia','federativa','federar','federado','seguro'],r:function(){return a(5)}},
+    {k:['probar','prueba','gratis','primer'],r:function(){return a(6,'Clase de prueba:')}},
+    {k:['donde','lugar','pista','skatepark','direccion','ubicacion','terrassa'],r:function(){return 'Entrenamos en Terrassa. La pista exacta: <span class="dato">[pista: falta]</span>'}},
+    {k:['talla','tallas','camiseta','sudadera'],r:function(){return 'Las tallas de la equipación: <span class="dato">[tabla de tallas: falta]</span>. Al darte de alta eliges la talla.'}},
+    {k:['apuntar','apunto','alta','inscribir','inscripcion','socio','matricula','apuntarme'],r:function(){return 'Te das de alta aquí mismo, en 2 minutos: eliges cuota, pones los datos del rider y subes la tarjeta sanitaria. <a href="#alta" data-cerrar>Ir al alta</a>'}},
+    {k:['hola','buenas','hey','buenos'],r:function(){return '¡Hola! Pregúntame lo que quieras del club: horarios, cuotas, edades, material o cómo apuntarse.'}},
+    {k:['gracias','genial','perfecto','vale'],r:function(){return '¡A ti! Si te surge otra duda, aquí estoy.'}}
+  ];
+  function pinta(html,quien){var d=document.createElement('div');d.className='m '+quien;if(quien==='yo')d.textContent=html;else d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+  function responde(t){
+    var w=norm(t).split(/ +/),best=null,top=0;
+    temas.forEach(function(x){var n=0;x.k.forEach(function(k){w.forEach(function(p){if(p===k||(k.length>4&&p.indexOf(k)===0))n++})});if(n>top){top=n;best=x}});
+    var r=best?best.r():'';
+    if(!r) r='Eso no lo tengo apuntado. Se lo paso al club y te contestan por WhatsApp. <button type="button" class="lnk" data-wa>Preguntar al club</button>';
+    else if(/\[.*falta.*\]/.test(r)) r+='<br><small style="color:#6b6b6b">(Demo: ese dato lo rellena el club.)</small>';
+    setTimeout(function(){pinta(r,'club')},350);
+  }
+  function abrir(){caja.classList.add('abierto');btn.classList.add('oculto');if(!msgs.children.length)pinta('¡Hola! Soy el asistente de Scooter Diverse. Pregúntame horarios, cuotas, edades o cómo apuntarte.','club');inp.focus()}
+  function cerrar(){caja.classList.remove('abierto');ver()}
+  ['¿Cuánto cuesta?','¿Qué días entrenáis?','¿Desde qué edad?','¿Cómo me apunto?'].forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){pinta(q,'yo');responde(q)};chips.appendChild(b)});
+  $('#asis-f').addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;pinta(t,'yo');inp.value='';responde(t)});
+  btn.addEventListener('click',abrir);$('#asis-x').addEventListener('click',cerrar);
+  document.querySelectorAll('.lnk-asis').forEach(function(b){b.addEventListener('click',abrir)});
+  msgs.addEventListener('click',function(e){
+    if(e.target.closest('[data-cerrar]'))cerrar();
+    if(e.target.closest('[data-wa]'))document.getElementById('wa').click();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&caja.classList.contains('abierto'))cerrar()});
+  function ver(){btn.classList.toggle('oculto',caja.classList.contains('abierto')||document.body.classList.contains('en-panel')||document.getElementById('inicio').getBoundingClientRect().bottom>window.innerHeight*0.35)}
+  window.addEventListener('scroll',ver,{passive:true});window.addEventListener('hashchange',ver);ver();
 })();
 </script>
 </body>
