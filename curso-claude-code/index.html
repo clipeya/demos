@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu WhatsApp con IA · Clipeya AI Lab</title>
+<meta name="description" content="Conecta Claude Code a tu WhatsApp, tu correo y tus herramientas y deja que haga el trabajo pesado de tu negocio. Sin programar. Apúntate a la lista de espera.">
+<meta property="og:title" content="Tu WhatsApp con IA, sin programar · Clipeya AI Lab">
+<meta property="og:description" content="Que la IA te resuma los audios, te diga quién espera respuesta y te prepare las respuestas. Lista de espera abierta.">
+<meta property="og:image" content="icono.png">
+<link rel="icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--ink2:#151517;--line:#2A2A2E;--lima:#C6FF3D;--txt:#F2F2F0;--mut:#A3A3A8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font:17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+h1,h2{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6.2vw,66px)}
+h2{font-size:clamp(28px,4.4vw,44px)}
+.l{color:var(--lima)}
+.ph{display:inline-block;border:1px dashed var(--lima);color:var(--lima);border-radius:6px;padding:1px 7px;font:600 .82em "JetBrains Mono",monospace}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header img{height:22px;width:auto}
+header a.btn-s{font:700 13px "JetBrains Mono",monospace;text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:999px}
+header a.btn-s:hover{border-color:var(--lima)}
+
+.hero{padding:34px 0 20px;text-align:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font:700 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--ink);background:var(--lima);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.hero h1{max-width:900px;margin:0 auto}
+.hero p.sub{max-width:680px;margin:20px auto 0;color:var(--mut);font-size:clamp(17px,2.1vw,20px)}
+.hero p.sub b{color:var(--txt)}
+
+.vsl{margin:34px auto 0;max-width:860px;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:
+ radial-gradient(60% 80% at 50% 40%,rgba(198,255,61,.12),transparent 70%),var(--ink2);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.vsl .play{width:84px;height:84px;border-radius:50%;background:var(--lima);display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 0 0 10px rgba(198,255,61,.12)}
+.vsl .play:after{content:"";border-left:24px solid var(--ink);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vsl small{display:block;color:var(--mut);margin-top:8px;font-size:14px}
+
+.cta-wrap{margin:30px auto 0;max-width:560px}
+form{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font:600 12px "JetBrains Mono",monospace;color:var(--mut);margin:0 0 6px;text-transform:uppercase}
+input[type=email],input[type=text],select{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:13px 14px;font:16px Inter,sans-serif;margin-bottom:12px}
+input:focus,select:focus{outline:2px solid var(--lima);outline-offset:1px;border-color:transparent}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin:4px 0 14px}
+.chk input{margin-top:3px;accent-color:var(--lima);width:16px;height:16px;flex:none}
+button{width:100%;background:var(--lima);color:var(--ink);border:0;border-radius:12px;padding:16px;font:400 18px "Archivo Black",sans-serif;cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+.err{color:#ff8a8a;font-size:14px;margin:-4px 0 10px;display:none}
+.ok{display:none;text-align:center;padding:10px 4px}
+.ok h3{font:400 26px "Archivo Black",sans-serif;color:var(--lima);margin-bottom:8px}
+.ok p{color:var(--mut)}
+
+section{padding:76px 0}
+.kicker{font:700 12px "JetBrains Mono",monospace;color:var(--lima);text-transform:uppercase;margin-bottom:14px}
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;counter-reset:n}
+.flow .card{position:relative;padding-top:54px}
+.flow .card:before{counter-increment:n;content:"0" counter(n);position:absolute;top:18px;left:22px;font:700 14px "JetBrains Mono",monospace;color:var(--ink);background:var(--lima);border-radius:6px;padding:2px 7px}
+
+.mods{margin-top:34px;border-top:1px solid var(--line)}
+.mod{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.mod .mono{color:var(--lima);font-size:13px;padding-top:3px}
+.mod b{font-size:19px}
+.mod p{color:var(--mut);font-size:15px;margin-top:4px}
+.mod.star b:after{content:"La estrella";margin-left:10px;font:700 11px "JetBrains Mono",monospace;background:var(--lima);color:var(--ink);padding:3px 8px;border-radius:999px;vertical-align:middle}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.two ul{list-style:none;margin-top:10px}
+.two li{padding:8px 0 8px 26px;position:relative;color:var(--mut);font-size:15px}
+.two li:before{content:"→";position:absolute;left:0;color:var(--lima)}
+.two .no li:before{content:"×";color:#ff8a8a}
+
+.who{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;margin-top:10px}
+.who p{color:var(--mut);margin-top:12px}
+
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:"+";color:var(--lima);font:700 22px "JetBrains Mono",monospace}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mut);margin-top:10px;font-size:15px}
+
+.final{text-align:center;border-top:1px solid var(--line)}
+footer{padding:34px 0 60px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}
+
+@media (max-width:820px){
+ .pain,.flow,.two,.who{grid-template-columns:1fr}
+ .mod{grid-template-columns:1fr;gap:6px}
+ form .row{grid-template-columns:1fr;gap:0}
+ section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+ <img src="logo.png" alt="Clipeya AI Lab">
+ <a class="btn-s" href="#apuntarme">Apuntarme</a>
+</header>
+
+<div class="hero">
+ <span class="tag">● Lista de espera abierta</span>
+ <h1>Tienes audios sin escuchar y clientes esperando respuesta. <span class="l">Que lo lleve la IA.</span></h1>
+ <p class="sub">Te enseñamos a conectar <b>Claude Code a tu WhatsApp</b>, tu correo y tus herramientas para que te resuma los audios, te diga quién espera respuesta y te deje las respuestas preparadas. <b>Sin programar.</b></p>
+
+ <div class="vsl" role="img" aria-label="Vídeo de presentación pendiente de grabar">
+  <div>
+   <div class="play"></div>
+   <span class="ph">[placeholder] VSL · 3-4 min · por grabar</span>
+   <small>Andy enseña su WhatsApp conectado a Claude Code, funcionando de verdad.</small>
+  </div>
+ </div>
+
+ <div class="cta-wrap" id="apuntarme">
+  <form id="lista" novalidate>
+   <div id="campos">
+    <label class="f" for="email">Tu email *</label>
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required>
+    <div class="row">
+     <div>
+      <label class="f" for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Opcional">
+     </div>
+     <div>
+      <label class="f" for="negocio">Tu negocio</label>
+      <select id="negocio" name="negocio">
+       <option value="">Elige uno</option>
+       <option>Tienda online</option>
+       <option>Infoproducto o formación</option>
+       <option>Servicios, coach o consultor</option>
+       <option>Agencia</option>
+       <option>Negocio local</option>
+       <option>Otro</option>
+      </select>
+     </div>
+    </div>
+    <label class="chk"><input id="ok" type="checkbox" required> <span>Acepto que Clipeya me escriba por email sobre este curso. Puedo darme de baja cuando quiera.</span></label>
+    <p class="err" id="err"></p>
+    <button id="btn" type="submit">Quiero entrar el primero →</button>
+    <p class="note">Gratis y sin tarjeta. Solo te avisamos cuando abra.</p>
+   </div>
+   <div class="ok" id="gracias" role="status" aria-live="polite">
+    <h3>Estás dentro de la lista ✓</h3>
+    <p>Te escribimos en cuanto abra. Los de la lista entráis antes que nadie y con <span class="ph">[placeholder] ventaja de lanzamiento por decidir</span>.</p>
+   </div>
+  </form>
+ </div>
+</div>
+
+<section>
+ <div class="kicker">¿Te suena?</div>
+ <h2>Tu negocio va bien. <span class="l">Tu WhatsApp, no.</span></h2>
+ <div class="pain">
+  <div class="card"><b>Audios de 4 minutos</b><p>Los dejas para luego. Luego son veinte. Y en uno de ellos había un pedido.</p></div>
+  <div class="card"><b>«¿Me contestaste?»</b><p>Un cliente lleva dos días esperando y no lo sabías. Ni te acuerdas de quién más espera.</p></div>
+  <div class="card"><b>Todo pasa por ti</b><p>Si no contestas tú, no se mueve nada. Y contestar te come la mañana que querías para vender.</p></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="kicker">Lo que vas a montar</div>
+ <h2>Tu WhatsApp, con <span class="l">un asistente que no se cansa</span>.</h2>
+ <div class="flow">
+  <div class="card"><b>Escucha por ti</b><p>Transcribe y resume cada audio largo en tres líneas.</p></div>
+  <div class="card"><b>Te da el parte</b><p>Cada mañana: qué te han pedido y quién espera respuesta.</p></div>
+  <div class="card"><b>Prepara la respuesta</b><p>Te deja el borrador. Tú lo apruebas. Nunca envía solo.</p></div>
+  <div class="card"><b>Apunta al cliente</b><p>Cada contacto nuevo entra solo en tu CRM o en tu hoja.</p></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="kicker">El temario · 15 apaños</div>
+ <h2>Cada lección es <span class="l">un apaño</span> que acaba funcionando.</h2>
+ <p style="color:var(--mut);margin-top:14px;max-width:700px">Un problema de tu día a día, la solución montada delante de ti en 5-10 minutos y el archivo para copiar y pegar.</p>
+ <div class="mods">
+  <div class="mod"><span class="mono">01 · ARRANCAR</span><div><b>Claude Code funcionando en una tarde</b><p>Qué es, instalarlo en Mac o Windows, y que conozca tu negocio desde el primer día.</p></div></div>
+  <div class="mod star"><span class="mono">02 · WHATSAPP</span><div><b>El puente con tu WhatsApp</b><p>Audios resumidos, parte diario, borradores que apruebas tú y clientes al CRM. El mismo sistema que usamos nosotros.</p></div></div>
+  <div class="mod"><span class="mono">03 · HERRAMIENTAS</span><div><b>Correo, calendario y tus números</b><p>Ventas de Shopify y gasto de Meta Ads en un informe al día, sin abrir cinco pestañas.</p></div></div>
+  <div class="mod"><span class="mono">04 · PILOTO AUTOMÁTICO</span><div><b>Que trabaje mientras duermes</b><p>Tareas programadas y avisos a tu WhatsApp cuando pasa algo importante.</p></div></div>
+  <div class="mod"><span class="mono">05 · MÁS RÁPIDO</span><div><b>Tu web y tu contenido</b><p>Cambia tu web o tu tienda tú mismo y convierte un audio en cinco piezas para redes.</p></div></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="two">
+  <div class="card"><div class="kicker">Es para ti si</div>
+   <ul>
+    <li>Tienes una tienda online, un infoproducto, un servicio o una agencia pequeña.</li>
+    <li>Quieres recuperar horas, no aprender a programar.</li>
+    <li>Prefieres montarlo tú que depender de un técnico para cada cambio.</li>
+   </ul></div>
+  <div class="card no"><div class="kicker" style="color:#ff8a8a">No es para ti si</div>
+   <ul>
+    <li>Buscas hacerte rico rápido con la IA.</li>
+    <li>Quieres mandar mensajes masivos por WhatsApp. Eso bloquea tu número y aquí no se enseña.</li>
+    <li>No vas a dedicarle ni una tarde.</li>
+   </ul></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="who">
+  <div>
+   <div class="kicker">Quién te lo enseña</div>
+   <h2>Andy y Gerard, <span class="l">Clipeya AI Lab</span>.</h2>
+  </div>
+  <div>
+   <p>Llevamos una agencia de IA y montamos estos sistemas para negocios. Andy usa el puente de WhatsApp cada día en su propio teléfono. No te enseñamos teoría: te enseñamos lo que tenemos funcionando.</p>
+   <p><span class="ph">[placeholder] foto o clip de Andy y Gerard</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+ <div class="kicker">Preguntas</div>
+ <h2>Antes de apuntarte</h2>
+ <div style="margin-top:20px">
+  <details><summary>¿Necesito saber programar?</summary><p>No. Claude Code escribe el código; tú le dices qué quieres en español. Cada apaño trae el archivo listo para copiar.</p></details>
+  <details><summary>¿Me pueden bloquear el WhatsApp?</summary><p>El puente es para leer, resumir y que respondas tú. Nada de envíos masivos. Te explicamos el riesgo antes de montarlo y también la vía oficial de WhatsApp para atender clientes a escala.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Será una suscripción mensual en Skool. Precio: <span class="ph">[placeholder] por decidir</span>. Apuntarte a la lista es gratis.</p></details>
+  <details><summary>¿Qué necesito tener?</summary><p>Un ordenador (Mac o Windows), tu WhatsApp y una cuenta de Claude. En la primera lección vemos qué plan hace falta.</p></details>
+  <details><summary>¿Cuándo abre?</summary><p>Cuando esté todo grabado. Fecha: <span class="ph">[placeholder] por decidir</span>. Te avisamos por email.</p></details>
+ </div>
+</section>
+
+<section class="final">
+ <h2>Entra el primero.</h2>
+ <p style="color:var(--mut);margin:14px auto 26px;max-width:520px">Apúntate gratis y te avisamos cuando abra.</p>
+ <a href="#apuntarme" style="display:inline-block;background:var(--lima);color:var(--ink);text-decoration:none;padding:16px 28px;border-radius:12px;font:400 18px 'Archivo Black',sans-serif">Apuntarme a la lista →</a>
+</section>
+
+<footer>
+ <p>© 2026 Clipeya AI Lab.</p>
+ <p>Tus datos: los guarda Clipeya solo para avisarte de este curso; no se ceden a nadie. Puedes pedir verlos o borrarlos escribiendo a <span class="ph">[placeholder] email de contacto</span>. Responsable: <span class="ph">[placeholder] titular y NIF</span>.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var URL_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdXprogrMXAbf9Ue5Fq96b6KNBLfS5pSnGw1ZGvrZN9bVYf2A/formResponse';
+  var E = {email:'entry.844301161', nombre:'entry.968306200', negocio:'entry.1168906586', origen:'entry.1404571032'};
+  var q = new URLSearchParams(location.search);
+  var origen = [q.get('utm_source')||q.get('src')||'directo', q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / ');
+  if (document.referrer && !/clipeya\.github\.io/.test(document.referrer)) origen += ' · ref ' + document.referrer.slice(0,80);
+  var f = document.getElementById('lista'), btn = document.getElementById('btn'), err = document.getElementById('err');
+  function fallo(t){ err.textContent = t; err.style.display = 'block'; }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); err.style.display = 'none';
+    var email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return fallo('Revisa el email.');
+    if (!document.getElementById('ok').checked) return fallo('Marca la casilla para que podamos avisarte.');
+    var d = new URLSearchParams();
+    d.append(E.email, email);
+    d.append(E.nombre, f.nombre.value.trim().slice(0,80));
+    d.append(E.negocio, f.negocio.value);
+    d.append(E.origen, origen.slice(0,200));
+    btn.disabled = true; btn.textContent = 'Apuntando…';
+    fetch(URL_FORM, {method:'POST', mode:'no-cors', body:d})
+      .then(function(){
+        document.getElementById('campos').style.display = 'none';
+        document.getElementById('gracias').style.display = 'block';
+        if (window.fbq) fbq('track','Lead');
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = 'Quiero entrar el primero →';
+        fallo('No se ha podido enviar. Revisa tu conexión y vuelve a probar.');
+      });
+  });
+})();
+</script>
+</body>
+</html>
