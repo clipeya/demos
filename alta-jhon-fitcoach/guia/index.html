@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06070F">
+<link rel="icon" href="img/avatar.webp" type="image/webp">
+<title>Jhon Fit · Descarga todo tu Instagram</title>
+<link rel="preload" as="font" href="fonts/bebas-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/manrope-latin.woff2" type="font/woff2" crossorigin>
+<!--
+Guía de John (5-dic noche): descargar todo su Instagram desde el ordenador con la opción oficial (Centro de cuentas) y subirlo a su carpeta.
+Piel: la del formulario de alta de Jhon (JOHN_ALTA_MARCA, PASS 8,0): mismo fondo, acento, letras y foto. Un paso por pantalla, frase corta,
+captura real con una flecha sobre el botón. Las capturas son de una cuenta de prueba con el nombre, el correo y la foto tapados.
+Los pasos van en PASOS (abajo); cada captura lleva dónde va la flecha en % (x, y) de la imagen.
+-->
+<style>
+@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#06070F;--bg-2:#0B0E1C;--bg-3:#10142A;--line:#1C2140;--line-2:#2B3260;--text:#EEF1F4;--mute:#A2AAC0;--dim:#6E7794;
+--acc:#00F5C0;--acc-ink:#03140F;--acc-soft:rgba(0,245,192,.10);--f-hero:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+--f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--r:14px;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:60px;padding:0 18px;background:rgba(6,7,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:9px;font-size:14px}
+.who img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.who .tag{color:var(--dim)}
+.cuenta{margin-left:auto;font-size:14px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.barra{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--line)}
+.barra i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s var(--ease)}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 120px}
+.intro{max-width:640px;margin-bottom:28px}
+.k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h1{margin-top:8px;font:400 clamp(44px,9vw,76px)/.92 var(--f-hero);letter-spacing:.01em}
+.intro p{margin-top:14px;color:var(--mute);font-size:17px}
+.pasos{display:grid;gap:18px}
+.paso{display:grid;gap:16px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);scroll-margin-top:76px}
+.paso-num{display:flex;align-items:center;gap:12px}
+.paso-num b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:400 24px/1 var(--f-hero)}
+.paso-num span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.paso h2{font:700 21px/1.3 var(--f-ui);letter-spacing:-.01em}
+.paso .ojo{margin-top:6px;font-size:15px;color:var(--mute)}
+.captura{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);background:var(--bg-3)}
+.captura{display:block;max-width:560px}.captura img{width:100%;height:auto}
+.marca{position:absolute;left:var(--x);top:var(--y);width:5.5%;min-width:24px;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.aro{position:absolute;inset:0;border:3px solid var(--acc);border-radius:50%}
+.flecha{position:absolute;left:50%;bottom:100%;width:90%;aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+.flecha svg{width:100%;height:100%;display:block}
+.captura picture,.captura img{display:block;width:100%;height:auto}
+@media (max-width:600px){.marca{left:var(--mx);top:var(--my);width:7.5%}}
+@media (prefers-reduced-motion:no-preference){.aro{animation:latido 1.8s var(--ease) infinite}@keyframes latido{0%{box-shadow:0 0 0 0 rgba(0,245,192,.55)}70%{box-shadow:0 0 0 14px rgba(0,245,192,0)}100%{box-shadow:0 0 0 0 rgba(0,245,192,0)}}}
+.final{text-align:left;margin-top:18px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font:800 17px/1 var(--f-ui);text-decoration:none}
+.boton:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.nota{margin-top:12px;font-size:14px;color:var(--dim)}
+.sin{padding:14px;border:1px dashed var(--line-2);border-radius:10px;color:var(--mute);font-size:15px}
+@media (min-width:880px){
+  main{padding-top:44px}
+  .paso{grid-template-columns:300px minmax(0,1fr);align-items:start;padding:24px;gap:28px}
+  .paso.final{grid-template-columns:minmax(0,640px)}
+  .paso>.texto{position:sticky;top:84px}
+}
+</style>
+</head>
+<body>
+<header class="head">
+  <span class="who"><img src="img/avatar.webp" alt="" width="30" height="30"><b>Jhon Fit</b><span class="tag">· @jhon_fitcoach</span></span>
+  <span class="cuenta" id="cuenta" aria-live="polite"></span>
+  <span class="barra" aria-hidden="true"><i id="barra"></i></span>
+</header>
+<main>
+  <div class="intro">
+    <p class="k">Antes de empezar</p>
+    <h1>Descarga todo tu Instagram</h1>
+    <p>Desde tu ordenador, en 5 minutos de clics. Instagram te manda un archivo con todos tus vídeos y fotos, y tú lo subes a tu carpeta. Con eso sacamos tu línea y tus pilares.</p>
+  </div>
+  <ol class="pasos" id="pasos"></ol>
+  <section class="paso final" id="paso-fin">
+    <div class="texto">
+      <div class="paso-num"><b>✓</b><span>Paso 15 de 15</span></div>
+      <h2>Súbela a tu carpeta de Drive</h2>
+      <p class="ojo">Te llega una invitación a tu correo de Google para abrir tu carpeta de Drive. Entra en la carpeta <b>01_SU_INSTAGRAM_ENTERO</b> y arrastra dentro la carpeta que has descomprimido. Puede tardar un rato si tienes muchos vídeos: deja el ordenador encendido hasta que acabe.</p>
+    </div>
+  </section>
+</main>
+<script>
+/* Un paso por pantalla. img: captura real (vacía = aún sin captura, se dice). x, y: dónde va la flecha, en % de la captura. */
+var PASOS = [
+{
+"img": "img/01_inicio.webp",
+"d": [[6.4, 73.0]],
+"m": [[9.0, 64.0]],
+"t": "Entra en instagram.com desde el ordenador y pulsa «Más»",
+"ojo": "Abajo a la izquierda, las tres rayas.",
+"alt": "Inicio de Instagram con el botón Más",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/02_mas.webp",
+"d": [[40.7, 33.8]],
+"m": [[50.0, 50.0]],
+"t": "Pulsa «Configuración»",
+"alt": "Menú Más con Configuración",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/03_config.webp",
+"d": [[52.9, 42.5]],
+"m": [[49.0, 53.3]],
+"t": "Pulsa «Cuenta de Meta»",
+"ojo": "En algunas cuentas sale como «Centro de cuentas». Es lo mismo.",
+"alt": "Configuración con Cuenta de Meta",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/04_cuenta_meta.webp",
+"d": [[71.1, 50.0]],
+"m": [[74.5, 50.0]],
+"t": "Pulsa «Tu información y tus permisos»",
+"alt": "Cuenta de Meta con Tu información y tus permisos",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/05_tu_info.webp",
+"d": [[41.1, 50.0]],
+"m": [[57.5, 50.0]],
+"t": "Pulsa «Exportar tu información»",
+"ojo": "En algunas cuentas pone «Descargar tu información».",
+"alt": "Tu información y tus permisos con Exportar tu información",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/06_exportar.webp",
+"d": [[83.4, 50.0]],
+"m": [[95.0, 13.7]],
+"t": "Pulsa «Crear exportación»",
+"alt": "Ventana Exportar tu información",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/07_perfil.webp",
+"d": [[50.0, 50.0]],
+"m": [[72.0, 50.0]],
+"t": "Elige tu cuenta de Instagram",
+"ojo": "La que lleva el logo de Instagram y tu nombre de usuario. La de WhatsApp no.",
+"alt": "Elegir perfil",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/08_destino.webp",
+"d": [[88.4, 59.0]],
+"m": [[57.5, 50.0]],
+"t": "Pulsa «Exportar al dispositivo»",
+"alt": "Elegir dónde exportar",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/09_confirmar.webp",
+"d": [[50.0, 50.0]],
+"m": [[72.0, 50.0]],
+"t": "Pulsa «Intervalo de fechas»",
+"ojo": "Viene puesto «El año pasado». Lo cambiamos para bajar todo.",
+"alt": "Confirmar exportación con Intervalo de fechas",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/11_fechas.webp",
+"d": [[95.0, 38.0], [83.4, 86.0]],
+"m": [[63.8, 19.3], [88.8, 88.0]],
+"t": "Marca «Cualquier fecha» y pulsa «Guardar»",
+"alt": "Intervalo de fechas con Cualquier fecha",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/12_calidad.webp",
+"d": [[95.2, 40.0], [83.4, 88.5]],
+"m": [[53.8, 11.3], [88.8, 76.0]],
+"t": "Pulsa «Calidad del contenido multimedia», marca «Calidad más alta» y pulsa «Guardar»",
+"ojo": "Así tus vídeos llegan con buena calidad.",
+"alt": "Calidad del contenido multimedia",
+"w": 560,
+"h": 400
+},
+{
+"img": "img/13_listo.webp",
+"d": [[83.6, 88.0]],
+"m": [[93.2, 75.7]],
+"t": "Comprueba y pulsa «Iniciar exportación»",
+"ojo": "En tu pantalla tiene que poner «Cualquier fecha», «HTML» y «Calidad más alta» (en esta captura esos valores van tapados). Si pone otra cosa, vuelve a los pasos 10 y 11.",
+"alt": "Confirmar exportación lista",
+"w": 560,
+"h": 400
+},
+{
+"t": "Espera el correo de Instagram y descarga el archivo",
+"sin": "Instagram te avisa por correo cuando está listo. Puede tardar desde unos minutos hasta varios días si tienes muchos vídeos. Tienes 4 días para descargarlo: entra por el aviso o vuelve a «Exportar tu información» y descárgalo desde ahí."
+},
+{
+"t": "Descomprime el archivo",
+"sin": "Te baja un archivo .zip. En Windows: botón derecho encima → «Extraer todo». En Mac: doble clic. Te queda una carpeta."
+}
+];
+var ol = document.getElementById('pasos');
+var FLECHA = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44 L10 26 H19 V4 H29 V26 H38 Z" fill="#00F5C0" stroke="#03140F" stroke-width="2" stroke-linejoin="round"/></svg>';
+PASOS.forEach(function (p, i) {
+  var li = document.createElement('li');
+  li.className = 'paso'; li.id = 'paso-' + (i + 1);
+  var marcas = p.d ? p.d.map(function (d, j) {
+    var m = p.m[j];
+    return '<span class="marca" style="--x:' + d[0] + '%;--y:' + d[1] + '%;--mx:' + m[0] + '%;--my:' + m[1] + '%"><span class="aro"></span><span class="flecha">' + FLECHA + '</span></span>';
+  }).join('') : '';
+  var cap = p.img
+    ? '<div class="captura"><picture><source media="(max-width:600px)" srcset="' + p.img.replace('.webp', '_m.webp') + '" width="400" height="300"><img src="' + p.img + '" alt="' + p.alt + '" width="' + p.w + '" height="' + p.h + '" loading="eager"></picture>' + marcas + '</div>'
+    : '<p class="sin">' + (p.sin || 'Esta pantalla depende de tu cuenta.') + '</p>';
+  li.innerHTML = '<div class="texto"><div class="paso-num"><b>' + (i + 1) + '</b><span>Paso ' + (i + 1) + ' de ' + (PASOS.length + 1) + '</span></div><h2>' + p.t + '</h2>' + (p.ojo ? '<p class="ojo">' + p.ojo + '</p>' : '') + '</div>' + cap;
+  ol.appendChild(li);
+});
+var total = PASOS.length + 1, cuenta = document.getElementById('cuenta'), barra = document.getElementById('barra');
+var vistos = 0;
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var n = e.target.id === 'paso-fin' ? total : +e.target.id.split('-')[1];
+      vistos = n; cuenta.textContent = 'Paso ' + n + ' de ' + total; barra.style.width = (100 * n / total) + '%';
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.paso').forEach(function (el) { io.observe(el); });
+}
+cuenta.textContent = 'Paso 1 de ' + total;
+</script>
+</body>
+</html>

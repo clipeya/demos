@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06070F">
+<title>Jhon Fit · Coach · Tu alta</title>
+<meta name="description" content="Tu alta para que llevemos tu contenido. 18 preguntas, se guarda solo.">
+<link rel="icon" href="img/avatar.webp" type="image/webp">
+<link rel="preload" as="image" href="img/portada_m.webp" type="image/webp" media="(max-width: 1023px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/portada_d.webp" type="image/webp" media="(min-width: 1024px)" fetchpriority="high">
+<link rel="preload" as="font" href="fonts/bebas-latin.woff2" type="font/woff2" crossorigin>
+<script src="config.js"></script>
+<style>
+/* Alta de Jhon Fit · Coach (@jhon_fitcoach). Motor: el de JOHN_ONBOARDING (01-dic), intacto.
+   Piel: su marca. Menta #00F5C0 de sus rótulos, luz LED azul de su gimnasio, negro noche.
+   Letra: Bebas Neue (sus rótulos condensados) + Manrope. Composición: portada de Future (foto de él a sangre,
+   50/50 en escritorio), preguntas de Caliber (bloques con nombre, opciones a todo el ancho). */
+@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  /* escalera de 6 tonos */
+  --bg:#06070F; --bg-2:#0B0E1C; --bg-3:#10142A; --line:#1C2140; --line-2:#2B3260;
+  --text:#EEF1F4; --mute:#A2AAC0; --dim:#6E7794;
+  --acc:#00F5C0; --acc-ink:#03140F; --acc-soft:rgba(0,245,192,.10);
+  --led:#1F2BFF; --warn:#FF5A6E;
+  --f-hero:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px; --ease:cubic-bezier(.16,1,.3,1); --ease2:cubic-bezier(.32,.72,0,1);
+  --pw:0px; /* ancho del panel de foto (escritorio) */
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--f-ui); font-size:17px; line-height:1.5;
+  overflow-x:clip; -webkit-font-smoothing:antialiased;
+}
+/* fondo: noche con la luz LED azul de su gimnasio y un toque menta, como luz (no rayas) */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(60rem 38rem at 112% -18%, rgba(31,43,255,.22), transparent 60%),
+    radial-gradient(40rem 30rem at -14% 108%, rgba(0,245,192,.07), transparent 62%),
+    linear-gradient(180deg,#06070F 0%,#080A16 100%);
+}
+body::after{ /* grano fino */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- cabecera ---------- */
+.top{position:fixed; top:0; left:0; right:var(--pw); z-index:5; background:rgba(6,7,15,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:right .8s var(--ease2), background-color .4s}
+.bar{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; height:3px; padding:0 20px}
+.bar i{display:block; height:100%; background:var(--line); border-radius:3px; overflow:hidden; position:relative}
+.bar i b{position:absolute; inset:0; width:0; background:var(--acc); transition:width .6s var(--ease)}
+.head{display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:56px; padding:0 20px; font-size:14px; color:var(--mute)}
+.who{display:flex; align-items:center; gap:10px; min-width:0}
+.who img{width:30px; height:30px; border-radius:50%; object-fit:cover; flex:none; box-shadow:0 0 0 1.5px var(--acc)}
+.who b{color:var(--text); font-weight:700; white-space:nowrap}
+.who .tag{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.head .right{white-space:nowrap; font-variant-numeric:tabular-nums}
+.saved{transition:opacity .4s}
+
+/* ---------- panel de foto (escritorio) ---------- */
+.panel{display:none}
+@media (min-width:1024px){
+  body{--pw:40vw}
+  body.is-welcome{--pw:50vw}
+  .panel{display:block; position:fixed; top:0; right:0; bottom:0; width:var(--pw); z-index:2; overflow:hidden; background:var(--bg-2); transition:width .8s var(--ease2)}
+  .panel img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:0; transform:scale(1.04); transition:opacity .9s var(--ease), transform 1.6s var(--ease)}
+  .panel img.on{opacity:1; transform:none}
+  .panel::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(90deg, rgba(6,7,15,.55) 0%, rgba(6,7,15,0) 28%), linear-gradient(0deg, rgba(6,7,15,.92) 0%, rgba(6,7,15,.25) 34%, rgba(6,7,15,0) 55%)}
+  .pcap{position:absolute; left:40px; right:40px; bottom:36px; z-index:1}
+  .pcap .k{font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); font-weight:700; margin:0 0 6px}
+  .pcap .t{font-family:var(--f-hero); font-size:clamp(48px,4.6vw,76px); line-height:.95; letter-spacing:.01em; margin:0; text-transform:uppercase}
+  .pcap .q{font-size:16px; color:#d6dbe6; margin:12px 0 0; max-width:36ch}
+}
+
+/* ---------- pantallas ---------- */
+main{position:relative; z-index:1; min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:96px 20px 120px; margin-right:var(--pw); transition:margin-right .8s var(--ease2)}
+.screen{width:100%; max-width:640px}
+.screen.enter{animation:in .8s var(--ease) both}
+.screen.leave{animation:out .3s cubic-bezier(.4,0,1,1) both}
+@keyframes in{from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none}}
+@keyframes out{to{opacity:0; transform:translateY(-18px)}}
+
+.num{font-size:14px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); margin:0 0 14px; display:flex; gap:10px; align-items:center}
+.num span{color:var(--dim); font-weight:600; letter-spacing:.06em}
+h1.q{font-family:var(--f-hero); font-weight:400; text-transform:uppercase; font-size:clamp(38px,5.2vw,58px); line-height:1; letter-spacing:.008em; margin:0 0 12px; padding-top:.04em}
+.sub{color:var(--mute); margin:0 0 28px; font-size:16px; max-width:56ch}
+.band{display:none}
+
+/* portada */
+.hero{font-family:var(--f-hero); font-weight:400; text-transform:uppercase; font-size:clamp(64px,9vw,120px); line-height:.9; letter-spacing:.005em; margin:0 0 20px; padding-top:.04em}
+.hero span{color:var(--acc); display:block}
+.lead{font-size:clamp(17px,1.5vw,19px); max-width:44ch; margin:0 0 26px; color:#d9dee8}
+.meta{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0}
+.chip{font-size:14px; font-weight:600; border:1px solid var(--line-2); border-radius:999px; padding:7px 14px; color:var(--mute)}
+.wphoto{display:none}
+
+/* opciones (Caliber: a todo el ancho) */
+.group{margin:0 0 26px}
+.glabel{display:block; font-weight:700; margin:0 0 10px; font-size:16px}
+.opts{display:grid; gap:10px}
+@media (min-width:760px){ .opts.two{grid-template-columns:1fr 1fr} }
+.opt{
+  display:flex; align-items:center; gap:14px; width:100%; min-height:56px; padding:10px 16px;
+  background:rgba(16,20,42,.72); color:var(--text); border:1px solid var(--line-2); border-radius:var(--r);
+  font:inherit; font-size:16px; font-weight:600; text-align:left; cursor:pointer;
+  transition:border-color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease);
+}
+@media (hover:hover){ .opt:hover{border-color:#4a5490; transform:translateY(-1px)} }
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--acc); outline-offset:2px}
+.key{flex:none; width:28px; height:28px; display:grid; place-items:center; font-size:14px; font-weight:700; border:1px solid var(--line-2); border-radius:8px; color:var(--mute); background:var(--bg-2); transition:background-color .25s, color .25s, border-color .25s}
+.opt[aria-checked="true"]{border-color:var(--acc); background:var(--acc-soft)}
+.opt[aria-checked="true"] .key{background:var(--acc); border-color:var(--acc); color:var(--acc-ink)}
+.tick{margin-left:auto; opacity:0; color:var(--acc); font-weight:800; transform:scale(.6); transition:opacity .25s, transform .35s var(--ease)}
+.opt[aria-checked="true"] .tick{opacity:1; transform:none}
+.detail{margin:2px 0 4px 42px}
+
+input[type=text],input[type=url],textarea{
+  width:100%; font:inherit; font-size:18px; color:var(--text); background:transparent;
+  border:0; border-bottom:1.5px solid var(--line-2); border-radius:0; padding:12px 2px; outline:none;
+  transition:border-color .25s;
+}
+textarea{resize:vertical; min-height:104px; line-height:1.45}
+input:focus,textarea:focus{border-bottom-color:var(--acc)}
+input::placeholder,textarea::placeholder{color:#5d6683}
+.field{margin:0 0 24px}
+.field label{display:block; font-size:15px; color:var(--mute); margin-bottom:2px; font-weight:600}
+
+.steps{margin:0 0 22px; padding:0; list-style:none; display:grid; gap:10px; counter-reset:s}
+.steps li{display:flex; gap:12px; align-items:baseline; font-size:16px; counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero); font-family:var(--f-hero); font-size:20px; color:var(--acc); flex:none; width:24px}
+.alert{border:1px solid var(--warn); background:rgba(255,90,110,.08); color:#ffdbe0; border-radius:var(--r); padding:14px 16px; margin:0 0 24px; font-weight:700; display:flex; gap:12px; align-items:flex-start; font-size:16px}
+.alert b{color:var(--warn); flex:none}
+
+.actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:8px}
+.btn{
+  min-height:56px; padding:0 30px; border-radius:999px; border:0; font:inherit; font-weight:800; font-size:17px; cursor:pointer;
+  background:var(--acc); color:var(--acc-ink); display:inline-flex; align-items:center; justify-content:center; gap:12px; text-decoration:none;
+  box-shadow:0 10px 34px -12px rgba(0,245,192,.55);
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), filter .2s;
+}
+.btn .ar{width:30px; height:30px; margin-right:-16px; border-radius:50%; background:rgba(3,20,15,.12); display:grid; place-items:center; font-size:16px; transition:transform .35s var(--ease)}
+@media (hover:hover){ .btn:hover{transform:translateY(-1px); box-shadow:0 14px 40px -12px rgba(0,245,192,.7)} .btn:hover .ar{transform:translateX(3px)} }
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6; cursor:progress}
+.btn:focus-visible,.ghost:focus-visible,.navb:focus-visible,.edit:focus-visible{outline:2px solid #fff; outline-offset:3px}
+.ghost{min-height:56px; padding:0 22px; border-radius:999px; border:1px solid var(--line-2); background:transparent; color:var(--text); font:inherit; font-weight:600; font-size:16px; cursor:pointer; transition:border-color .25s, background-color .25s}
+@media (hover:hover){ .ghost:hover{border-color:#5a64a3; background:rgba(255,255,255,.03)} }
+.hint{font-size:14px; color:var(--dim)}
+.hint kbd{font-family:inherit; color:var(--mute); font-weight:700}
+.err{color:#ff9aa8; font-size:15px; margin:-8px 0 16px}
+.err:empty{display:none}
+#errNube{margin:14px 0 6px}
+@media (pointer:coarse){ .hint{display:none} }
+
+/* flechas */
+.nav{position:fixed; right:calc(var(--pw) + 20px); bottom:20px; z-index:6; display:flex; gap:2px; transition:right .8s var(--ease2)}
+.navb{width:44px; height:44px; border:1px solid var(--line-2); background:var(--bg-3); color:var(--text); font-size:18px; font-weight:700; cursor:pointer; display:grid; place-items:center; transition:background-color .2s, border-color .2s}
+@media (hover:hover){ .navb:hover:not(:disabled){border-color:var(--acc)} }
+.navb:first-child{border-radius:12px 0 0 12px} .navb:last-child{border-radius:0 12px 12px 0}
+.navb:disabled{opacity:.3; cursor:default}
+
+/* resumen */
+.sum{border-top:1px solid var(--line); margin:0 0 28px}
+.sitem{display:grid; grid-template-columns:1fr auto; gap:4px 16px; padding:14px 0; border-bottom:1px solid var(--line)}
+.sitem h3{margin:0; font-size:14px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:.08em}
+.sitem p{margin:0; grid-column:1; white-space:pre-wrap; word-break:break-word; font-size:16px}
+.sitem p.empty{color:var(--dim)}
+.edit{grid-column:2; grid-row:1 / span 2; align-self:center; background:none; border:0; color:var(--acc); font:inherit; font-weight:700; font-size:15px; cursor:pointer; min-height:44px; padding:0 4px}
+.note{font-size:14px; color:var(--mute); margin:14px 0 0; max-width:60ch}
+.toast{position:fixed; left:50%; bottom:84px; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 32px); background:var(--bg-3); border:1px solid var(--line-2); padding:10px 16px; border-radius:12px; font-size:15px; z-index:9; opacity:0; transition:opacity .3s; pointer-events:none}
+.toast.on{opacity:1}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+.done-photo{display:none}
+
+/* ---------- móvil y tableta ---------- */
+@media (max-width:1023px){
+  /* portada tipo Future: él arriba, a sangre */
+  body.is-welcome main{display:block; padding:0 0 40px}
+  body.is-welcome .top{background:linear-gradient(180deg, rgba(6,7,15,.7), rgba(6,7,15,0)); backdrop-filter:none; -webkit-backdrop-filter:none}
+  .wphoto{display:block; position:relative; margin:0 0 14px; height:min(45svh,440px); overflow:hidden}
+  .wphoto img{width:100%; height:100%; object-fit:cover; object-position:50% 26%; display:block}
+  .wphoto::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, var(--bg) 0%, rgba(6,7,15,.55) 26%, rgba(6,7,15,0) 52%), linear-gradient(180deg, rgba(6,7,15,.45) 0%, rgba(6,7,15,0) 18%)}
+  .wq{position:absolute; left:20px; right:20px; bottom:14px; z-index:1; margin:0; font-size:15px; color:#e6eaf2; font-weight:600; max-width:30ch}
+  .wq::before{content:"“"; color:var(--acc); font-family:var(--f-hero); font-size:34px; line-height:0; vertical-align:-10px; margin-right:4px}
+  body.is-welcome .screen{max-width:640px; margin:0 auto; padding:0 20px}
+  body.is-welcome .screen.wrap0{padding:0}
+  .wbody{padding:0 20px}
+  body.is-welcome .hero{font-size:clamp(50px,14vw,72px); margin-bottom:14px}
+  body.is-welcome .lead{font-size:16px; margin-bottom:20px}
+  body.is-welcome .num{margin-bottom:10px}
+  .wbody .btn{width:100%}
+  .band{display:block; height:132px; border-radius:var(--r); overflow:hidden; margin:0 0 20px; position:relative}
+  .band img{width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block}
+  .band::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(6,7,15,.6), rgba(6,7,15,0) 60%)}
+  .done-photo{display:block; height:46svh; border-radius:var(--r); overflow:hidden; margin:0 0 22px}
+  .done-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 20%; display:block}
+}
+@media (max-width:759px){
+  .nav{top:6px; right:12px; bottom:auto}
+  .head{padding-right:118px; min-height:56px}
+  .saved,.head .tag{display:none}
+  main{padding:84px 20px 56px}
+  .actions .btn{flex:1 1 auto}
+}
+@media (min-width:1024px){
+  main{justify-content:flex-start; padding-left:clamp(40px,6vw,104px); padding-right:clamp(32px,4vw,64px)}
+  body.is-welcome .screen{max-width:560px}
+}
+@media (prefers-reduced-motion: reduce){
+  .screen.enter,.screen.leave{animation:none}
+  .bar i b,.panel,.panel img,.top,.nav,main,.btn,.opt,.tick{transition:none}
+  .panel img{transform:none}
+}
+</style>
+</head>
+<body class="is-welcome">
+<header class="top">
+  <div class="bar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i><b id="barFill"></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="head"><span class="who"><img src="img/avatar.webp" alt="" width="30" height="30"><b>Jhon Fit</b><span class="tag">· @jhon_fitcoach</span></span><span class="right"><span id="saved" class="saved"></span> <span id="count"></span></span></div>
+</header>
+<aside class="panel" aria-hidden="true">
+  <img src="img/portada_d.webp" data-c="0" class="on" alt="" width="1040" height="1300" fetchpriority="high">
+  <img data-src="img/cap1_militar.webp" data-c="1" alt="" width="960" height="1200">
+  <img data-src="img/cap2_polea.webp" data-c="2" alt="" width="960" height="1200">
+  <img data-src="img/cap3_laterales.webp" data-c="3" alt="" width="960" height="1200">
+  <img data-src="img/final_frente.webp" data-c="4" alt="" width="960" height="1200">
+  <div class="pcap"><p class="k" id="pk">@jhon_fitcoach</p><p class="t" id="pt">Jhon Fit · Coach</p><p class="q" id="pq">«Ir al gimnasio y levantar pesas lo puede hacer cualquiera.»</p></div>
+</aside>
+<main id="main" aria-live="polite"></main>
+<nav class="nav" aria-label="Navegación">
+  <button class="navb" id="navUp" type="button" aria-label="Pregunta anterior">&#8593;</button>
+  <button class="navb" id="navDown" type="button" aria-label="Pregunta siguiente">&#8595;</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var CFG = window.CONFIG || {};
+var WA_NUM = String(CFG.WA || '').replace(/\D/g, '');      // solo cifras; vacío = sin botón de WhatsApp
+var WA_MAX = 3500;                                           // a partir de aquí, mensaje corto + respuestas al portapapeles
+var WA_CORTO = 'Te acabo de rellenar el formulario, te pego las respuestas';
+var GUARDADO = 'alta-jhon';
+var L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+/* ---------- Preguntas (orden del brief 01-dic) ---------- */
+var S = [
+ {id:'bienvenida', type:'welcome'},
+ {id:'nombre', q:'Para empezar, ¿cómo te llamas?', sub:'Y dónde te encontramos. Solo el nombre es obligatorio.', label:'Nombre y redes', fields:[
+   {t:'text', id:'nombre', label:'Tu nombre', ph:'Nombre', req:true},
+   {t:'text', id:'ig', label:'Tu @ de Instagram', ph:'@tuusuario'},
+   {t:'text', id:'otras', label:'TikTok o YouTube, si tienes (opcional)', ph:'@tuusuario'} ]},
+ {id:'ayudas', q:'¿A quién ayudas y a qué?', sub:'Marca el tipo de cliente y cuéntanos el resultado en una frase.', label:'A quién ayuda', fields:[
+   {t:'multi', id:'cliente', other:true, two:true, opts:['Hombres','Mujeres','Gente que empieza de cero','Gente con poco tiempo','Deportistas','Mayores de 40']},
+   {t:'text', id:'resultado', label:'El resultado, en una frase', ph:'Ejemplo: perder grasa sin dejar de comer fuera'} ]},
+ {id:'vendes', q:'¿Qué vendes hoy y a cuánto?', sub:'Marca lo que vendas y escribe debajo cómo lo cobras.', label:'Qué vende', fields:[
+   {t:'multi', id:'vendes', other:true, opts:[
+     {v:'Asesoría online', d:'¿Cómo lo cobras? (por mes, por plan…)'},
+     {v:'Entrenamiento presencial', d:'¿A cuánto la sesión o el mes?'},
+     {v:'Plan de entreno o dieta suelto', d:'¿A cuánto?'},
+     {v:'Nada todavía', solo:true} ]} ]},
+ {id:'llegan', q:'¿Cómo te llegan hoy los clientes?', sub:'Marca todo lo que pase, aunque sea poco.', label:'Cómo llegan los clientes', fields:[
+   {t:'multi', id:'llegan', other:true, opts:['Instagram','Boca a boca','En el gimnasio','Todavía no tengo clientes']} ]},
+ {id:'ritmo', q:'¿Cuántos vídeos subes a la semana?', sub:'Lo que subes ahora y lo que te gustaría subir sin tener que hacerlo tú.', label:'Vídeos a la semana', fields:[
+   {t:'single', id:'subes', label:'Ahora', opts:['Ninguno','1 o 2','3 o 4','5 a 7','Más de 7']},
+   {t:'single', id:'quieres', label:'Me gustaría', opts:['3 o 4','5 a 7','Uno al día','Más de uno al día']} ]},
+ {id:'tipos', q:'¿Qué tipo de vídeos haces?', sub:'Marca todos los que hagas.', label:'Tipos de vídeo', fields:[
+   {t:'multi', id:'tipos', other:true, opts:['Entrenando, sin hablar','Yo hablando a cámara','Transformaciones (antes y después)','Motivación con texto encima']} ]},
+ {id:'bruto', q:'¿Cuánto grabas en bruto a la semana?', sub:'El material tal cual sale del móvil, sin editar.', label:'Material en bruto', fields:[
+   {t:'single', id:'brutos', label:'Vídeos en bruto a la semana', opts:['Ninguno','De 1 a 5','De 6 a 15','Más de 15']},
+   {t:'single', id:'duran', label:'Lo que suele durar cada uno', opts:['Menos de 30 segundos','De 30 segundos a 2 minutos','De 2 a 10 minutos','Más de 10 minutos']} ]},
+ {id:'mejores', q:'Tus 3 vídeos que mejor han funcionado', sub:'Pega el enlace de cada uno. Desde la app: «Compartir» y «Copiar enlace».', label:'Sus 3 mejores vídeos', fields:[
+   {t:'url', id:'mejor1', label:'Vídeo 1', ph:'https://www.instagram.com/reel/…'},
+   {t:'url', id:'mejor2', label:'Vídeo 2', ph:'https://'},
+   {t:'url', id:'mejor3', label:'Vídeo 3', ph:'https://'} ]},
+ {id:'referentes', q:'3 cuentas o vídeos a los que te gustaría parecerte', sub:'Pueden ser de fitness o de cualquier otra cosa. Nos fijamos en el estilo, no en copiar.', label:'Referentes', fields:[
+   {t:'url', id:'ref1', label:'Referente 1', ph:'Enlace o @cuenta'},
+   {t:'url', id:'ref2', label:'Referente 2', ph:'Enlace o @cuenta'},
+   {t:'url', id:'ref3', label:'Referente 3', ph:'Enlace o @cuenta'} ]},
+ {id:'marca', q:'Tu marca: colores, letra y logo', sub:'Para que todo lo que salga se vea tuyo.', label:'Marca', fields:[
+   {t:'single', id:'marca', opts:['Los tengo','Más o menos','No tengo nada']},
+   {t:'text', id:'marca_det', label:'Si tienes algo, cuéntalo (opcional)', ph:'Ejemplo: negro y rojo, logo en el perfil'} ]},
+ {id:'musica', q:'¿Y la música de los vídeos?', label:'Música', fields:[
+   {t:'single', id:'musica', opts:['La elijo yo','Lo que sea tendencia','Me da igual']} ]},
+ {id:'textos', q:'Los textos y los pies de los vídeos…', label:'Textos y pies', fields:[
+   {t:'single', id:'textos', opts:['Los escribo yo','Los escribís vosotros y yo los apruebo']} ]},
+ {id:'historias', q:'Tus historias', sub:'Las historias son la mejor forma de que alguien te escriba. Cuéntanos cómo las usas.', label:'Historias', fields:[
+   {t:'area', id:'hist_hoy', label:'Qué subes hoy a historias', ph:'Ejemplo: el entreno del día, alguna encuesta, poco más'},
+   {t:'multi', id:'regalo', label:'¿Tienes algo que regalar a cambio de un contacto?', opts:['Una guía','Una rutina','Un plan de comidas','Todavía no tengo nada', ], soloLast:true} ]},
+ {id:'drive', q:'Tu carpeta de Drive ya está creada', sub:'La hemos montado nosotros. Solo necesitamos tu correo de Google para darte acceso.', label:'Correo para tu carpeta de Drive', alert:true, steps:[
+     'Te llega una invitación de Google Drive a ese correo.',
+     'Dentro tienes una carpeta de vídeos en bruto con tres partes: ganchos, cuerpos y CTA.',
+     'Subes ahí lo que grabes y nosotros lo cogemos de ahí.'], fields:[
+   {t:'text', id:'drive', label:'Tu correo de Google', ph:'tucorreo@gmail.com'} ]},
+ {id:'aprobar', q:'¿Cómo quieres aprobar lo que se sube?', label:'Cómo aprueba', fields:[
+   {t:'single', id:'aprobar', opts:['Lo veo todo antes de que se suba','Subid y yo corrijo sobre la marcha']} ]},
+ {id:'nunca', q:'¿Qué NO quieres que salga nunca en tu cuenta?', sub:'Temas, palabras, tipos de vídeo, música… Lo que no va contigo.', label:'Lo que no quiere', fields:[
+   {t:'area', id:'nunca', ph:'Escribe lo que quieras'} ]},
+ {id:'tiempo', q:'¿Cuánto tiempo a la semana le puedes dedicar?', sub:'Sin contar el gimnasio. Lo montamos para el tiempo que tengas de verdad.', label:'Tiempo a la semana', fields:[
+   {t:'single', id:'tiempo', opts:['Menos de 1 hora','De 1 a 3 horas','Más de 3 horas']} ]},
+ {id:'pagina', q:'Más adelante, ¿te interesa una página para captar clientes?', label:'Página para captar', fields:[
+   {t:'single', id:'pagina', opts:['Sí','No','No lo sé todavía']} ]},
+ {id:'resumen', type:'summary'}
+];
+
+/* ---------- Piel: capítulos, fotos y voz de Jhon ---------- */
+var CAPS = [
+  null,
+  {n:'01', t:'Tú y tu negocio', k:'Primero, tú', foto:'img/cap1_militar.webp', frase:'Cuéntanos quién eres. Sin rodeos.'},
+  {n:'02', t:'Tu contenido', k:'Lo que grabas', foto:'img/cap2_polea.webp', frase:'Lo fácil es grabar. Lo difícil es todo lo demás: de eso nos encargamos.'},
+  {n:'03', t:'Cómo trabajamos', k:'Lo último', foto:'img/cap3_laterales.webp', frase:'Sin excusas y sin perder tiempo. Así lo montamos.'}
+];
+function capOf(i){ var st = S[i]; if(st.type === 'welcome') return 0; if(st.type === 'summary') return 4; return i <= 4 ? 1 : i <= 13 ? 2 : 3; }
+function capStart(i){ var c = capOf(i); return (c === 1 && i === 1) || (c === 2 && i === 5) || (c === 3 && i === 14); }
+function capRange(c){ return c === 1 ? [1,4] : c === 2 ? [5,13] : [14,18]; }
+function setPanel(c){
+  var imgs = document.querySelectorAll('.panel img');
+  for(var k = 0; k < imgs.length; k++){
+    var im = imgs[k], on = Number(im.getAttribute('data-c')) === c;
+    if(on && !im.getAttribute('src') && im.getAttribute('data-src')) im.setAttribute('src', im.getAttribute('data-src'));
+    im.classList.toggle('on', on);
+  }
+  var pk = document.getElementById('pk'), pt = document.getElementById('pt'), pq = document.getElementById('pq');
+  if(c === 0){ pk.textContent = '@jhon_fitcoach'; pt.textContent = 'Jhon Fit · Coach'; pq.textContent = '«Ir al gimnasio y levantar pesas lo puede hacer cualquiera.»'; }
+  else if(c === 4){ pk.textContent = 'Último paso'; pt.textContent = 'Repásalo y envíalo'; pq.textContent = 'Te vas a rendir ahora?? Ni de broma.'; }
+  else { pk.textContent = 'Bloque ' + CAPS[c].n + ' de 03'; pt.textContent = CAPS[c].t; pq.textContent = CAPS[c].frase; }
+}
+function precarga(){ var imgs = document.querySelectorAll('.panel img[data-src]'); for(var k = 0; k < imgs.length; k++) if(!imgs[k].getAttribute('src')) imgs[k].setAttribute('src', imgs[k].getAttribute('data-src')); }
+function arrow(txt){ var b = h('span', {text: txt}); return [b, h('span', {'class':'ar', 'aria-hidden':'true', text:'→'})]; }
+
+/* ---------- Estado y guardado ---------- */
+var A = {}, cur = 0, fromSummary = false, canSave = true;
+function load(){
+  try{ var raw = localStorage.getItem(GUARDADO); if(raw){ var o = JSON.parse(raw); A = o.a || {}; cur = Math.min(o.s || 0, S.length-1); } }
+  catch(e){ canSave = false; }
+}
+function save(){
+  if(!canSave) return;
+  try{ localStorage.setItem(GUARDADO, JSON.stringify({a:A, s:cur})); flashSaved(); }
+  catch(e){ canSave = false; setSaved('sin guardado auto'); }
+}
+var savedT;
+function setSaved(t){ document.getElementById('saved').textContent = t; }
+function flashSaved(){ var el = document.getElementById('saved'); el.textContent = 'guardado ·'; el.style.opacity = 1; clearTimeout(savedT); savedT = setTimeout(function(){ el.style.opacity = 0; }, 1400); }
+
+/* ---------- Utilidades ---------- */
+function h(tag, attrs, kids){
+  var el = document.createElement(tag);
+  if(attrs) for(var k in attrs){
+    if(k === 'text') el.textContent = attrs[k];
+    else if(k === 'html') el.innerHTML = attrs[k];
+    else if(k.slice(0,2) === 'on') el.addEventListener(k.slice(2), attrs[k]);
+    else el.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach(function(c){ if(c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return el;
+}
+function optV(o){ return typeof o === 'string' ? o : o.v; }
+function mget(id){ var m = A[id]; if(!m || typeof m !== 'object') m = A[id] = {sel:[], det:{}, otro:''}; m.sel = m.sel || []; m.det = m.det || {}; return m; }
+var coarse = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+
+/* ---------- Pintar campos ---------- */
+function fieldMulti(f, isFirst){
+  var m = mget(f.id), wrap = h('div', {'class':'group'}), opts = h('div', {'class':'opts' + (f.two ? ' two' : ''), role:'group', 'aria-label': f.label || 'Opciones'});
+  if(f.label) wrap.appendChild(h('span', {'class':'glabel', text: f.label}));
+  var all = f.opts.map(function(o, i){ if(f.soloLast && i === f.opts.length - 1) return {v: optV(o), solo:true}; return o; });
+  if(f.other) all.push({v:'Otro', d:'¿Cuál?', other:true});
+  all.forEach(function(o, i){
+    var v = optV(o), on = m.sel.indexOf(v) > -1;
+    var b = h('button', {type:'button', 'class':'opt', role:'checkbox', 'aria-checked': on ? 'true' : 'false', 'data-key': isFirst ? L[i] : ''},
+      [h('span', {'class':'key', 'aria-hidden':'true', text: L[i]}), h('span', {text: v}), h('span', {'class':'tick', 'aria-hidden':'true', text:'✓'})]);
+    b.addEventListener('click', function(){
+      var k = m.sel.indexOf(v);
+      if(k > -1) m.sel.splice(k, 1);
+      else {
+        if(o.solo) m.sel = [];
+        else all.forEach(function(x){ if(x.solo){ var j = m.sel.indexOf(x.v); if(j > -1) m.sel.splice(j, 1); } });
+        m.sel.push(v);
+      }
+      save(); rerender();
+    });
+    opts.appendChild(b);
+    if(o.d && on){
+      var inp = h('input', {type:'text', 'aria-label': v + ': ' + o.d, placeholder: o.d});
+      inp.value = o.other ? (m.otro || '') : (m.det[v] || '');
+      inp.addEventListener('input', function(){ if(o.other) m.otro = inp.value; else m.det[v] = inp.value; save(); });
+      opts.appendChild(h('div', {'class':'detail'}, [inp]));
+    }
+  });
+  wrap.appendChild(opts);
+  return wrap;
+}
+function fieldSingle(f, isFirst, auto){
+  var wrap = h('div', {'class':'group'}), opts = h('div', {'class':'opts', role:'radiogroup', 'aria-label': f.label || 'Opciones'});
+  if(f.label) wrap.appendChild(h('span', {'class':'glabel', text: f.label}));
+  f.opts.forEach(function(o, i){
+    var v = optV(o), on = A[f.id] === v;
+    var b = h('button', {type:'button', 'class':'opt', role:'radio', 'aria-checked': on ? 'true' : 'false', 'data-key': isFirst ? L[i] : ''},
+      [h('span', {'class':'key', 'aria-hidden':'true', text: L[i]}), h('span', {text: v}), h('span', {'class':'tick', 'aria-hidden':'true', text:'✓'})]);
+    b.addEventListener('click', function(){
+      A[f.id] = (A[f.id] === v) ? '' : v; save(); rerender();
+      if(auto && A[f.id]) setTimeout(function(){ if(S[cur].fields && S[cur].fields[0] === f) next(); }, 420);
+    });
+    opts.appendChild(b);
+  });
+  wrap.appendChild(opts);
+  return wrap;
+}
+function fieldText(f){
+  var id = 'f_' + f.id, isUrl = f.t === 'url';
+  var inp = h('input', {type: isUrl ? 'url' : 'text', id:id, placeholder: f.ph || '', autocomplete:'off', inputmode: isUrl ? 'url' : 'text', autocapitalize: isUrl ? 'off' : 'sentences', spellcheck: isUrl ? 'false' : 'true'});
+  inp.value = A[f.id] || '';
+  inp.addEventListener('input', function(){ A[f.id] = inp.value; save(); });
+  return h('div', {'class':'field'}, [h('label', {'for':id, text: f.label}), inp]);
+}
+function fieldArea(f){
+  var id = 'f_' + f.id, ta = h('textarea', {id:id, placeholder: f.ph || '', rows:'4'});
+  ta.value = A[f.id] || '';
+  ta.addEventListener('input', function(){ A[f.id] = ta.value; save(); });
+  return h('div', {'class':'field'}, [f.label ? h('label', {'for':id, text: f.label}) : h('label', {'for':id, 'class':'sr', text:'Tu respuesta'}), ta]);
+}
+
+/* ---------- Pantallas ---------- */
+function totalQ(){ return S.length - 2; }
+function renderWelcome(){
+  var hasData = Object.keys(A).length > 0;
+  var start = h('button', {type:'button', 'class':'btn', onclick: next}, arrow(hasData ? 'Seguir donde lo dejé' : 'Empezar'));
+  return h('section', {'class':'screen wrap0'}, [
+    h('div', {'class':'wphoto'}, [
+      h('img', {src:'img/portada_m.webp', alt:'Jhon en el gimnasio, de uno de sus reels', width:'860', height:'1529', fetchpriority:'high', decoding:'async'}),
+      h('p', {'class':'wq', text:'Ir al gimnasio y levantar pesas lo puede hacer cualquiera.'})
+    ]),
+    h('div', {'class':'wbody'}, [
+      h('p', {'class':'num', text:'Tu alta · Clipeya'}),
+      h('h1', {'class':'hero', html:'Tú entrenas.<span>Nosotros editamos.</span>'}),
+      h('p', {'class':'lead', text:'Tú sigues grabando en el gym como siempre. Nosotros editamos tus vídeos y montamos tus historias, con tu estilo. Para eso, primero te tenemos que conocer.'}),
+      h('div', {'class':'actions'}, [ start, h('span', {'class':'hint', html:'o pulsa <kbd>Enter ↵</kbd>'}) ]),
+      h('div', {'class':'meta'}, [h('span', {'class':'chip', text: totalQ() + ' preguntas'}), h('span', {'class':'chip', text:'3 bloques'}), h('span', {'class':'chip', text:'Se guarda solo'})])
+    ])
+  ]);
+}
+function renderStep(st){
+  var sec = h('section', {'class':'screen'});
+  var cp = CAPS[capOf(cur)];
+  if(capStart(cur)) sec.appendChild(h('div', {'class':'band'}, [h('img', {src: cp.foto, alt:'', width:'960', height:'1200', decoding:'async'})]));
+  sec.appendChild(h('p', {'class':'num'}, [document.createTextNode(cp.t), h('span', {text: String(cur).padStart(2, '0') + ' / ' + totalQ()})]));
+  sec.appendChild(h('h1', {'class':'q', id:'qtitle', text: st.q}));
+  if(st.sub) sec.appendChild(h('p', {'class':'sub', text: st.sub}));
+  if(st.steps) sec.appendChild(h('ol', {'class':'steps'}, st.steps.map(function(s){ return h('li', {text: s}); })));
+  if(st.alert) sec.appendChild(h('div', {'class':'alert', role:'note'}, [h('b', {text:'!'}), h('span', {text:'No nos mandes ninguna contraseña. Solo el correo.'})]));
+  var firstChoice = true;
+  st.fields.forEach(function(f){
+    var el;
+    if(f.t === 'multi'){ el = fieldMulti(f, firstChoice); firstChoice = false; }
+    else if(f.t === 'single'){ el = fieldSingle(f, firstChoice, st.fields.length === 1); firstChoice = false; }
+    else if(f.t === 'text' || f.t === 'url') el = fieldText(f);
+    else if(f.t === 'area') el = fieldArea(f);
+    sec.appendChild(el);
+  });
+  sec.appendChild(h('p', {'class':'err', id:'err', role:'alert'}));
+  var last = cur === S.length - 2;
+  var acts = h('div', {'class':'actions'});
+  if(fromSummary) acts.appendChild(h('button', {type:'button', 'class':'btn', onclick:function(){ fromSummary = false; go(S.length - 1); }, text:'Guardar y volver al resumen'}));
+  else acts.appendChild(h('button', {type:'button', 'class':'btn', onclick: next}, arrow(last ? 'Ver resumen' : 'Siguiente')));
+  acts.appendChild(h('button', {type:'button', 'class':'ghost', onclick: back, text:'Atrás'}));
+  var hasArea = st.fields.some(function(f){ return f.t === 'area'; });
+  acts.appendChild(h('span', {'class':'hint', html:'<kbd>Enter ↵</kbd> para seguir' + (hasArea ? ' · <kbd>Shift + Enter</kbd> nueva línea' : '') + (firstChoice ? '' : ' · letras para elegir')}));
+  sec.appendChild(acts);
+  return sec;
+}
+
+/* ---------- Texto final ---------- */
+function fmt(f){
+  var v = A[f.id];
+  if(f.t === 'multi'){
+    var m = mget(f.id);
+    if(!m.sel.length) return '';
+    return m.sel.map(function(s){
+      if(s === 'Otro') return 'Otro' + (m.otro && m.otro.trim() ? ' (' + m.otro.trim() + ')' : '');
+      return s + (m.det[s] && m.det[s].trim() ? ' (' + m.det[s].trim() + ')' : '');
+    }).join(', ');
+  }
+  return (v || '').trim();
+}
+function answerOf(st){
+  var parts = [];
+  st.fields.forEach(function(f){ var t = fmt(f); if(t) parts.push((f.label && st.fields.length > 1 ? f.label + ': ' : '') + t); });
+  return parts.join(' | ');
+}
+function texto(){
+  var lines = ['ALTA @jhon_fitcoach', ''], n = 0;
+  S.forEach(function(st){ if(!st.fields) return; n++;
+    lines.push(n + '. ' + st.label + ': ' + (answerOf(st).replace(/\s*\n+\s*/g, ' / ') || '(sin responder)'));
+  });
+  return lines.join('\n');
+}
+function waHref(){
+  var t = texto();
+  return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t.length > WA_MAX ? WA_CORTO : t);
+}
+window.__onboardingTexto = texto;
+window.__waHref = waHref;
+
+var NUBE = /^(?:https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec|https:\/\/agentes-ia-andy-gerard-production\.up\.railway\.app\/api\/alta)$/.test(String(CFG.ENDPOINT || '')) && CFG.SLUG && CFG.CODIGO;
+function enviarNube(b, plan){
+  var err = document.getElementById('errNube');
+  b.disabled = true; b.textContent = 'Enviando…'; err.textContent = '';
+  var respuestas = [];
+  S.forEach(function(st){ if(st.fields) respuestas.push({p: st.label, v: answerOf(st)}); });
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
+  var t = setTimeout(function(){ if(ctl) ctl.abort(); }, 20000);
+  fetch(CFG.ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({slug: CFG.SLUG, codigo: CFG.CODIGO, cliente: CFG.CLIENTE || '', respuestas: respuestas, web: ''})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      clearTimeout(t);
+      if(!j || !j.ok) throw new Error(j && j.texto || 'error');
+      try{ localStorage.removeItem(GUARDADO); }catch(e){}
+      var main = document.getElementById('main'); main.innerHTML = '';
+      main.appendChild(h('section', {'class':'screen enter'}, [
+        h('div', {'class':'done-photo'}, [h('img', {src:'img/final_frente.webp', alt:'Jhon en el gimnasio', width:'960', height:'1200'})]),
+        h('p', {'class':'num', text:'Recibido'}),
+        h('h1', {'class':'q', text:'Listo. Ya lo tenemos.'}),
+        h('p', {'class':'sub', text:'Tus respuestas están guardadas en tu carpeta. Te escribimos en cuanto lo revisemos. Tú sigue entrenando.'})]));
+      var pt = document.getElementById('pt'), pk = document.getElementById('pk'), pq = document.getElementById('pq');
+      if(pt){ pk.textContent = 'Recibido'; pt.textContent = 'A entrenar'; pq.textContent = 'Del resto nos encargamos nosotros.'; }
+      document.getElementById('count').textContent = 'enviado';
+    })
+    .catch(function(){
+      clearTimeout(t);
+      b.disabled = false; b.textContent = 'Reintentar';
+      err.textContent = 'No se ha podido enviar. Reintenta o mándanoslo por WhatsApp.';
+      plan.hidden = false;
+    });
+}
+function renderSummary(){
+  var sec = h('section', {'class':'screen'});
+  sec.appendChild(h('p', {'class':'num'}, [document.createTextNode('Resumen'), h('span', {text:'último paso'})]));
+  sec.appendChild(h('h1', {'class':'q', text:'Repasa tus respuestas'}));
+  sec.appendChild(h('p', {'class':'sub', text: NUBE ? 'Si algo no está bien, toca «Editar». Cuando lo tengas, dale a «Enviar» y nos llega directo.' : WA_NUM ? 'Si algo no está bien, toca «Editar». Cuando lo tengas, mándanoslo por WhatsApp.' : 'Si algo no está bien, toca «Editar». Cuando lo tengas, copia las respuestas y pégalas en nuestro chat.'}));
+  var list = h('div', {'class':'sum'});
+  S.forEach(function(st, i){ if(!st.fields) return;
+    var a = answerOf(st);
+    list.appendChild(h('div', {'class':'sitem'}, [
+      h('h3', {text: String(i).padStart(2, '0') + ' · ' + st.label}),
+      h('p', {'class': a ? '' : 'empty', text: a || 'Sin responder'}),
+      h('button', {type:'button', 'class':'edit', 'aria-label':'Editar ' + st.label, onclick:function(){ fromSummary = true; go(i); }, text:'Editar'})
+    ]));
+  });
+  sec.appendChild(list);
+  var acts = h('div', {'class':'actions'}), largo = texto().length > WA_MAX;
+  if(NUBE){
+    var b = h('button', {type:'button', 'class':'btn', id:'enviarNube', text:'Enviar'});
+    var plan = h('div', {'class':'actions', id:'planB', hidden:'hidden'});
+    b.addEventListener('click', function(){ enviarNube(b, plan); });
+    acts.appendChild(b);
+    acts.appendChild(h('button', {type:'button', 'class':'ghost', onclick: back, text:'Atrás'}));
+    sec.appendChild(acts);
+    sec.appendChild(h('p', {'class':'err', id:'errNube', role:'alert'}));
+    if(WA_NUM) plan.appendChild(h('a', {'class':'btn', href: waHref(), target:'_blank', rel:'noopener', text:'Enviar por WhatsApp'}));
+    plan.appendChild(h('button', {type:'button', 'class':'ghost', onclick:function(){ copy(); }, text:'Copiar respuestas'}));
+    sec.appendChild(plan);
+    return sec;
+  }
+  if(WA_NUM){
+    var wa = h('a', {'class':'btn', id:'sendWa', href: waHref(), target:'_blank', rel:'noopener', text:'Enviar por WhatsApp'});
+    wa.addEventListener('click', function(){ wa.href = waHref(); if(texto().length > WA_MAX) copy('Respuestas copiadas. Pégalas en el chat de WhatsApp.'); });
+    acts.appendChild(wa);
+    acts.appendChild(h('button', {type:'button', 'class':'ghost', id:'copy', onclick:function(){ copy(); }, text:'Copiar respuestas'}));
+  } else {
+    acts.appendChild(h('button', {type:'button', 'class':'btn', id:'copy', onclick:function(){ copy(); }, text:'Copiar respuestas'}));
+  }
+  acts.appendChild(h('button', {type:'button', 'class':'ghost', onclick: back, text:'Atrás'}));
+  sec.appendChild(acts);
+  if(WA_NUM && largo) sec.appendChild(h('p', {'class':'note', id:'largo', text:'Tus respuestas son largas para un solo mensaje: al pulsar «Enviar por WhatsApp» se copian solas. En el chat, mantén pulsado y pega.'}));
+  return sec;
+}
+function toast(t){ var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); }, 2600); }
+function copy(okMsg){
+  var t = texto(), msg = okMsg || 'Copiado. Pégalo en un mensaje.';
+  function fallback(){
+    var ta = h('textarea', {style:'position:fixed;top:0;left:0;opacity:0', readonly:''}); ta.value = t; document.body.appendChild(ta); ta.select();
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); toast(ok ? msg : 'No se pudo copiar. Mantén pulsado el resumen y cópialo a mano.');
+  }
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(function(){ toast(msg); }, fallback); }
+  else fallback();
+}
+
+/* ---------- Navegación ---------- */
+var main = document.getElementById('main');
+function paint(anim){
+  var st = S[cur], node = st.type === 'welcome' ? renderWelcome() : st.type === 'summary' ? renderSummary() : renderStep(st);
+  if(anim) node.classList.add('enter');
+  main.innerHTML = ''; main.appendChild(node);
+  var pct = Math.round(cur / (S.length - 1) * 100), c = capOf(cur);
+  var segs = document.querySelectorAll('.bar i b');
+  for(var sg = 1; sg <= 3; sg++){ var rg = capRange(sg), w = c === 4 ? 100 : c > sg ? 100 : c < sg ? 0 : Math.round((cur - rg[0] + 1) / (rg[1] - rg[0] + 1) * 100); segs[sg - 1].style.width = w + '%'; }
+  document.body.classList.toggle('is-welcome', c === 0);
+  setPanel(c);
+  document.querySelector('.bar').setAttribute('aria-valuenow', pct);
+  document.getElementById('count').textContent = (st.fields ? cur + ' / ' + totalQ() : st.type === 'summary' ? 'listo' : '');
+  document.getElementById('navUp').disabled = cur === 0;
+  document.getElementById('navDown').disabled = cur === S.length - 1;
+}
+function rerender(){
+  var ae = document.activeElement, idx = -1, els = main.querySelectorAll('button,input,textarea');
+  for(var i = 0; i < els.length; i++) if(els[i] === ae) idx = i;
+  paint(false);
+  if(idx > -1){ var nb = main.querySelectorAll('button,input,textarea'); if(nb[idx]) nb[idx].focus({preventScroll:true}); }
+}
+function go(i){
+  if(i < 0 || i >= S.length) return;
+  var old = main.firstChild, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function swap(){
+    cur = i; save(); paint(true); window.scrollTo(0, 0);
+    if(!coarse){ var f = main.querySelector('input:not([disabled]),textarea'); if(f && !main.querySelector('.opt')) f.focus({preventScroll:true}); else { var t = main.querySelector('h1'); if(t){ t.setAttribute('tabindex', '-1'); t.focus({preventScroll:true}); } } }
+  }
+  if(old && !reduce){ old.classList.remove('enter'); old.classList.add('leave'); setTimeout(swap, 260); } else swap();
+}
+function valid(){
+  var st = S[cur];
+  if(st.id === 'nombre' && !(A.nombre || '').trim()){
+    var e = document.getElementById('err'); if(e) e.textContent = 'Necesitamos al menos tu nombre.';
+    var f = document.getElementById('f_nombre'); if(f) f.focus();
+    return false;
+  }
+  if(st.id === 'drive'){
+    var v = (A.drive || '').trim(), m = '';
+    if(v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) m = 'Eso no parece un correo. Ejemplo: tucorreo@gmail.com';
+    else if(!v && !st._avisado){ st._avisado = true; m = 'Sin tu correo no te podemos abrir la carpeta. Si prefieres dárnoslo después, pulsa otra vez Siguiente.'; }
+    if(m){
+      var d = document.getElementById('err_drive');
+      if(!d){ d = document.createElement('p'); d.id = 'err_drive'; d.setAttribute('role', 'alert'); d.style.cssText = 'color:#ff8a8a;margin:10px 0 0;font-size:15px'; var i = main.querySelector('input'); if(i && i.parentNode) i.parentNode.appendChild(d); else main.appendChild(d); }
+      d.textContent = m; return false;
+    }
+  }
+  return true;
+}
+function next(){ if(cur < S.length - 1 && valid()) go(cur + 1); }
+function back(){ if(cur > 0){ if(fromSummary){ fromSummary = false; go(S.length - 1); } else go(cur - 1); } }
+document.getElementById('navUp').addEventListener('click', back);
+document.getElementById('navDown').addEventListener('click', next);
+
+document.addEventListener('keydown', function(e){
+  var tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea';
+  if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){
+    if(tag === 'textarea' && coarse) return;              // en móvil, Enter en un texto largo es salto de línea
+    var isOpt = e.target.classList && e.target.classList.contains('opt');
+    if((tag === 'button' && !isOpt) || tag === 'a') return; // el botón enfocado hace su clic; en una opción, Enter avanza
+    if(S[cur].type === 'summary') return;
+    e.preventDefault(); if(fromSummary){ fromSummary = false; go(S.length - 1); } else next(); return;
+  }
+  if(typing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key.length === 1){
+    var k = e.key.toUpperCase(), b = main.querySelector('.opt[data-key="' + k + '"]');
+    if(b){ e.preventDefault(); b.click(); var nb = main.querySelector('.opt[data-key="' + k + '"]'); if(nb) nb.focus({preventScroll:true}); }
+  }
+});
+
+load();
+if(!canSave) setSaved('sin guardado auto ·');
+paint(true);
+if(window.matchMedia && matchMedia('(min-width:1024px)').matches){ var idle = window.requestIdleCallback || function(f){ return setTimeout(f, 1200); }; window.addEventListener('load', function(){ idle(precarga); }); }
+})();
+</script>
+</body>
+</html>
