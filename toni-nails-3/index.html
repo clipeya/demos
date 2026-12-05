@@ -109,10 +109,10 @@ section{padding:100px 0;scroll-margin-top:70px}
 .nota .grande{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(90px,13vw,160px);line-height:.85;color:var(--neon);text-shadow:0 0 30px rgba(255,46,110,.5)}
 .nota .estrellas{font-size:26px;letter-spacing:4px;color:var(--neon)}
 .nota small{display:block;color:#a99fae;font-size:15px;margin-top:4px}
-.cinta{display:flex;gap:18px;width:max-content;animation:desliza 60s linear infinite;padding:6px 0}
-.cinta.dos{animation-duration:75s;animation-direction:reverse;margin-top:18px}
-.opiniones:hover .cinta{animation-play-state:paused}
-@keyframes desliza{to{transform:translateX(-50%)}}
+.cinta{display:flex;gap:18px;width:max-content;padding:6px 0;will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.cinta:active{cursor:grabbing}
+.cinta.dos{margin-top:18px}
+.cinta *{pointer-events:none}
 .resena{width:340px;flex:none;background:#0f0f10;border:1px solid #222;border-radius:20px;padding:22px}
 .resena .e{color:var(--neon);letter-spacing:2px;font-size:14px}
 .resena p{margin:10px 0 14px;font-size:15px;line-height:1.5;color:#e8e2ea}
@@ -525,6 +525,37 @@ const mitad = Math.ceil(RESENAS.length / 2);
 const a = RESENAS.slice(0, mitad).map(tarjeta).join(''), b = RESENAS.slice(mitad).map(tarjeta).join('');
 document.getElementById('cinta1').innerHTML = a + a;
 document.getElementById('cinta2').innerHTML = b + b;
+
+/* cintas de reseñas: siempre en marcha; si arrastras, las mueves tú y al soltar siguen solas */
+const cintas = [...document.querySelectorAll('.cinta')].map((el, k) => ({
+  el, sentido: k ? 1 : -1, vel: k ? 30 : 38, x: 0, empuje: 0, mano: false, px: 0, pt: 0, mitad: 1
+}));
+const medir = () => cintas.forEach(c => { c.mitad = c.el.scrollWidth / 2 || 1; if (c.sentido > 0 && !c.x) c.x = -c.mitad; });
+medir(); addEventListener('resize', medir); document.fonts && document.fonts.ready.then(medir);
+cintas.forEach(c => {
+  const suelta = () => { c.mano = false; };
+  c.el.addEventListener('pointerdown', e => { c.mano = true; c.px = e.clientX; c.pt = performance.now(); c.empuje = 0; try { c.el.setPointerCapture(e.pointerId); } catch (_) {} });
+  c.el.addEventListener('pointermove', e => {
+    if (!c.mano) return;
+    const ahora = performance.now(), dx = e.clientX - c.px, dt = Math.max(1, ahora - c.pt);
+    c.x += dx; c.empuje = c.empuje * .6 + (dx / dt * 1000) * .4;      // velocidad del dedo, suavizada
+    c.px = e.clientX; c.pt = ahora;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'].forEach(t => c.el.addEventListener(t, suelta));
+});
+let cintasVisibles = false, tCinta = performance.now();
+new IntersectionObserver(([e]) => { cintasVisibles = e.isIntersecting; tCinta = performance.now(); }).observe(document.getElementById('opiniones'));
+(function mueve(ahora) {
+  requestAnimationFrame(mueve);
+  const dt = Math.min(.05, (ahora - tCinta) / 1000); tCinta = ahora;
+  if (!cintasVisibles) return;
+  for (const c of cintas) {
+    if (!c.mano) { c.x += (c.sentido * c.vel + c.empuje) * dt; c.empuje *= Math.pow(.04, dt); }
+    while (c.x <= -c.mitad) c.x += c.mitad;
+    while (c.x > 0) c.x -= c.mitad;
+    c.el.style.transform = `translate3d(${c.x}px,0,0)`;
+  }
+})(performance.now());
 
 /* horario */
 const hoy = new Date();
