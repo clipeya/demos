@@ -38,7 +38,9 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;
 .cab{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,box-shadow .3s}
 .cab .envoltura{display:flex;align-items:center;justify-content:space-between;height:70px}
 .cab.solida{background:rgba(0,0,0,.86);backdrop-filter:blur(10px)}
-.marca{font-size:20px;text-decoration:none}
+.marca{font-size:20px;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.cab.solida .marca{opacity:1;visibility:visible}
+/* el nombre sale una sola vez: arriba el rótulo grande; al bajar, el de la cabecera */
 .cab nav{display:flex;gap:26px;align-items:center;font-size:15px}
 .cab nav a{text-decoration:none;color:#cfc9d2}
 .cab nav a:hover{color:#fff}
@@ -286,7 +288,7 @@ footer .neon{font-size:26px}
 </section>
 </main>
 
-<footer><div class="envoltura"><span class="neon">Toni Nails 3</span><span>Trav. de Dalt, 12 · Barcelona · 646 53 07 74</span><span>Propuesta de Clipeya · demo, las citas no se guardan</span></div></footer>
+<footer><div class="envoltura"><span>Trav. de Dalt, 12 · Barcelona · 646 53 07 74</span><span>Propuesta de Clipeya · demo, las citas no se guardan</span></div></footer>
 
 <button class="lanzador" data-abrir aria-label="Abrir el asistente de citas"><span class="cara">T</span>Pide tu cita<span class="punto"></span></button>
 
@@ -488,7 +490,9 @@ document.querySelectorAll('.neon').forEach((el, k) => {
 
 /* cabecera sólida al bajar */
 const cab = document.getElementById('cab');
-addEventListener('scroll', () => cab.classList.toggle('solida', scrollY > innerHeight * .6), {passive:true});
+const rotulo = document.getElementById('rotulo');
+const fijarCab = () => cab.classList.toggle('solida', rotulo.getBoundingClientRect().bottom < 0);
+addEventListener('scroll', fijarCab, {passive:true}); fijarCab();
 
 /* pared de esmaltes */
 const tonos = ['#FF2E6E','#B0153F','#F2B8C6','#E8A9B8','#6A2C91','#1F1A1C','#C8CCD4','#F7E7DC','#D63A2F','#8E1B3A','#FFD1DC','#9B7BB8','#2E4A7D','#E0B04A','#3F8F6B','#F06C9B','#7A1E2C','#FAF3EE'];
