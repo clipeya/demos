@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Toni Nails 3 · Gràcia</title>
+<meta name="description" content="Manicura, pedicura, semipermanente y acrílicas en Gràcia, Barcelona. Reserva tu cita en un minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#000; --panel:#0b0b0b; --pared:#FFFFFF; --gris:#F2F1F3;
+  --tinta:#17121A; --suave:#6B6470; --linea:#E6E3E8;
+  --neon:#FF2E6E; --neon-claro:#FF8FB1;
+  --radio:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--pared);color:var(--tinta);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:8px}
+.envoltura{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.98}
+
+/* ---------- el neón: su rótulo de la fachada ---------- */
+.neon{font-family:"Varela Round",system-ui,sans-serif;text-transform:uppercase;color:#fff;letter-spacing:.04em;
+  text-shadow:0 0 2px #fff,0 0 6px var(--neon-claro),0 0 14px var(--neon),0 0 30px var(--neon),0 0 60px var(--neon)}
+.neon .l{display:inline-block;opacity:.12;text-shadow:none;color:#3a1520}
+.neon.encendido .l{animation:enciende .9s forwards}
+@keyframes enciende{0%{opacity:.12;color:#3a1520;text-shadow:none}12%{opacity:1;color:#fff;text-shadow:inherit}18%{opacity:.2;color:#3a1520;text-shadow:none}30%,100%{opacity:1;color:#fff;text-shadow:0 0 2px #fff,0 0 6px var(--neon-claro),0 0 14px var(--neon),0 0 30px var(--neon),0 0 60px var(--neon)}}
+.neon .l.parpadea{animation:enciende .9s forwards,parpadeo 7s 2s infinite}
+@keyframes parpadeo{0%,92%,100%{opacity:1}93%{opacity:.25}94%{opacity:1}96%{opacity:.4}97%{opacity:1}}
+
+/* ---------- cabecera ---------- */
+.cab{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,box-shadow .3s}
+.cab .envoltura{display:flex;align-items:center;justify-content:space-between;height:70px}
+.cab.solida{background:rgba(0,0,0,.86);backdrop-filter:blur(10px)}
+.marca{font-size:20px;text-decoration:none}
+.cab nav{display:flex;gap:26px;align-items:center;font-size:15px}
+.cab nav a{text-decoration:none;color:#cfc9d2}
+.cab nav a:hover{color:#fff}
+.boton{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;background:var(--neon);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 0 0 0 rgba(255,46,110,.0);transition:transform .15s,box-shadow .3s}
+.boton:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,46,110,.45)}
+.boton.borde{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.boton.borde.oscuro{color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.cab .boton{padding:10px 18px;font-size:14px}
+
+/* ---------- portada: la fachada de noche ---------- */
+.fachada{position:relative;min-height:100svh;background:radial-gradient(120% 80% at 70% 40%,#2a0613 0%,#000 60%);color:#fff;overflow:hidden}
+#escena{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fachada .envoltura{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px;padding-bottom:60px;pointer-events:none}
+.fachada .envoltura > *{pointer-events:auto}
+.rotulo{display:inline-block;align-self:flex-start;border:1px solid #1d1d1d;background:#050505;border-radius:10px;padding:14px 22px 10px;margin-bottom:34px;font-size:clamp(26px,4vw,44px);box-shadow:0 30px 80px rgba(255,46,110,.18)}
+.fachada h1{font-size:clamp(46px,7vw,98px);max-width:9.5em}
+.fachada h1 .lento{display:inline-block;opacity:0;transform:translateY(30px);animation:entra .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes entra{to{opacity:1;transform:none}}
+.fachada p.entrada{font-size:18px;color:#cdc6d0;max-width:30em;margin:24px 0 32px}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.datos{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.dato strong{display:block;font-family:"Bricolage Grotesque";font-size:40px;line-height:1}
+.dato span{font-size:13px;color:#a99fae}
+.muestras{position:absolute;z-index:3;right:230px;bottom:24px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:10px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+.muestras small{font-size:12px;color:#bbb2bf;margin-right:4px}
+.muestra{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:var(--c)}
+.muestra[aria-pressed="true"]{outline:2px solid #fff;outline-offset:3px}
+.bajar{position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;color:#a99fae;letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;gap:8px}
+.bajar i{width:1.5px;height:34px;background:linear-gradient(var(--neon),transparent);animation:cae 1.6s infinite}
+@keyframes cae{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- reveal ---------- */
+.revela{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.revela.visto{opacity:1;transform:none}
+
+/* ---------- pared de esmaltes ---------- */
+section{padding:100px 0;scroll-margin-top:70px}
+.pared{background:var(--pared);position:relative}
+.titular{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.titular h2{font-size:clamp(40px,5.4vw,72px)}
+.titular p{color:var(--suave);max-width:27em;font-size:17px}
+.estante{display:grid;grid-template-columns:repeat(18,1fr);gap:10px;padding:26px;border-radius:var(--radio);background:var(--gris)}
+.bote{aspect-ratio:1/1.5;border-radius:6px 6px 10px 10px;background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 35%,rgba(0,0,0,.15)),var(--c);position:relative;transform-origin:bottom;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bote::before{content:"";position:absolute;left:28%;right:28%;top:-32%;height:34%;border-radius:4px 4px 2px 2px;background:#111}
+.bote:hover,.bote.salta{transform:translateY(-14px) rotate(-6deg)}
+.pared-pie{margin-top:18px;font-size:14px;color:var(--suave)}
+
+/* ---------- precios ---------- */
+.carta{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.bloque{background:var(--gris);border-radius:var(--radio);padding:30px 30px 14px}
+.bloque h3{font-size:34px;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.bloque h3 span{font-family:Manrope;font-weight:600;font-size:14px;color:var(--suave);letter-spacing:0}
+.servicio{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--linea);align-items:center}
+.servicio:first-of-type{border-top:0}
+.servicio .nombre{font-weight:700}
+.servicio .detalle{grid-column:1;font-size:14px;color:var(--suave)}
+.servicio .precio{font-family:"Bricolage Grotesque";font-weight:700;font-size:24px;text-align:right}
+.servicio .mini{grid-column:2;justify-self:end;border:0;background:none;color:var(--neon);font-weight:700;font-size:14px;padding:2px 0}
+.servicio .mini:hover{text-decoration:underline}
+.aviso{font-size:13px;color:var(--suave);margin-top:16px}
+
+/* ---------- reseñas ---------- */
+.opiniones{background:var(--noche);color:#fff;overflow:hidden}
+.opiniones .titular p{color:#a99fae}
+.nota{display:flex;align-items:center;gap:22px;margin-bottom:40px;flex-wrap:wrap}
+.nota .grande{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(90px,13vw,160px);line-height:.85;color:var(--neon);text-shadow:0 0 30px rgba(255,46,110,.5)}
+.nota .estrellas{font-size:26px;letter-spacing:4px;color:var(--neon)}
+.nota small{display:block;color:#a99fae;font-size:15px;margin-top:4px}
+.cinta{display:flex;gap:18px;width:max-content;animation:desliza 60s linear infinite;padding:6px 0}
+.cinta.dos{animation-duration:75s;animation-direction:reverse;margin-top:18px}
+.opiniones:hover .cinta{animation-play-state:paused}
+@keyframes desliza{to{transform:translateX(-50%)}}
+.resena{width:340px;flex:none;background:#0f0f10;border:1px solid #222;border-radius:20px;padding:22px}
+.resena .e{color:var(--neon);letter-spacing:2px;font-size:14px}
+.resena p{margin:10px 0 14px;font-size:15px;line-height:1.5;color:#e8e2ea}
+.resena cite{font-style:normal;font-size:13px;color:#8d8492}
+.fuente{margin-top:28px;font-size:13px;color:#8d8492}
+
+/* ---------- visita ---------- */
+.visita{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+.horario{background:var(--gris);border-radius:var(--radio);padding:30px}
+.horario h3{font-size:30px}
+.horario table{width:100%;border-collapse:collapse;margin-top:10px}
+.horario td{padding:11px 0;border-top:1px solid var(--linea)}
+.horario td+td{text-align:right}
+.horario tr.hoy td{font-weight:800;color:var(--neon)}
+.horario address{font-style:normal;margin-top:22px;color:var(--suave)}
+.horario address a{color:var(--tinta);font-weight:700}
+.mapa{border-radius:var(--radio);overflow:hidden;min-height:360px;background:var(--gris)}
+.mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+
+footer{background:#000;color:#a99fae;padding:60px 0 120px;font-size:14px}
+footer .envoltura{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .neon{font-size:26px}
+
+/* ---------- asistente de citas ---------- */
+.lanzador{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 18px 12px 12px;background:#000;color:#fff;font-weight:700;box-shadow:0 0 0 1px #2a2a2a,0 10px 40px rgba(255,46,110,.35);transition:transform .2s}
+.lanzador:hover{transform:translateY(-2px)}
+.lanzador .cara{width:34px;height:34px;border-radius:50%;background:var(--neon);display:grid;place-items:center;font-family:"Varela Round";font-size:16px;box-shadow:0 0 14px var(--neon)}
+.lanzador .punto{width:8px;height:8px;border-radius:50%;background:#3BD16F;margin-left:2px;animation:late 2s infinite}
+@keyframes late{50%{opacity:.35}}
+.chat{position:fixed;right:20px;bottom:20px;z-index:50;width:min(390px,calc(100vw - 24px));height:min(640px,calc(100vh - 40px));background:#fff;border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.chat.abierto{opacity:1;transform:none;pointer-events:auto}
+.chat header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#000;color:#fff}
+.chat header .cara{width:40px;height:40px;border-radius:50%;background:var(--neon);display:grid;place-items:center;font-family:"Varela Round";font-size:18px;flex:none;box-shadow:0 0 16px var(--neon)}
+.chat header div{flex:1;line-height:1.3}
+.chat header small{display:block;font-size:12px;opacity:.7}
+.chat header button{background:none;border:0;color:#fff;font-size:24px;line-height:1;padding:4px 8px}
+.hilo{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;background:var(--gris)}
+.msj{max-width:84%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-line;animation:sube .25s ease}
+.msj.bot{background:#fff;border-bottom-left-radius:6px;align-self:flex-start}
+.msj.yo{background:var(--neon);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msj.ficha{background:#000;color:#fff;align-self:stretch;max-width:100%;border-radius:18px;padding:16px}
+.msj.ficha b{display:block;font-family:"Bricolage Grotesque";font-size:20px;margin-bottom:6px;color:var(--neon-claro)}
+.escribe{align-self:flex-start;background:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.escribe i{width:6px;height:6px;border-radius:50%;background:#c9c3cc;animation:bota 1s infinite}
+.escribe i:nth-child(2){animation-delay:.15s}.escribe i:nth-child(3){animation-delay:.3s}
+.opciones{display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}
+.opcion{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--tinta)}
+.opcion:hover{border-color:var(--neon);color:var(--neon)}
+.opcion:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.opcion small{font-weight:500;color:var(--suave)}
+.escribir{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linea);background:#fff}
+.escribir input{flex:1;border:1.5px solid var(--linea);border-radius:999px;padding:11px 16px;font:inherit;font-size:15px;color:var(--tinta);background:var(--gris)}
+.escribir input:focus{outline:none;border-color:var(--neon)}
+.escribir button{border:0;border-radius:50%;width:44px;height:44px;background:var(--neon);color:#fff;font-size:18px;flex:none}
+.pie-chat{font-size:11px;text-align:center;color:var(--suave);padding:0 12px 10px;background:#fff}
+@keyframes sube{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes bota{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+
+@media (max-width:860px){
+  .carta,.visita{grid-template-columns:1fr}
+  .cab nav a:not(.boton){display:none}
+  .estante{grid-template-columns:repeat(9,1fr);gap:8px;padding:18px}
+  .estante .bote:nth-child(n+28){display:none}
+  section{padding:70px 0}
+  .fachada .envoltura{justify-content:flex-start;padding-top:110px}
+  .datos{gap:22px}
+  .muestras{right:10px;bottom:auto;top:300px;flex-direction:column;padding:10px 8px;left:auto}
+  .muestras small{display:none}
+  .fachada .envoltura{padding-right:58px}
+  .bajar{display:none}
+  .resena{width:280px}
+  .chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}.neon .l{opacity:1;color:#fff}}
+</style>
+</head>
+<body>
+
+<header class="cab" id="cab">
+  <div class="envoltura">
+    <a class="marca neon" href="#" aria-label="Toni Nails 3">Toni Nails 3</a>
+    <nav>
+      <a href="#colores">Colores</a>
+      <a href="#carta">Precios</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#visita">Horario</a>
+      <button class="boton" data-abrir>Pedir cita</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="fachada" id="fachada">
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <div class="envoltura">
+    <div class="rotulo neon" id="rotulo" aria-label="Toni Nails 3">Toni Nails 3</div>
+    <h1><span class="lento" style="animation-delay:.9s">Tus uñas</span> <span class="lento" style="animation-delay:1.05s">en Gràcia,</span> <span class="lento" style="animation-delay:1.2s">con cita</span> <span class="lento" style="animation-delay:1.35s">en un minuto.</span></h1>
+    <p class="entrada revela">Manicura, pedicura, semipermanente y acrílicas en la Travessera de Dalt. Elige servicio, día y hora y te la dejamos reservada, también de noche y en domingo.</p>
+    <div class="acciones revela">
+      <button class="boton" data-abrir>Reservar mi cita</button>
+      <a class="boton borde" href="#carta">Ver precios</a>
+    </div>
+    <div class="datos revela">
+      <div class="dato"><strong data-cuenta="4.8" data-dec="1">0</strong><span>en Google</span></div>
+      <div class="dato"><strong data-cuenta="545">0</strong><span>opiniones</span></div>
+      <div class="dato"><strong>6 días</strong><span>a la semana, 10 a 20 h</span></div>
+    </div>
+  </div>
+  <div class="muestras" role="group" aria-label="Cambia el color del esmalte">
+    <small>Prueba un color</small>
+    <button class="muestra" style="--c:#FF2E6E" data-color="#FF2E6E" aria-pressed="true" aria-label="Rosa neón"></button>
+    <button class="muestra" style="--c:#B0153F" data-color="#B0153F" aria-pressed="false" aria-label="Cereza"></button>
+    <button class="muestra" style="--c:#F2B8C6" data-color="#F2B8C6" aria-pressed="false" aria-label="Nude rosado"></button>
+    <button class="muestra" style="--c:#6A2C91" data-color="#6A2C91" aria-pressed="false" aria-label="Berenjena"></button>
+    <button class="muestra" style="--c:#C8CCD4" data-color="#C8CCD4" data-metal="1" aria-pressed="false" aria-label="Cromado"></button>
+  </div>
+  <div class="bajar" aria-hidden="true">BAJA<i></i></div>
+</div>
+
+<section class="pared" id="colores">
+  <div class="envoltura">
+    <div class="titular revela">
+      <h2>Una pared entera de colores.</h2>
+      <p>Clásico, minimal o con brillo: diseños a mano, francesa, flores, cromados y uñas de novia. Pasa el dedo por los botes.</p>
+    </div>
+    <div class="estante revela" id="estante" aria-hidden="true"></div>
+    <p class="pared-pie revela">Si traes una foto de referencia, te lo hacemos igual o mejor.</p>
+  </div>
+</section>
+
+<section id="carta" style="padding-top:20px">
+  <div class="envoltura">
+    <div class="titular revela">
+      <h2>Precios claros.</h2>
+      <p>Toca «Reservar» en cualquier servicio y el asistente te da hora al momento.</p>
+    </div>
+    <div class="carta">
+      <div class="bloque revela" id="manicura"><h3>Manicura <span>8 servicios</span></h3></div>
+      <div class="bloque revela" id="pedicura"><h3>Pedicura <span>5 servicios</span></h3></div>
+    </div>
+    <p class="aviso">Precios con «+» según diseño o estado de la uña. Diseños personalizados y uñas para bodas y eventos: se cierran en el salón.</p>
+  </div>
+</section>
+
+<section class="opiniones" id="opiniones">
+  <div class="envoltura">
+    <div class="nota revela">
+      <span class="grande" data-cuenta="4.8" data-dec="1">0</span>
+      <div><span class="estrellas" aria-hidden="true">★★★★★</span><small>545 opiniones en Google · 5,0 en Booksy</small></div>
+    </div>
+  </div>
+  <div class="cinta" id="cinta1"></div>
+  <div class="cinta dos" id="cinta2"></div>
+  <div class="envoltura"><p class="fuente">Opiniones reales de Google, recortadas.</p></div>
+</section>
+
+<section id="visita">
+  <div class="envoltura">
+    <div class="titular revela"><h2>Ven a vernos.</h2><p>Busca el rótulo rosa en la Travessera de Dalt.</p></div>
+    <div class="visita">
+      <div class="horario revela">
+        <h3>Horario</h3>
+        <table id="tabla-horario"></table>
+        <address>Trav. de Dalt, 12 · Gràcia, 08024 Barcelona<br>
+          <a href="tel:+34646530774">646 53 07 74</a></address>
+      </div>
+      <div class="mapa revela">
+        <iframe title="Mapa de Toni Nails 3" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Toni+Nails+3,+Trav.+de+Dalt,+12,+08024+Barcelona&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="envoltura"><span class="neon">Toni Nails 3</span><span>Trav. de Dalt, 12 · Barcelona · 646 53 07 74</span><span>Propuesta de Clipeya · demo, las citas no se guardan</span></div></footer>
+
+<button class="lanzador" data-abrir aria-label="Abrir el asistente de citas"><span class="cara">T</span>Pide tu cita<span class="punto"></span></button>
+
+<div class="chat" role="dialog" aria-label="Asistente de citas" aria-hidden="true">
+  <header>
+    <span class="cara">T</span>
+    <div><strong>Toni Nails 3</strong><small>Asistente de citas · responde al momento</small></div>
+    <button aria-label="Cerrar" data-cerrar>×</button>
+  </header>
+  <div class="hilo" id="hilo" aria-live="polite"></div>
+  <form class="escribir" id="escribir">
+    <input id="entrada" autocomplete="off" placeholder="Escribe aquí…" aria-label="Tu mensaje">
+    <button aria-label="Enviar">➤</button>
+  </form>
+  <div class="pie-chat">Demo de Clipeya: no se guarda ninguna cita real</div>
+</div>
+
+<!-- ======================= 3D: bote de esmalte + uñas flotando ======================= -->
+<script type="module">
+import * as THREE from './lib/three.module.js';
+
+const canvas = document.getElementById('escena');
+const fachada = document.getElementById('fachada');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+catch (e) { canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const escena = new THREE.Scene();
+const camara = new THREE.PerspectiveCamera(32, 1, .1, 100);
+camara.position.set(0, 0, 11);
+
+/* luz: el rosa del rótulo + relleno frío */
+escena.add(new THREE.AmbientLight(0xffffff, .35));
+const clave = new THREE.DirectionalLight(0xffffff, 2.2); clave.position.set(3, 5, 6); escena.add(clave);
+const rosa = new THREE.PointLight(0xff2e6e, 60, 30); rosa.position.set(-4, 2, 4); escena.add(rosa);
+const contra = new THREE.PointLight(0x7aa7ff, 18, 30); contra.position.set(5, -3, -3); escena.add(contra);
+
+/* entorno para reflejos (sin texturas externas) */
+const pmrem = new THREE.PMREMGenerator(renderer);
+const sala = new THREE.Scene();
+const caja = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({color:0x111111, side:THREE.BackSide}));
+sala.add(caja);
+const tira = (c, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); sala.add(m); };
+tira(0xffffff, 0, 8, 0, 14, 2); tira(0xff2e6e, -9, 1, 2, 2, 10); tira(0xffffff, 9, 0, -2, 2, 8); tira(0xff8fb1, 0, -2, 9, 8, 1.4);
+escena.environment = pmrem.fromScene(sala, .04).texture;
+
+/* ---------- bote de esmalte ---------- */
+const bote = new THREE.Group();
+const perfil = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+const cristal = new THREE.Mesh(
+  new THREE.LatheGeometry(perfil([[0,-1.3],[.95,-1.3],[1.12,-1.15],[1.18,-.6],[1.15,.55],[.98,.92],[.5,1.12],[.42,1.18],[.42,1.32],[0,1.32]]), 64),
+  new THREE.MeshPhysicalMaterial({color:0xffffff, metalness:0, roughness:.04, transmission:1, thickness:.6, ior:1.45, transparent:true, opacity:1, clearcoat:1, envMapIntensity:1.4})
+);
+const liquidoMat = new THREE.MeshPhysicalMaterial({color:0xff2e6e, roughness:.15, metalness:0, clearcoat:1, clearcoatRoughness:.05, sheen:.4, envMapIntensity:1.2});
+const liquido = new THREE.Mesh(new THREE.LatheGeometry(perfil([[0,-1.18],[.86,-1.18],[1.02,-1.04],[1.07,-.6],[1.04,.42],[.9,.7],[0,.7]]), 64), liquidoMat);
+const tapon = new THREE.Mesh(new THREE.CylinderGeometry(.46, .5, 1.75, 48), new THREE.MeshPhysicalMaterial({color:0x0a0a0a, roughness:.25, metalness:.2, clearcoat:1}));
+tapon.position.y = 2.2;
+const aro = new THREE.Mesh(new THREE.TorusGeometry(.47, .05, 16, 48), new THREE.MeshStandardMaterial({color:0xd9d9d9, metalness:1, roughness:.2}));
+aro.rotation.x = Math.PI/2; aro.position.y = 1.36;
+bote.add(liquido, cristal, tapon, aro);
+escena.add(bote);
+
+/* ---------- uñas almendra flotando ---------- */
+const unaGeo = (() => {
+  const g = new THREE.SphereGeometry(1, 48, 32);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const t = (y + 1) / 2;                       // 0 base, 1 punta
+    const ancho = Math.sin(Math.PI * Math.min(1, t * .85 + .15)) * (1 - t * .35);
+    x *= .42 * ancho + .02; z = z * .12 + Math.abs(x) * -.25 + .05; y *= 1.05;
+    p.setXYZ(i, x, y, z);
+  }
+  g.computeVertexNormals(); return g;
+})();
+const unaMat = new THREE.MeshPhysicalMaterial({color:0xff2e6e, roughness:.12, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:1.3});
+const unas = [];
+const sitios = [[-5.6,2.7,-1],[2.6,2.7,-2],[5.4,-1.7,.5],[-5.5,-2.9,0],[2.2,-3.1,-1.5],[.4,3.5,-2.5],[5.9,1.1,-3],[-6.4,.1,-2.6]];
+sitios.forEach(([x, y, z], i) => {
+  const m = new THREE.Mesh(unaGeo, unaMat);
+  m.position.set(x, y, z); m.scale.setScalar(.55 + (i % 3) * .12);
+  m.rotation.set(Math.random()*2, Math.random()*2, Math.random()*2);
+  m.userData = {base:new THREE.Vector3(x, y, z), vel:.3 + Math.random()*.5, fase:Math.random()*6};
+  escena.add(m); unas.push(m);
+});
+
+/* ---------- destellos ---------- */
+const destellos = new THREE.Points(
+  new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Array.from({length: 420}, () => (Math.random() - .5) * 16), 3)),
+  new THREE.PointsMaterial({color:0xff8fb1, size:.035, transparent:true, opacity:.7})
+);
+escena.add(destellos);
+
+/* colocar el bote a la derecha en escritorio, abajo en móvil */
+function encuadre() {
+  const w = fachada.clientWidth, h = fachada.clientHeight;
+  renderer.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+  const movil = w < 860;
+  bote.userData.x = movil ? 3.15 * camara.aspect * .62 : Math.min(4.1, 2.55 * camara.aspect);
+  bote.userData.y = movil ? 2.3 : -.35;
+  bote.scale.setScalar(movil ? .3 : .74);
+  bote.userData.movil = movil;
+  unas.forEach((m, i) => m.scale.setScalar((movil ? .3 : .55) + (i % 3) * (movil ? .06 : .12)));
+}
+addEventListener('resize', encuadre); encuadre();
+/* color del esmalte */
+const destino = new THREE.Color(0xff2e6e);
+let metal = 0;
+document.querySelectorAll('.muestra').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.muestra').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true');
+  destino.set(b.dataset.color); metal = b.dataset.metal ? 1 : 0;
+  giro += Math.PI * 2;                     // vuelta completa al cambiar de color
+}));
+
+/* ratón y scroll */
+let rx = 0, ry = 0, giro = 0, girado = 0;
+addEventListener('pointermove', e => { rx = (e.clientX / innerWidth - .5); ry = (e.clientY / innerHeight - .5); });
+const reloj = new THREE.Clock();
+let visible = true;
+new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(fachada);
+
+function anima() {
+  requestAnimationFrame(anima);
+  if (!visible) return;
+  const t = reloj.getElapsedTime();
+  const s = Math.min(1, scrollY / innerHeight);            // 0 arriba, 1 al salir
+  girado += (giro - girado) * .06;
+  bote.position.x += ((bote.userData.x - s * 1.5) - bote.position.x) * .08;
+  bote.position.y += ((bote.userData.y + Math.sin(t * 1.2) * .12 - s * 2) - bote.position.y) * .08;
+  bote.rotation.y = t * .35 + girado + rx * .8;
+  bote.rotation.x = ry * .3 + s * .6;
+  bote.rotation.z = -.12 + rx * .15 - s * .5;
+  liquidoMat.color.lerp(destino, .08); unaMat.color.lerp(destino, .08);
+  liquidoMat.metalness += (metal - liquidoMat.metalness) * .08; unaMat.metalness = liquidoMat.metalness;
+  liquidoMat.roughness = unaMat.roughness = .12 + liquidoMat.metalness * .05;
+  unas.forEach((m, i) => {
+    const d = m.userData, esparce = 1 + s * 1.6, kx = bote.userData.movil ? .26 : 1;
+    m.position.set(d.base.x * esparce * kx + Math.sin(t * d.vel + d.fase) * .25, d.base.y * esparce + Math.cos(t * d.vel * .8 + d.fase) * .3, d.base.z);
+    m.rotation.x += .004 * (i % 2 ? 1 : -1); m.rotation.y += .006;
+  });
+  destellos.rotation.y = t * .02; destellos.rotation.x = ry * .1;
+  rosa.intensity = 55 + Math.sin(t * 3) * 6;
+  renderer.render(escena, camara);
+}
+anima();
+</script>
+
+<!-- ======================= página + asistente ======================= -->
+<script>
+/* Servicios y precios: ficha pública de Booksy de Toni Nails 3 (consultada el 5-dic-2026) */
+const SERVICIOS = [
+  {g:'manicura', n:'Manicura semipermanente', d:'Cortar, limar y pintar en 1 color o francesa', p:'15 €', m:20},
+  {g:'manicura', n:'Manicura completa semipermanente', d:'Retirar, cortar, limar, cutículas, masaje y color', p:'20 €', m:30},
+  {g:'manicura', n:'Manicura masculina', d:'Cortar, limar, cutículas y masaje, sin pintar', p:'15 €', m:20},
+  {g:'manicura', n:'Cortar y limar uñas', d:'', p:'5 €', m:20},
+  {g:'manicura', n:'Uñas acrílicas nuevas', d:'Según tamaño', p:'25 €', m:45},
+  {g:'manicura', n:'Relleno de acrílicas', d:'Según tamaño', p:'23 €', m:45},
+  {g:'manicura', n:'Retirar acrílico o acrygel', d:'Sin manicura', p:'10 €', m:20},
+  {g:'manicura', n:'Retirar semipermanente', d:'Sin manicura', p:'5 €', m:20},
+  {g:'pedicura', n:'Pedicura express', d:'Cortar, limar y pintar en 1 color o francesa', p:'20 €+', m:20},
+  {g:'pedicura', n:'Pedicura completa', d:'Retirar, cortar, limar, durezas, esmalte y masaje', p:'30 €+', m:35},
+  {g:'pedicura', n:'Pedicura masculina completa', d:'Cortar, limar, durezas y masaje', p:'30 €', m:30},
+  {g:'pedicura', n:'Uñas acrílicas de pies', d:'', p:'35 €', m:45},
+  {g:'pedicura', n:'Acrílicas de pies + pedicura completa', d:'', p:'45 €', m:80},
+];
+/* Opiniones reales de su ficha de Google (5-dic-2026), recortadas */
+const RESENAS = [
+  ['Me ha encantado el trato, la primera vez que voy y 10 de 10. Súper detallistas y muy buen trabajo con cada uña.', 'Marta A.'],
+  ['Siempre traigo diseños súper complicados y aquí siempre encuentran la forma de hacerlos incluso mejor que la referencia.', 'Laia S.'],
+  ['Estoy encantadísima con las uñas que me han hecho para mi boda. Uñas y pies, todo perfecto.', 'Pamela C.'],
+  ['Vengo bastante y siempre me hacen las uñas increíbles. Gracias a Hari por este diseño tan divino.', 'Millena I.'],
+  ['¡Las mejores uñas que me han hecho nunca! Muchísima habilidad con el pincel, un arte.', 'Anna L.'],
+  ['Tienen una profesionalidad trabajando que en pocos sitios se encuentra, y la amabilidad igual. Lo recomiendo 100%.', 'Marta P.'],
+  ['He estado aquí muchas veces y siempre me han parecido excelentes los diseños.', 'Hoàng Dung N.'],
+  ['Muy organizados, limpios, trabajan con delicadeza y son gentiles.', 'Natalie D.'],
+  ['Tratan tus uñas de manera muy eficiente y cuidadosa. El personal es agradable, ¡recomiendo mucho el lugar!', 'Abril F.'],
+  ['Quedan perfectas. Muni es muy amable y profesional.', 'Opinión en Google'],
+];
+/* Horario de la ficha de Google: lunes a sábado 10:00-20:00, domingo cerrado */
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const ABRE = 10*60, CIERRA = 20*60;
+const abierto = d => d.getDay() !== 0;
+const dur = m => m >= 60 ? `${Math.floor(m/60)} h ${m%60 ? m%60+' min' : ''}`.trim() : `${m} min`;
+
+/* neón letra a letra */
+document.querySelectorAll('.neon').forEach((el, k) => {
+  el.innerHTML = [...el.textContent].map((c, i) => c === ' ' ? ' ' : `<span class="l" style="animation-delay:${(k ? .2 : .35) + i * .045}s">${c}</span>`).join('');
+  const ls = el.querySelectorAll('.l'); if (ls[6]) ls[6].classList.add('parpadea');
+  requestAnimationFrame(() => el.classList.add('encendido'));
+});
+
+/* cabecera sólida al bajar */
+const cab = document.getElementById('cab');
+addEventListener('scroll', () => cab.classList.toggle('solida', scrollY > innerHeight * .6), {passive:true});
+
+/* pared de esmaltes */
+const tonos = ['#FF2E6E','#B0153F','#F2B8C6','#E8A9B8','#6A2C91','#1F1A1C','#C8CCD4','#F7E7DC','#D63A2F','#8E1B3A','#FFD1DC','#9B7BB8','#2E4A7D','#E0B04A','#3F8F6B','#F06C9B','#7A1E2C','#FAF3EE'];
+const estante = document.getElementById('estante');
+for (let i = 0; i < 54; i++) {
+  const b = document.createElement('span'); b.className = 'bote'; b.style.setProperty('--c', tonos[(i * 7) % tonos.length]);
+  estante.appendChild(b);
+}
+estante.addEventListener('pointermove', e => {
+  const b = e.target.closest('.bote'); if (!b) return;
+  b.classList.add('salta'); setTimeout(() => b.classList.remove('salta'), 420);
+});
+
+/* carta */
+for (const g of ['manicura','pedicura']) {
+  const caja = document.getElementById(g);
+  SERVICIOS.forEach((s, i) => {
+    if (s.g !== g) return;
+    const f = document.createElement('div'); f.className = 'servicio';
+    f.innerHTML = `<span class="nombre">${s.n}</span><span class="precio">${s.p}</span>
+      <span class="detalle">${[s.d, dur(s.m)].filter(Boolean).join(' · ')}</span>
+      <button class="mini" data-servicio="${i}">Reservar</button>`;
+    caja.appendChild(f);
+  });
+}
+
+/* reseñas en dos cintas */
+const tarjeta = ([t, n]) => `<figure class="resena"><span class="e" aria-label="5 estrellas">★★★★★</span><p>«${t}»</p><cite>${n} · Google</cite></figure>`;
+const mitad = Math.ceil(RESENAS.length / 2);
+const a = RESENAS.slice(0, mitad).map(tarjeta).join(''), b = RESENAS.slice(mitad).map(tarjeta).join('');
+document.getElementById('cinta1').innerHTML = a + a;
+document.getElementById('cinta2').innerHTML = b + b;
+
+/* horario */
+const hoy = new Date();
+document.getElementById('tabla-horario').innerHTML = [1,2,3,4,5,6,0].map(n =>
+  `<tr class="${n===hoy.getDay()?'hoy':''}"><td>${DIAS[n][0].toUpperCase()+DIAS[n].slice(1)}</td><td>${n===0?'Cerrado':'10:00 – 20:00'}</td></tr>`).join('');
+
+/* aparecer al bajar + contadores */
+const cuenta = el => {
+  const fin = +el.dataset.cuenta, dec = +(el.dataset.dec || 0), t0 = performance.now();
+  const paso = now => { const k = Math.min(1, (now - t0) / 1400), v = fin * (1 - Math.pow(1 - k, 3));
+    el.textContent = v.toFixed(dec).replace('.', ','); if (k < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+};
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('visto');
+  e.target.querySelectorAll('[data-cuenta]').forEach(cuenta);
+  if (e.target.matches('[data-cuenta]')) cuenta(e.target);
+  io.unobserve(e.target);
+}), {threshold:.15});
+document.querySelectorAll('.revela, .grande').forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + 's'; io.observe(el); });
+
+/* ---------- asistente de citas ---------- */
+const chat = document.querySelector('.chat'), hilo = document.getElementById('hilo');
+const entrada = document.getElementById('entrada');
+let estado = {paso:'inicio'}, empezado = false;
+
+function abrir(servicio) {
+  chat.classList.add('abierto'); chat.setAttribute('aria-hidden','false');
+  if (!empezado) { empezado = true; saludo(servicio); }
+  else if (servicio != null) elegirServicio(servicio);
+  setTimeout(() => entrada.focus(), 200);
+}
+function cerrar() { chat.classList.remove('abierto'); chat.setAttribute('aria-hidden','true'); }
+document.querySelectorAll('[data-abrir]').forEach(b => b.addEventListener('click', () => abrir()));
+document.addEventListener('click', e => { const b = e.target.closest('[data-servicio]'); if (b) abrir(+b.dataset.servicio); });
+document.querySelector('[data-cerrar]').addEventListener('click', cerrar);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+const bajar = () => hilo.scrollTop = hilo.scrollHeight;
+function quitarOpciones() { hilo.querySelectorAll('.opciones').forEach(o => o.remove()); }
+function yo(t) { quitarOpciones(); const m = document.createElement('div'); m.className='msj yo'; m.textContent=t; hilo.appendChild(m); bajar(); }
+function bot(t, opciones, clase) {
+  return new Promise(ok => {
+    const e = document.createElement('div'); e.className='escribe'; e.innerHTML='<i></i><i></i><i></i>'; hilo.appendChild(e); bajar();
+    setTimeout(() => {
+      e.remove();
+      const m = document.createElement('div'); m.className = 'msj ' + (clase || 'bot');
+      if (clase === 'ficha') m.innerHTML = t; else m.textContent = t;
+      hilo.appendChild(m);
+      if (opciones) {
+        const o = document.createElement('div'); o.className='opciones';
+        opciones.forEach(([txt, fn, off]) => {
+          const b = document.createElement('button'); b.className='opcion'; b.innerHTML = txt; b.disabled = !!off;
+          b.addEventListener('click', () => { yo(b.textContent); fn(); }); o.appendChild(b);
+        });
+        hilo.appendChild(o);
+      }
+      bajar(); ok();
+    }, Math.min(900, 350 + t.length * 6));
+  });
+}
+
+async function saludo(servicio) {
+  await bot('¡Hola! 💅 Soy el asistente de Toni Nails 3. Te doy cita en un minuto, a cualquier hora.');
+  if (servicio != null) return elegirServicio(servicio);
+  menuPrincipal();
+}
+function menuPrincipal() {
+  estado.paso = 'inicio';
+  bot('¿Qué te apetece?', [
+    ['Manicura', () => listar('manicura')],
+    ['Pedicura', () => listar('pedicura')],
+    ['Ver precios', () => precios()],
+    ['Horario y dirección', donde],
+  ]);
+}
+function listar(g) {
+  estado.paso = 'servicio';
+  bot(g === 'manicura' ? '¿Qué manicura quieres?' : '¿Qué pedicura quieres?',
+    SERVICIOS.map((s, i) => [s, i]).filter(([s]) => s.g === g)
+      .map(([s, i]) => [`${s.n} <small>${s.p}</small>`, () => elegirServicio(i)]));
+}
+async function elegirServicio(i) {
+  estado.servicio = SERVICIOS[i];
+  await bot(`${estado.servicio.n}: ${estado.servicio.p}, unos ${dur(estado.servicio.m)}. ¿Qué día te va bien?`);
+  elegirDia();
+}
+function proximosDias() {
+  const out = []; const d = new Date(); d.setHours(0,0,0,0);
+  while (out.length < 6) { if (abierto(d)) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+const nombreDia = d => {
+  const h = new Date(); h.setHours(0,0,0,0);
+  const dif = Math.round((d - h) / 864e5);
+  return dif === 0 ? 'Hoy' : dif === 1 ? 'Mañana' : `${DIAS[d.getDay()][0].toUpperCase()+DIAS[d.getDay()].slice(1,3)} ${d.getDate()}`;
+};
+function elegirDia() {
+  estado.paso = 'dia';
+  bot('Estos son los próximos días con hueco (los domingos cerramos):',
+    proximosDias().map(d => [nombreDia(d), () => elegirHora(d)]));
+}
+function huecos(d) {
+  /* demo: huecos cada 30 min dentro del horario; algunos salen ocupados para que se vea real */
+  const res = [], ahora = new Date();
+  for (let t = ABRE; t + estado.servicio.m <= CIERRA; t += 30) {
+    const f = new Date(d); f.setHours(Math.floor(t/60), t%60);
+    if (f < new Date(ahora.getTime() + 30*60e3)) continue;
+    const ocupado = ((d.getDate() * 7 + t / 30) % 5) === 0 || ((d.getDate() + t / 30) % 7) === 3;
+    res.push([`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`, ocupado]);
+  }
+  return res;
+}
+async function elegirHora(d) {
+  estado.dia = d; estado.paso = 'hora';
+  const h = huecos(d);
+  if (!h.some(x => !x[1])) { await bot('Ese día ya no queda hueco. Mira otro:'); return elegirDia(); }
+  bot('¿A qué hora? Las tachadas ya están cogidas.', h.slice(0, 18).map(([txt, oc]) => [txt, () => { estado.hora = txt; pedirNombre(); }, oc]));
+}
+function pedirNombre() { estado.paso = 'nombre'; bot('Perfecto. ¿A nombre de quién la pongo?'); entrada.focus(); }
+function pedirTelefono() { estado.paso = 'telefono'; bot(`Gracias, ${estado.nombre}. ¿Un móvil para mandarte la confirmación y el recordatorio?`); entrada.focus(); }
+async function resumen() {
+  estado.paso = 'confirmar';
+  const d = estado.dia;
+  const fecha = `${DIAS[d.getDay()]} ${d.getDate()} de ${d.toLocaleDateString('es-ES',{month:'long'})}`;
+  await bot(`<b>${estado.servicio.n}</b>${fecha} a las ${estado.hora}<br>${estado.servicio.p} · ${dur(estado.servicio.m)}<br>A nombre de ${estado.nombre} · ${estado.telefono}<br>Trav. de Dalt, 12 · Gràcia`, null, 'ficha');
+  bot('¿La confirmo?', [['Sí, confírmala', confirmar], ['Cambiar día u hora', elegirDia], ['Cambiar servicio', menuPrincipal]]);
+}
+async function confirmar() {
+  estado.paso = 'hecho';
+  await bot('¡Hecho! ✨ Tu cita está reservada. Te llega la confirmación por WhatsApp y un recordatorio 24 h antes. Si no puedes venir, contesta al recordatorio y la cambiamos.');
+  bot('¿Algo más?', [['Pedir otra cita', menuPrincipal], ['Cerrar', cerrar]]);
+}
+function precios(g) {
+  const t = SERVICIOS.filter(s => !g || s.g === g).map(s => `${s.n}: ${s.p}`).join('\n');
+  bot(t).then(() => bot('¿Te reservo alguno?', [['Manicura', () => listar('manicura')], ['Pedicura', () => listar('pedicura')]]));
+}
+function donde() {
+  bot('Estamos en Trav. de Dalt, 12 (Gràcia), busca el rótulo rosa. Abrimos de lunes a sábado de 10:00 a 20:00; el domingo cerramos. Teléfono: 646 53 07 74.')
+    .then(() => bot('¿Te doy cita?', [['Sí', menuPrincipal]]));
+}
+
+document.getElementById('escribir').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = entrada.value.trim(); if (!t) return;
+  entrada.value = ''; yo(t);
+  const x = t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  if (estado.paso === 'nombre') { estado.nombre = t.split(' ')[0].replace(/^./, c => c.toUpperCase()); return pedirTelefono(); }
+  if (estado.paso === 'telefono') {
+    const n = t.replace(/\D/g, '');
+    if (n.length < 9) return bot('Ese número parece incompleto. ¿Me lo repites? (9 cifras)');
+    estado.telefono = t; return resumen();
+  }
+  if (/precio|cuesta|cuanto|vale|tarifa/.test(x)) return precios(/pie|pedi/.test(x) ? 'pedicura' : /mani|mano/.test(x) ? 'manicura' : null);
+  if (/horario|hora abr|abris|abierto|cierra|domingo|donde|direccion|llegar/.test(x)) return donde();
+  if (/boda|evento|novia|comunion|fiesta/.test(x)) return bot('¡Nos encantan las bodas! 💍 Para el diseño de novia te damos cita y lo cerramos en el salón. ¿Te reservo una manicura?', [['Sí', () => listar('manicura')]]);
+  if (/acril|gel|relleno/.test(x)) return bot('Acrílicas nuevas desde 25 € y relleno desde 23 €, según tamaño. ¿Te doy cita?', [['Nuevas', () => elegirServicio(4)], ['Relleno', () => elegirServicio(5)]]);
+  if (/semi|esmalt/.test(x)) return bot('Semipermanente desde 15 €, o completa con cutículas y masaje por 20 €.', [['Semipermanente', () => elegirServicio(0)], ['Completa', () => elegirServicio(1)]]);
+  if (/pie|pedi/.test(x)) return listar('pedicura');
+  if (/mano|mani|una/.test(x)) return listar('manicura');
+  if (/cita|reserv|hueco|libre|turno/.test(x)) return menuPrincipal();
+  if (/english|hello|hi\b|book/.test(x)) return bot('Hi! I can book you in English too — pick a service below 👇', [['Manicure', () => listar('manicura')], ['Pedicure', () => listar('pedicura')]]);
+  bot('Te ayudo con citas, precios, horario y diseños. ¿Qué te apetece?', [['Pedir cita', menuPrincipal], ['Precios', () => precios()]]);
+});
+</script>
+</body>
+</html>
