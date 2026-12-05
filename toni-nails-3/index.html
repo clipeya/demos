@@ -50,13 +50,13 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;
 
 /* ---------- portada: la fachada de noche ---------- */
 .fachada{position:relative;min-height:100svh;background:radial-gradient(120% 80% at 70% 40%,#2a0613 0%,#000 60%);color:#fff;overflow:hidden}
-#escena{position:absolute;inset:0;width:100%;height:100%;display:block}
+#escena{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+#escena.listo{opacity:1}
 .fachada .envoltura{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px;padding-bottom:60px;pointer-events:none}
 .fachada .envoltura > *{pointer-events:auto}
 .rotulo{display:inline-block;align-self:flex-start;border:1px solid #1d1d1d;background:#050505;border-radius:10px;padding:14px 22px 10px;margin-bottom:34px;font-size:clamp(26px,4vw,44px);box-shadow:0 30px 80px rgba(255,46,110,.18)}
 .fachada h1{font-size:clamp(46px,7vw,98px);max-width:9.5em}
-.fachada h1 .lento{display:inline-block;opacity:0;transform:translateY(30px);animation:entra .8s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes entra{to{opacity:1;transform:none}}
+.fachada h1 .lento{display:inline-block;animation:entra .6s cubic-bezier(.2,.8,.2,1) backwards}
 .fachada p.entrada{font-size:18px;color:#cdc6d0;max-width:30em;margin:24px 0 32px}
 .acciones{display:flex;gap:12px;flex-wrap:wrap}
 .datos{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
@@ -70,9 +70,9 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;
 .bajar i{width:1.5px;height:34px;background:linear-gradient(var(--neon),transparent);animation:cae 1.6s infinite}
 @keyframes cae{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ---------- reveal ---------- */
-.revela{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-.revela.visto{opacity:1;transform:none}
+/* todo el contenido está desde el primer momento: sin esperar al scroll */
+.fachada .revela{animation:entra .6s .25s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* ---------- pared de esmaltes ---------- */
 section{padding:100px 0;scroll-margin-top:70px}
@@ -207,15 +207,15 @@ footer .neon{font-size:26px}
   <canvas id="escena" aria-hidden="true"></canvas>
   <div class="envoltura">
     <div class="rotulo neon" id="rotulo" aria-label="Toni Nails 3">Toni Nails 3</div>
-    <h1><span class="lento" style="animation-delay:.9s">Tus uñas</span> <span class="lento" style="animation-delay:1.05s">en Gràcia,</span> <span class="lento" style="animation-delay:1.2s">con cita</span> <span class="lento" style="animation-delay:1.35s">en un minuto.</span></h1>
+    <h1><span class="lento" style="animation-delay:.05s">Tus uñas</span> <span class="lento" style="animation-delay:.12s">en Gràcia,</span> <span class="lento" style="animation-delay:.19s">con cita</span> <span class="lento" style="animation-delay:.26s">en un minuto.</span></h1>
     <p class="entrada revela">Manicura, pedicura, semipermanente y acrílicas en la Travessera de Dalt. Elige servicio, día y hora y te la dejamos reservada, también de noche y en domingo.</p>
     <div class="acciones revela">
       <button class="boton" data-abrir>Reservar mi cita</button>
       <a class="boton borde" href="#carta">Ver precios</a>
     </div>
     <div class="datos revela">
-      <div class="dato"><strong data-cuenta="4.8" data-dec="1">0</strong><span>en Google</span></div>
-      <div class="dato"><strong data-cuenta="545">0</strong><span>opiniones</span></div>
+      <div class="dato"><strong>4,8</strong><span>en Google</span></div>
+      <div class="dato"><strong>545</strong><span>opiniones</span></div>
       <div class="dato"><strong>6 días</strong><span>a la semana, 10 a 20 h</span></div>
     </div>
   </div>
@@ -258,7 +258,7 @@ footer .neon{font-size:26px}
 <section class="opiniones" id="opiniones">
   <div class="envoltura">
     <div class="nota revela">
-      <span class="grande" data-cuenta="4.8" data-dec="1">0</span>
+      <span class="grande">4,8</span>
       <div><span class="estrellas" aria-hidden="true">★★★★★</span><small>545 opiniones en Google · 5,0 en Booksy</small></div>
     </div>
   </div>
@@ -306,14 +306,17 @@ footer .neon{font-size:26px}
 
 <!-- ======================= 3D: bote de esmalte + uñas flotando ======================= -->
 <script type="module">
-import * as THREE from './lib/three.module.js';
+/* Three.js minificado del CDN (cacheado, 4x más ligero); si falla, la copia local */
+const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js').catch(() => import('./lib/three.module.js'));
+const ligero = matchMedia('(max-width:860px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+const SEG = ligero ? 32 : 48;
 
 const canvas = document.getElementById('escena');
 const fachada = document.getElementById('fachada');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:!ligero, alpha:true, powerPreference:'high-performance'}); }
 catch (e) { canvas.remove(); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, ligero ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -340,21 +343,21 @@ escena.environment = pmrem.fromScene(sala, .04).texture;
 const bote = new THREE.Group();
 const perfil = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
 const cristal = new THREE.Mesh(
-  new THREE.LatheGeometry(perfil([[0,-1.3],[.95,-1.3],[1.12,-1.15],[1.18,-.6],[1.15,.55],[.98,.92],[.5,1.12],[.42,1.18],[.42,1.32],[0,1.32]]), 64),
-  new THREE.MeshPhysicalMaterial({color:0xffffff, metalness:0, roughness:.04, transmission:1, thickness:.6, ior:1.45, transparent:true, opacity:1, clearcoat:1, envMapIntensity:1.4})
+  new THREE.LatheGeometry(perfil([[0,-1.3],[.95,-1.3],[1.12,-1.15],[1.18,-.6],[1.15,.55],[.98,.92],[.5,1.12],[.42,1.18],[.42,1.32],[0,1.32]]), SEG),
+  new THREE.MeshPhysicalMaterial({color:0xffffff, metalness:0, roughness:.05, transparent:true, opacity:.22, clearcoat:1, envMapIntensity:1.6, depthWrite:false})
 );
 const liquidoMat = new THREE.MeshPhysicalMaterial({color:0xff2e6e, roughness:.15, metalness:0, clearcoat:1, clearcoatRoughness:.05, sheen:.4, envMapIntensity:1.2});
-const liquido = new THREE.Mesh(new THREE.LatheGeometry(perfil([[0,-1.18],[.86,-1.18],[1.02,-1.04],[1.07,-.6],[1.04,.42],[.9,.7],[0,.7]]), 64), liquidoMat);
-const tapon = new THREE.Mesh(new THREE.CylinderGeometry(.46, .5, 1.75, 48), new THREE.MeshPhysicalMaterial({color:0x0a0a0a, roughness:.25, metalness:.2, clearcoat:1}));
+const liquido = new THREE.Mesh(new THREE.LatheGeometry(perfil([[0,-1.18],[.86,-1.18],[1.02,-1.04],[1.07,-.6],[1.04,.42],[.9,.7],[0,.7]]), SEG), liquidoMat);
+const tapon = new THREE.Mesh(new THREE.CylinderGeometry(.46, .5, 1.75, SEG), new THREE.MeshPhysicalMaterial({color:0x0a0a0a, roughness:.25, metalness:.2, clearcoat:1}));
 tapon.position.y = 2.2;
-const aro = new THREE.Mesh(new THREE.TorusGeometry(.47, .05, 16, 48), new THREE.MeshStandardMaterial({color:0xd9d9d9, metalness:1, roughness:.2}));
+const aro = new THREE.Mesh(new THREE.TorusGeometry(.47, .05, 12, SEG), new THREE.MeshStandardMaterial({color:0xd9d9d9, metalness:1, roughness:.2}));
 aro.rotation.x = Math.PI/2; aro.position.y = 1.36;
 bote.add(liquido, cristal, tapon, aro);
 escena.add(bote);
 
 /* ---------- uñas almendra flotando ---------- */
 const unaGeo = (() => {
-  const g = new THREE.SphereGeometry(1, 48, 32);
+  const g = new THREE.SphereGeometry(1, 32, 20);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
@@ -414,7 +417,7 @@ new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(fachada);
 
 function anima() {
   requestAnimationFrame(anima);
-  if (!visible) return;
+  if (!visible || document.hidden) return;
   const t = reloj.getElapsedTime();
   const s = Math.min(1, scrollY / innerHeight);            // 0 arriba, 1 al salir
   girado += (giro - girado) * .06;
@@ -434,6 +437,7 @@ function anima() {
   destellos.rotation.y = t * .02; destellos.rotation.x = ry * .1;
   rosa.intensity = 55 + Math.sin(t * 3) * 6;
   renderer.render(escena, camara);
+  if (!canvas.classList.contains('listo')) canvas.classList.add('listo');
 }
 anima();
 </script>
@@ -523,21 +527,6 @@ const hoy = new Date();
 document.getElementById('tabla-horario').innerHTML = [1,2,3,4,5,6,0].map(n =>
   `<tr class="${n===hoy.getDay()?'hoy':''}"><td>${DIAS[n][0].toUpperCase()+DIAS[n].slice(1)}</td><td>${n===0?'Cerrado':'10:00 – 20:00'}</td></tr>`).join('');
 
-/* aparecer al bajar + contadores */
-const cuenta = el => {
-  const fin = +el.dataset.cuenta, dec = +(el.dataset.dec || 0), t0 = performance.now();
-  const paso = now => { const k = Math.min(1, (now - t0) / 1400), v = fin * (1 - Math.pow(1 - k, 3));
-    el.textContent = v.toFixed(dec).replace('.', ','); if (k < 1) requestAnimationFrame(paso); };
-  requestAnimationFrame(paso);
-};
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('visto');
-  e.target.querySelectorAll('[data-cuenta]').forEach(cuenta);
-  if (e.target.matches('[data-cuenta]')) cuenta(e.target);
-  io.unobserve(e.target);
-}), {threshold:.15});
-document.querySelectorAll('.revela, .grande').forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + 's'; io.observe(el); });
 
 /* ---------- asistente de citas ---------- */
 const chat = document.querySelector('.chat'), hilo = document.getElementById('hilo');
