@@ -81,6 +81,7 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
 .cuando .boton{min-height:48px;padding:0 10px;font-size:15px}
 .apuntado{color:var(--verde);font-weight:600;font-size:15px;margin-bottom:8px}
 .rotulo{display:none}
+.ficha{display:none}
 .avance{display:none}
 
 /* ---------- conversación (burbujas como las del referente) ---------- */
@@ -128,7 +129,7 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
   .velo-arriba{height:120px}
   .fondo-panel{display:none}
   .velo::before,.velo::after{content:"";position:absolute;inset:0;transition:opacity .8s var(--curva)}
-  .velo::before{background:linear-gradient(90deg,rgba(16,57,40,.97) 0%,rgba(16,57,40,.97) 30%,rgba(16,57,40,.6) 35%,rgba(16,57,40,0) 40%),linear-gradient(270deg,rgba(16,57,40,.96) 0%,rgba(16,57,40,.96) 23%,rgba(16,57,40,0) 29%),linear-gradient(to top,rgba(16,57,40,.6) 0%,rgba(16,57,40,0) 22%)}
+  .velo::before{background:linear-gradient(90deg,rgba(16,57,40,.74) 0%,rgba(16,57,40,.74) calc(var(--velo-izq,472px) + 8px),rgba(16,57,40,0) calc(var(--velo-izq,472px) + 70px)),linear-gradient(270deg,rgba(16,57,40,.66) 0%,rgba(16,57,40,.66) calc(var(--velo-der,390px) - 6px),rgba(16,57,40,0) calc(var(--velo-der,390px) + 40px))}
   .velo::after{opacity:0;background:radial-gradient(ellipse 62% 50% at 50% 70%,rgba(16,57,40,.82) 0%,rgba(16,57,40,0) 100%),linear-gradient(to top,rgba(16,57,40,.7) 0%,rgba(16,57,40,0) 30%)}
   body[data-paso="0"] .velo::before{opacity:0}
   body[data-paso="0"] .velo::after{opacity:1}
@@ -151,6 +152,16 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
   .paso--hero .boton{min-width:220px}
 
   .paso--cierre .cuando{display:flex;flex-wrap:wrap}
+  .paso--cierre .boton--cuando[aria-pressed="false"]{background:var(--blanco);color:#1c1e21}
+  .paso--cierre .boton--cuando[aria-pressed="false"]:hover{background:#e9f7ee}
+  .js .mensajes > .visto.fuera,.js .mensajes > p.visto.fuera{display:none}
+  .ficha{display:block;margin-top:28px;padding:18px 22px 20px;border:1px solid var(--linea);border-radius:20px;background:rgba(10,42,28,.7)}
+  .ficha__t{color:var(--verde);font-weight:600;font-size:15px;letter-spacing:.02em;margin-bottom:12px}
+  .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:0;font-size:18px;line-height:1.3}
+  .ficha dt{color:var(--apagado)}
+  .ficha dd{margin:0;color:var(--blanco);font-weight:600}
+  .pildoras{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .pildoras li{padding:9px 16px;border-radius:999px;border:1.5px solid var(--verde);font-weight:600;font-size:17px}
   .paso--cierre .cuando .boton{padding:0 20px;min-height:48px}
 
   .rotulo{display:block;position:absolute;left:var(--banda-x);bottom:clamp(18px,4vh,40px);transform:translateX(-50%);font:600 clamp(26px,2.2vw,34px)/1 var(--f);letter-spacing:-.01em;color:var(--blanco);white-space:nowrap;pointer-events:none;transition:opacity .9s var(--curva) .3s,transform .9s var(--curva) .3s}
@@ -261,6 +272,7 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
       <p class="hora">22:41 · pide cita</p>
       <h2>Elige una hora dentro de vuestro horario.</h2>
       <p>Solo nombre, tratamiento y hora. Los detalles se ven en consulta.</p>
+      <div class="ficha" aria-label="Lo que se pide"><p class="ficha__t">Lo que se pide</p><ul class="pildoras"><li>Nombre</li><li>Tratamiento</li><li>Hora</li></ul></div>
     </div>
     <p class="rotulo" aria-hidden="true">Horas<span>dentro de vuestro horario</span></p>
   </section>
@@ -270,6 +282,7 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
       <p class="hora">22:42 · cita pedida</p>
       <h2>La cita queda pedida.</h2>
       <p>Os llega con nombre, tratamiento y hora. No entra sola en vuestro programa de citas: la confirmáis vosotros.</p>
+      <div class="ficha"><p class="ficha__t">Lo que os llega</p><dl><dt>Paciente</dt><dd>de ejemplo</dd><dt>Tratamiento</dt><dd>Implantes dentales</dd><dt>Hora</dt><dd data-ficha-cita>Martes 16:00</dd><dt>Estado</dt><dd>pendiente de confirmar</dd></dl></div>
     </div>
     <p class="rotulo" aria-hidden="true">Cita pedida<span>pendiente de confirmar</span></p>
   </section>
@@ -279,6 +292,7 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
       <p class="hora">Martes · 10:02</p>
       <h2>Al abrir, la clínica la confirma.</h2>
       <p>Recepción la revisa y el paciente recibe la confirmación en el mismo chat.</p>
+      <div class="ficha"><p class="ficha__t">En el mismo chat</p><dl><dt>Confirma</dt><dd>recepción</dd><dt>A las</dt><dd>10:02</dd><dt>Cita</dt><dd data-ficha-cita>Martes 16:00</dd></dl></div>
     </div>
     <p class="rotulo" aria-hidden="true">Confirmada<span>al abrir</span></p>
   </section>
@@ -402,6 +416,10 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
         banda: { x0: izq + 44, x1: der - 48, y0: 96, y1: H - 92 }
       };
       raiz.style.setProperty('--banda-x', Math.round((medidas.banda.x0 + medidas.banda.x1) / 2) + 'px');
+      // velos opacos justo hasta la columna de texto y desde el móvil: detrás del texto no se transparenta nada
+      raiz.style.setProperty('--velo-izq', Math.round(izq) + 'px');
+      raiz.style.setProperty('--velo-der', Math.round(W - der) + 'px');
+      recortarChat();
     }
     aplicarPanel();
     window.__zona = medidas;
@@ -426,10 +444,24 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
     enlaces.forEach(function (a, k) { a.setAttribute('aria-current', k === n ? 'true' : 'false'); });
     aplicarPanel();
     // ordenador: si la conversación cabe, empieza arriba (como un chat nuevo); si no, se ve lo último
-    var caja = document.querySelector('.movil__chat'), lista = document.getElementById('mensajes');
-    if (caja && lista) caja.classList.toggle('cabe', lista.offsetHeight <= caja.clientHeight - 22);
+    recortarChat();
     window.__pasoActual = n;
     if (window.__escena) window.__escena.paso(n);
+  }
+
+  // ordenador: ninguna burbuja cortada. Si no cabe todo, se quitan las más antiguas enteras hasta que cabe,
+  // y lo de arriba empieza siempre por una burbuja (no por las horas sueltas ni por un aviso)
+  function recortarChat() {
+    var caja = document.querySelector('.movil__chat'), lista = document.getElementById('mensajes');
+    if (!caja || !lista) return;
+    piezas.forEach(function (el) { el.classList.remove('fuera'); });
+    if (esMovil()) { caja.classList.remove('cabe'); return; }
+    var vis = piezas.filter(function (el) { return el.classList.contains('visto'); });
+    var cs = getComputedStyle(caja), max = caja.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var k = 0;
+    while (lista.offsetHeight > max && k < vis.length - 1) vis[k++].classList.add('fuera');
+    if (k > 0) while (k < vis.length - 1 && !vis[k].classList.contains('m')) vis[k++].classList.add('fuera');
+    caja.classList.add('cabe');
   }
 
   function pasoEnPantalla() {
@@ -467,6 +499,8 @@ h2{font-size:28px;line-height:1.1;letter-spacing:-.01em;color:var(--blanco);marg
       document.querySelector('[data-cita="corta"]').textContent = nombre + ' ' + b.dataset.hora;
       document.querySelector('[data-cita="larga"]').textContent = minus + ' a las ' + b.dataset.hora;
       document.querySelector('[data-cita="confirma"]').textContent = cuando + ' a las ' + b.dataset.hora;
+      [].slice.call(document.querySelectorAll('[data-ficha-cita]')).forEach(function (x) { x.textContent = nombre + ' ' + b.dataset.hora; });
+      recortarChat();
       if (window.__escena) window.__escena.repintar();
       var destino = document.getElementById('paso-4');
       if (destino) destino.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' });
@@ -739,14 +773,24 @@ window.THREE=THREE;
       p.repinta = function () {
         g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
         var foco = focoPintado === p;
-        if (web) pintaWeb(g, +id.split(':')[1]);
+        if (mudo && !foco && !web) pintaMuda(g);
+        else if (web) pintaWeb(g, +id.split(':')[1]);
         else if (id.indexOf('dia:') === 0) pintaDia(g, id.split(':')[1]);
         else PIEZAS[id](g, foco);
         if (p.tex) p.tex.needsUpdate = true;
       };
       return p;
     }
-    var objetivo = null, focoPintado = null;
+    var objetivo = null, focoPintado = null, mudo = false;
+    // ordenador, dentro de la sala: las piezas que no están en foco se pintan sin letras (marco y barras),
+    // así la pared se ve alrededor y no deja texto fantasma detrás de la columna de texto ni del móvil
+    function pintaMuda(g) {
+      base(g, PW, PH, false);
+      rr(g, 80, 80, 300, 76, 38); g.lineWidth = 4; g.strokeStyle = 'rgba(37,211,102,.55)'; g.stroke();
+      [[230, 0.55, 90], [400, 0.8, 150], [640, 0.7, 54], [760, 0.84, 54], [880, 0.6, 54], [1000, 0.74, 54]].forEach(function (b) {
+        rr(g, 80, b[0], (PW - 160) * b[1], b[2], b[2] / 2); g.fillStyle = 'rgba(255,255,255,.13)'; g.fill();
+      });
+    }
     function repintarPiezas() { paneles.forEach(function (q) { if (PIEZAS[q.id]) q.repinta(); }); }
     function colocarFila(lista, y, fila, desfase) {
       var ps = lista.map(hacerPanel);
@@ -834,13 +878,16 @@ window.THREE=THREE;
       var p = paneles.filter(function (x) { return x.id === id; })[0] || paneles[0];
       var b = z.banda, bw = b.x1 - b.x0, bh = b.y1 - b.y0;
       // la pieza entera y lo más grande que quepa en la franja (con un 6 % de aire)
-      var altoPx = Math.min(bh * 0.94, bw * 0.84 / p.a);   // 0,84: los bordes del cilindro quedan más cerca y salen más anchos
+      var altoPx = Math.min(bh * (movil ? 0.94 : 0.86), bw * 0.84 / p.a);   // 0,84: los bordes del cilindro quedan más cerca y salen más anchos
       var d = ALTO / (2 * tanV * (altoPx / H));
       d = Math.min(d, R * 1.75);
       var dir = new V3(Math.sin(p.centro), 0, Math.cos(p.centro));
       var centro = new V3(dir.x * R, p.y, dir.z * R);
       var posi = centro.clone().addScaledVector(dir, -d); posi.y = p.y + 0.04;
-      return { pos: posi, tgt: centro, orbita: 0, foco: p.id, ox: W / 2 - (b.x0 + b.x1) / 2, oy: H / 2 - (b.y0 + b.y1) / 2 };
+      // ordenador: la cámara baja y mira un poco hacia arriba, como quien está de pie en la sala: entra la fila de arriba y la profundidad
+      var tgt = centro;
+      if (!movil) { posi.y = p.y - 0.75; tgt = centro.clone(); tgt.y = p.y - 0.2; }
+      return { pos: posi, tgt: tgt, orbita: 0, foco: p.id, movil: movil, ox: W / 2 - (b.x0 + b.x1) / 2, oy: H / 2 - (b.y0 + b.y1) / 2 };
     }
     function medir() {
       var w = innerWidth, h = innerHeight;
@@ -896,13 +943,16 @@ window.THREE=THREE;
         derecha.setFromMatrixColumn(camara.matrixWorld, 0); arriba.setFromMatrixColumn(camara.matrixWorld, 1);
         mira.copy(actual.tgt).addScaledVector(derecha, puntero.x * 0.12).addScaledVector(arriba, -puntero.y * 0.1); camara.lookAt(mira);
       }
-      var dentro = 1 - objetivo.orbita, sv = quieto ? 1 : 1 - Math.exp(-dt * 4), enFoco = null;
+      var dentro = 1 - objetivo.orbita, sv = quieto ? 1 : 1 - Math.exp(-dt * 4), enFoco = null, escritorio = !zona().movil;
       paneles.forEach(function (q) {
         var esFoco = q.id === objetivo.foco && dentro > 0.5; if (esFoco) enFoco = q;
-        var quiero = esFoco ? 1 : 0.85 - 0.62 * dentro;
+        // móvil: como la v4 (lo que no es foco al 23 % y desenfocado). Ordenador: la pared se queda más presente
+        var quiero = esFoco ? 1 : (escritorio ? 0.85 - (q.fila === 1 ? 0.2 : 0.2) * dentro : 0.85 - 0.62 * dentro);
         q.brillo += (quiero - q.brillo) * sv; q.mat.color.setScalar(q.brillo);
-        q.des.value += ((esFoco ? 0 : 2.2 * dentro) - q.des.value) * sv;
+        q.des.value += ((esFoco ? 0 : (escritorio ? 3.6 : 2.2) * dentro) - q.des.value) * sv;   // ordenador: la pared se ve, pero sus letras no se leen
       });
+      var mudoQuiero = escritorio && dentro > 0.5;
+      if (mudoQuiero !== mudo) { mudo = mudoQuiero; paneles.forEach(function (q) { if (q.fila === 0) q.repinta(); }); }
       if (enFoco !== focoPintado) {
         var antes = focoPintado; focoPintado = enFoco;
         if (antes) antes.repinta();
