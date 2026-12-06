@@ -753,9 +753,21 @@ window.THREE=THREE;
       } else {
         g.font = f(700, 64); partir(g, t.nombre, BW - 112).slice(0, 3).forEach(function (l, k) { texto(g, l, 56, 150 + k * 76, 700, 64, C.blanco); });
       }
-      g.fillStyle = C.hondo; g.fillRect(0, BH - BARRA, BW, BARRA);
-      texto(g, t.nombre, 36, BH - 34, 700, 36, C.blanco);
-      texto(g, t.fuente, BW - 36, BH - 34, 400, 28, C.suave, 'right');
+      // nombre y dirección: en una línea si caben con 40 px de aire; si no, la dirección baja a su propia línea y se acorta (dominio/…/final, o elipsis)
+      g.font = f(700, 36); var wNom = g.measureText(t.nombre).width;
+      g.font = f(400, 28); var dir = t.fuente;
+      if (wNom + 40 + g.measureText(dir).width <= BW - 72) {
+        g.fillStyle = C.hondo; g.fillRect(0, BH - BARRA, BW, BARRA);
+        texto(g, t.nombre, 36, BH - 34, 700, 36, C.blanco);
+        texto(g, dir, BW - 36, BH - 34, 400, 28, C.suave, 'right');
+      } else {
+        var cabe = BW - 72, pz = dir.split('/');
+        if (g.measureText(dir).width > cabe && pz.length > 2) dir = pz[0] + '/…/' + pz[pz.length - 1];
+        while (g.measureText(dir).width > cabe && dir.length > 4) dir = dir.slice(0, -2) + '…';
+        g.fillStyle = C.hondo; g.fillRect(0, BH - 140, BW, 140);
+        texto(g, t.nombre, 36, BH - 84, 700, 36, C.blanco);
+        texto(g, dir, 36, BH - 34, 400, 28, C.suave);
+      }
       g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.35)'; g.strokeRect(0, 0, BW, BH);
     }
 
