@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07080A">
+<title>Iconic Motor · Demo de Clipeya</title>
+<meta name="description" content="Demo de Clipeya para Iconic Motor: túnel 3D con su stock real, filtros, financiación y tasación.">
+<meta property="og:title" content="Iconic Motor · stock en 3D">
+<meta property="og:description" content="Una web hecha para Iconic Motor con sus coches reales en un túnel 3D.">
+<meta property="og:image" content="https://clipeya.github.io/demos/iconic-motor/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#07080A;--fondo2:#101216;--texto:#F2F3F5;--gris:#8D939C;--linea:rgba(255,255,255,.1);--acento:#E9DFC8;--acento-txt:#111111}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--fondo);color:var(--texto);font-size:17px;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:4px}
+.env{max-width:1240px;margin:0 auto;padding:0 20px}
+.ancha{font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:4px;font-weight:700;text-decoration:none;padding:15px 22px;transition:background .2s, color .2s, transform .15s}
+.boton:active{transform:scale(.98)}
+.b-acento{background:var(--acento);color:var(--acento-txt)}
+.b-acento:hover{filter:brightness(1.1)}
+.b-linea{border:1px solid rgba(255,255,255,.35);background:transparent}
+.b-linea:hover{border-color:var(--texto)}
+
+.barra{position:fixed;inset:0 0 auto;z-index:30;mix-blend-mode:normal}
+.barra .env{display:flex;justify-content:space-between;align-items:center;height:68px}
+.marca{font-stretch:125%;font-weight:900;font-size:19px;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.marca i{font-style:normal;color:var(--acento)}
+.barra nav{display:flex;gap:26px;font-size:14px;font-weight:600;align-items:center}
+.barra nav a{text-decoration:none;color:#C9CDD3}
+.barra nav a:hover{color:var(--texto)}
+.barra nav a.boton{color:var(--acento-txt)}
+.barra.solida{background:rgba(7,8,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+
+/* túnel */
+#tunel{position:relative;background:#000}
+.escenario{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capa{position:absolute;inset:0;pointer-events:none}
+.intro{position:absolute;left:0;right:0;bottom:12vh;padding:0 20px;max-width:1240px;margin:0 auto;transition:opacity .4s, transform .4s}
+.intro.fuera{opacity:0;transform:translateY(-20px)}
+.intro .ciudad{font-size:14px;font-weight:600;color:var(--acento);margin-bottom:12px}
+.intro h1{font-size:clamp(46px,9vw,132px);max-width:11ch}
+.intro p{color:#B7BCC4;max-width:40ch;margin-top:16px;font-size:clamp(16px,1.6vw,19px)}
+.pista{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;color:var(--gris);display:flex;flex-direction:column;align-items:center;gap:8px}
+.pista i{width:1px;height:30px;background:linear-gradient(var(--acento),transparent);animation:baja 1.5s ease-in-out infinite}
+@keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ficha-tunel{position:absolute;left:0;right:0;bottom:7vh;padding:0 20px;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;opacity:0;transform:translateY(16px);transition:opacity .35s, transform .35s}
+.ficha-tunel.ver{opacity:1;transform:none;pointer-events:auto}
+.ficha-tunel .num{font-size:13px;color:var(--gris);font-weight:600;margin-bottom:8px}
+.ficha-tunel .num b{color:var(--acento)}
+.ficha-tunel h2{font-size:clamp(24px,2.9vw,40px);max-width:22ch}
+.datos-linea{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:#C3C8CF;font-size:15px;font-weight:600}
+.datos-linea span{display:flex;gap:6px;align-items:center}
+.datos-linea span::before{content:"";width:5px;height:5px;background:var(--acento);border-radius:50%}
+.precio-gr{text-align:right;flex:none}
+.precio-gr .p{font-stretch:125%;font-weight:800;font-size:clamp(30px,4vw,54px);line-height:1}
+.precio-gr .acciones{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}
+.barra-tunel{position:absolute;left:20px;right:20px;top:76px;height:2px;background:rgba(255,255,255,.12);max-width:1200px;margin:0 auto}
+.barra-tunel i{display:block;height:100%;width:0;background:var(--acento)}
+
+/* stock */
+section{padding:110px 0}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.cab h2{font-size:clamp(38px,6vw,84px)}
+.cab p{color:var(--gris);max-width:40ch}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.filtros button{border:1px solid var(--linea);background:transparent;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:#C9CDD3}
+.filtros button[aria-pressed="true"]{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
+.filtros select{margin-left:auto;background:var(--fondo2);color:var(--texto);border:1px solid var(--linea);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px}
+.rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.coche{background:var(--fondo2);border:1px solid var(--linea);border-radius:10px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:border-color .2s, transform .25s}
+.coche:hover{border-color:rgba(255,255,255,.3);transform:translateY(-3px)}
+.coche .img{aspect-ratio:4/3;background:#000 center/cover no-repeat}
+.coche .txt{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.coche h3{font-size:18px;font-weight:700;line-height:1.25}
+.coche .meta{font-size:14px;color:var(--gris)}
+.coche .pie{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.coche .pie b{font-stretch:125%;font-size:22px;font-weight:800}
+.coche .pie span{font-size:13px;color:var(--acento);font-weight:700}
+
+/* financiación y tasación */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--fondo2);border:1px solid var(--linea);border-radius:12px;padding:28px}
+.panel h3{font-stretch:125%;font-size:30px;font-weight:800;text-transform:uppercase;line-height:1}
+.panel p.sub{color:var(--gris);margin:10px 0 22px}
+.campo{margin-bottom:18px}
+.campo label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#C3C8CF;margin-bottom:8px}
+.campo label output{color:var(--texto)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:rgba(255,255,255,.15);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acento);border:4px solid var(--fondo2);box-shadow:0 0 0 1px var(--acento)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acento);border:3px solid var(--fondo2)}
+.cuota{font-stretch:125%;font-size:clamp(46px,6vw,72px);font-weight:800;line-height:1;margin:6px 0 4px}
+.cuota small{font-size:18px;color:var(--gris);font-stretch:100%;font-weight:600}
+.nota{font-size:13px;color:var(--gris)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form input,.form select{width:100%;background:#0B0C0F;border:1px solid var(--linea);border-radius:6px;padding:13px 14px;color:var(--texto);font:inherit;font-size:16px}
+.form input:focus,.form select:focus{outline:none;border-color:var(--acento)}
+.form .ancho{grid-column:span 2}
+.ok{display:none;margin-top:14px;border:1px solid var(--acento);border-radius:8px;padding:14px;font-size:15px}
+.ok.ver{display:block}
+
+/* contacto */
+.contacto{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end}
+.contacto .ancha{font-size:clamp(44px,8vw,120px)}
+.contacto ul{list-style:none;display:grid;gap:14px;font-size:18px}
+.contacto li span{display:block;font-size:13px;color:var(--gris)}
+footer{border-top:1px solid var(--linea);padding:28px 0 46px;color:var(--gris);font-size:14px}
+footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ventana */
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.velo.ver{display:flex}
+.ventana{background:var(--fondo2);border:1px solid var(--linea);border-radius:14px;max-width:880px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.2fr 1fr}
+.ventana .img{background:#000 center/cover no-repeat;min-height:320px}
+.ventana .txt{padding:26px;display:flex;flex-direction:column;gap:12px}
+.ventana h3{font-size:26px;line-height:1.15}
+.ventana .p{font-stretch:125%;font-size:36px;font-weight:800}
+.ventana dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ventana dt{font-size:12px;color:var(--gris)}
+.ventana dd{font-weight:700}
+.cerrar{position:absolute;right:20px;top:18px;background:#fff;color:#000;border:0;border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1}
+.aviso-demo{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;width:fit-content;max-width:min(600px,calc(100vw - 32px));z-index:40;background:#fff;color:#000;border-radius:10px;padding:12px 14px 12px 16px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.aviso-demo button{border:0;background:#000;color:#fff;border-radius:6px;padding:8px 14px;font-weight:700;font-size:13px;flex:none}
+.revelar{opacity:0;transform:translateY(24px);transition:opacity .7s, transform .7s}
+.revelar.ver{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .barra nav a:not(.boton){display:none}
+  .rejilla{grid-template-columns:1fr 1fr}
+  .dos,.contacto{grid-template-columns:1fr}
+  .ficha-tunel{flex-direction:column;align-items:flex-start;bottom:5vh}
+  .precio-gr{text-align:left}
+  .precio-gr .acciones{justify-content:flex-start}
+  .ventana{grid-template-columns:1fr}
+  .ventana .img{min-height:220px}
+  .filtros select{margin-left:0}
+}
+@media (max-width:560px){
+  .rejilla{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+  .form .ancho{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="aviso-demo" id="avisoDemo" role="note"><span><b>Demo hecha para Iconic Motor</b> con su stock real. Los botones de contacto no envían nada.</span><button type="button" id="cerrarAviso">Entendido</button></div>
+
+<header class="barra" id="barra">
+  <div class="env">
+    <a class="marca" href="#tunel" id="marca"></a>
+    <nav>
+      <a href="#stock">Stock</a>
+      <a href="#financiacion">Financiación</a>
+      <a href="#tasacion">Te compramos tu coche</a>
+      <a class="boton b-acento" style="padding:10px 16px" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tunel" style="padding:0" aria-label="Stock destacado en 3D">
+    <div class="escenario">
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+      <div class="barra-tunel" aria-hidden="true"><i id="barraTunel"></i></div>
+      <div class="capa">
+        <div class="intro" id="intro">
+          <div class="ciudad" id="ciudad"></div>
+          <h1 class="ancha" id="titular"></h1>
+          <p id="lema"></p>
+        </div>
+        <div class="ficha-tunel" id="fichaTunel">
+          <div>
+            <div class="num" id="ftNum"></div>
+            <h2 class="ancha" id="ftNombre"></h2>
+            <div class="datos-linea" id="ftDatos"></div>
+          </div>
+          <div class="precio-gr">
+            <div class="p" id="ftPrecio"></div>
+            <div class="acciones"><button class="boton b-acento" type="button" id="ftLoQuiero">Lo quiero</button><button class="boton b-linea" type="button" id="ftVer">Ver ficha</button></div>
+          </div>
+        </div>
+        <div class="pista" id="pista" aria-hidden="true"><i></i>Baja y recorre el stock</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stock">
+    <div class="env">
+      <div class="cab revelar"><h2 class="ancha">Todo el stock</h2><p id="stockTxt"></p></div>
+      <div class="filtros" id="filtros"></div>
+      <div class="rejilla" id="rejilla"></div>
+    </div>
+  </section>
+
+  <section id="financiacion" style="padding-top:0">
+    <div class="env dos">
+      <div class="panel revelar">
+        <h3>Calcula tu cuota</h3>
+        <p class="sub">Elige un coche o mueve el precio. La cuota cambia al momento.</p>
+        <div class="campo"><label for="fPrecio">Precio del coche <output id="oPrecio"></output></label><input type="range" id="fPrecio" min="5000" max="200000" step="500"></div>
+        <div class="campo"><label for="fEntrada">Entrada <output id="oEntrada"></output></label><input type="range" id="fEntrada" min="0" max="50" step="5" value="20"></div>
+        <div class="campo"><label for="fMeses">Plazo <output id="oMeses"></output></label><input type="range" id="fMeses" min="12" max="96" step="12" value="60"></div>
+        <div class="nota">Cuota aproximada</div>
+        <div class="cuota"><span id="cuota">0</span> <small>€ al mes</small></div>
+        <div class="nota">Con un TIN de ejemplo del 8,99 %. <b style="color:var(--texto)">[El tipo real lo pone Iconic Motor]</b></div>
+      </div>
+      <div class="panel revelar" id="tasacion">
+        <h3>Te compramos tu coche</h3>
+        <p class="sub">Dinos qué coche tienes y te damos una tasación sin compromiso.</p>
+        <form class="form" id="formTasa" novalidate>
+          <input placeholder="Marca" id="tMarca" aria-label="Marca">
+          <input placeholder="Modelo" id="tModelo" aria-label="Modelo">
+          <input placeholder="Año" inputmode="numeric" id="tAnio" aria-label="Año">
+          <input placeholder="Kilómetros" inputmode="numeric" id="tKm" aria-label="Kilómetros">
+          <input class="ancho" placeholder="Tu teléfono" type="tel" inputmode="tel" id="tTel" aria-label="Tu teléfono">
+          <button class="boton b-acento ancho" type="submit">Pedir tasación</button>
+        </form>
+        <div class="ok" id="tasaOk" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding-top:0">
+    <div class="env contacto">
+      <div class="ancha revelar" id="contactoTit">Ven a verlo</div>
+      <ul class="revelar" id="contactoLista"></ul>
+    </div>
+  </section>
+</main>
+<footer><div class="env"><span>Demo preparada por Clipeya para <span id="pieNombre"></span>. Coches, precios y fotos sacados de su web el 06-12-2026.</span><span id="pieWeb"></span></div></footer>
+
+<div class="velo" id="velo" role="dialog" aria-modal="true" aria-labelledby="vNombre">
+  <button class="cerrar" type="button" id="vCerrar" aria-label="Cerrar">×</button>
+  <div class="ventana" id="ventana"></div>
+</div>
+
+<script src="datos.js"></script>
+<script>
+(function(){
+  const D = window.DATOS, $ = id => document.getElementById(id);
+  const eur = n => n ? n.toLocaleString('es-ES') + ' €' : 'Consultar';
+  const valor = c => parseInt((c.precio || '').replace(/\D/g, '')) || 0;
+
+  $('marca').innerHTML = D.marca;
+  $('ciudad').textContent = D.ciudad;
+  $('titular').textContent = D.titular;
+  $('lema').textContent = D.lema;
+  $('pieNombre').textContent = D.nombre;
+  $('pieWeb').innerHTML = `<a href="${D.web}" target="_blank" rel="noopener">Su web actual</a>`;
+  $('stockTxt').textContent = `${D.coches.length} coches de su web, con sus precios y kilómetros reales.`;
+
+  // aviso
+  const av = $('avisoDemo');
+  try { if (sessionStorage.getItem('avisoVisto')) av.remove(); } catch (e) {}
+  $('cerrarAviso').addEventListener('click', () => { av.remove(); try { sessionStorage.setItem('avisoVisto', '1'); } catch (e) {} });
+
+  // barra
+  const barra = $('barra'), tunel = $('tunel');
+  addEventListener('scroll', () => barra.classList.toggle('solida', scrollY > tunel.offsetHeight - 80), {passive: true});
+
+  // revelados
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('ver'); io.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.revelar').forEach(el => io.observe(el));
+
+  // stock
+  const marcas = [...new Set(D.coches.map(c => c.marca))];
+  let filtro = 'Todas', orden = 'precio-desc';
+  const fil = $('filtros');
+  ['Todas', ...marcas].forEach(m => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = m; b.setAttribute('aria-pressed', m === 'Todas');
+    b.addEventListener('click', () => { filtro = m; fil.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); });
+    fil.appendChild(b);
+  });
+  const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Ordenar');
+  sel.innerHTML = '<option value="precio-desc">Precio: de más a menos</option><option value="precio-asc">Precio: de menos a más</option><option value="anio-desc">Más nuevos primero</option>';
+  sel.addEventListener('change', () => { orden = sel.value; pinta(); }); fil.appendChild(sel);
+
+  function pinta(){
+    let l = D.coches.filter(c => filtro === 'Todas' || c.marca === filtro);
+    l.sort((a, b) => orden === 'precio-asc' ? (valor(a) || 1e9) - (valor(b) || 1e9) : orden === 'anio-desc' ? (+b.anio || 0) - (+a.anio || 0) : valor(b) - valor(a));
+    $('rejilla').innerHTML = '';
+    l.forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'coche';
+      b.innerHTML = `<div class="img" style="background-image:url('${c.foto}')"></div><div class="txt"><h3></h3><div class="meta">${[c.anio, c.km, c.cv].filter(Boolean).join(' · ')}</div><div class="pie"><b>${eur(valor(c))}</b><span>Ver ficha</span></div></div>`;
+      b.querySelector('h3').textContent = c.nombre;
+      b.addEventListener('click', () => abre(c));
+      $('rejilla').appendChild(b);
+    });
+  }
+  pinta();
+
+  // ventana de ficha
+  const velo = $('velo');
+  window.abreFicha = abre;
+  function abre(c){
+    $('ventana').innerHTML = `<div class="img" style="background-image:url('${c.foto}')"></div><div class="txt">
+      <h3 id="vNombre"></h3><div class="p">${eur(valor(c))}</div>
+      <dl>${c.anio ? `<div><dt>Año</dt><dd>${c.anio}</dd></div>` : ''}${c.km ? `<div><dt>Kilómetros</dt><dd>${c.km}</dd></div>` : ''}${c.cv ? `<div><dt>Potencia</dt><dd>${c.cv}</dd></div>` : ''}${valor(c) ? `<div><dt>Cuota desde</dt><dd>${cuotaDe(valor(c), 20, 96)} €/mes*</dd></div>` : ''}</dl>
+      <button class="boton b-acento" type="button" data-wa>Preguntar por WhatsApp</button>
+      <button class="boton b-linea" type="button" data-fin>Calcular mi cuota</button>
+      <a class="nota" href="${c.url}" target="_blank" rel="noopener">Ver esta ficha en su web actual</a>
+      <div class="nota">*Con 20 % de entrada, 96 meses y el TIN de ejemplo del 8,99 %.</div>
+      <div class="ok" data-ok></div></div>`;
+    $('vNombre').textContent = c.nombre;
+    $('ventana').querySelector('[data-wa]').addEventListener('click', e => {
+      const ok = $('ventana').querySelector('[data-ok]');
+      ok.innerHTML = `En la web real se abre el WhatsApp de ${D.nombre} con este mensaje ya escrito: <b>«Hola, me interesa el ${c.nombre.replace(/</g, '')} de ${eur(valor(c))}. ¿Sigue disponible?»</b> Y el contacto queda guardado en su CRM.`;
+      ok.classList.add('ver');
+    });
+    $('ventana').querySelector('[data-fin]').addEventListener('click', () => { cierra(); ponPrecio(valor(c)); $('financiacion').scrollIntoView({behavior: 'smooth'}); });
+    velo.classList.add('ver'); document.body.style.overflow = 'hidden'; $('vCerrar').focus();
+  }
+  function cierra(){ velo.classList.remove('ver'); document.body.style.overflow = ''; }
+  $('vCerrar').addEventListener('click', cierra);
+  velo.addEventListener('click', e => { if (e.target === velo) cierra(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') cierra(); });
+
+  // financiación
+  function cuotaDe(precio, entradaPct, meses){
+    const capital = precio * (1 - entradaPct / 100), i = .0899 / 12;
+    return Math.round(capital * i / (1 - Math.pow(1 + i, -meses))).toLocaleString('es-ES');
+  }
+  function calc(){
+    const p = +$('fPrecio').value, e = +$('fEntrada').value, m = +$('fMeses').value;
+    $('oPrecio').textContent = p.toLocaleString('es-ES') + ' €'; $('oEntrada').textContent = e + ' % · ' + Math.round(p * e / 100).toLocaleString('es-ES') + ' €'; $('oMeses').textContent = m + ' meses';
+    $('cuota').textContent = cuotaDe(p, e, m);
+  }
+  function ponPrecio(p){ if (p) $('fPrecio').value = p; calc(); }
+  ['fPrecio', 'fEntrada', 'fMeses'].forEach(id => $(id).addEventListener('input', calc));
+  const maxP = Math.max(...D.coches.map(valor));
+  $('fPrecio').max = Math.max(30000, Math.ceil(maxP * 1.1 / 5000) * 5000);
+  ponPrecio(valor(D.coches.find(valor)) || 25000);
+
+  // tasación
+  $('formTasa').addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = $('tasaOk');
+    if (!$('tMarca').value.trim() || $('tTel').value.replace(/\D/g, '').length < 9){ ok.textContent = 'Pon al menos la marca y un teléfono de 9 cifras.'; ok.classList.add('ver'); return; }
+    ok.innerHTML = `Listo. En la web real esta tasación le llega a ${D.nombre} al momento, con tus datos, y queda en su CRM para llamarte. <b>En la demo no se envía nada.</b>`;
+    ok.classList.add('ver');
+  });
+
+  // contacto
+  $('contactoLista').innerHTML = D.contacto.map(c => `<li><span>${c[0]}</span>${c[1]}</li>`).join('');
+
+  // datos para el túnel
+  window.TUNEL = {coches: D.tunel.map(i => D.coches[i]), eur, valor};
+})();
+</script>
+
+<script type="module">
+let THREE;
+try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'); }
+catch (e) { THREE = await import('./lib/three.module.js'); }
+
+const {coches, eur, valor} = window.TUNEL;
+const D = window.DATOS;
+const $ = id => document.getElementById(id);
+const seccion = $('tunel'), lienzo = $('lienzo');
+const movil = matchMedia('(max-width: 900px)').matches;
+const ligero = movil || (navigator.hardwareConcurrency || 8) <= 4;
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const PASO = 16;                         // distancia entre coches
+const INICIO = 8;                        // primer coche
+const ULTIMO = INICIO + (coches.length - 1) * PASO;
+seccion.style.height = (coches.length * 95 + 120) + 'vh';
+
+const render = new THREE.WebGLRenderer({canvas: lienzo, antialias: !ligero});
+render.setPixelRatio(Math.min(devicePixelRatio, ligero ? 1.5 : 2));
+render.setClearColor(0x000000);
+render.outputColorSpace = THREE.SRGBColorSpace;
+const escena = new THREE.Scene();
+escena.fog = new THREE.Fog(0x000000, 10, 46);
+const camara = new THREE.PerspectiveCamera(movil ? 62 : 50, 1, .1, 120);
+
+const acento = new THREE.Color(D.acento);
+const largo = ULTIMO + 40;
+
+// suelo brillante
+const suelo = new THREE.Mesh(new THREE.PlaneGeometry(14, largo + 20), new THREE.MeshStandardMaterial({color: 0x0b0c0f, roughness: .25, metalness: .6}));
+suelo.rotation.x = -Math.PI / 2; suelo.position.set(0, -1.6, -largo / 2 + 10); escena.add(suelo);
+escena.add(new THREE.AmbientLight(0xffffff, .35));
+
+// arcos del túnel: marcos rectangulares de luz
+const arcos = new THREE.Group(); escena.add(arcos);
+const matArco = new THREE.MeshBasicMaterial({color: acento});
+const matArco2 = new THREE.MeshBasicMaterial({color: 0x2a2e35});
+const ancho = 5.2, alto = 3.6, grosor = .05;
+const sep = ligero ? 4 : 2.6;
+for (let z = 4, k = 0; z > -largo; z -= sep, k++){
+  const m = k % 4 === 0 ? matArco : matArco2;
+  const g = new THREE.Group();
+  const lados = [[0, alto - 1.6, ancho * 2, grosor], [-ancho, alto / 2 - 1.6, grosor, alto], [ancho, alto / 2 - 1.6, grosor, alto]];
+  lados.forEach(([x, y, w, h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, grosor), m); b.position.set(x, y, 0); g.add(b); });
+  g.position.z = z; arcos.add(g);
+}
+// tiras laterales en el suelo
+[-ancho + .2, ancho - .2].forEach(x => {
+  const t = new THREE.Mesh(new THREE.BoxGeometry(.04, .02, largo + 20), new THREE.MeshBasicMaterial({color: acento}));
+  t.position.set(x, -1.59, -largo / 2 + 10); escena.add(t);
+});
+
+// estelas de velocidad
+const NE = ligero ? 260 : 600, pe = new Float32Array(NE * 3);
+for (let i = 0; i < NE; i++){ pe[i * 3] = (Math.random() - .5) * 9.6; pe[i * 3 + 1] = Math.random() * 3.4 - 1.5; pe[i * 3 + 2] = -Math.random() * largo; }
+const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pe, 3));
+const estelas = new THREE.Points(ge, new THREE.PointsMaterial({color: 0xffffff, size: .035, transparent: true, opacity: .55}));
+escena.add(estelas);
+
+// coches: foto en panel con reflejo y foco
+const carga = new THREE.TextureLoader();
+const paneles = [];
+coches.forEach((c, i) => {
+  const z = -(INICIO + i * PASO);
+  const grupo = new THREE.Group(); grupo.position.set(0, 0, z);
+  const w = movil ? 3.4 : 4.6, h = w * .66;
+  const mat = new THREE.MeshBasicMaterial({color: 0x111111});
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  panel.position.y = h / 2 - 1.15;
+  const reflejoMat = new THREE.MeshBasicMaterial({color: 0x111111, transparent: true, opacity: .18});
+  const reflejo = new THREE.Mesh(new THREE.PlaneGeometry(w, h), reflejoMat);
+  reflejo.scale.y = -1; reflejo.position.y = -1.6 - (h / 2 - 1.15 + 1.6) - .02;
+  const marco = new THREE.Mesh(new THREE.PlaneGeometry(w + .08, h + .08), new THREE.MeshBasicMaterial({color: acento, transparent: true, opacity: .0}));
+  marco.position.set(0, panel.position.y, -.01);
+  grupo.add(marco, panel, reflejo);
+  carga.load(c.foto, tex => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const ar = tex.image.width / tex.image.height, ap = w / h;
+    if (ar > ap){ tex.repeat.set(ap / ar, 1); tex.offset.set((1 - ap / ar) / 2, 0); } else { tex.repeat.set(1, ar / ap); tex.offset.set(0, (1 - ar / ap) / 2); }
+    mat.map = tex; mat.color.set(0xffffff); mat.needsUpdate = true;
+    reflejoMat.map = tex; reflejoMat.color.set(0xffffff); reflejoMat.needsUpdate = true;
+  });
+  escena.add(grupo);
+  paneles.push({grupo, marco, z});
+});
+
+function ajusta(){
+  const w = lienzo.clientWidth, h = lienzo.clientHeight;
+  render.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+}
+ajusta(); addEventListener('resize', ajusta);
+
+// scroll → posición de la cámara con pausa delante de cada coche
+const VISTA = movil ? 6.4 : 7.4;         // distancia a la que se para delante del coche
+function zDeX(x){
+  // x 0..1. Tramo 0: de la entrada al primer coche; luego un tramo por coche (30 % quieto, 55 % viaje, 15 % quieto)
+  const tramos = coches.length;          // entrada + (n-1) viajes
+  const u = Math.min(x, 1) * tramos;
+  const i = Math.min(Math.floor(u), tramos - 1), f = u - i;
+  const desde = i === 0 ? 6 : -(INICIO + (i - 1) * PASO) + VISTA;
+  const hasta = -(INICIO + i * PASO) + VISTA;
+  const k = i === 0 ? Math.min(f / .75, 1) : (f < .3 ? 0 : f > .85 ? 1 : (f - .3) / .55);
+  const s = k * k * (3 - 2 * k);
+  return desde + (hasta - desde) * s;
+}
+let objetivoZ = 6, camZ = 6, total = 1;
+function progreso(){
+  total = seccion.offsetHeight - innerHeight;
+  const x = Math.min(Math.max(-seccion.getBoundingClientRect().top / total, 0), 1);
+  objetivoZ = zDeX(x);
+  $('barraTunel').style.width = (x * 100) + '%';
+}
+addEventListener('scroll', progreso, {passive: true}); progreso();
+
+let rx = 0, ry = 0, mx = 0, my = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+// ficha del coche que tienes delante
+const ficha = $('fichaTunel'), intro = $('intro'), pista = $('pista');
+let actual = -1;
+function ponFicha(i){
+  if (i === actual) return; actual = i;
+  if (i < 0){ ficha.classList.remove('ver'); return; }
+  const c = coches[i];
+  ficha.classList.remove('ver');
+  setTimeout(() => {
+    if (actual !== i) return;
+    $('ftNum').innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${String(coches.length).padStart(2, '0')} · destacado`;
+    $('ftNombre').textContent = c.nombre;
+    $('ftDatos').innerHTML = [c.anio, c.km, c.cv].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+    $('ftPrecio').textContent = eur(valor(c));
+    ficha.classList.add('ver');
+  }, 180);
+}
+$('ftLoQuiero').addEventListener('click', () => actual >= 0 && window.abreFicha(coches[actual]));
+$('ftVer').addEventListener('click', () => actual >= 0 && window.abreFicha(coches[actual]));
+
+let visible = true, oculto = false, ultimo = performance.now();
+new IntersectionObserver(e => visible = e[0].isIntersecting).observe(seccion);
+document.addEventListener('visibilitychange', () => oculto = document.hidden);
+
+function bucle(t){
+  requestAnimationFrame(bucle);
+  const dt = Math.min((t - ultimo) / 1000, .05); ultimo = t;
+  if (!visible || oculto) return;
+  const antes = camZ;
+  camZ += (objetivoZ - camZ) * (quieto ? 1 : Math.min(1, dt * 7));
+  const vel = Math.abs(camZ - antes) / Math.max(dt, .001);
+  rx += ((quieto ? 0 : -my * .06) - rx) * .06; ry += ((quieto ? 0 : -mx * .1) - ry) * .06;
+  camara.position.set(-ry * 4, .15 + rx * 2, camZ);
+  camara.rotation.set(rx, ry, 0);
+  estelas.material.opacity = Math.min(.9, .25 + vel * .05);
+  estelas.material.size = .03 + Math.min(vel * .002, .05);
+  // coche más cercano por delante
+  let cerca = -1, dmin = 1e9;
+  paneles.forEach((p, i) => {
+    const d = camZ - p.z;               // positivo = delante
+    const vis = d > 0 && d < VISTA + 2.2;
+    p.marco.material.opacity += ((vis ? .9 : 0) - p.marco.material.opacity) * .1;
+    if (d > -1 && d < dmin){ dmin = d; cerca = i; }
+  });
+  const enCoche = cerca >= 0 && dmin < VISTA + 1.2 && vel < 6;
+  ponFicha(enCoche ? cerca : -1);
+  intro.classList.toggle('fuera', camZ < 4);
+  pista.style.opacity = camZ < 4 ? 0 : 1;
+  render.render(escena, camara);
+}
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
