@@ -152,6 +152,21 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .form .ancho{grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}}
+
+/* paseo en vídeo real: fachada → nave → plataforma */
+#paseo{position:relative;height:340vh;background:#000}
+.paseo-fijo{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.paseo-fijo video,.paseo-fijo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#paseoPlataforma{opacity:0}
+.paseo-velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%);pointer-events:none}
+.paseo-texto{position:absolute;left:0;right:0;bottom:11vh;padding:0 20px;max-width:1240px;margin:0 auto}
+.paseo-texto .ciudad{font-size:14px;font-weight:600;color:var(--acento);margin-bottom:12px}
+.paseo-texto h1{font-size:clamp(42px,8vw,118px);max-width:11ch;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.paseo-texto p{color:#E4E6EA;max-width:40ch;margin-top:16px;font-size:clamp(16px,1.6vw,19px);text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.paseo-fin{position:absolute;left:0;right:0;bottom:12vh;text-align:center;padding:0 20px;opacity:0}
+.paseo-fin h2{font-size:clamp(30px,5vw,64px)}
+.paseo-fin p{color:#E4E6EA;margin-top:10px}
+#tunel .intro{display:none}
 </style>
 </head>
 <body>
@@ -159,7 +174,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header class="barra" id="barra">
   <div class="env">
-    <a class="marca" href="#tunel" id="marca"></a>
+    <a class="marca" href="#paseo" id="marca"></a>
     <nav>
       <a href="#stock">Stock</a>
       <a href="#financiacion">Financiación</a>
@@ -170,16 +185,28 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </header>
 
 <main>
+  <section id="paseo" style="padding:0" aria-label="Entra en el concesionario">
+    <div class="paseo-fijo">
+      <img id="paseoPoster" alt="" src="paseo/inicio_h.jpg">
+      <video id="paseoVideo" muted playsinline preload="auto" aria-hidden="true"></video>
+      <img id="paseoPlataforma" alt="" src="paseo/plataforma_h.jpg">
+      <div class="paseo-velo"></div>
+      <div class="paseo-texto" id="paseoTexto">
+        <div class="ciudad" id="ciudad"></div>
+        <h1 class="ancha" id="titular"></h1>
+        <p id="lema"></p>
+      </div>
+      <div class="paseo-fin" id="paseoFin"><h2 class="ancha">La sala de exposición</h2><p>Sigue bajando: cada coche aparece en holograma, con su precio.</p></div>
+      <div class="pista" id="paseoPista" aria-hidden="true"><i></i>Baja para entrar</div>
+    </div>
+  </section>
+
   <section id="tunel" style="padding:0" aria-label="Stock destacado en 3D">
     <div class="escenario">
       <canvas id="lienzo" aria-hidden="true"></canvas>
       <div class="barra-tunel" aria-hidden="true"><i id="barraTunel"></i></div>
       <div class="capa">
-        <div class="intro" id="intro">
-          <div class="ciudad" id="ciudad"></div>
-          <h1 class="ancha" id="titular"></h1>
-          <p id="lema"></p>
-        </div>
+        <div class="intro" id="intro"></div>
         <div class="ficha-tunel" id="fichaTunel">
           <div>
             <div class="num" id="ftNum"></div>
@@ -191,7 +218,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <div class="acciones"><button class="boton b-acento" type="button" id="ftLoQuiero">Lo quiero</button><button class="boton b-linea" type="button" id="ftVer">Ver ficha</button></div>
           </div>
         </div>
-        <div class="pista" id="pista" aria-hidden="true"><i></i>Baja para entrar</div>
+        <div class="pista" id="pista" aria-hidden="true"><i></i>Baja para recorrer la sala</div>
         <div class="cargando" id="cargando">Abriendo el concesionario…</div>
       </div>
     </div>
@@ -265,11 +292,11 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   // aviso
   const av = $('avisoDemo');
   try { if (sessionStorage.getItem('avisoVisto')) av.remove(); } catch (e) {}
-  $('cerrarAviso').addEventListener('click', () => { av.remove(); try { sessionStorage.setItem('avisoVisto', '1'); } catch (e) {} });
+  $('cerrarAviso')?.addEventListener('click', () => { av.remove(); try { sessionStorage.setItem('avisoVisto', '1'); } catch (e) {} });
 
   // barra
   const barra = $('barra'), tunel = $('tunel');
-  addEventListener('scroll', () => barra.classList.toggle('solida', scrollY > tunel.offsetHeight - 80), {passive: true});
+  addEventListener('scroll', () => barra.classList.toggle('solida', scrollY > tunel.offsetTop + tunel.offsetHeight - 80), {passive: true});
 
   // revelados
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('ver'); io.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -8% 0px'});
@@ -362,6 +389,41 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+window.SIN_FACHADA = true;
+window.MODELOS_COCHE = {0: 'hgp_01.glb', 1: 'hgp_02.glb'};
+(function(){
+  const sec = document.getElementById('paseo'), v = document.getElementById('paseoVideo');
+  const poster = document.getElementById('paseoPoster'), plat = document.getElementById('paseoPlataforma');
+  const texto = document.getElementById('paseoTexto'), fin = document.getElementById('paseoFin'), pista = document.getElementById('paseoPista');
+  const vert = matchMedia('(max-aspect-ratio: 1/1)').matches, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const suf = vert ? 'v' : 'h';
+  poster.src = 'paseo/inicio_' + suf + '.jpg'; plat.src = 'paseo/plataforma_' + suf + '.jpg';
+  v.src = 'paseo/paseo_' + suf + '.mp4'; v.muted = true;
+  let dur = 7.9, listoV = false, actual = 0, objetivo = 0;
+  v.addEventListener('loadedmetadata', () => { dur = v.duration || dur; });
+  v.addEventListener('canplay', () => { listoV = true; poster.style.opacity = 0; }, {once: true});
+  // en iOS hace falta un play/pause para poder mover el vídeo a mano
+  const desbloquea = () => { const pr = v.play(); pr && pr.then(() => v.pause()).catch(() => {}); removeEventListener('touchstart', desbloquea); };
+  addEventListener('touchstart', desbloquea, {passive: true});
+  v.load();
+  const cl = x => Math.min(Math.max(x, 0), 1), sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  function bucle(){
+    requestAnimationFrame(bucle);
+    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = cl(-r.top / total);
+    objetivo = sm(.02, .8, p) * (dur - .05);
+    actual += (objetivo - actual) * (quieto ? 1 : .16);
+    if (listoV && Math.abs(v.currentTime - actual) > .03 && !v.seeking) v.currentTime = actual;
+    plat.style.opacity = sm(.8, .92, p);
+    texto.style.opacity = 1 - sm(.02, .14, p); texto.style.transform = 'translateY(' + (-30 * sm(.02, .14, p)) + 'px)';
+    fin.style.opacity = sm(.9, .97, p);
+    pista.style.opacity = 1 - sm(.02, .08, p);
+  }
+  bucle();
+})();
+</script>
 <script type="module" src="showroom.js"></script>
 </body>
 </html>
