@@ -207,7 +207,8 @@ async function arrancar() {
     const mx = c.m[0] + (estrecho() ? 0 : -3.2 * (1 - kE)), my = c.m[1] - (estrecho() ? 3.4 : 0) + 1.7 * kE, mz = c.m[2], esc = 1 + 0.3 * kE;
     tmp.set(c.p[0] * lejos, c.p[1] * (estrecho() ? 1.05 : 1), c.p[2] * lejos); tmp.set(mx + (tmp.x - mx) * esc, my + (tmp.y - my) * esc, mz + (tmp.z - mz) * esc);
     // pasos 3 y 4 (escritorio): la torre se aparta ~60 px a la izquierda para dejar hueco con la tarjeta (cámara y mira se mueven juntas, mismo tamaño)
-    const w34 = kE * Math.max(0, Math.min(1, 1.5 - Math.abs(pasoAct - 2.5)));
+    // r9: los pasos 1, 2, 5 y 6 también se apartan (0.6) para tener 24 px o más de hueco con la tarjeta
+    const w34 = kE * Math.max(0.6, Math.min(1, 1.5 - Math.abs(pasoAct - 2.5)));
     if (w34 > 0) { lado.set(mx - tmp.x, 0, mz - tmp.z).normalize(); lado.set(-lado.z, 0, lado.x).multiplyScalar(0.95 * w34); }
     else lado.set(0, 0, 0);
     tmp.add(lado); posAct.lerp(tmp, s);
