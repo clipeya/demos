@@ -79,7 +79,8 @@ const fondoNombre = rotulo(D.nombre.toUpperCase(), '#ffffff', 12, 3);
 fondoNombre.position.set(0, 4.2, -FONDO); escena.add(fondoNombre);
 const pared = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO, ALTO), matPared); pared.position.set(0, ALTO / 2, -FONDO - .05); escena.add(pared);
 
-// fachada de cristal con puertas que se abren
+// fachada de cristal con puertas que se abren (no se pone si la web empieza con el paseo en vídeo real)
+const SIN_FACHADA = !!window.SIN_FACHADA;
 const matCristal = new THREE.MeshPhysicalMaterial({color: 0x9fb4c0, metalness: 0, roughness: .05, transparent: true, opacity: .16, envMapIntensity: 1.5});
 const matMarco = new THREE.MeshStandardMaterial({color: 0x1b1d22, metalness: .8, roughness: .3});
 const puertas = [];
@@ -88,10 +89,12 @@ const puertas = [];
   const v = new THREE.Mesh(new THREE.PlaneGeometry(2, 3.2), matCristal); v.position.y = 1.6; g.add(v);
   const m = new THREE.Mesh(new THREE.BoxGeometry(2.04, .06, .06), matMarco); m.position.y = 3.22; g.add(m);
   const m2 = m.clone(); m2.position.y = .02; g.add(m2);
-  g.position.set(s * 1, 0, 3); escena.add(g); puertas.push({g, s});
+  g.position.set(s * 1, 0, 3); if (!SIN_FACHADA){ escena.add(g); puertas.push({g, s}); }
 });
-[-1, 1].forEach(s => { const f = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO / 2 - 2, ALTO), matCristal); f.position.set(s * (ANCHO / 4 + 1), ALTO / 2, 3); escena.add(f); });
-const cartel = rotulo(D.nombre.toUpperCase(), D.acento, 5, 1.25); cartel.position.set(0, 4, 3.05); escena.add(cartel);
+if (!SIN_FACHADA){
+  [-1, 1].forEach(s => { const f = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO / 2 - 2, ALTO), matCristal); f.position.set(s * (ANCHO / 4 + 1), ALTO / 2, 3); escena.add(f); });
+  const cartel = rotulo(D.nombre.toUpperCase(), D.acento, 5, 1.25); cartel.position.set(0, 4, 3.05); escena.add(cartel);
+}
 
 // coches en holograma a color sobre su proyector (dos modelos de ejemplo que se alternan)
 const loader = new GLTFLoader();
@@ -165,19 +168,37 @@ coches.forEach((c, i) => {
 });
 
 const MODELOS = [{url: 'ferrari.glb', escala: 1.15, dz: 0}, {url: 'concept.glb', escala: 1.0, dz: -.24}];
+// window.MODELOS_COCHE = {indice_en_la_sala: 'archivo.glb'}: modelo 3D sacado de la foto real de ese coche
+const PROPIOS = window.MODELOS_COCHE || {};
+function ponModelo(p, objeto){
+  objeto.traverse(o => { if (o.isMesh){ if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = p.mat; o.frustumCulled = false; } });
+  const pivote = new THREE.Group(); pivote.add(objeto); pivote.rotation.y = p.s * .6;
+  p.giro.add(pivote);
+}
+const totalModelos = MODELOS.length + Object.keys(PROPIOS).length;
 let cargados = 0;
+const listo = () => { if (++cargados >= totalModelos) $('cargando')?.remove(); };
 MODELOS.forEach((m, k) => loader.load(m.url, gltf => {
   const modelo = gltf.scene;
   plataformas.forEach((p, i) => {
-    if (i % MODELOS.length !== k) return;
+    if (PROPIOS[i] || i % MODELOS.length !== k) return;
     const copia = modelo.clone(true);
-    copia.traverse(o => { if (o.isMesh){ o.material = p.mat; o.frustumCulled = false; } });
     copia.scale.setScalar(m.escala); copia.position.z = m.dz;
-    const pivote = new THREE.Group(); pivote.add(copia); pivote.rotation.y = p.s * .6;
-    p.giro.add(pivote);
+    ponModelo(p, copia);
   });
-  if (++cargados === MODELOS.length) $('cargando')?.remove();
-}));
+  listo();
+}, undefined, listo));
+Object.entries(PROPIOS).forEach(([i, url]) => loader.load(url, gltf => {
+  const p = plataformas[+i]; if (!p){ listo(); return; }
+  const m = gltf.scene, caja = new THREE.Box3().setFromObject(m), tam = caja.getSize(new THREE.Vector3()), centro = caja.getCenter(new THREE.Vector3());
+  const largo = Math.max(tam.x, tam.z) || 1, esc = 4.5 / largo;
+  const ajuste = new THREE.Group(); ajuste.add(m);
+  m.position.set(-centro.x, -caja.min.y, -centro.z);
+  if (tam.x > tam.z) m.rotation.y = 0; else ajuste.rotation.y = Math.PI / 2;
+  ajuste.scale.setScalar(esc);
+  ponModelo(p, ajuste);
+  listo();
+}, undefined, listo));
 
 // brillo de los hologramas (solo en ordenador)
 let compositor = null, brillo = null;
@@ -195,7 +216,7 @@ function ajusta(){
 ajusta(); addEventListener('resize', ajusta);
 
 // recorrido: fuera → puerta → una parada por coche (30 % quieto, 55 % andando, 15 % quieto)
-const FUERA = {x: 0, y: 1.7, z: 11, mx: 0, mz: 0};
+const FUERA = SIN_FACHADA ? {x: 0, y: 1.7, z: 1, mx: 0, mz: -INICIO} : {x: 0, y: 1.7, z: 11, mx: 0, mz: 0};
 function parada(i){
   const p = plataformas[i];
   return {x: -p.s * 1.6, y: 1.65, z: p.z + 5.4, mx: p.s * LADO, mz: p.z};
