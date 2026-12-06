@@ -47,7 +47,7 @@ async function arrancar() {
   const est = new THREE.BufferGeometry(); const pe = [];
   for (let i = 0; i < 700; i++) { const a = Math.random() * Math.PI * 2, y = 0.15 + Math.random() * 0.85, r = 70; pe.push(Math.cos(a) * r * Math.sqrt(1 - y * y), y * r, Math.sin(a) * r * Math.sqrt(1 - y * y)); }
   est.setAttribute('position', new THREE.Float32BufferAttribute(pe, 3));
-  escena.add(new THREE.Points(est, new THREE.PointsMaterial({ color: '#9fb3d9', size: 0.12, transparent: true, opacity: 0.6, fog: false })));
+  const estrellas = new THREE.Points(est, new THREE.PointsMaterial({ color: '#9fb3d9', size: 0.12, transparent: true, opacity: 0.6, fog: false })); escena.add(estrellas);
 
   // ---- suelo y ciudad de fondo ----
   const suelo = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: '#0A0D14', roughness: 0.75, metalness: 0.2, envMapIntensity: 0.05 }));
@@ -100,6 +100,7 @@ async function arrancar() {
   }
   const BLANCO = new THREE.Color(1, 1, 1), ROJO = new THREE.Color(1.0, 0.33, 0.29), OSCURO = new THREE.Color('#26344F'), LUZ = new THREE.Color('#FFC97A'), VOLT = new THREE.Color('#CCFF00'), CALIDA = new THREE.Color('#F2B66A');
   let k = 0;
+  const marcos = new THREE.InstancedMesh(mg, matMarco, PLANTAS * 24); let nMarco = 0; torre.add(marcos);
   for (let d = 0; d < PLANTAS; d++) {
     for (let h = 0; h < 24; h++) {
       const cara = Math.floor(h / POR_CARA), j = h % POR_CARA;
@@ -113,8 +114,8 @@ async function arrancar() {
       // cara 0 = frente (+z), 1 = derecha (+x), 2 = detrás (-z), 3 = izquierda (-x), en sentido horario como un reloj
       const px = [u, off, -u, -off][cara], pz = [off, -u, -off, u][cara];
       v.position.set(px, y, pz); v.rotation.y = [0, Math.PI / 2, Math.PI, -Math.PI / 2][cara];
-      const marco = new THREE.Mesh(mg, matMarco); marco.position.copy(v.position); marco.rotation.y = v.rotation.y;
-      marco.position.addScaledVector(new THREE.Vector3(Math.sin(v.rotation.y), 0, Math.cos(v.rotation.y)), -0.006); torre.add(marco);
+      const mo = new THREE.Object3D(); mo.position.copy(v.position); mo.rotation.y = v.rotation.y;
+      mo.position.addScaledVector(new THREE.Vector3(Math.sin(v.rotation.y), 0, Math.cos(v.rotation.y)), -0.006); mo.updateMatrix(); marcos.setMatrixAt(nMarco++, mo.matrix);
       torre.add(v);
       ventanas.push({ malla: v, mat, d, h, ab, enc: ab ? 1 : 0, obj: 0, retraso: (d * 24 + h) * 0.012 });
     }
@@ -159,10 +160,17 @@ async function arrancar() {
   }
   addEventListener('resize', ajustar); ajustar();
 
-  let cuenta = 0, tCal = 0, nivel = 0, usarBloom = !Q.has('nobloom');
+  let cuenta = 0, tArr = 0, tMed = 0, nivel = 0, usarBloom = !Q.has('nobloom');
+  function poner(n) { nivel = n; window.AMIDA_NIVEL = n;
+    if (n >= 1) { renderer.setPixelRatio(1); composer.setPixelRatio(1); }
+    if (n >= 2) { usarBloom = false; focos.forEach((f) => { f.visible = false; }); luzCalida.visible = false; escena.environment = null; }
+    if (n >= 3) { renderer.setPixelRatio(0.75); fondo.visible = false; estrellas.visible = false; }
+    if (n >= 4) { renderer.setPixelRatio(0.6); }
+    ajustar(); }
+  window.AMIDA_NIVEL = 0;
   let ultimo = performance.now(), giro = 0, reloj = 0, pasoAct = 0, visible = true;
   torre.rotation.y = -0.9;
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { ultimo = performance.now(); requestAnimationFrame(bucle); } });
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { ultimo = performance.now(); tMed = 0; requestAnimationFrame(bucle); } });
   // al volver atrás desde la propuesta (caché del navegador) el 3D sigue
   addEventListener('pageshow', (e) => { if (window.AMIDA_PARAR) { window.AMIDA_PARAR = false; ultimo = performance.now(); requestAnimationFrame(bucle); } });
   function bucle(ahora) {
@@ -184,7 +192,7 @@ async function arrancar() {
     c = { p: [c.p[0] * ca - c.p[2] * sa, c.p[1] + pasoAct * 0.22 * wEmb, c.p[0] * sa + c.p[2] * ca], m: [c.m[0], c.m[1] + pasoAct * 0.12 * wEmb, c.m[2]], fov: c.fov };
     // escritorio, embudo: la torre va en la columna del medio, entera y por debajo del titular
     const kE = estrecho() ? 0 : wEmb;
-    const mx = c.m[0] + (estrecho() ? 0 : -3.2 * (1 - kE)), my = c.m[1] - (estrecho() ? 3.4 : 0) + 1.7 * kE, mz = c.m[2], esc = 1 + 0.2 * kE;
+    const mx = c.m[0] + (estrecho() ? 0 : -3.2 * (1 - kE)), my = c.m[1] - (estrecho() ? 3.4 : 0) + 1.7 * kE, mz = c.m[2], esc = 1 + 0.3 * kE;
     tmp.set(c.p[0] * lejos, c.p[1] * (estrecho() ? 1.05 : 1), c.p[2] * lejos); tmp.set(mx + (tmp.x - mx) * esc, my + (tmp.y - my) * esc, mz + (tmp.z - mz) * esc); posAct.lerp(tmp, s);
     tmp.set(mx, my, mz); miraAct.lerp(tmp, s);
     fovAct += (c.fov * (estrecho() ? 1.45 : 1) - fovAct) * s;
@@ -220,14 +228,12 @@ async function arrancar() {
       if (p.t < 1) { p.m.material.opacity = Math.min(1, p.t * 4) * 0.95; p.m.material.color.set('#E8ECF5'); p.m.scale.setScalar(1); }
       else { const f = (p.t - 1) / 0.35; p.m.material.color.copy(contesta ? LUZ : GRIS_P); p.m.material.opacity = contesta ? 1 - f : 0.9 * (1 - f); p.m.scale.setScalar(contesta ? 1 + f * 2.5 : 1 - f * 0.6); }
     }
-    // calidad adaptativa: cada 2 s, si los fps caen de 30 se baja un escalón (píxeles, bloom, focos, fondo)
-    cuenta++; tCal += dt;
-    if (tCal >= 2) { const fps = cuenta / tCal; cuenta = 0; tCal = 0;
-      if (fps < 30 && nivel < 3) { nivel++;
-        if (nivel === 1) { renderer.setPixelRatio(1); composer.setPixelRatio(1); ajustar(); }
-        if (nivel === 2) { usarBloom = false; focos.forEach((f) => { f.visible = false; }); luzCalida.visible = false; escena.environment = null; }
-        if (nivel === 3) { renderer.setPixelRatio(0.75); composer.setPixelRatio(0.75); ajustar(); fondo.visible = false; }
-        window.AMIDA_NIVEL = nivel; } }
+    // calidad adaptativa con la hora real: tras 0,8 s de arranque mide cada 1,2 s; por debajo de 30 fps baja 1 escalón, de 15 baja 2, de 8 va al último
+    if (!tArr) tArr = ahora;
+    if (ahora - tArr > 800) { if (!tMed) { tMed = ahora; cuenta = 0; } cuenta++;
+      const pas = (ahora - tMed) / 1000;
+      if (pas >= 1.2) { const fps = cuenta / pas; cuenta = 0; tMed = ahora; window.AMIDA_FPS = Math.round(fps);
+        if (fps < 30 && nivel < 4) poner(Math.min(4, nivel + (fps < 8 ? 4 : fps < 15 ? 2 : 1))); } }
     if (usarBloom) composer.render(); else renderer.render(escena, cam);
     requestAnimationFrame(bucle);
   }
