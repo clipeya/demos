@@ -55,6 +55,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .capitulo.ver{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s ease .2s, transform .55s cubic-bezier(.2,.8,.2,1) .2s}
 .capitulo:not(.ver){transform:translateY(-14px)}
 .capitulo.entra-abajo:not(.ver){transform:translateY(18px)}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--amarillo);display:block;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .capitulo .etq{display:inline-block;font-weight:700;font-size:14px;color:var(--amarillo);margin-bottom:10px}
 .capitulo h1,.capitulo h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(44px,7.6vw,104px);max-width:13ch}
 .capitulo p{max-width:42ch;color:#C5D8DD;font-size:clamp(17px,1.8vw,20px);margin-top:14px}
@@ -133,6 +134,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .carril{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 20px 10px;margin:0 -20px;scrollbar-width:none;cursor:grab}
 .carril::-webkit-scrollbar{display:none}
 .carril.arrastrando{cursor:grabbing;scroll-snap-type:none}
+.cambios-unico{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;border:1px solid var(--linea-osc);border-radius:28px;padding:clamp(24px,4vw,48px);margin-top:20px}
+.b-amarillo-osc{background:var(--amarillo);color:var(--tinta);padding:16px 24px}
 .cambio{flex:0 0 min(78vw,340px);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#173A45;border:1px solid var(--linea-osc);text-decoration:none}
 .cambio .foto{aspect-ratio:4/5;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#0B2028}
 .cambio .foto div{display:grid;place-items:end start;padding:12px;font-size:12px;font-weight:700;color:#9DB8BF;background:repeating-linear-gradient(135deg,#183F4B 0 12px,#153743 12px 24px)}
@@ -222,7 +225,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <div class="progreso-pagina" id="progreso"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="aviso-demo" id="avisoDemo" role="note"><span><b>Samu, esta web la hemos hecho para ti.</b> Lo marcado en amarillo discontinuo es para tus fotos y precios.</span><button type="button" id="cerrarAviso">Entendido</button></div>
+<div class="aviso-demo" id="avisoDemo" role="note"><span><b>Samu, esta web la hemos hecho para ti.</b> Pruébala: nada de lo que escribas aquí se envía.</span><button type="button" id="cerrarAviso">Entendido</button></div>
 
 <header class="barra" id="barra">
   <div class="env">
@@ -242,6 +245,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <canvas id="particulas" aria-hidden="true"></canvas>
       <div class="capitulos">
         <div class="capitulo ver" data-cap="0">
+          <img class="avatar" src="samu.jpg" alt="Samu Capellera" width="84" height="84">
           <span class="etq">Samu Capellera · preparador físico</span>
           <h1>Pierde peso sin pasarlo mal</h1>
           <p>Sin obsesiones y sin dietas imposibles. Mueve el ratón o el dedo y baja: así funciona.</p>
@@ -296,7 +300,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="calculadora">
     <div class="env">
       <h2 class="titulo">Tu plan, en vivo</h2>
-      <p class="entrada">Mueve los mandos: tus calorías, tu proteína y tu curva de peso cambian al momento. Cuando te encaje, se lo envías a Samu.</p>
+      <p class="entrada">Mueve los mandos y mira a dónde llegas y en cuánto tiempo. Cuando te encaje, se lo envías a Samu.</p>
       <div class="calc">
         <div class="mandos">
           <div class="segmento" role="group" aria-label="Sexo">
@@ -316,14 +320,14 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
               <button type="button" data-act="1.725" aria-pressed="false">Mucho</button>
             </div>
           </div>
-          <div class="mini">Estimación con la fórmula Mifflin-St Jeor y un déficit suave del 15 %. Samu la ajusta a ti.</div>
+          <div class="mini">Estimación orientativa a un ritmo suave. Lo que comes y cómo entrenas lo ajusta Samu contigo, sin contar cada caloría.</div>
         </div>
         <div class="salida">
-          <div><div class="nota">Para perder peso sin pasar hambre</div><div class="kcal"><span id="rKcal">0</span> <small>kcal al día</small></div></div>
+          <div><div class="nota">Tu objetivo</div><div class="kcal">−<span id="rKilos">0</span> kg <small>en unas <b id="rSemTxt">0</b> semanas</small></div></div>
           <div class="res3">
-            <div><b id="rMant">0</b><span>kcal para mantenerte</span></div>
-            <div><b id="rProt">0 g</b><span>proteína al día</span></div>
-            <div><b id="rSem">0</b><span>semanas aprox.</span></div>
+            <div><b id="rHoy">0</b><span>pesas hoy</span></div>
+            <div><b id="rMeta">0</b><span>tu peso objetivo</span></div>
+            <div><b id="rSem">0</b><span>semanas, a un ritmo suave</span></div>
           </div>
           <div>
             <canvas id="curva" aria-label="Curva de peso estimada"></canvas>
@@ -343,13 +347,12 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section id="cambios">
     <div class="env">
-      <h2 class="titulo revelar">Gente real, cambios reales</h2>
-      <p class="entrada revelar" style="color:#B9CDD3">Los de sus destacados de Instagram. Arrastra para ver más.</p>
-      <div class="carril" id="carril">
-        <article class="cambio"><div class="foto"><div>Antes<br><span class="hueco">foto de Joaquín</span></div><div>Después</div></div><div class="txt"><span class="gigante">Joaquín</span><p>Su cambio completo está en el destacado «Joaquín». <span class="hueco">semanas y kilos</span></p></div></article>
-        <article class="cambio"><div class="foto"><div>Antes<br><span class="hueco">foto de Alberto</span></div><div>Después</div></div><div class="txt"><span class="gigante">Alberto</span><p>Su cambio completo está en el destacado «Alberto». <span class="hueco">semanas y kilos</span></p></div></article>
-        <article class="cambio"><div class="foto"><div>Antes<br><span class="hueco">foto de María</span></div><div>Después</div></div><div class="txt"><span class="gigante">María</span><p>Su cambio completo está en el destacado «Maria». <span class="hueco">semanas y kilos</span></p></div></article>
-        <a class="cambio mas" href="https://www.instagram.com/samucfit/" target="_blank" rel="noopener"><span class="gigante">+700</span><p style="color:var(--tinta);font-weight:700">Hueco para todos los que den permiso. Mientras, en su Instagram.</p></a>
+      <div class="cambios-unico revelar">
+        <div>
+          <h2 class="titulo">Gente real, cambios reales</h2>
+          <p class="entrada" style="color:#B9CDD3">Sus cambios están en sus destacados de Instagram. En la web tendrían su propio escaparate, con los de cada cliente que dé permiso.</p>
+        </div>
+        <a class="boton b-amarillo-osc" href="https://www.instagram.com/samucfit/" target="_blank" rel="noopener">Ver sus cambios en Instagram</a>
       </div>
     </div>
   </section>
@@ -367,7 +370,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="movil" aria-label="Demostración del asistente de WhatsApp">
         <div class="pantalla">
-          <div class="chat-cab"><div class="av">S</div><div><b>Samu Capellera</b><small>Asistente · demo</small></div></div>
+          <div class="chat-cab"><img class="av" src="samu.jpg" alt="" style="object-fit:cover"><div><b>Samu Capellera</b><small>Asistente · demo</small></div></div>
           <div class="mensajes" id="mensajes"></div>
           <div class="rapidas" id="rapidas"></div>
         </div>
@@ -378,11 +381,11 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="reels">
     <div class="env">
       <h2 class="titulo revelar">Aprende gratis con sus reels</h2>
-      <p class="entrada revelar">Algunos de los suyos, con las vistas que tenían el 6 de diciembre.</p>
+      <p class="entrada revelar">Algunos de los temas que explica en su perfil.</p>
       <div class="reels">
-        <a class="reel revelar" href="https://www.instagram.com/samucfit/reels/" target="_blank" rel="noopener"><span class="gigante">8 kg</span><span class="vistas">28,1 mil<small>vistas · reel fijado</small></span></a>
-        <a class="reel revelar" href="https://www.instagram.com/samucfit/reels/" target="_blank" rel="noopener"><span class="gigante">Ultraprocesados</span><span class="vistas">3.798<small>vistas</small></span></a>
-        <a class="reel revelar" href="https://www.instagram.com/samucfit/reels/" target="_blank" rel="noopener"><span class="gigante">¿Circuitos para perder grasa?</span><span class="vistas">3.651<small>vistas</small></span></a>
+        <a class="reel revelar" href="https://www.instagram.com/samucfit/reels/" target="_blank" rel="noopener"><span class="gigante">8 kg</span><span class="vistas">Ver en Instagram</span></a>
+        <a class="reel revelar" href="https://www.instagram.com/samucfit/reels/" target="_blank" rel="noopener"><span class="gigante">Ultraprocesados</span><span class="vistas">Ver en Instagram</span></a>
+        <a class="reel revelar" href="https://www.instagram.com/samucfit/reels/" target="_blank" rel="noopener"><span class="gigante">¿Circuitos para perder grasa?</span><span class="vistas">Ver en Instagram</span></a>
         <a class="reel revelar" href="https://www.instagram.com/samucfit/" target="_blank" rel="noopener" style="background:var(--amarillo);color:var(--tinta)"><span class="gigante" style="color:var(--tinta);-webkit-text-stroke:0;text-shadow:none">950 más</span><span class="vistas">@samucfit<small style="color:var(--gris)">en Instagram</small></span></a>
       </div>
     </div>
@@ -393,8 +396,6 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2 class="titulo revelar">Preguntas</h2>
       <div class="faq revelar">
         <details><summary>¿Tengo que dejar de comer lo que me gusta?</summary><p>No. La idea de Samu es perder peso sin obsesiones: aprender a encajar lo que te gusta en tu día, no eliminarlo.</p></details>
-        <details><summary>¿Cuánto cuesta la asesoría?</summary><p><span class="hueco">tus precios y modalidades</span> Depende de tu caso; te lo cuenta Samu en la primera conversación.</p></details>
-        <details><summary>¿Necesito ir al gimnasio?</summary><p><span class="hueco">tu respuesta</span> Lo ve contigo según tu tiempo y lo que tengas a mano.</p></details>
         <details><summary>¿Cómo empiezo?</summary><p>Calcula tu plan arriba y envíaselo. Samu te escribe por WhatsApp sabiendo ya tu punto de partida.</p></details>
       </div>
     </div>
@@ -466,7 +467,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     });
   }
 
-  const carril = document.getElementById('carril');
+  const carril = document.getElementById('carril') || document.createElement('div');
   let abajo = false, sx = 0, sl = 0, movido = false;
   carril.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; abajo = true; movido = false; sx = e.clientX; sl = carril.scrollLeft; carril.classList.add('arrastrando'); });
   addEventListener('pointerup', () => { abajo = false; carril.classList.remove('arrastrando'); });
@@ -494,10 +495,10 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const obj = Math.max(mant * .85, st.sexo === 'h' ? 1500 : 1200);
     const semanas = Math.ceil(k * 7700 / Math.max((mant - obj) * 7, 1));
     r = {p, k, mant: Math.round(mant / 10) * 10, obj: Math.round(obj / 10) * 10, prot: Math.round(p * 1.8), semanas};
-    anima(r.obj);
-    $('rMant').textContent = r.mant.toLocaleString('es-ES');
-    $('rProt').textContent = r.prot + ' g';
-    $('rSem').textContent = r.semanas;
+    anima(r.k);
+    $('rHoy').textContent = p + ' kg';
+    $('rMeta').textContent = (p - k) + ' kg';
+    $('rSem').textContent = r.semanas; $('rSemTxt').textContent = r.semanas;
     $('lIni').textContent = `Hoy · ${p} kg`;
     $('lFin').textContent = `Semana ${r.semanas} · ${p - k} kg`;
     dibuja();
@@ -505,12 +506,12 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   let raf;
   function anima(fin){
     cancelAnimationFrame(raf);
-    if (reduce){ mostrado = fin; $('rKcal').textContent = fin.toLocaleString('es-ES'); return; }
+    if (reduce){ mostrado = fin; $('rKilos').textContent = fin; return; }
     const ini = mostrado, t0 = performance.now();
     (function paso(t){
       const x = Math.min((t - t0) / 400, 1), k = 1 - Math.pow(1 - x, 3);
       mostrado = Math.round(ini + (fin - ini) * k);
-      $('rKcal').textContent = mostrado.toLocaleString('es-ES');
+      $('rKilos').textContent = mostrado;
       if (x < 1) raf = requestAnimationFrame(paso);
     })(t0);
   }
@@ -545,7 +546,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const lista = r.k <= 15 && st.act > 1.2;
     $('ficha').innerHTML = `<div class="nota" style="margin-bottom:10px">Así le llega a Samu (en la demo no se envía nada):</div>
       <div class="cab"><div class="ini">${esc(nombre.charAt(0).toUpperCase())}</div><div><b>${esc(nombre)} · quiere perder ${r.k} kg</b><div class="nota">WhatsApp ${esc(tel.slice(0,3))} ··· ${esc(tel.slice(-3))} · ahora mismo</div></div></div>
-      <ul><li><span>Peso:</span> ${r.p} kg · <span>objetivo:</span> ${r.obj.toLocaleString('es-ES')} kcal y ${r.prot} g de proteína</li>
+      <ul><li><span>Peso:</span> ${r.p} kg · <span>objetivo:</span> ${r.p - r.k} kg</li>
       <li><span>Tiempo estimado:</span> unas ${r.semanas} semanas</li>
       <li><span class="chip ${lista ? '' : 'media'}">${lista ? 'Lista para empezar' : 'Necesita más acompañamiento'}</span></li></ul>`;
     $('ficha').classList.add('ver');
