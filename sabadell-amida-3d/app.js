@@ -166,7 +166,7 @@ async function arrancar() {
     { p: [12, 7.5, 14], m: [0, 8.8, 0], fov: 40 },      // 4 propuesta: desde arriba, todo encendido
   ];
   const posAct = new THREE.Vector3(...CAMS[0].p), miraAct = new THREE.Vector3(...CAMS[0].m); let fovAct = CAMS[0].fov;
-  const tmp = new THREE.Vector3();
+  const tmp = new THREE.Vector3(), lado = new THREE.Vector3();
   function ajustar() {
     const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2); cam.aspect = w / h; cam.updateProjectionMatrix();
   }
@@ -205,8 +205,13 @@ async function arrancar() {
     // escritorio, embudo: la torre va en la columna del medio, entera y por debajo del titular
     const kE = estrecho() ? 0 : wEmb;
     const mx = c.m[0] + (estrecho() ? 0 : -3.2 * (1 - kE)), my = c.m[1] - (estrecho() ? 3.4 : 0) + 1.7 * kE, mz = c.m[2], esc = 1 + 0.3 * kE;
-    tmp.set(c.p[0] * lejos, c.p[1] * (estrecho() ? 1.05 : 1), c.p[2] * lejos); tmp.set(mx + (tmp.x - mx) * esc, my + (tmp.y - my) * esc, mz + (tmp.z - mz) * esc); posAct.lerp(tmp, s);
-    tmp.set(mx, my, mz); miraAct.lerp(tmp, s);
+    tmp.set(c.p[0] * lejos, c.p[1] * (estrecho() ? 1.05 : 1), c.p[2] * lejos); tmp.set(mx + (tmp.x - mx) * esc, my + (tmp.y - my) * esc, mz + (tmp.z - mz) * esc);
+    // pasos 3 y 4 (escritorio): la torre se aparta ~60 px a la izquierda para dejar hueco con la tarjeta (cámara y mira se mueven juntas, mismo tamaño)
+    const w34 = kE * Math.max(0, Math.min(1, 1.5 - Math.abs(pasoAct - 2.5)));
+    if (w34 > 0) { lado.set(mx - tmp.x, 0, mz - tmp.z).normalize(); lado.set(-lado.z, 0, lado.x).multiplyScalar(0.95 * w34); }
+    else lado.set(0, 0, 0);
+    tmp.add(lado); posAct.lerp(tmp, s);
+    tmp.set(mx, my, mz).add(lado); miraAct.lerp(tmp, s);
     fovAct += (c.fov * (estrecho() ? 1.45 : 1) - fovAct) * s;
     cam.position.copy(posAct); cam.lookAt(miraAct); cam.fov = fovAct; cam.updateProjectionMatrix();
     if (!quieto) { reloj += dt; giro = -0.9 + Math.sin(reloj * 0.14) * 0.38; torre.rotation.y = giro; fondo.rotation.y = reloj * 0.01; }
