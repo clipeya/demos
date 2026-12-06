@@ -693,7 +693,7 @@ function ajusta(){
   render.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
   const anchoVisible = 2 * Math.tan(THREE.MathUtils.degToRad(20)) * 10 * camara.aspect;
   if (movil){ mat.uniforms.uEsc.value = Math.min(1, anchoVisible * .88 / 9.2); nube.position.set(0, 1.6, 0); }
-  else { mat.uniforms.uEsc.value = Math.min(1, anchoVisible * .5 / 9.2); nube.position.set(anchoVisible * .22, .5, 0); }
+  else { mat.uniforms.uEsc.value = Math.min(1, anchoVisible * .42 / 9.2); nube.position.set(anchoVisible * .235, .5, 0); }
 }
 ajusta(); addEventListener('resize', ajusta);
 
