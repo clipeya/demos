@@ -69,16 +69,15 @@ async function arrancar() {
   // ---- la torre ----
   const PLANTAS = 7, POR_CARA = 6, LADO = 4.2, ALTO_P = 1.05, BASE = 0.6;
   const torre = new THREE.Group(); escena.add(torre);
-  // cuerpo de ladrillo: la rejilla de Facade018A (6 x 6 ventanas por baldosa) cae debajo de nuestras ventanas
-  const ALTO_C = PLANTAS * ALTO_P + 0.5, PASO = 0.66;
-  const RX = LADO / (6 * PASO), RY = ALTO_C / (6 * ALTO_P), OX = -(LADO / 2 - 2.5 * PASO) / (6 * PASO), OY = -(0.25 + ALTO_P / 2) / (6 * ALTO_P); // el cuerpo empieza 0,25 por debajo de BASE
-  const matCuerpo = new THREE.MeshStandardMaterial({ color: '#C9BFB6', roughness: 1, metalness: 0, envMapIntensity: 0.35,
-    map: tex('ladrillo_color', true, RX, RY, OX, OY), normalMap: tex('ladrillo_normal', false, RX, RY, OX, OY), roughnessMap: tex('ladrillo_rugosidad', false, RX, RY, OX, OY), aoMap: tex('ladrillo_ao', false, RX, RY, OX, OY) });
+  // cuerpo de ladrillo continuo (franjas de ladrillo de Facade018A, sin sus ventanas): 1 baldosa = 3,96 m
+  const ALTO_C = PLANTAS * ALTO_P + 0.5, BALD = 3.96, RX = LADO / BALD, RY = ALTO_C / BALD;
+  const matCuerpo = new THREE.MeshStandardMaterial({ color: '#D9CFC6', roughness: 1, metalness: 0, envMapIntensity: 0.3, normalScale: new THREE.Vector2(1.4, 1.4),
+    map: tex('ladrillo_color', true, RX, RY), normalMap: tex('ladrillo_normal', false, RX, RY), roughnessMap: tex('ladrillo_rugosidad', false, RX, RY), aoMap: tex('ladrillo_ao', false, RX, RY) });
   const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(LADO, ALTO_C, LADO), matCuerpo);
   cuerpo.position.y = BASE + (PLANTAS * ALTO_P + 0.5) / 2 - 0.25; torre.add(cuerpo);
   // forjados (líneas de planta)
-  const matLosa = new THREE.MeshStandardMaterial({ color: '#3A4660', roughness: 0.35, metalness: 0.4, envMapIntensity: 0.7, emissive: '#FFB860', emissiveIntensity: 0.22 });
-  for (let p = 0; p <= PLANTAS; p++) { const l = new THREE.Mesh(new THREE.BoxGeometry(LADO + 0.34, 0.09, LADO + 0.34), matLosa); l.position.y = BASE + p * ALTO_P; torre.add(l); }
+  const matLosa = new THREE.MeshStandardMaterial({ color: '#8E939C', roughness: 0.85, metalness: 0.05, envMapIntensity: 0.4 });
+  for (let p = 0; p <= PLANTAS; p++) { const l = new THREE.Mesh(new THREE.BoxGeometry(LADO + 0.16, 0.07, LADO + 0.16), matLosa); l.position.y = BASE + p * ALTO_P; torre.add(l); }
   const azotea = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.5, 1.2), matLosa); azotea.position.y = BASE + PLANTAS * ALTO_P + 0.5; torre.add(azotea);
 
   // texturas de sus pisos (amidaimmobles.com)
@@ -91,15 +90,15 @@ async function arrancar() {
 
   function abierta(d, h) { return window.AMIDA_ABIERTA ? window.AMIDA_ABIERTA(d, h) : false; }
   const ventanas = []; // {malla, d, h, abierta, mat}
-  const vg = new THREE.PlaneGeometry(0.54, 0.74), mg = new THREE.PlaneGeometry(0.64, 0.84);
-  const matMarco = new THREE.MeshStandardMaterial({ color: '#3A4458', roughness: 0.3, metalness: 0.8, envMapIntensity: 0.9 });
+  const VW = 0.42, VH = 0.6, vg = new THREE.PlaneGeometry(VW, VH), mg = new THREE.PlaneGeometry(VW + 0.07, VH + 0.07);
+  const matMarco = new THREE.MeshStandardMaterial({ color: '#2A2E35', roughness: 0.4, metalness: 0.6, envMapIntensity: 0.8 });
   // cada ventana abierta: un encuadre distinto de una foto distinta (no se repiten)
   function encuadre(t, i) {
     if (!t) return null; const c = t.clone(); const img = t.image, ar = img ? img.width / img.height : 1.33;
-    const rv = 0.74, rh = Math.min(1, rv * (0.54 / 0.74) / ar * 1.0 * (img ? 1 : 1));
+    const rv = 0.74, rh = Math.min(1, rv * (VW / VH) / ar);
     c.repeat.set(rh, rv); c.offset.set(((i * 0.37) % 1) * (1 - rh), ((i * 0.53) % 1) * (1 - rv)); c.needsUpdate = true; return c;
   }
-  const BLANCO = new THREE.Color(1, 1, 1), ROJO = new THREE.Color(1.0, 0.33, 0.29), OSCURO = new THREE.Color('#26344F'), LUZ = new THREE.Color('#FFC97A'), VOLT = new THREE.Color('#CCFF00');
+  const BLANCO = new THREE.Color(1, 1, 1), ROJO = new THREE.Color(1.0, 0.33, 0.29), OSCURO = new THREE.Color('#26344F'), LUZ = new THREE.Color('#FFC97A'), VOLT = new THREE.Color('#CCFF00'), CALIDA = new THREE.Color('#F2B66A');
   let k = 0;
   for (let d = 0; d < PLANTAS; d++) {
     for (let h = 0; h < 24; h++) {
@@ -123,8 +122,9 @@ async function arrancar() {
   // halo cálido que sale de las ventanas encendidas
   const luzCalida = new THREE.PointLight('#FFC97A', 6, 14, 2); luzCalida.position.set(2.5, 3.5, 4); escena.add(luzCalida);
   // luz de fachada: cuatro focos cálidos desde la acera hacia arriba (el edificio se lee entero, también las horas a oscuras)
+  const focos = [];
   for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4, f = new THREE.SpotLight('#FFD39A', 60, 16, 0.55, 0.7, 1.6);
-    f.position.set(Math.sin(a) * 4.2, 0.15, Math.cos(a) * 4.2); f.target.position.set(Math.sin(a) * 0.8, 7.5, Math.cos(a) * 0.8); torre.add(f, f.target); }
+    f.position.set(Math.sin(a) * 4.2, 0.15, Math.cos(a) * 4.2); f.target.position.set(Math.sin(a) * 0.8, 7.5, Math.cos(a) * 0.8); torre.add(f, f.target); focos.push(f); }
   escena.add(new THREE.AmbientLight('#5a6b8f', 0.45));
   const contra = new THREE.DirectionalLight('#5f86ff', 1.1); contra.position.set(6, 9, -10); escena.add(contra);
   const luna = new THREE.DirectionalLight('#9fb6ff', 1.0); luna.position.set(-8, 12, 6); escena.add(luna);
@@ -136,6 +136,7 @@ async function arrancar() {
     const m = new THREE.Mesh(gp, new THREE.MeshBasicMaterial({ color: '#E8ECF5', transparent: true, opacity: 0, toneMapped: false }));
     escena.add(m); preguntas.push({ m, t: Math.random(), dest: null, ini: new THREE.Vector3(), vel: 0.18 + Math.random() * 0.12 });
   }
+  const GRIS_P = new THREE.Color('#3A4252');
   function nueva(p) {
     const v = ventanas[Math.floor(Math.random() * ventanas.length)];
     p.dest = v; const a = Math.random() * Math.PI * 2, r = 6 + Math.random() * 4;
@@ -158,11 +159,14 @@ async function arrancar() {
   }
   addEventListener('resize', ajustar); ajustar();
 
+  let cuenta = 0, tCal = 0, nivel = 0, usarBloom = !Q.has('nobloom');
   let ultimo = performance.now(), giro = 0, reloj = 0, pasoAct = 0, visible = true;
   torre.rotation.y = -0.9;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { ultimo = performance.now(); requestAnimationFrame(bucle); } });
+  // al volver atrás desde la propuesta (caché del navegador) el 3D sigue
+  addEventListener('pageshow', (e) => { if (window.AMIDA_PARAR) { window.AMIDA_PARAR = false; ultimo = performance.now(); requestAnimationFrame(bucle); } });
   function bucle(ahora) {
-    if (!visible) return;
+    if (!visible || window.AMIDA_PARAR) return;
     const dt = Math.max(0, Math.min(0.05, (ahora - ultimo) / 1000)); ultimo = Math.max(ultimo, ahora);
     // con GSAP ScrollTrigger la cámara va pegada al scroll (AMIDA_CAMF continuo); sin él, salta por sección (AMIDA_CAM)
     let c;
@@ -177,9 +181,12 @@ async function arrancar() {
     const wEmb = typeof window.AMIDA_CAMF === 'number' ? Math.max(0, 1 - Math.abs(window.AMIDA_CAMF - 3)) : (window.AMIDA_CAM === 3 ? 1 : 0);
     pasoAct += ((window.AMIDA_PASO || 0) - pasoAct) * Math.min(1, dt * 2.2);
     const ang = pasoAct * 0.34 * wEmb, ca = Math.cos(ang), sa = Math.sin(ang);
-    c = { p: [c.p[0] * ca - c.p[2] * sa, c.p[1] + pasoAct * 0.55 * wEmb, c.p[0] * sa + c.p[2] * ca], m: [c.m[0], c.m[1] + pasoAct * 0.35 * wEmb, c.m[2]], fov: c.fov };
-    tmp.set(c.p[0] * lejos, c.p[1] * (estrecho() ? 1.05 : 1), c.p[2] * lejos); posAct.lerp(tmp, s);
-    tmp.set(c.m[0] + (estrecho() ? 0 : -3.2), c.m[1] - (estrecho() ? 3.4 : 0), c.m[2]); miraAct.lerp(tmp, s);
+    c = { p: [c.p[0] * ca - c.p[2] * sa, c.p[1] + pasoAct * 0.22 * wEmb, c.p[0] * sa + c.p[2] * ca], m: [c.m[0], c.m[1] + pasoAct * 0.12 * wEmb, c.m[2]], fov: c.fov };
+    // escritorio, embudo: la torre va en la columna del medio, entera y por debajo del titular
+    const kE = estrecho() ? 0 : wEmb;
+    const mx = c.m[0] + (estrecho() ? 0 : -3.2 * (1 - kE)), my = c.m[1] - (estrecho() ? 3.4 : 0) + 1.7 * kE, mz = c.m[2], esc = 1 + 0.2 * kE;
+    tmp.set(c.p[0] * lejos, c.p[1] * (estrecho() ? 1.05 : 1), c.p[2] * lejos); tmp.set(mx + (tmp.x - mx) * esc, my + (tmp.y - my) * esc, mz + (tmp.z - mz) * esc); posAct.lerp(tmp, s);
+    tmp.set(mx, my, mz); miraAct.lerp(tmp, s);
     fovAct += (c.fov * (estrecho() ? 1.45 : 1) - fovAct) * s;
     cam.position.copy(posAct); cam.lookAt(miraAct); cam.fov = fovAct; cam.updateProjectionMatrix();
     if (!quieto) { reloj += dt; giro = -0.9 + Math.sin(reloj * 0.14) * 0.38; torre.rotation.y = giro; fondo.rotation.y = reloj * 0.01; }
@@ -196,9 +203,8 @@ async function arrancar() {
       if (v.ab) {
         // ventana con foto: la foto, teñida de luz cálida; en modo embudo, con borde volt
         v.mat.color.copy(OSCURO).lerp(v.mat.map ? BLANCO : LUZ, v.enc);
-        if (embudo) v.mat.color.lerp(VOLT, 0.25);
       } else {
-        v.mat.color.copy(OSCURO).lerp(VOLT, v.enc * 0.9);
+        v.mat.color.copy(OSCURO).lerp(CALIDA, v.enc * 0.85);
         if (coste && ((nOsc++ * 37) % 134) < perdidas) v.mat.color.lerp(ROJO, 0.55 + 0.45 * Math.sin(reloj * 3 + v.h));
       }
     }
@@ -212,9 +218,17 @@ async function arrancar() {
       p.m.position.set(p.ini.x + (dw.x - p.ini.x) * e, p.ini.y + (dw.y - p.ini.y) * e + Math.sin(t * Math.PI) * 1.2, p.ini.z + (dw.z - p.ini.z) * e);
       const contesta = embudo || p.dest.ab;
       if (p.t < 1) { p.m.material.opacity = Math.min(1, p.t * 4) * 0.95; p.m.material.color.set('#E8ECF5'); p.m.scale.setScalar(1); }
-      else { const f = (p.t - 1) / 0.35; p.m.material.color.copy(contesta ? VOLT : new THREE.Color('#3A4252')); p.m.material.opacity = contesta ? 1 - f : 0.9 * (1 - f); p.m.scale.setScalar(contesta ? 1 + f * 2.5 : 1 - f * 0.6); }
+      else { const f = (p.t - 1) / 0.35; p.m.material.color.copy(contesta ? LUZ : GRIS_P); p.m.material.opacity = contesta ? 1 - f : 0.9 * (1 - f); p.m.scale.setScalar(contesta ? 1 + f * 2.5 : 1 - f * 0.6); }
     }
-    composer.render();
+    // calidad adaptativa: cada 2 s, si los fps caen de 30 se baja un escalón (píxeles, bloom, focos, fondo)
+    cuenta++; tCal += dt;
+    if (tCal >= 2) { const fps = cuenta / tCal; cuenta = 0; tCal = 0;
+      if (fps < 30 && nivel < 3) { nivel++;
+        if (nivel === 1) { renderer.setPixelRatio(1); composer.setPixelRatio(1); ajustar(); }
+        if (nivel === 2) { usarBloom = false; focos.forEach((f) => { f.visible = false; }); luzCalida.visible = false; escena.environment = null; }
+        if (nivel === 3) { renderer.setPixelRatio(0.75); composer.setPixelRatio(0.75); ajustar(); fondo.visible = false; }
+        window.AMIDA_NIVEL = nivel; } }
+    if (usarBloom) composer.render(); else renderer.render(escena, cam);
     requestAnimationFrame(bucle);
   }
   requestAnimationFrame(bucle);

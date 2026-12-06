@@ -97,6 +97,8 @@ h2 em{font-style:normal;color:var(--volt)} h2 b{color:var(--luz);font-weight:900
 .lista button:hover .t{color:#fff}
 .vista{position:sticky;top:96px}
 .pieza{display:none}
+.vista .pieza{background:rgba(8,11,17,.95);border:1px solid var(--linea);border-radius:var(--r);padding:18px}
+@media (min-width:901px){#embudo .pasos{grid-template-columns:minmax(0,.85fr) minmax(0,.6fr) minmax(0,.95fr)} #embudo .lista{grid-column:1} #embudo .vista{grid-column:3;grid-row:1}}
 .pieza.on{display:block;animation:entra .6s var(--ease)}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .etq{position:relative;z-index:1;font-family:var(--mono);font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
@@ -173,6 +175,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   #inicio .wrap{padding-top:34svh}
   .velo{transition:background-color .6s}
   body:not(.en-inicio) .velo{background:rgba(6,8,12,.7)}
+  #embudo .lista{background:rgba(6,8,12,.92);border-radius:var(--r);padding:0 12px}
   section{align-items:flex-end;padding:96px 0 64px}
   #inicio{min-height:100svh}
   .calc,.pasos,.oferta{grid-template-columns:1fr}
@@ -363,6 +366,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       var todo=sec.dataset.modo==='embudo'; caja.classList.toggle('todo',todo); num.textContent=todo?'168':'34'; }); },{threshold:.45});
   document.querySelectorAll('main section').forEach(function(sec){io.observe(sec);});
   // WhatsApp de Clipeya con el mensaje escrito
+  // «La quiero»: se para el 3D para que la página siguiente cargue sin esperar al render
+  document.querySelectorAll('a[href="propuesta/"]').forEach(function(a){a.addEventListener('click',function(){window.AMIDA_PARAR=true;});});
   document.getElementById('waAmida').href='https://wa.me/34600235411?text='+encodeURIComponent('Hola, he visto la demo del embudo para AMIDA Immobles y quiero hablarlo.');
 })();
 </script>
