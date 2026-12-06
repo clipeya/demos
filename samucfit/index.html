@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0F2A33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Samu Capellera · Pierde peso sin pasarlo mal">
+<meta property="og:description" content="Una web hecha para @samucfit: calculadora en vivo, asistente de WhatsApp y tus cambios reales.">
+<meta property="og:image" content="https://clipeya.github.io/demos/samucfit/og.jpg">
+<meta property="og:url" content="https://clipeya.github.io/demos/samucfit/">
+<meta name="twitter:card" content="summary_large_image">
 <title>Samu Capellera · Pierde peso sin pasarlo mal</title>
 <meta name="description" content="Demo de Clipeya para Samu Capellera: web 3D con calculadora en vivo, asistente de WhatsApp y ficha de cada interesado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,8 +51,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pegado{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #particulas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .capitulos{position:absolute;inset:0;pointer-events:none}
-.capitulo{position:absolute;left:0;right:0;bottom:max(7vh,40px);padding:0 20px;max-width:1180px;margin:0 auto;opacity:0;transform:translateY(18px);transition:opacity .5s ease, transform .5s ease}
-.capitulo.ver{opacity:1;transform:none;pointer-events:auto}
+.capitulo{position:absolute;left:0;right:0;bottom:max(7vh,40px);padding:0 20px;max-width:1180px;margin:0 auto;opacity:0;transform:translateY(-14px);transition:opacity .22s ease, transform .22s ease}
+.capitulo.ver{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s ease .2s, transform .55s cubic-bezier(.2,.8,.2,1) .2s}
+.capitulo:not(.ver){transform:translateY(-14px)}
+.capitulo.entra-abajo:not(.ver){transform:translateY(18px)}
 .capitulo .etq{display:inline-block;font-weight:700;font-size:14px;color:var(--amarillo);margin-bottom:10px}
 .capitulo h1,.capitulo h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(44px,7.6vw,104px);max-width:13ch}
 .capitulo p{max-width:42ch;color:#C5D8DD;font-size:clamp(17px,1.8vw,20px);margin-top:14px}
@@ -54,7 +62,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pista{position:absolute;right:20px;bottom:24px;font-size:13px;color:#9DB8BF;display:flex;align-items:center;gap:8px}
 .pista i{width:1px;height:34px;background:linear-gradient(var(--amarillo),transparent);animation:baja 1.6s ease-in-out infinite}
 @keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.puntos-cap{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.puntos-cap{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px}
+.puntos-cap button{border:0;background:none;padding:6px;display:grid;place-items:center}
 .puntos-cap b{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s, transform .3s}
 .puntos-cap b.on{background:var(--amarillo);transform:scale(1.4)}
 
@@ -114,6 +123,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .chip{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#DFF4EA;color:var(--verde)}
 .chip.media{background:#FFF1BF;color:#8A6A00}
 .nota{font-size:13px;color:var(--gris)}
+.hueco{display:inline-block;background:rgba(255,210,31,.18);border:1.5px dashed var(--amarillo);border-radius:8px;padding:1px 8px;font-weight:700;color:inherit}
+.aviso-demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:45;background:var(--blanco);color:var(--tinta);border-radius:16px;padding:12px 14px 12px 16px;box-shadow:0 14px 40px rgba(15,42,51,.25);display:flex;gap:12px;align-items:center;font-size:14px;max-width:min(560px,calc(100vw - 32px))}
+.aviso-demo b{font-weight:800}
+.aviso-demo button{border:0;background:var(--tinta);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;flex:none}
 
 #cambios{background:var(--tinta);color:var(--blanco);padding:20px 0 110px}
 .carril{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 20px 10px;margin:0 -20px;scrollbar-width:none;cursor:grab}
@@ -208,6 +221,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <div class="progreso-pagina" id="progreso"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="aviso-demo" id="avisoDemo" role="note"><span><b>Samu, esta web la hemos hecho para ti.</b> Lo marcado en amarillo discontinuo es para tus fotos y precios.</span><button type="button" id="cerrarAviso">Entendido</button></div>
 
 <header class="barra" id="barra">
   <div class="env">
@@ -232,24 +246,24 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <p>Sin obsesiones y sin dietas imposibles. Mueve el ratón o el dedo y baja: así funciona.</p>
           <div class="acciones"><a class="boton b-amarillo" href="#calculadora">Calcular mi plan en vivo</a></div>
         </div>
-        <div class="capitulo" data-cap="1">
+        <div class="capitulo entra-abajo" data-cap="1">
           <span class="etq">Sin obsesiones</span>
           <h2>Menos kilos, no menos vida</h2>
           <p>Nada de prohibir comidas ni de pesar cada gramo. Un plan que aguantas, porque se adapta a ti.</p>
         </div>
-        <div class="capitulo" data-cap="2">
+        <div class="capitulo entra-abajo" data-cap="2">
           <span class="etq">Resultados reales</span>
           <h2>Más de 700 personas ya lo han hecho</h2>
           <p>Personas normales, con trabajo, familia y poco tiempo. Sus cambios, más abajo.</p>
         </div>
-        <div class="capitulo" data-cap="3">
+        <div class="capitulo entra-abajo" data-cap="3">
           <span class="etq">Hablamos</span>
           <h2>Empieza con una conversación</h2>
           <p>Calcula tus números en un minuto y Samu te escribe sabiendo ya de dónde partes.</p>
           <div class="acciones"><a class="boton b-amarillo" href="#calculadora">Empezar ahora</a></div>
         </div>
       </div>
-      <div class="puntos-cap" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b></div>
+      <div class="puntos-cap"><button type="button" aria-label="Ir a Pierde peso"><b class="on"></b></button><button type="button" aria-label="Ir a Sin obsesiones"><b></b></button><button type="button" aria-label="Ir a Resultados"><b></b></button><button type="button" aria-label="Ir a Hablamos"><b></b></button></div>
       <div class="pista" aria-hidden="true"><i></i>Baja</div>
     </div>
   </section>
@@ -331,9 +345,9 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2 class="titulo revelar">Gente real, cambios reales</h2>
       <p class="entrada revelar" style="color:#B9CDD3">Los de sus destacados de Instagram. Arrastra para ver más.</p>
       <div class="carril" id="carril">
-        <article class="cambio"><div class="foto"><div>Antes · [foto de Joaquín]</div><div>Después</div></div><div class="txt"><span class="gigante">Joaquín</span><p>Su cambio completo está en el destacado «Joaquín». [semanas y kilos: los pone Samu]</p></div></article>
-        <article class="cambio"><div class="foto"><div>Antes · [foto de Alberto]</div><div>Después</div></div><div class="txt"><span class="gigante">Alberto</span><p>Su cambio completo está en el destacado «Alberto». [semanas y kilos: los pone Samu]</p></div></article>
-        <article class="cambio"><div class="foto"><div>Antes · [foto de María]</div><div>Después</div></div><div class="txt"><span class="gigante">María</span><p>Su cambio completo está en el destacado «Maria». [semanas y kilos: los pone Samu]</p></div></article>
+        <article class="cambio"><div class="foto"><div>Antes · <span class="hueco">foto de Joaquín</span></div><div>Después</div></div><div class="txt"><span class="gigante">Joaquín</span><p>Su cambio completo está en el destacado «Joaquín». <span class="hueco">semanas y kilos</span></p></div></article>
+        <article class="cambio"><div class="foto"><div>Antes · <span class="hueco">foto de Alberto</span></div><div>Después</div></div><div class="txt"><span class="gigante">Alberto</span><p>Su cambio completo está en el destacado «Alberto». <span class="hueco">semanas y kilos</span></p></div></article>
+        <article class="cambio"><div class="foto"><div>Antes · <span class="hueco">foto de María</span></div><div>Después</div></div><div class="txt"><span class="gigante">María</span><p>Su cambio completo está en el destacado «Maria». <span class="hueco">semanas y kilos</span></p></div></article>
         <a class="cambio mas" href="https://www.instagram.com/samucfit/" target="_blank" rel="noopener"><span class="gigante">+700</span><p style="color:var(--tinta);font-weight:700">Hueco para todos los que den permiso. Mientras, en su Instagram.</p></a>
       </div>
     </div>
@@ -378,8 +392,8 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2 class="titulo revelar">Preguntas</h2>
       <div class="faq revelar">
         <details><summary>¿Tengo que dejar de comer lo que me gusta?</summary><p>No. La idea de Samu es perder peso sin obsesiones: aprender a encajar lo que te gusta en tu día, no eliminarlo.</p></details>
-        <details><summary>¿Cuánto cuesta la asesoría?</summary><p>[Precio y modalidades: los define Samu]. Depende de tu caso; te lo cuenta él en la primera conversación.</p></details>
-        <details><summary>¿Necesito ir al gimnasio?</summary><p>[Respuesta de Samu]. Lo vería contigo según tu tiempo y lo que tengas a mano.</p></details>
+        <details><summary>¿Cuánto cuesta la asesoría?</summary><p><span class="hueco">tus precios y modalidades</span> Depende de tu caso; te lo cuenta Samu en la primera conversación.</p></details>
+        <details><summary>¿Necesito ir al gimnasio?</summary><p><span class="hueco">tu respuesta</span> Lo ve contigo según tu tiempo y lo que tengas a mano.</p></details>
         <details><summary>¿Cómo empiezo?</summary><p>Calcula tu plan arriba y envíaselo. Samu te escribe por WhatsApp sabiendo ya tu punto de partida.</p></details>
       </div>
     </div>
@@ -402,6 +416,9 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 (function(){
+  const av = document.getElementById('avisoDemo');
+  try { if (sessionStorage.getItem('avisoVisto')) av.remove(); } catch (e) {}
+  document.getElementById('cerrarAviso').addEventListener('click', () => { av.remove(); try { sessionStorage.setItem('avisoVisto', '1'); } catch (e) {} });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const barra = document.getElementById('barra'), prog = document.getElementById('progreso');
   const historia = document.getElementById('historia'), calc = document.getElementById('calculadora');
@@ -414,7 +431,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   }
   addEventListener('scroll', alScroll, {passive:true}); alScroll();
 
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('ver'); io.unobserve(e.target); } }), {threshold:.15});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('ver'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -10% 0px'});
   document.querySelectorAll('.revelar').forEach(el => io.observe(el));
 
   const io2 = new IntersectionObserver(es => es.forEach(e => {
@@ -681,11 +698,25 @@ function ajusta(){
 ajusta(); addEventListener('resize', ajusta);
 
 let objetivoM = 0, m = 0, capActual = 0;
+// el recorrido se reparte en 3 tramos (uno por cambio de figura) y un final quieto.
+// En cada tramo: 30 % quieta, 50 % transformándose, 20 % quieta ya en la siguiente.
+const FIN = .86, PAUSA_A = .3, PAUSA_B = .8;
+function mDesdeX(x){
+  const u = Math.min(x / FIN, 1) * 3;
+  if (u >= 3) return 3;
+  const i = Math.floor(u), f = u - i;
+  const k = f < PAUSA_A ? 0 : f > PAUSA_B ? 1 : (f - PAUSA_A) / (PAUSA_B - PAUSA_A);
+  return i + k * k * (3 - 2 * k);
+}
+function xDeCapitulo(i){ return i === 3 ? (FIN + 1) / 2 : (i + PAUSA_A / 2) / 3 * FIN; }
+const total = () => seccion.offsetHeight - innerHeight;
 function progreso(){
   const r = seccion.getBoundingClientRect();
-  const total = seccion.offsetHeight - innerHeight;
-  objetivoM = Math.min(Math.max(-r.top / total, 0), 1) * 3.6;
+  objetivoM = mDesdeX(Math.min(Math.max(-r.top / total(), 0), 1));
 }
+document.querySelectorAll('.puntos-cap button').forEach((b, i) => b.addEventListener('click', () => {
+  scrollTo({top: seccion.offsetTop + xDeCapitulo(i) * total(), behavior: quieto ? 'auto' : 'smooth'});
+}));
 addEventListener('scroll', progreso, {passive: true}); progreso();
 
 const raton = new THREE.Vector2(99, 99), ratonObj = new THREE.Vector2(99, 99);
@@ -709,7 +740,7 @@ function bucle(t){
   requestAnimationFrame(bucle);
   if (!visible || oculto) return;
   const s = (t - t0) / 1000;
-  m += (objetivoM - m) * (quieto ? 1 : .12);
+  m += (objetivoM - m) * (quieto ? 1 : .2); if (Math.abs(objetivoM - m) < .0005) m = objetivoM;
   raton.lerp(ratonObj, .15);
   mat.uniforms.uM.value = Math.min(m, 3);
   mat.uniforms.uT.value = quieto ? 0 : s;
@@ -717,10 +748,10 @@ function bucle(t){
   mat.uniforms.uRaton.value.copy(raton);
   nube.rotation.y = quieto ? 0 : Math.sin(s * .3) * .12 + (raton.x < 50 ? raton.x * .015 : 0);
   nube.rotation.x = quieto ? 0 : Math.sin(s * .25) * .05;
-  const cap = Math.min(3, Math.round(Math.min(m, 3)));
+  const cap = Math.min(3, Math.max(0, Math.round(m)));
   if (cap !== capActual){
-    capActual = cap;
-    caps.forEach((c, i) => c.classList.toggle('ver', i === cap));
+    const baja = cap > capActual; capActual = cap;
+    caps.forEach((c, i) => { c.classList.toggle('entra-abajo', baja ? i > cap : i >= cap); c.classList.toggle('ver', i === cap); });
     puntos.forEach((p, i) => p.classList.toggle('on', i === cap));
   }
   render.render(escena, camara);
