@@ -675,8 +675,8 @@ function ajusta(){
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   render.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
   const anchoVisible = 2 * Math.tan(THREE.MathUtils.degToRad(20)) * 10 * camara.aspect;
-  mat.uniforms.uEsc.value = Math.min(1, (anchoVisible * (movil ? .88 : .86)) / 9.2);
-  nube.position.y = movil ? 1.6 : .7;
+  if (movil){ mat.uniforms.uEsc.value = Math.min(1, anchoVisible * .88 / 9.2); nube.position.set(0, 1.6, 0); }
+  else { mat.uniforms.uEsc.value = Math.min(1, anchoVisible * .5 / 9.2); nube.position.set(anchoVisible * .22, .5, 0); }
 }
 ajusta(); addEventListener('resize', ajusta);
 
@@ -693,7 +693,7 @@ function aMundo(cx, cy){
   const r = lienzo.getBoundingClientRect();
   const nx = ((cx - r.left) / r.width) * 2 - 1, ny = -((cy - r.top) / r.height) * 2 + 1;
   const altoVis = 2 * Math.tan(THREE.MathUtils.degToRad(20)) * 10;
-  ratonObj.set(nx * altoVis * camara.aspect / 2, ny * altoVis / 2 - nube.position.y);
+  ratonObj.set(nx * altoVis * camara.aspect / 2 - nube.position.x, ny * altoVis / 2 - nube.position.y);
 }
 const zona = lienzo.parentElement;
 zona.addEventListener('pointermove', e => aMundo(e.clientX, e.clientY));
