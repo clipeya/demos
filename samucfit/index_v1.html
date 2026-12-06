@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Samu Capellera · Pierde peso sin pasarlo mal</title>
+<meta name="description" content="Demo de Clipeya para Samu Capellera: calculadora de punto de partida que filtra y prepara a cada persona antes de hablar por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --niebla:#D5EBEF; --niebla2:#BFDFE5; --tinta:#0F2A33; --gris:#4A6570; --blanco:#FFFFFF;
+  --amarillo:#FFD21F; --amarillo2:#F2BE00; --verde:#1E9E6A; --linea:rgba(15,42,51,.14);
+  --radio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--niebla);color:var(--tinta);font-size:17px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+.envoltura{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:20;background:rgba(213,235,239,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.barra .envoltura{display:flex;align-items:center;justify-content:space-between;height:60px}
+.marca{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em;text-decoration:none}
+.marca span{background:var(--amarillo);padding:0 6px;margin-left:4px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s ease, background .15s ease}
+.boton:active{transform:scale(.97)}
+.boton.principal{background:var(--tinta);color:var(--blanco);padding:14px 24px;font-size:16px}
+.boton.principal:hover{background:#18414E}
+.boton.amarillo{background:var(--amarillo);color:var(--tinta);padding:16px 26px;font-size:17px}
+.boton.amarillo:hover{background:var(--amarillo2)}
+.boton.pequeno{padding:10px 16px;font-size:14px}
+.boton.fantasma{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta);padding:13px 22px}
+
+/* portada */
+.portada{position:relative;padding:56px 0 40px;overflow:hidden}
+.portada .envoltura{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.sello{display:inline-block;background:var(--blanco);border:1px solid var(--linea);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--gris);margin-bottom:20px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(48px,8.6vw,104px);line-height:.95;text-transform:uppercase;letter-spacing:.005em}
+h1 .rotulo{display:block;color:var(--amarillo);-webkit-text-stroke:2.5px var(--tinta);paint-order:stroke fill;text-shadow:4px 4px 0 var(--tinta)}
+.portada p.entrada{font-size:clamp(18px,2.2vw,21px);max-width:34ch;margin:22px 0 28px;color:var(--gris)}
+.portada .acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cifras{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.cifras div{font-size:14px;color:var(--gris);line-height:1.3}
+.cifras b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;color:var(--tinta);letter-spacing:.01em}
+#escena{width:100%;aspect-ratio:1/1;max-width:440px;justify-self:center;display:block}
+.escena-caja{position:relative}
+.escena-caja .bocadillo{position:absolute;left:4%;bottom:10%;background:var(--blanco);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(15,42,51,.12);max-width:220px}
+.escena-caja .bocadillo small{display:block;font-weight:500;color:var(--gris);font-size:12px}
+
+/* bloques */
+section{padding:72px 0}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin-bottom:14px}
+.sub{color:var(--gris);max-width:56ch;font-size:18px}
+
+/* calculadora */
+.calc{background:var(--tinta);color:var(--blanco);border-radius:28px;padding:clamp(22px,4vw,48px);margin-top:28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,48px)}
+.calc h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1;text-transform:uppercase}
+.calc .lado p{color:#B9CDD3;margin-top:14px}
+.progreso{display:flex;gap:6px;margin-top:26px}
+.progreso i{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.16);transition:background .3s}
+.progreso i.hecho{background:var(--amarillo)}
+.paso-txt{margin-top:10px;font-size:14px;color:#B9CDD3}
+.tarjeta{background:var(--blanco);color:var(--tinta);border-radius:22px;padding:clamp(18px,3vw,30px);min-height:420px;display:flex;flex-direction:column}
+.paso{display:none;flex-direction:column;gap:16px;flex:1}
+.paso.activo{display:flex;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.paso h4{font-size:22px;font-weight:800;line-height:1.2}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:14px;font-weight:700;color:var(--gris)}
+.campo input{font:inherit;font-size:18px;padding:13px 14px;border:1.5px solid var(--linea);border-radius:12px;background:#F7FAFB;width:100%}
+.campo input:focus{border-color:var(--tinta);outline:none;background:var(--blanco)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opciones{display:grid;gap:10px}
+.opciones.fila{grid-template-columns:1fr 1fr}
+.opcion{text-align:left;border:1.5px solid var(--linea);background:#F7FAFB;border-radius:14px;padding:13px 15px;font-weight:600;color:var(--tinta);transition:border-color .15s, background .15s}
+.opcion small{display:block;font-weight:500;color:var(--gris);font-size:13px}
+.opcion[aria-pressed="true"]{border-color:var(--tinta);background:#FFF6CC;box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.pie-paso{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px}
+.atras{background:none;border:0;color:var(--gris);font-weight:600;padding:8px 0}
+.aviso{font-size:13px;color:#B53A2D;min-height:18px}
+.resultado-grande{font-family:Anton,Impact,sans-serif;font-size:clamp(54px,9vw,80px);line-height:1;letter-spacing:.01em}
+.resultado-grande small{font-family:Figtree,sans-serif;font-size:18px;font-weight:700;color:var(--gris);letter-spacing:0}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.datos div{background:#F1F7F8;border-radius:14px;padding:12px}
+.datos b{display:block;font-size:22px;font-weight:800}
+.datos span{font-size:13px;color:var(--gris)}
+.nota{font-size:13px;color:var(--gris)}
+
+/* aviso de lead */
+.lead{border:1.5px dashed var(--linea);border-radius:18px;padding:16px;background:#FAFCFC}
+.lead .cab{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.lead .cab .punto{width:38px;height:38px;border-radius:50%;background:var(--amarillo);display:grid;place-items:center;font-family:Anton,sans-serif;font-size:18px}
+.lead .cab b{display:block;line-height:1.2}
+.lead .cab small{color:var(--gris);font-size:13px}
+.lead ul{list-style:none;display:grid;gap:6px;font-size:15px}
+.lead li span{color:var(--gris)}
+.etiqueta{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#DFF4EA;color:var(--verde)}
+.etiqueta.media{background:#FFF1BF;color:#8A6A00}
+
+/* pasos de trabajo */
+.camino{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.camino article{background:var(--blanco);border-radius:var(--radio);padding:24px;border:1px solid var(--linea)}
+.camino .num{font-family:Anton,sans-serif;font-size:44px;line-height:1;color:var(--amarillo);-webkit-text-stroke:1.5px var(--tinta);paint-order:stroke fill}
+.camino h3{font-size:20px;margin:10px 0 6px}
+.camino p{color:var(--gris);font-size:16px}
+
+/* cambios */
+.cambios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.cambio{background:var(--niebla2);border-radius:var(--radio);padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:40px;min-height:220px;transition:transform .2s ease}
+.cambio:hover{transform:translateY(-3px)}
+.cambio .nombre{font-family:Anton,sans-serif;font-size:42px;line-height:1;text-transform:uppercase}
+.cambio p{font-size:15px;color:var(--gris);margin-top:auto}
+.cambio p b{color:var(--tinta)}
+
+/* cierre */
+.cierre{background:var(--amarillo);border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cierre h2{margin:0;max-width:16ch}
+footer{padding:36px 0 60px;font-size:14px;color:var(--gris)}
+footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .portada{padding-top:28px}
+  .portada .envoltura{grid-template-columns:1fr}
+  .escena-caja{order:-1;max-width:300px;margin:0 auto;width:100%}
+  .escena-caja .bocadillo{position:static;margin:-6px auto 0;max-width:260px;font-size:14px;text-align:center;border-radius:16px}
+  .calc{grid-template-columns:1fr}
+  .camino,.cambios{grid-template-columns:1fr}
+  .cambio{min-height:auto;gap:18px}
+  section{padding:52px 0}
+  .tarjeta{min-height:auto}
+}
+@media (max-width:420px){
+  .tres{grid-template-columns:1fr 1fr}
+  .tres .campo:last-child{grid-column:span 2}
+  .datos{grid-template-columns:1fr 1fr}
+  .datos div:last-child{grid-column:span 2}
+  .barra .boton{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#arriba">SAMU<span>CFIT</span></a>
+    <a class="boton principal pequeno" href="#calculadora">Calcular mi punto de partida</a>
+  </div>
+</header>
+
+<main id="arriba">
+  <section class="portada">
+    <div class="envoltura">
+      <div>
+        <span class="sello">Samu Capellera · preparador físico</span>
+        <h1>Pierde peso <span class="rotulo">sin pasarlo mal</span></h1>
+        <p class="entrada">Sin obsesiones y sin dietas imposibles. Antes de hablar, descubre en un minuto cuánto comer para bajar de peso a tu ritmo.</p>
+        <div class="acciones">
+          <a class="boton amarillo" href="#calculadora">Calcular en 1 minuto</a>
+          <a class="boton fantasma" href="#cambios">Ver cambios reales</a>
+        </div>
+        <div class="cifras">
+          <div><b>+700</b>personas ayudadas</div>
+          <div><b>63,1 mil</b>personas le siguen</div>
+          <div><b>950</b>publicaciones</div>
+        </div>
+      </div>
+      <div class="escena-caja">
+        <canvas id="escena" aria-hidden="true"></canvas>
+        <div class="bocadillo">«¿Cuánto tengo que comer para perder peso?»<small>Respondido antes de escribirle</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculadora" style="padding-top:24px">
+    <div class="envoltura">
+      <div class="calc">
+        <div class="lado">
+          <h3>Tu punto de partida en 4 pasos</h3>
+          <p>Te da tus calorías para perder peso sin pasar hambre y la proteína que necesitas. Al acabar, Samu recibe tu resumen y te escribe él, sin que tengas que contarle todo desde cero.</p>
+          <div class="progreso" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="paso-txt" id="pasoTxt">Paso 1 de 4</div>
+        </div>
+        <form class="tarjeta" id="formCalc" novalidate>
+          <!-- paso 1 -->
+          <div class="paso activo" data-paso="1">
+            <h4>¿Cómo eres ahora?</h4>
+            <div class="opciones fila" role="group" aria-label="Sexo">
+              <button type="button" class="opcion" data-grupo="sexo" data-valor="m" aria-pressed="false">Mujer</button>
+              <button type="button" class="opcion" data-grupo="sexo" data-valor="h" aria-pressed="false">Hombre</button>
+            </div>
+            <div class="tres">
+              <div class="campo"><label for="edad">Edad</label><input id="edad" inputmode="numeric" type="number" min="16" max="80" placeholder="32"></div>
+              <div class="campo"><label for="altura">Altura (cm)</label><input id="altura" inputmode="numeric" type="number" min="140" max="210" placeholder="170"></div>
+              <div class="campo"><label for="peso">Peso (kg)</label><input id="peso" inputmode="decimal" type="number" min="40" max="200" step="0.1" placeholder="78"></div>
+            </div>
+            <div class="aviso" id="aviso1"></div>
+            <div class="pie-paso"><span></span><button type="button" class="boton principal" data-siguiente>Siguiente</button></div>
+          </div>
+          <!-- paso 2 -->
+          <div class="paso" data-paso="2">
+            <h4>¿Cuánto te mueves en una semana normal?</h4>
+            <div class="opciones" role="group" aria-label="Actividad">
+              <button type="button" class="opcion" data-grupo="act" data-valor="1.2" aria-pressed="false">Poco<small>Trabajo sentado y casi nada de deporte</small></button>
+              <button type="button" class="opcion" data-grupo="act" data-valor="1.375" aria-pressed="false">Algo<small>Camino bastante o entreno 1-2 días</small></button>
+              <button type="button" class="opcion" data-grupo="act" data-valor="1.55" aria-pressed="false">Bastante<small>Entreno 3-4 días</small></button>
+              <button type="button" class="opcion" data-grupo="act" data-valor="1.725" aria-pressed="false">Mucho<small>Entreno 5 días o más, o trabajo físico</small></button>
+            </div>
+            <div class="aviso" id="aviso2"></div>
+            <div class="pie-paso"><button type="button" class="atras" data-atras>Atrás</button><button type="button" class="boton principal" data-siguiente>Siguiente</button></div>
+          </div>
+          <!-- paso 3 -->
+          <div class="paso" data-paso="3">
+            <h4>¿Qué quieres conseguir?</h4>
+            <div class="campo"><label for="kilos">Kilos que te gustaría perder</label><input id="kilos" inputmode="decimal" type="number" min="1" max="80" placeholder="8"></div>
+            <div class="campo"><label>¿Qué es lo que más te ha costado otras veces?</label></div>
+            <div class="opciones fila" role="group" aria-label="Lo que más cuesta">
+              <button type="button" class="opcion" data-grupo="freno" data-valor="Pasar hambre" aria-pressed="false">Pasar hambre</button>
+              <button type="button" class="opcion" data-grupo="freno" data-valor="Ser constante" aria-pressed="false">Ser constante</button>
+              <button type="button" class="opcion" data-grupo="freno" data-valor="Comer fuera" aria-pressed="false">Comer fuera</button>
+              <button type="button" class="opcion" data-grupo="freno" data-valor="No sé qué comer" aria-pressed="false">No sé qué comer</button>
+            </div>
+            <div class="aviso" id="aviso3"></div>
+            <div class="pie-paso"><button type="button" class="atras" data-atras>Atrás</button><button type="button" class="boton principal" data-siguiente>Ver mi resultado</button></div>
+          </div>
+          <!-- paso 4 -->
+          <div class="paso" data-paso="4">
+            <div>
+              <div class="nota">Para perder peso sin pasar hambre</div>
+              <div class="resultado-grande"><span id="rKcal">0</span> <small>kcal al día</small></div>
+            </div>
+            <div class="datos">
+              <div><b id="rMant">0</b><span>kcal para mantenerte</span></div>
+              <div><b id="rProt">0 g</b><span>proteína al día</span></div>
+              <div><b id="rSem">0</b><span>semanas aprox. para tu objetivo</span></div>
+            </div>
+            <p class="nota">Es una estimación (fórmula Mifflin-St Jeor y un déficit suave del 15 %). Samu la ajusta a ti cuando habléis.</p>
+            <div class="dos">
+              <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="given-name" placeholder="Laura"></div>
+              <div class="campo"><label for="tel">Tu WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></div>
+            </div>
+            <div class="aviso" id="aviso4"></div>
+            <div class="pie-paso"><button type="button" class="atras" data-atras>Atrás</button><button type="submit" class="boton amarillo">Quiero que Samu me escriba</button></div>
+          </div>
+          <!-- hecho -->
+          <div class="paso" data-paso="5">
+            <h4>Hecho. Así le llega a Samu tu resumen</h4>
+            <div class="lead" id="lead"></div>
+            <p class="nota">En la web real esto entra en su panel y en su WhatsApp al momento, ordenado de más a menos preparado. En esta demo no se envía nada.</p>
+            <div class="pie-paso"><button type="button" class="atras" id="otraVez">Probar otra vez</button><a class="boton principal" href="diagnostico.html">Por qué esto le ayuda</a></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="envoltura">
+      <h2>Cómo funciona</h2>
+      <p class="sub">Hoy el enlace de su perfil abre WhatsApp directamente y cada conversación empieza de cero. Así llega cada persona con lo básico ya contado.</p>
+      <div class="camino">
+        <article><div class="num">1</div><h3>Calculas tu punto de partida</h3><p>Un minuto desde el móvil, sin registrarte. Te llevas tus números aunque no sigas.</p></article>
+        <article><div class="num">2</div><h3>Samu recibe tu resumen</h3><p>Peso, objetivo, lo que te ha costado otras veces y cuándo quieres empezar.</p></article>
+        <article><div class="num">3</div><h3>Te escribe por WhatsApp</h3><p>Ya sabe de dónde partes, así que la primera conversación va directa a tu plan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cambios" style="padding-top:0">
+    <div class="envoltura">
+      <h2>Cambios reales</h2>
+      <p class="sub">Los de sus destacados de Instagram, ahora en un sitio que también encuentra quien llega desde Google.</p>
+      <div class="cambios">
+        <a class="cambio" href="https://www.instagram.com/samucfit/" target="_blank" rel="noopener"><span class="nombre">Joaquín</span><p><b>Su cambio completo</b> · en el destacado «Joaquín»</p></a>
+        <a class="cambio" href="https://www.instagram.com/samucfit/" target="_blank" rel="noopener"><span class="nombre">Alberto</span><p><b>Su cambio completo</b> · en el destacado «Alberto»</p></a>
+        <a class="cambio" href="https://www.instagram.com/samucfit/" target="_blank" rel="noopener"><span class="nombre">María</span><p><b>Su cambio completo</b> · en el destacado «Maria»</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="envoltura">
+      <div class="cierre">
+        <h2>Empieza por saber tus números</h2>
+        <a class="boton principal" href="#calculadora">Calcular en 1 minuto</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span>Demo preparada por Clipeya para Samu Capellera (@samucfit). Los datos del formulario no se envían.</span>
+    <a href="diagnostico.html">Ver el diagnóstico de su perfil</a>
+  </div>
+</footer>
+
+<script>
+/* calculadora */
+(function(){
+  const f = document.getElementById('formCalc');
+  const pasos = [...f.querySelectorAll('.paso')];
+  const barras = [...document.querySelectorAll('.progreso i')];
+  const txt = document.getElementById('pasoTxt');
+  const sel = {};
+  let actual = 1;
+  const v = id => parseFloat(document.getElementById(id).value.replace(',', '.'));
+
+  f.querySelectorAll('.opcion').forEach(b => b.addEventListener('click', () => {
+    f.querySelectorAll(`.opcion[data-grupo="${b.dataset.grupo}"]`).forEach(o => o.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+    sel[b.dataset.grupo] = b.dataset.valor;
+  }));
+
+  function ir(n){
+    actual = n;
+    pasos.forEach(p => p.classList.toggle('activo', +p.dataset.paso === n));
+    barras.forEach((b, i) => b.classList.toggle('hecho', i < Math.min(n, 4)));
+    txt.textContent = n <= 4 ? `Paso ${n} de 4` : 'Listo';
+    const p = pasos.find(p => +p.dataset.paso === n);
+    const primero = p.querySelector('input, .opcion');
+    if (primero && window.innerWidth > 860) primero.focus({preventScroll:true});
+  }
+  function aviso(n, t){ document.getElementById('aviso' + n).textContent = t || ''; return !t; }
+
+  function valida(n){
+    if (n === 1){
+      const e = v('edad'), a = v('altura'), p = v('peso');
+      if (!sel.sexo) return aviso(1, 'Elige mujer u hombre.');
+      if (!(e >= 16 && e <= 80)) return aviso(1, 'Pon una edad entre 16 y 80.');
+      if (!(a >= 140 && a <= 210)) return aviso(1, 'Pon tu altura en centímetros (140-210).');
+      if (!(p >= 40 && p <= 200)) return aviso(1, 'Pon tu peso en kilos (40-200).');
+      return aviso(1);
+    }
+    if (n === 2) return sel.act ? aviso(2) : aviso(2, 'Elige la opción que más se parezca a tu semana.');
+    if (n === 3){
+      const k = v('kilos');
+      if (!(k >= 1 && k <= 80)) return aviso(3, 'Pon cuántos kilos quieres perder (1-80).');
+      if (!sel.freno) return aviso(3, 'Elige lo que más te ha costado.');
+      calcula();
+      return aviso(3);
+    }
+    return true;
+  }
+
+  let r = {};
+  function calcula(){
+    const p = v('peso'), a = v('altura'), e = v('edad'), k = v('kilos');
+    const bmr = 10 * p + 6.25 * a - 5 * e + (sel.sexo === 'h' ? 5 : -161);
+    const mant = bmr * parseFloat(sel.act);
+    const obj = Math.max(mant * 0.85, sel.sexo === 'h' ? 1500 : 1200);
+    const deficitSem = (mant - obj) * 7;            // kcal por semana
+    const semanas = Math.ceil((k * 7700) / Math.max(deficitSem, 1));
+    r = {mant: Math.round(mant / 10) * 10, obj: Math.round(obj / 10) * 10, prot: Math.round(p * 1.8), semanas, peso: p, kilos: k};
+    animaNum(document.getElementById('rKcal'), r.obj);
+    document.getElementById('rMant').textContent = r.mant.toLocaleString('es-ES');
+    document.getElementById('rProt').textContent = r.prot + ' g';
+    document.getElementById('rSem').textContent = r.semanas;
+  }
+  function animaNum(el, fin){
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce){ el.textContent = fin.toLocaleString('es-ES'); return; }
+    const t0 = performance.now(), d = 700;
+    (function paso(t){
+      const x = Math.min((t - t0) / d, 1), e = 1 - Math.pow(1 - x, 3);
+      el.textContent = Math.round(fin * e).toLocaleString('es-ES');
+      if (x < 1) requestAnimationFrame(paso);
+    })(t0);
+  }
+
+  f.querySelectorAll('[data-siguiente]').forEach(b => b.addEventListener('click', () => { if (valida(actual)) ir(actual + 1); }));
+  f.querySelectorAll('[data-atras]').forEach(b => b.addEventListener('click', () => ir(actual - 1)));
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const tel = document.getElementById('tel').value.replace(/\D/g, '');
+    if (!nombre) return aviso(4, 'Pon tu nombre para que Samu sepa a quién escribe.');
+    if (tel.length < 9) return aviso(4, 'Pon un WhatsApp de al menos 9 cifras.');
+    aviso(4);
+    const preparada = r.kilos <= 15 && sel.act !== '1.2';
+    const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    document.getElementById('lead').innerHTML = `
+      <div class="cab"><div class="punto">${esc(nombre.charAt(0).toUpperCase())}</div>
+        <div><b>${esc(nombre)} · quiere perder ${r.kilos} kg</b><small>WhatsApp ${esc(tel.slice(0,3))} ··· ${esc(tel.slice(-3))} · ahora mismo</small></div></div>
+      <ul>
+        <li><span>Peso actual:</span> ${r.peso} kg · <span>calorías objetivo:</span> ${r.obj.toLocaleString('es-ES')} kcal</li>
+        <li><span>Lo que más le cuesta:</span> ${esc(sel.freno)}</li>
+        <li><span>Tiempo estimado:</span> unas ${r.semanas} semanas</li>
+        <li><span class="etiqueta ${preparada ? '' : 'media'}">${preparada ? 'Lista para empezar' : 'Necesita más acompañamiento'}</span></li>
+      </ul>`;
+    ir(5);
+  });
+  document.getElementById('otraVez').addEventListener('click', () => ir(1));
+  ir(1);
+})();
+</script>
+
+<script type="module">
+/* pesa rusa 3D en la portada */
+let THREE;
+try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'); }
+catch (e) { THREE = await import('./lib/three.module.js'); }
+
+const lienzo = document.getElementById('escena');
+const ligero = matchMedia('(max-width: 860px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const render = new THREE.WebGLRenderer({canvas: lienzo, antialias: !ligero, alpha: true});
+render.setPixelRatio(Math.min(devicePixelRatio, ligero ? 1.5 : 2));
+const escena = new THREE.Scene();
+const camara = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+camara.position.set(0, 0.6, 7.2);
+
+escena.add(new THREE.HemisphereLight(0xffffff, 0x9fc7cf, 1.6));
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(3, 5, 4); escena.add(sol);
+const contra = new THREE.DirectionalLight(0xffe28a, 1.0); contra.position.set(-4, -1, -3); escena.add(contra);
+
+const amarillo = new THREE.MeshStandardMaterial({color: 0xffd21f, roughness: 0.35, metalness: 0.1});
+const tinta = new THREE.MeshStandardMaterial({color: 0x0f2a33, roughness: 0.55, metalness: 0.2});
+const seg = ligero ? 40 : 72;
+
+const pesa = new THREE.Group();
+const cuerpo = new THREE.Mesh(new THREE.SphereGeometry(1.25, seg, seg), amarillo);
+cuerpo.scale.set(1, 0.92, 1);
+pesa.add(cuerpo);
+const base = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.9, 0.18, seg), tinta);
+base.position.y = -1.12; pesa.add(base);
+const asa = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.17, ligero ? 16 : 28, seg, Math.PI), tinta);
+asa.position.y = 0.95; pesa.add(asa);
+[-0.72, 0.72].forEach(x => {
+  const pata = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.5, 24), tinta);
+  pata.position.set(x, 0.85, 0); pesa.add(pata);
+});
+// etiqueta «KG» pintada en una placa
+const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+const g = c.getContext('2d'); g.fillStyle = '#0f2a33'; g.fillRect(0, 0, 256, 128);
+g.fillStyle = '#ffd21f'; g.font = '86px Anton, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('KG', 128, 70);
+const placa = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.55), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(c)}));
+placa.position.set(0, -0.1, 1.17); pesa.add(placa);
+escena.add(pesa);
+
+const sombra = new THREE.Mesh(new THREE.CircleGeometry(1.3, 48), new THREE.MeshBasicMaterial({color: 0x0f2a33, transparent: true, opacity: 0.14}));
+sombra.rotation.x = -Math.PI / 2; sombra.position.y = -1.9; escena.add(sombra);
+
+function ajusta(){
+  const w = lienzo.clientWidth, h = lienzo.clientHeight;
+  render.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+}
+ajusta(); addEventListener('resize', ajusta);
+
+let visible = true, oculto = false, mx = 0;
+new IntersectionObserver(e => visible = e[0].isIntersecting).observe(lienzo);
+document.addEventListener('visibilitychange', () => oculto = document.hidden);
+addEventListener('pointermove', e => mx = (e.clientX / innerWidth - 0.5));
+document.fonts && document.fonts.ready.then(() => {
+  g.fillStyle = '#0f2a33'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#ffd21f'; g.fillText('KG', 128, 70);
+  placa.material.map.needsUpdate = true;
+});
+
+const t0 = performance.now();
+function bucle(t){
+  requestAnimationFrame(bucle);
+  if (!visible || oculto) return;
+  const s = (t - t0) / 1000;
+  const entrada = Math.min(s / 0.9, 1), rebote = 1 - Math.pow(1 - entrada, 3);
+  pesa.position.y = (1 - rebote) * 2.2 + (quieto ? 0 : Math.sin(s * 1.6) * 0.08);
+  pesa.rotation.y = quieto ? -0.35 : -0.35 + Math.sin(s * 0.5) * 0.35 + mx * 0.6;
+  pesa.rotation.z = quieto ? 0 : Math.sin(s * 1.1) * 0.04;
+  sombra.scale.setScalar(1 - (pesa.position.y) * 0.12);
+  render.render(escena, camara);
+}
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
