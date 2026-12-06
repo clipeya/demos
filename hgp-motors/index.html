@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#07080A">
 <title>HGP Motors · Demo de Clipeya</title>
-<meta name="description" content="Demo de Clipeya para HGP Motors: túnel 3D con su stock real, filtros, financiación y tasación.">
-<meta property="og:title" content="HGP Motors · stock en 3D">
+<meta name="description" content="Demo de Clipeya para HGP Motors: concesionario 3D que se recorre con el scroll, con su stock real.">
+<meta property="og:title" content="HGP Motors · concesionario en 3D">
 <meta property="og:description" content="Una web hecha para HGP Motors con sus coches reales en un túnel 3D.">
 <meta property="og:image" content="https://clipeya.github.io/demos/hgp-motors/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -65,6 +65,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .precio-gr{text-align:right;flex:none}
 .precio-gr .p{font-stretch:125%;font-weight:800;font-size:clamp(30px,4vw,54px);line-height:1}
 .precio-gr .acciones{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}
+.cargando{position:absolute;right:20px;top:92px;font-size:13px;color:var(--gris)}
 .barra-tunel{position:absolute;left:20px;right:20px;top:76px;height:2px;background:rgba(255,255,255,.12);max-width:1200px;margin:0 auto}
 .barra-tunel i{display:block;height:100%;width:0;background:var(--acento)}
 
@@ -190,7 +191,8 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <div class="acciones"><button class="boton b-acento" type="button" id="ftLoQuiero">Lo quiero</button><button class="boton b-linea" type="button" id="ftVer">Ver ficha</button></div>
           </div>
         </div>
-        <div class="pista" id="pista" aria-hidden="true"><i></i>Baja y recorre el stock</div>
+        <div class="pista" id="pista" aria-hidden="true"><i></i>Baja para entrar</div>
+        <div class="cargando" id="cargando">Abriendo el concesionario…</div>
       </div>
     </div>
   </section>
@@ -238,7 +240,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 </main>
-<footer><div class="env"><span>Demo preparada por Clipeya para <span id="pieNombre"></span>. Coches, precios y fotos sacados de su web el 06-12-2026.</span><span id="pieWeb"></span></div></footer>
+<footer><div class="env"><span>Demo preparada por Clipeya para <span id="pieNombre"></span>. Coches, precios y fotos sacados de su web el 06-12-2026. El coche 3D es un modelo ilustrativo (Ferrari 458 Italia de vicent091036, Sketchfab); las fotos son las reales.</span><span id="pieWeb"></span></div></footer>
 
 <div class="velo" id="velo" role="dialog" aria-modal="true" aria-labelledby="vNombre">
   <button class="cerrar" type="button" id="vCerrar" aria-label="Cerrar">×</button>
@@ -359,175 +361,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 })();
 </script>
 
-<script type="module">
-let THREE;
-try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'); }
-catch (e) { THREE = await import('./lib/three.module.js'); }
-
-const {coches, eur, valor} = window.TUNEL;
-const D = window.DATOS;
-const $ = id => document.getElementById(id);
-const seccion = $('tunel'), lienzo = $('lienzo');
-const movil = matchMedia('(max-width: 900px)').matches;
-const ligero = movil || (navigator.hardwareConcurrency || 8) <= 4;
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const PASO = 16;                         // distancia entre coches
-const INICIO = 8;                        // primer coche
-const ULTIMO = INICIO + (coches.length - 1) * PASO;
-seccion.style.height = (coches.length * 95 + 120) + 'vh';
-
-const render = new THREE.WebGLRenderer({canvas: lienzo, antialias: !ligero});
-render.setPixelRatio(Math.min(devicePixelRatio, ligero ? 1.5 : 2));
-render.setClearColor(0x000000);
-render.outputColorSpace = THREE.SRGBColorSpace;
-const escena = new THREE.Scene();
-escena.fog = new THREE.Fog(0x000000, 10, 46);
-const camara = new THREE.PerspectiveCamera(movil ? 62 : 50, 1, .1, 120);
-
-const acento = new THREE.Color(D.acento);
-const largo = ULTIMO + 40;
-
-// suelo brillante
-const suelo = new THREE.Mesh(new THREE.PlaneGeometry(14, largo + 20), new THREE.MeshStandardMaterial({color: 0x0b0c0f, roughness: .25, metalness: .6}));
-suelo.rotation.x = -Math.PI / 2; suelo.position.set(0, -1.6, -largo / 2 + 10); escena.add(suelo);
-escena.add(new THREE.AmbientLight(0xffffff, .35));
-
-// arcos del túnel: marcos rectangulares de luz
-const arcos = new THREE.Group(); escena.add(arcos);
-const matArco = new THREE.MeshBasicMaterial({color: acento});
-const matArco2 = new THREE.MeshBasicMaterial({color: 0x2a2e35});
-const ancho = 5.2, alto = 3.6, grosor = .05;
-const sep = ligero ? 4 : 2.6;
-for (let z = 4, k = 0; z > -largo; z -= sep, k++){
-  const m = k % 4 === 0 ? matArco : matArco2;
-  const g = new THREE.Group();
-  const lados = [[0, alto - 1.6, ancho * 2, grosor], [-ancho, alto / 2 - 1.6, grosor, alto], [ancho, alto / 2 - 1.6, grosor, alto]];
-  lados.forEach(([x, y, w, h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, grosor), m); b.position.set(x, y, 0); g.add(b); });
-  g.position.z = z; arcos.add(g);
-}
-// tiras laterales en el suelo
-[-ancho + .2, ancho - .2].forEach(x => {
-  const t = new THREE.Mesh(new THREE.BoxGeometry(.04, .02, largo + 20), new THREE.MeshBasicMaterial({color: acento}));
-  t.position.set(x, -1.59, -largo / 2 + 10); escena.add(t);
-});
-
-// estelas de velocidad
-const NE = ligero ? 260 : 600, pe = new Float32Array(NE * 3);
-for (let i = 0; i < NE; i++){ pe[i * 3] = (Math.random() - .5) * 9.6; pe[i * 3 + 1] = Math.random() * 3.4 - 1.5; pe[i * 3 + 2] = -Math.random() * largo; }
-const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pe, 3));
-const estelas = new THREE.Points(ge, new THREE.PointsMaterial({color: 0xffffff, size: .035, transparent: true, opacity: .55}));
-escena.add(estelas);
-
-// coches: foto en panel con reflejo y foco
-const carga = new THREE.TextureLoader();
-const paneles = [];
-coches.forEach((c, i) => {
-  const z = -(INICIO + i * PASO);
-  const grupo = new THREE.Group(); grupo.position.set(0, 0, z);
-  const w = movil ? 3.4 : 4.6, h = w * .66;
-  const mat = new THREE.MeshBasicMaterial({color: 0x111111});
-  const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-  panel.position.y = h / 2 - 1.15;
-  const reflejoMat = new THREE.MeshBasicMaterial({color: 0x111111, transparent: true, opacity: .18});
-  const reflejo = new THREE.Mesh(new THREE.PlaneGeometry(w, h), reflejoMat);
-  reflejo.scale.y = -1; reflejo.position.y = -1.6 - (h / 2 - 1.15 + 1.6) - .02;
-  const marco = new THREE.Mesh(new THREE.PlaneGeometry(w + .08, h + .08), new THREE.MeshBasicMaterial({color: acento, transparent: true, opacity: .0}));
-  marco.position.set(0, panel.position.y, -.01);
-  grupo.add(marco, panel, reflejo);
-  carga.load(c.foto, tex => {
-    tex.colorSpace = THREE.SRGBColorSpace;
-    const ar = tex.image.width / tex.image.height, ap = w / h;
-    if (ar > ap){ tex.repeat.set(ap / ar, 1); tex.offset.set((1 - ap / ar) / 2, 0); } else { tex.repeat.set(1, ar / ap); tex.offset.set(0, (1 - ar / ap) / 2); }
-    mat.map = tex; mat.color.set(0xffffff); mat.needsUpdate = true;
-    reflejoMat.map = tex; reflejoMat.color.set(0xffffff); reflejoMat.needsUpdate = true;
-  });
-  escena.add(grupo);
-  paneles.push({grupo, marco, z});
-});
-
-function ajusta(){
-  const w = lienzo.clientWidth, h = lienzo.clientHeight;
-  render.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
-}
-ajusta(); addEventListener('resize', ajusta);
-
-// scroll → posición de la cámara con pausa delante de cada coche
-const VISTA = movil ? 6.4 : 7.4;         // distancia a la que se para delante del coche
-function zDeX(x){
-  // x 0..1. Tramo 0: de la entrada al primer coche; luego un tramo por coche (30 % quieto, 55 % viaje, 15 % quieto)
-  const tramos = coches.length;          // entrada + (n-1) viajes
-  const u = Math.min(x, 1) * tramos;
-  const i = Math.min(Math.floor(u), tramos - 1), f = u - i;
-  const desde = i === 0 ? 6 : -(INICIO + (i - 1) * PASO) + VISTA;
-  const hasta = -(INICIO + i * PASO) + VISTA;
-  const k = i === 0 ? Math.min(f / .75, 1) : (f < .3 ? 0 : f > .85 ? 1 : (f - .3) / .55);
-  const s = k * k * (3 - 2 * k);
-  return desde + (hasta - desde) * s;
-}
-let objetivoZ = 6, camZ = 6, total = 1;
-function progreso(){
-  total = seccion.offsetHeight - innerHeight;
-  const x = Math.min(Math.max(-seccion.getBoundingClientRect().top / total, 0), 1);
-  objetivoZ = zDeX(x);
-  $('barraTunel').style.width = (x * 100) + '%';
-}
-addEventListener('scroll', progreso, {passive: true}); progreso();
-
-let rx = 0, ry = 0, mx = 0, my = 0;
-addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-
-// ficha del coche que tienes delante
-const ficha = $('fichaTunel'), intro = $('intro'), pista = $('pista');
-let actual = -1;
-function ponFicha(i){
-  if (i === actual) return; actual = i;
-  if (i < 0){ ficha.classList.remove('ver'); return; }
-  const c = coches[i];
-  ficha.classList.remove('ver');
-  setTimeout(() => {
-    if (actual !== i) return;
-    $('ftNum').innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${String(coches.length).padStart(2, '0')} · destacado`;
-    $('ftNombre').textContent = c.nombre;
-    $('ftDatos').innerHTML = [c.anio, c.km, c.cv].filter(Boolean).map(t => `<span>${t}</span>`).join('');
-    $('ftPrecio').textContent = eur(valor(c));
-    ficha.classList.add('ver');
-  }, 180);
-}
-$('ftLoQuiero').addEventListener('click', () => actual >= 0 && window.abreFicha(coches[actual]));
-$('ftVer').addEventListener('click', () => actual >= 0 && window.abreFicha(coches[actual]));
-
-let visible = true, oculto = false, ultimo = performance.now();
-new IntersectionObserver(e => visible = e[0].isIntersecting).observe(seccion);
-document.addEventListener('visibilitychange', () => oculto = document.hidden);
-
-function bucle(t){
-  requestAnimationFrame(bucle);
-  const dt = Math.min((t - ultimo) / 1000, .05); ultimo = t;
-  if (!visible || oculto) return;
-  const antes = camZ;
-  camZ += (objetivoZ - camZ) * (quieto ? 1 : Math.min(1, dt * 7));
-  const vel = Math.abs(camZ - antes) / Math.max(dt, .001);
-  rx += ((quieto ? 0 : -my * .06) - rx) * .06; ry += ((quieto ? 0 : -mx * .1) - ry) * .06;
-  camara.position.set(-ry * 4, .15 + rx * 2, camZ);
-  camara.rotation.set(rx, ry, 0);
-  estelas.material.opacity = Math.min(.9, .25 + vel * .05);
-  estelas.material.size = .03 + Math.min(vel * .002, .05);
-  // coche más cercano por delante
-  let cerca = -1, dmin = 1e9;
-  paneles.forEach((p, i) => {
-    const d = camZ - p.z;               // positivo = delante
-    const vis = d > 0 && d < VISTA + 2.2;
-    p.marco.material.opacity += ((vis ? .9 : 0) - p.marco.material.opacity) * .1;
-    if (d > -1 && d < dmin){ dmin = d; cerca = i; }
-  });
-  const enCoche = cerca >= 0 && dmin < VISTA + 1.2 && vel < 6;
-  ponFicha(enCoche ? cerca : -1);
-  intro.classList.toggle('fuera', camZ < 4);
-  pista.style.opacity = camZ < 4 ? 0 : 1;
-  render.render(escena, camara);
-}
-requestAnimationFrame(bucle);
-</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="showroom.js"></script>
 </body>
 </html>

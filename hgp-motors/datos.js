@@ -1,8 +1,8 @@
 window.DATOS = {
  "nombre": "HGP Motors",
  "ciudad": "Sabadell · coches de ocasión",
- "titular": "Entra en el túnel de HGP",
- "lema": "Vehículos revisados y con garantía. Baja y recorre el stock coche a coche.",
+ "titular": "Bienvenido a HGP Motors",
+ "lema": "Entra y recorre la exposición. Vehículos revisados y con garantía.",
  "web": "https://www.hgpmotors.com/",
  "acento": "#FC0000",
  "contacto": [

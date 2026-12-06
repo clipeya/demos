@@ -1,8 +1,8 @@
 window.DATOS = {
  "nombre": "Iconic Motor",
  "ciudad": "Showroom en Sant Cugat",
- "titular": "Coches con historia",
- "lema": "Clásicos, descapotables y deportivos. Baja y recorre el stock coche a coche.",
+ "titular": "Bienvenido a Iconic Motor",
+ "lema": "Entra y recorre la exposición: clásicos, descapotables y deportivos.",
  "web": "https://www.iconicmotor.net/",
  "acento": "#E9DFC8",
  "contacto": [
