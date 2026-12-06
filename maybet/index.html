@@ -100,8 +100,8 @@ h2{font-size:clamp(32px,4.4vw,58px)}
 .serv:nth-child(even){padding-left:40px;border-left:1.5px solid rgba(29,28,30,.15)}
 .serv h3{font-size:21px;font-weight:600}
 .serv p{grid-column:1;color:#5d575b;font-size:15px}
-.serv button{grid-row:1/span 2;grid-column:2;border:1.5px solid var(--carbon);background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;transition:background .2s,color .2s}
-.serv button:hover{background:var(--carbon);color:#fff}
+.serv .reservar{text-decoration:none;grid-row:1/span 2;grid-column:2;border:1.5px solid var(--carbon);background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.serv .reservar:hover{background:var(--carbon);color:#fff}
 .nota-precio{margin-top:26px;font-size:15px;color:#5d575b}
 
 /* asistente explicado */
@@ -225,7 +225,7 @@ footer{padding:40px 0 120px;color:var(--gris);font-size:14px;border-top:1px soli
       <a href="#trabajos">Trabajos</a>
       <a href="#servicios">Servicios</a>
       <a href="#visita">Horario</a>
-      <a class="boton" href="#" data-abrir>Pedir cita</a>
+      <a class="boton" href="https://wa.me/message/ZPKBLA7F7YTFP1" target="_blank" rel="noopener">Pedir cita</a>
     </nav>
   </div>
 </header>
@@ -235,9 +235,9 @@ footer{padding:40px 0 120px;color:var(--gris);font-size:14px;border-top:1px soli
     <div class="texto">
       <div class="sello"><span class="e" aria-hidden="true">★★★★★</span><span><b>4,8</b> · 116 opiniones en Google</span></div>
       <h1>Color, mechas y cortes <em>a tu medida</em></h1>
-      <p class="lead">Peluquería en Carrer Ample, Terrassa. Pide tu cita cuando quieras, también de noche o en domingo.</p>
+      <p class="lead">Peluquería en Carrer Ample, Terrassa. Pide tu cita por WhatsApp cuando te venga bien: te contestamos con el primer hueco libre.</p>
       <div class="acciones">
-        <button class="boton" data-abrir>Pedir cita ahora</button>
+        <a class="boton" href="https://wa.me/message/ZPKBLA7F7YTFP1" target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
         <a class="boton claro" href="#trabajos">Ver trabajos</a>
       </div>
     </div>
@@ -278,7 +278,7 @@ footer{padding:40px 0 120px;color:var(--gris);font-size:14px;border-top:1px soli
     <div class="env">
       <div class="titulo">
         <h2>Lo que hacemos</h2>
-        <p>Elige un servicio y te enseñamos los huecos libres al momento.</p>
+        <p>Toca un servicio y escríbenos por WhatsApp: te decimos el primer hueco libre.</p>
       </div>
       <div class="lista" id="lista"></div>
       <p class="nota-precio">El precio depende del largo y del estado de tu pelo. Te lo decimos antes de empezar, sin sorpresas.</p>
@@ -288,25 +288,23 @@ footer{padding:40px 0 120px;color:var(--gris);font-size:14px;border-top:1px soli
   <section class="siempre">
     <div class="env pasos">
       <div>
-        <h2 style="margin-bottom:34px">Mientras Mayelin corta, tu cita ya está pedida</h2>
+        <h2 style="margin-bottom:34px">Tu cita, por WhatsApp y sin llamadas</h2>
         <ol class="puntos">
-          <li><div><h3>Escribe a cualquier hora</h3><p>Desde la web o por WhatsApp. Te contestan al momento, aunque ella esté con las manos en el tinte.</p></div></li>
-          <li><div><h3>Elige día y hora libres</h3><p>Solo ves los huecos que quedan, con su horario real. Sin llamadas que no se pueden coger.</p></div></li>
-          <li><div><h3>Te llega un recordatorio</h3><p>El día antes, por WhatsApp. Si no puedes venir, contestas y se cambia.</p></div></li>
+          <li><div><h3>Escribe cuando quieras</h3><p>Dinos qué te quieres hacer. Si estamos con una clienta, te contestamos en cuanto acabamos.</p></div></li>
+          <li><div><h3>Te proponemos día y hora</h3><p>Los huecos que quedan esa semana, dentro de nuestro horario.</p></div></li>
+          <li><div><h3>Te esperamos en el salón</h3><p>Carrer Ample 300. Si no puedes venir, avísanos por el mismo chat y lo cambiamos.</p></div></li>
         </ol>
       </div>
       <div class="movil" aria-label="Ejemplo de conversación por WhatsApp">
         <div class="pantalla">
           <div class="wa-cab"><span class="av"><svg><use href="#logo"/></svg></span><span><b>Peluquería Maybet</b><small>en línea</small></span></div>
           <div class="wa-hilo" id="waHilo">
-            <span class="m hora">Domingo, 22:47</span>
+            <span class="m hora">Martes, 12:40</span>
             <span class="m ella">Hola! Queríais hacerme mechas, ¿tenéis algo esta semana?</span>
-            <span class="m bot">¡Hola! Claro 😊 Para mechas tengo hueco el miércoles a las 10:00 o el jueves a las 15:30. ¿Cuál te va mejor?</span>
+            <span class="m bot">¡Hola! Claro 😊 Tengo el miércoles a las 10:00 o el jueves a las 15:30. ¿Cuál te va mejor?</span>
             <span class="m ella">Jueves 15:30</span>
-            <span class="m bot">Apuntado: mechas, jueves a las 15:30, en Carrer Ample 300. Te escribo el miércoles para recordártelo ✨</span>
-            <span class="m hora">Miércoles, 10:00</span>
-            <span class="m bot">Recuerda: mañana a las 15:30 tienes cita en Maybet. ¿Te va bien?</span>
-            <span class="m ella">Sí, allí estaré 👍</span>
+            <span class="m bot">Apuntado: mechas, jueves a las 15:30, en Carrer Ample 300 ✨</span>
+            <span class="m ella">Genial, ¡gracias! 👍</span>
           </div>
         </div>
       </div>
@@ -333,7 +331,7 @@ footer{padding:40px 0 120px;color:var(--gris);font-size:14px;border-top:1px soli
           <p>Carrer Ample, 300<br>08226 Terrassa, Barcelona</p>
           <p>Teléfono: <a href="tel:+34658660428">658 66 04 28</a></p>
           <div class="acciones">
-            <button class="boton" data-abrir>Pedir cita</button>
+            <a class="boton" href="https://wa.me/message/ZPKBLA7F7YTFP1" target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
             <a class="boton claro" href="https://www.google.com/maps/search/?api=1&query=Peluquer%C3%ADa%20Maybet%20Carrer%20Ample%20300%20Terrassa" target="_blank" rel="noopener">Cómo llegar</a>
           </div>
           <div class="foto-salon"><img src="fotos/salon.jpg" alt="Sillones y espejos del salón" loading="lazy"></div>
@@ -344,18 +342,13 @@ footer{padding:40px 0 120px;color:var(--gris);font-size:14px;border-top:1px soli
 </main>
 
 <footer>
-  <div class="env">Peluquería Maybet · Carrer Ample 300, Terrassa. Propuesta de web preparada por Clipeya: el asistente de esta página es una muestra y no guarda citas.</div>
+  <div class="env">Peluquería Maybet · Carrer Ample 300, Terrassa. Web hecha por Clipeya.</div>
 </footer>
 
-<div class="aviso" id="aviso"><span>Esta web es una propuesta para Maybet. Pruébala: nada de lo que escribas se envía.</span><button id="avisoOk">Entendido</button></div>
 
-<button class="burbuja" data-abrir aria-label="Pedir cita por chat"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></button>
+<a class="burbuja" href="https://wa.me/message/ZPKBLA7F7YTFP1" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
-<div class="chat" aria-hidden="true" role="dialog" aria-label="Pedir cita">
-  <div class="wa-cab"><span class="av"><svg><use href="#logo"/></svg></span><span><b>Peluquería Maybet</b><small>Contesta al momento</small></span><button data-cerrar aria-label="Cerrar">×</button></div>
-  <div id="hilo"></div>
-  <form id="escribir"><input id="entrada" autocomplete="off" placeholder="Escribe un mensaje"><button aria-label="Enviar">➤</button></form>
-</div>
+
 
 <script>
 /* Servicios del Instagram de Maybet (bio y destacados, 6-dic-2026). Duraciones aproximadas para repartir huecos: [las confirma Mayelin] */
@@ -402,7 +395,7 @@ waObs.observe(document.getElementById('waHilo'));
 
 /* servicios */
 document.getElementById('lista').innerHTML = SERVICIOS.map((s, i) =>
-  `<div class="serv"><h3>${s.n}</h3><p>${s.d}</p><button data-servicio="${i}">Reservar</button></div>`).join('');
+  `<div class="serv"><h3>${s.n}</h3><p>${s.d}</p><a class="reservar" href="https://wa.me/message/ZPKBLA7F7YTFP1" target="_blank" rel="noopener">Pedir cita</a></div>`).join('');
 
 /* reseñas */
 document.getElementById('resenas').innerHTML = RESENAS.map(([t, n]) =>
@@ -413,136 +406,6 @@ const hoy = new Date().getDay();
 document.getElementById('horario').innerHTML = [1,2,3,4,5,6,0].map(n =>
   `<tr class="${n===hoy?'hoy':''}"><td>${DIAS[n][0].toUpperCase()+DIAS[n].slice(1)}</td><td>${TRAMOS[n] ? TRAMOS[n].map(([a,b]) => hm(a)+' – '+hm(b)).join(' · ') : 'Cerrado'}</td></tr>`).join('');
 
-/* aviso */
-const aviso = document.getElementById('aviso');
-try { if (sessionStorage.getItem('avisoMaybet')) aviso.remove(); } catch (_) {}
-document.getElementById('avisoOk').addEventListener('click', () => { aviso.remove(); try { sessionStorage.setItem('avisoMaybet', '1'); } catch (_) {} });
-
-/* ---------- asistente de citas ---------- */
-const chat = document.querySelector('.chat'), hilo = document.getElementById('hilo'), entrada = document.getElementById('entrada');
-let estado = {paso:'inicio'}, empezado = false;
-function abrir(servicio) {
-  chat.classList.add('abierto'); chat.setAttribute('aria-hidden','false');
-  if (!empezado) { empezado = true; saludo(servicio); }
-  else if (servicio != null) elegirServicio(servicio);
-  setTimeout(() => entrada.focus({preventScroll:true}), 200);
-}
-function cerrar() { chat.classList.remove('abierto'); chat.setAttribute('aria-hidden','true'); }
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-abrir]'); if (a){ e.preventDefault(); abrir(); }
-  const s = e.target.closest('[data-servicio]'); if (s) abrir(+s.dataset.servicio);
-});
-document.querySelector('[data-cerrar]').addEventListener('click', cerrar);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
-
-const bajar = () => hilo.scrollTop = hilo.scrollHeight;
-function quitarOpciones() { hilo.querySelectorAll('.opciones').forEach(o => o.remove()); }
-function yo(t) { quitarOpciones(); const m = document.createElement('div'); m.className = 'msj yo'; m.textContent = t; hilo.appendChild(m); bajar(); }
-function bot(t, opciones, clase) {
-  return new Promise(ok => {
-    const e = document.createElement('div'); e.className = 'escribe'; e.innerHTML = '<i></i><i></i><i></i>'; hilo.appendChild(e); bajar();
-    setTimeout(() => {
-      e.remove();
-      const m = document.createElement('div'); m.className = 'msj ' + (clase || 'bot');
-      if (clase === 'ficha') m.innerHTML = t; else m.textContent = t;
-      hilo.appendChild(m);
-      if (opciones) {
-        const o = document.createElement('div'); o.className = 'opciones';
-        opciones.forEach(([txt, fn, off]) => {
-          const b = document.createElement('button'); b.className = 'opcion'; b.type = 'button'; b.innerHTML = txt; b.disabled = !!off;
-          b.addEventListener('click', () => { yo(b.textContent); fn(); }); o.appendChild(b);
-        });
-        hilo.appendChild(o);
-      }
-      bajar(); ok();
-    }, Math.min(900, 350 + t.length * 5));
-  });
-}
-async function saludo(servicio) {
-  await bot('¡Hola! 😊 Soy el asistente de Peluquería Maybet. Te doy cita en un minuto, a cualquier hora.');
-  if (servicio != null) return elegirServicio(servicio);
-  menu();
-}
-function menu() {
-  estado.paso = 'inicio';
-  bot('¿Qué te quieres hacer?', SERVICIOS.map((s, i) => [s.n, () => elegirServicio(i)]).concat([['Horario y dirección', donde]]));
-}
-async function elegirServicio(i) {
-  estado.servicio = SERVICIOS[i];
-  await bot(`${estado.servicio.n}: unos ${dur(estado.servicio.m)}. El precio te lo dice Mayelin según tu pelo. ¿Qué día te va bien?`);
-  elegirDia();
-}
-function proximosDias() {
-  const out = [], d = new Date(); d.setHours(0,0,0,0);
-  while (out.length < 6) { if (abierto(d)) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
-  return out;
-}
-const nombreDia = d => {
-  const h = new Date(); h.setHours(0,0,0,0);
-  const dif = Math.round((d - h) / 864e5);
-  return dif === 0 ? 'Hoy' : dif === 1 ? 'Mañana' : `${DIAS[d.getDay()][0].toUpperCase()+DIAS[d.getDay()].slice(1,3)} ${d.getDate()}`;
-};
-function elegirDia() {
-  estado.paso = 'dia';
-  bot('Próximos días con hueco (domingo y lunes cerramos):', proximosDias().map(d => [nombreDia(d), () => elegirHora(d)]));
-}
-function huecos(d) {
-  /* muestra: huecos cada 30 min dentro de cada tramo; algunos salen ocupados para que se vea real */
-  const res = [], limite = new Date(Date.now() + 60*60e3);
-  for (const [a, b] of TRAMOS[d.getDay()]) for (let t = a; t + Math.min(estado.servicio.m, 120) <= b; t += 30) {
-    const f = new Date(d); f.setHours(Math.floor(t/60), t%60);
-    if (f < limite) continue;
-    const ocupado = ((d.getDate() * 5 + t / 30) % 4) === 0 || ((d.getDate() + t / 30) % 6) === 2;
-    res.push([hm(t), ocupado]);
-  }
-  return res;
-}
-async function elegirHora(d) {
-  estado.dia = d; estado.paso = 'hora';
-  const h = huecos(d);
-  if (!h.some(x => !x[1])) { await bot('Ese día ya no queda hueco para este servicio. Mira otro:'); return elegirDia(); }
-  bot('¿A qué hora? Las tachadas ya están cogidas.', h.map(([txt, oc]) => [txt, () => { estado.hora = txt; pedirNombre(); }, oc]));
-}
-function pedirNombre() { estado.paso = 'nombre'; bot('Perfecto. ¿A nombre de quién la pongo?'); entrada.focus({preventScroll:true}); }
-function pedirTelefono() { estado.paso = 'telefono'; bot(`Gracias, ${estado.nombre}. ¿Un móvil para mandarte la confirmación y el recordatorio?`); entrada.focus({preventScroll:true}); }
-async function resumen() {
-  estado.paso = 'confirmar';
-  const d = estado.dia;
-  const fecha = `${DIAS[d.getDay()]} ${d.getDate()} de ${d.toLocaleDateString('es-ES',{month:'long'})}`;
-  await bot(`<b>${estado.servicio.n}</b>${fecha} a las ${estado.hora}<br>Unos ${dur(estado.servicio.m)}<br>A nombre de ${estado.nombre} · ${estado.telefono}<br>Carrer Ample 300, Terrassa`, null, 'ficha');
-  bot('¿La confirmo?', [['Sí, confírmala', confirmar], ['Cambiar día u hora', elegirDia], ['Cambiar servicio', menu]]);
-}
-async function confirmar() {
-  estado.paso = 'hecho';
-  await bot('¡Hecho! ✨ Tu cita está pedida. Te llega la confirmación por WhatsApp y un recordatorio el día antes. Si no puedes venir, contesta al recordatorio y la cambiamos.');
-  bot('¿Algo más?', [['Pedir otra cita', menu], ['Cerrar', cerrar]]);
-}
-function donde() {
-  bot('Estamos en Carrer Ample, 300 (Terrassa). Abrimos de martes a viernes de 9:00 a 13:00 y de 15:00 a 19:00, y el sábado de 9:00 a 14:00. Domingo y lunes cerramos. Teléfono: 658 66 04 28.')
-    .then(() => bot('¿Te doy cita?', [['Sí', menu]]));
-}
-document.getElementById('escribir').addEventListener('submit', e => {
-  e.preventDefault();
-  const t = entrada.value.trim(); if (!t) return;
-  entrada.value = ''; yo(t);
-  const x = t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  if (estado.paso === 'nombre') { estado.nombre = t.split(' ')[0].replace(/^./, c => c.toUpperCase()); return pedirTelefono(); }
-  if (estado.paso === 'telefono') {
-    if (t.replace(/\D/g, '').length < 9) return bot('Ese número parece incompleto. ¿Me lo repites? (9 cifras)');
-    estado.telefono = t; return resumen();
-  }
-  if (/precio|cuesta|cuanto|vale|tarifa/.test(x)) return bot('Depende del largo y de cómo tengas el pelo. Mayelin te lo dice antes de empezar, sin sorpresas. ¿Te doy cita?', [['Sí', menu]]);
-  if (/horario|abr|abierto|cierra|domingo|lunes|donde|direccion|llegar/.test(x)) return donde();
-  if (/boda|comunion|evento|fiesta|novia|recogido/.test(x)) return bot('¡Nos encantan los recogidos! 💐 Si es para un evento, mejor pide la cita con tiempo.', [['Pedir recogido', () => elegirServicio(6)]]);
-  if (/balayage/.test(x)) return elegirServicio(3);
-  if (/mecha/.test(x)) return elegirServicio(2);
-  if (/tinte|color|raiz|canas/.test(x)) return elegirServicio(1);
-  if (/corte|cortar|puntas/.test(x)) return elegirServicio(0);
-  if (/peinar|peinado|secar|ondas|plancha/.test(x)) return elegirServicio(5);
-  if (/tratamiento|brillo|hidrat|keratina/.test(x)) return elegirServicio(7);
-  if (/cita|reserv|hueco|libre|turno|hora/.test(x)) return menu();
-  bot('Te ayudo con citas, horario y servicios. ¿Qué te quieres hacer?', [['Pedir cita', menu], ['Horario y dirección', donde]]);
-});
 </script>
 </body>
 </html>
