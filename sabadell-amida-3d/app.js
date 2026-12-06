@@ -9,6 +9,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const lienzo = document.getElementById('escena');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,14 +58,16 @@ async function arrancar() {
   const carTex = new THREE.TextureLoader();
   function tex(n, srgb, rx, ry, ox, oy) { const t = carTex.load('img/tex/' + n + '.webp'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.offset.set(ox || 0, oy || 0);
     if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; }
-  const matFondo = new THREE.MeshStandardMaterial({ color: '#5a6170', roughness: 0.85, map: tex('noche_color', true, 1, 1), emissive: '#FFE2B8', emissiveMap: tex('noche_luz', true, 1, 1), emissiveIntensity: 0.6 });
+  const matFondo = new THREE.MeshBasicMaterial({ color: '#C9C2B6', map: tex('noche_color', true, 1, 1) });
   const TESELA = 11; // metros que ocupa una baldosa de la fachada de noche (16 plantas)
+  const geos = [];
   for (let i = 0; i < 46; i++) {
     const a = (i / 46) * Math.PI * 2 + Math.random() * 0.1, r = 25 + Math.random() * 14, h = 2 + Math.random() * 7, w = 1.5 + Math.random() * 2.5;
     const g = new THREE.BoxGeometry(w, h, w), uv = g.attributes.uv, ox = Math.random(), oy = Math.random();
     for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * w / TESELA + ox, uv.getY(k) * h / TESELA + oy);
-    const b = new THREE.Mesh(g, matFondo); b.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r); fondo.add(b);
+    g.translate(Math.cos(a) * r, h / 2, Math.sin(a) * r); geos.push(g);
   }
+  fondo.add(new THREE.Mesh(mergeGeometries(geos), matFondo)); geos.forEach((g) => g.dispose());
 
   // ---- la torre ----
   const PLANTAS = 7, POR_CARA = 6, LADO = 4.2, ALTO_P = 1.05, BASE = 0.6;
@@ -73,6 +76,15 @@ async function arrancar() {
   const ALTO_C = PLANTAS * ALTO_P + 0.5, BALD = 3.96, RX = LADO / BALD, RY = ALTO_C / BALD;
   const matCuerpo = new THREE.MeshStandardMaterial({ color: '#D9CFC6', roughness: 1, metalness: 0, envMapIntensity: 0.3, normalScale: new THREE.Vector2(1.4, 1.4),
     map: tex('ladrillo_color', true, RX, RY), normalMap: tex('ladrillo_normal', false, RX, RY), roughnessMap: tex('ladrillo_rugosidad', false, RX, RY), aoMap: tex('ladrillo_ao', false, RX, RY) });
+  const lc = document.createElement('canvas'); lc.width = 64; lc.height = 128; const lg = lc.getContext('2d');
+  const im = lg.createImageData(64, 128);
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 64; x++) {
+    const v = 1 - y / 127, u = x / 63, borde = Math.max(Math.exp(-u * u / 0.05), Math.exp(-(1 - u) * (1 - u) / 0.05));
+    const l = 0.28 + 0.55 * Math.pow(v, 1.6) * (0.45 + 0.55 * borde) + 0.12 * borde, k = (y * 64 + x) * 4;
+    im.data[k] = Math.min(255, l * 255); im.data[k + 1] = Math.min(255, l * 225); im.data[k + 2] = Math.min(255, l * 185); im.data[k + 3] = 255; }
+  lg.putImageData(im, 0, 0);
+  const luzHorneada = new THREE.CanvasTexture(lc); luzHorneada.colorSpace = THREE.SRGBColorSpace;
+  matCuerpo.lightMap = luzHorneada; matCuerpo.lightMapIntensity = 0; // 0 mientras hay focos reales
   const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(LADO, ALTO_C, LADO), matCuerpo);
   cuerpo.position.y = BASE + (PLANTAS * ALTO_P + 0.5) / 2 - 0.25; torre.add(cuerpo);
   // forjados (líneas de planta)
@@ -126,7 +138,7 @@ async function arrancar() {
   const focos = [];
   for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4, f = new THREE.SpotLight('#FFD39A', 60, 16, 0.55, 0.7, 1.6);
     f.position.set(Math.sin(a) * 4.2, 0.15, Math.cos(a) * 4.2); f.target.position.set(Math.sin(a) * 0.8, 7.5, Math.cos(a) * 0.8); torre.add(f, f.target); focos.push(f); }
-  escena.add(new THREE.AmbientLight('#5a6b8f', 0.45));
+  const ambiente = new THREE.AmbientLight('#5a6b8f', 0.45); escena.add(ambiente);
   const contra = new THREE.DirectionalLight('#5f86ff', 1.1); contra.position.set(6, 9, -10); escena.add(contra);
   const luna = new THREE.DirectionalLight('#9fb6ff', 1.0); luna.position.set(-8, 12, 6); escena.add(luna);
 
@@ -163,8 +175,8 @@ async function arrancar() {
   let cuenta = 0, tArr = 0, tMed = 0, nivel = 0, usarBloom = !Q.has('nobloom');
   function poner(n) { nivel = n; window.AMIDA_NIVEL = n;
     if (n >= 1) { renderer.setPixelRatio(1); composer.setPixelRatio(1); }
-    if (n >= 2) { usarBloom = false; focos.forEach((f) => { f.visible = false; }); luzCalida.visible = false; escena.environment = null; }
-    if (n >= 3) { renderer.setPixelRatio(0.75); fondo.visible = false; estrellas.visible = false; }
+    if (n >= 2) { usarBloom = false; focos.forEach((f) => { f.visible = false; }); luzCalida.visible = false; escena.environment = null; matCuerpo.lightMapIntensity = 3.0; ambiente.intensity = 0.6; matCuerpo.needsUpdate = true; matLosa.needsUpdate = true; matMarco.needsUpdate = true; }
+    if (n >= 3) { renderer.setPixelRatio(0.75); estrellas.visible = false; }
     if (n >= 4) { renderer.setPixelRatio(0.6); }
     ajustar(); }
   window.AMIDA_NIVEL = 0;
