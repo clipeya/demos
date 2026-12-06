@@ -31,7 +31,7 @@
       a.ts = new Date().toISOString(); a.crm = 'pendiente';
       var cuerpo = JSON.stringify({
         evento: 'propuesta_aceptada', consentimiento: true, whatsapp: a.whatsapp,
-        nombre: (P.prueba ? 'TEST ' : '') + a.nombre, negocio: a.negocio, demo: P.slug, producto: P.clave, importe: P.instalacion,
+        nombre: (P.prueba ? 'TEST ' : '') + a.nombre, negocio: a.negocio, demo: new URL('../', location.href).href, producto: P.clave, importe: P.instalacion,
         mensaje: 'Acepta ' + P.producto + ': ' + P.instalacion + ' € de instalación y ' + P.mes + ' € al mes (+ IVA), pago por adelantado. Web: ' + P.web + (P.prueba ? ' · TEST' : '')
       });
       var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
