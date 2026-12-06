@@ -1,11 +1,15 @@
 // showroom.js · concesionario en 3D que se recorre con el scroll: entras por la puerta de cristal,
-// avanzas por la nave y te paras delante de cada plataforma giratoria con un coche en 3D (pintado con el color
-// de la foto real) y una pantalla con la foto real, el nombre y el precio.
+// avanzas por la nave y te paras delante de cada proyector, donde el coche aparece en holograma a color
+// (modelos de ejemplo; el color sale de la foto real del coche, que no se enseña) con su nombre y precio.
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 const {coches, eur, valor} = window.TUNEL;
 const D = window.DATOS;
@@ -89,11 +93,10 @@ const puertas = [];
 [-1, 1].forEach(s => { const f = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO / 2 - 2, ALTO), matCristal); f.position.set(s * (ANCHO / 4 + 1), ALTO / 2, 3); escena.add(f); });
 const cartel = rotulo(D.nombre.toUpperCase(), D.acento, 5, 1.25); cartel.position.set(0, 4, 3.05); escena.add(cartel);
 
-// coche 3D (modelo ilustrativo) + plataformas + pantallas con la foto real
+// coches en holograma a color sobre su proyector (dos modelos de ejemplo que se alternan)
 const loader = new GLTFLoader();
 const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
 loader.setDRACOLoader(draco);
-const sombraTex = new THREE.TextureLoader().load('ferrari_ao.png');
 const plataformas = [];
 
 function colorDeFoto(img){
@@ -102,64 +105,92 @@ function colorDeFoto(img){
   const d = g.getImageData(8, 10, 24, 14).data; let r = 0, gg = 0, b = 0, peso = 0;
   for (let i = 0; i < d.length; i += 4){
     const max = Math.max(d[i], d[i + 1], d[i + 2]), min = Math.min(d[i], d[i + 1], d[i + 2]);
-    const w = 1 + (max - min) / 40;                    // pesan más los píxeles con color
+    const w = 1 + (max - min) / 40;
     r += d[i] * w; gg += d[i + 1] * w; b += d[i + 2] * w; peso += w;
   }
   const col = new THREE.Color(`rgb(${Math.round(r / peso)},${Math.round(gg / peso)},${Math.round(b / peso)})`), hsl = {};
-  col.getHSL(hsl);                                       // las fotos salen apagadas: más luz y algo más de color
-  col.setHSL(hsl.h, Math.min(1, hsl.s * 1.4), hsl.s < .15 ? Math.min(.9, hsl.l * 1.45) : Math.min(.6, hsl.l * 1.15));
-  return col;
+  col.getHSL(hsl);
+  return hsl.s < .18 ? null : col.setHSL(hsl.h, Math.max(.75, hsl.s), .55);   // gris/blanco/negro → color de la paleta
 }
+const PALETA = ['#38d6ff', '#ff3b5c', '#ffc23a', '#7c5cff', '#2bf0a8', '#ff7a2b'];
+
+const vertHolo = `varying vec3 vN; varying vec3 vV; varying vec3 vW;
+void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal);
+  vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`;
+const fragHolo = `uniform vec3 uColor; uniform float uT; uniform float uAparece; uniform float uBase;
+varying vec3 vN; varying vec3 vV; varying vec3 vW;
+void main(){
+  float h = vW.y - uBase, tope = uAparece * 1.9 - .15;
+  if (h > tope) discard;
+  vec3 n = length(vN) > 1e-4 ? normalize(vN) : vec3(0., 1., 0.);
+  float f = pow(clamp(1. - abs(dot(n, normalize(vV))), 0., 1.), 2.2);
+  float lineas = .55 + .45 * sin(vW.y * 90. - uT * 5.);
+  float barrido = smoothstep(.12, 0., abs(fract(h * .45 - uT * .35) - .5) - .38);
+  float borde = smoothstep(.12, 0., tope - h) * step(uAparece, .999);
+  float parpadeo = .92 + .08 * sin(uT * 37.) * sin(uT * 11.);
+  float a = (.012 + f * .42) * lineas + barrido * .05 + borde * .6;
+  gl_FragColor = vec4(clamp(uColor * (.6 + f * 1.1 + borde * 2.), 0., 3.), clamp(a * parpadeo, 0., 1.));
+}`;
+const vertCono = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
+const fragCono = `uniform vec3 uColor; uniform float uT; uniform float uAparece; varying vec2 vUv;
+void main(){ float a = pow(clamp(1. - vUv.y, 0., 1.), 2.5) * .12 * uAparece * (.85 + .15 * sin(vUv.x * 80. + uT * 2.));
+  gl_FragColor = vec4(uColor, a); }`;
 
 const texCarga = new THREE.TextureLoader();
 coches.forEach((c, i) => {
   const s = i % 2 === 0 ? -1 : 1, z = -(INICIO + i * PASO);
+  const color = new THREE.Color(PALETA[i % PALETA.length]);
   const grupo = new THREE.Group(); grupo.position.set(s * LADO, 0, z); escena.add(grupo);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.8, .22, 64), new THREE.MeshStandardMaterial({color: 0x15171b, metalness: .7, roughness: .25}));
+  // proyector
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.85, .22, 64), new THREE.MeshStandardMaterial({color: 0x101216, metalness: .8, roughness: .22}));
   base.position.y = .11; grupo.add(base);
-  const aro = new THREE.Mesh(new THREE.TorusGeometry(2.78, .025, 8, 96), new THREE.MeshBasicMaterial({color: acento}));
-  aro.rotation.x = Math.PI / 2; aro.position.y = .2; grupo.add(aro);
-  const foco = new THREE.SpotLight(0xffffff, ligero ? 40 : 70, 14, Math.PI / 7, .5, 1.4);
-  foco.position.set(0, ALTO - .3, 0); foco.target.position.set(0, 0, 0); grupo.add(foco, foco.target);
-  const giro = new THREE.Group(); giro.position.y = .22; grupo.add(giro);
-  const sombra = new THREE.Mesh(new THREE.PlaneGeometry(.655 * 4, 1.3 * 4), new THREE.MeshBasicMaterial({map: sombraTex, blending: THREE.MultiplyBlending, toneMapped: false, transparent: true}));
-  sombra.rotation.x = -Math.PI / 2; sombra.position.y = .005; giro.add(sombra);
-  // pantalla con la foto real, en la pared de su lado
-  const pw = 5.6, ph = pw * .66;
-  const matFoto = new THREE.MeshBasicMaterial({color: 0x222222, toneMapped: false});
-  const pantalla = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), matFoto);
-  pantalla.position.set(s * (ANCHO / 2 - .12), 2.9, z); pantalla.rotation.y = -s * Math.PI / 2; escena.add(pantalla);
-  const marco = new THREE.Mesh(new THREE.PlaneGeometry(pw + .14, ph + .14), new THREE.MeshBasicMaterial({color: acento}));
-  marco.position.copy(pantalla.position); marco.position.x += s * .01; marco.rotation.copy(pantalla.rotation); escena.add(marco);
-  const pintura = new THREE.MeshPhysicalMaterial({color: acento, metalness: 1, roughness: .45, clearcoat: 1, clearcoatRoughness: .03});
-  texCarga.load(c.foto, tex => {
-    tex.colorSpace = THREE.SRGBColorSpace;
-    const ar = tex.image.width / tex.image.height, ap = pw / ph;
-    if (ar > ap){ tex.repeat.set(ap / ar, 1); tex.offset.set((1 - ap / ar) / 2, 0); } else { tex.repeat.set(1, ar / ap); tex.offset.set(0, (1 - ar / ap) / 2); }
-    matFoto.map = tex; matFoto.color.set(0xffffff); matFoto.needsUpdate = true;
-    try { pintura.color.copy(colorDeFoto(tex.image)); } catch (e) {}
+  const uni = {uColor: {value: color}, uT: {value: 0}, uAparece: {value: 0}, uBase: {value: .23}};
+  const matAro = new THREE.MeshBasicMaterial({color, toneMapped: false});
+  [2.78, 2.2, 1.4].forEach((r, k) => {
+    const aro = new THREE.Mesh(new THREE.TorusGeometry(r, k ? .012 : .03, 8, 128), matAro);
+    aro.rotation.x = Math.PI / 2; aro.position.y = .225; grupo.add(aro);
   });
-  plataformas.push({grupo, giro, pintura, z, s, visible: true});
+  const disco = new THREE.Mesh(new THREE.CircleGeometry(2.7, 64), new THREE.MeshBasicMaterial({color, transparent: true, opacity: .1, toneMapped: false, depthWrite: false}));
+  disco.rotation.x = -Math.PI / 2; disco.position.y = .224; grupo.add(disco);
+  const cono = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.7, 2.8, 64, 1, true),
+    new THREE.ShaderMaterial({uniforms: uni, vertexShader: vertCono, fragmentShader: fragCono, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide}));
+  cono.position.y = 1.62; grupo.add(cono);
+  const luz = new THREE.PointLight(color, 6, 7, 1.6); luz.position.y = 1; grupo.add(luz);
+  const giro = new THREE.Group(); giro.position.y = .23; grupo.add(giro);
+  const mat = new THREE.ShaderMaterial({uniforms: uni, vertexShader: vertHolo, fragmentShader: fragHolo, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide, toneMapped: false});
+  // color del coche real (sale de su foto, que no se enseña)
+  texCarga.load(c.foto, tex => { try { const col = colorDeFoto(tex.image); if (col){ color.copy(col); } } catch (e) {} tex.dispose(); });
+  plataformas.push({grupo, giro, mat, uni, luz, z, s, aparece: 0});
 });
 
-loader.load('ferrari.glb', gltf => {
+const MODELOS = [{url: 'ferrari.glb', escala: 1.15, dz: 0}, {url: 'concept.glb', escala: 1.0, dz: -.24}];
+let cargados = 0;
+MODELOS.forEach((m, k) => loader.load(m.url, gltf => {
   const modelo = gltf.scene;
-  const cristal = new THREE.MeshPhysicalMaterial({color: 0xffffff, metalness: .25, roughness: 0, transmission: ligero ? 0 : 1, transparent: ligero, opacity: ligero ? .35 : 1});
-  const detalle = new THREE.MeshStandardMaterial({color: 0xffffff, metalness: 1, roughness: .5});
-  ['rim_fl', 'rim_fr', 'rim_rr', 'rim_rl', 'trim'].forEach(n => { const o = modelo.getObjectByName(n); if (o) o.material = detalle; });
-  const g = modelo.getObjectByName('glass'); if (g) g.material = cristal;
-  plataformas.forEach(p => {
+  plataformas.forEach((p, i) => {
+    if (i % MODELOS.length !== k) return;
     const copia = modelo.clone(true);
-    const cuerpo = copia.getObjectByName('body'); if (cuerpo) cuerpo.material = p.pintura;
-    copia.scale.setScalar(1.15); copia.rotation.y = p.s * .6;
-    p.giro.add(copia);
+    copia.traverse(o => { if (o.isMesh){ o.material = p.mat; o.frustumCulled = false; } });
+    copia.scale.setScalar(m.escala); copia.position.z = m.dz;
+    const pivote = new THREE.Group(); pivote.add(copia); pivote.rotation.y = p.s * .6;
+    p.giro.add(pivote);
   });
-  $('cargando')?.remove();
-});
+  if (++cargados === MODELOS.length) $('cargando')?.remove();
+}));
 
+// brillo de los hologramas (solo en ordenador)
+let compositor = null, brillo = null;
+if (!ligero){
+  compositor = new EffectComposer(render);
+  compositor.addPass(new RenderPass(escena, camara));
+  brillo = new UnrealBloomPass(new THREE.Vector2(256, 256), .45, .35, .82);
+  compositor.addPass(brillo); compositor.addPass(new OutputPass());
+}
 function ajusta(){
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   render.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+  if (compositor){ compositor.setPixelRatio(render.getPixelRatio()); compositor.setSize(w, h); }
 }
 ajusta(); addEventListener('resize', ajusta);
 
@@ -231,11 +262,16 @@ function bucle(t){
     const d = Math.abs(pose.z - p.z);
     p.grupo.visible = d < 40;
     if (!quieto) p.giro.rotation.y = s * .25 + p.s;
+    const meta = d < 18 ? 1 : 0;
+    p.aparece += (meta - p.aparece) * Math.min(1, dt * (meta ? .9 : 3));
+    if (quieto) p.aparece = meta;
+    p.uni.uAparece.value = p.aparece; p.uni.uT.value = s;
+    p.luz.intensity = 6 * p.aparece;
   });
   const llegado = Math.abs(objetivo.z - pose.z) < .6;
   ponFicha(objetivo.parado >= 0 && llegado ? objetivo.parado : -1);
   intro.classList.toggle('fuera', pose.z < 8);
   pista.style.opacity = pose.z < 8 ? 0 : 1;
-  render.render(escena, camara);
+  compositor ? compositor.render() : render.render(escena, camara);
 }
 requestAnimationFrame(bucle);
