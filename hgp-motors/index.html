@@ -167,6 +167,33 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .paseo-fin h2{font-size:clamp(30px,5vw,64px)}
 .paseo-fin p{color:#E4E6EA;margin-top:10px}
 #tunel .intro{display:none}
+
+/* exposición real (7-dic): hologramas encima de la plataforma real */
+#lienzo{position:absolute;display:block;mix-blend-mode:screen;pointer-events:none;transition:opacity .4s}
+.paseo-sombra{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 70%,rgba(0,0,0,.05) 0,rgba(0,0,0,.62) 70%,rgba(0,0,0,.8) 100%)}
+.paseo-fijo .ficha-tunel{top:96px;bottom:auto;align-items:flex-start;pointer-events:none}
+.paseo-fijo .ficha-tunel.ver{pointer-events:auto}
+.paseo-fijo .barra-tunel{top:72px}
+.paseo-fijo{--texto:#F2F3F5;--gris:#C3C8CF;--linea:rgba(255,255,255,.14);color:#F2F3F5}
+.paseo-fijo .ficha-tunel h2,.paseo-fijo .precio-gr .p{text-shadow:0 3px 24px rgba(0,0,0,.6)}
+.paseo-fijo .b-linea{border-color:rgba(255,255,255,.45);color:#fff;background:rgba(0,0,0,.25)}
+@media (max-width:900px){.paseo-fin{top:110px;bottom:auto}.paseo-fijo .ficha-tunel{top:84px}.paseo-fijo .ficha-tunel h2{font-size:24px}.paseo-fijo .precio-gr .p{font-size:32px}.paseo-fijo .precio-gr .acciones{margin-top:10px}}
+
+/* resto de la web con los colores de su nave: suelo gris claro, blanco, negro y rojo */
+:root{--fondo:#EDEDEA;--fondo2:#FFFFFF;--texto:#121316;--gris:#5C6169;--linea:rgba(18,19,22,.12)}
+.barra:not(.solida) .marca,.barra:not(.solida) nav a:not(.boton){color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.barra.solida{background:rgba(255,255,255,.94);border-bottom:1px solid var(--linea)}
+.barra.solida nav a:not(.boton){color:#2B2E34}
+.b-linea{border-color:rgba(18,19,22,.3)}
+.filtros button{color:#2B2E34}
+.coche{box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.coche:hover{border-color:rgba(18,19,22,.35)}
+.coche .img{background-color:#d9d9d6}
+.campo label{color:#3A3E45}
+input[type=range]{background:rgba(18,19,22,.15)}
+.form input,.form select{background:#F6F6F4}
+#stock{border-top:4px solid var(--acento)}
+.ventana .img{background-color:#d9d9d6}
 </style>
 </head>
 <body>
@@ -196,31 +223,22 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h1 class="ancha" id="titular"></h1>
         <p id="lema"></p>
       </div>
-      <div class="paseo-fin" id="paseoFin"><h2 class="ancha">La sala de exposición</h2><p>Sigue bajando: cada coche aparece en holograma, con su precio.</p></div>
-      <div class="pista" id="paseoPista" aria-hidden="true"><i></i>Baja para entrar</div>
-    </div>
-  </section>
-
-  <section id="tunel" style="padding:0" aria-label="Stock destacado en 3D">
-    <div class="escenario">
+      <div class="paseo-sombra" id="paseoSombra"></div>
       <canvas id="lienzo" aria-hidden="true"></canvas>
       <div class="barra-tunel" aria-hidden="true"><i id="barraTunel"></i></div>
-      <div class="capa">
-        <div class="intro" id="intro"></div>
-        <div class="ficha-tunel" id="fichaTunel">
-          <div>
-            <div class="num" id="ftNum"></div>
-            <h2 class="ancha" id="ftNombre"></h2>
-            <div class="datos-linea" id="ftDatos"></div>
-          </div>
-          <div class="precio-gr">
-            <div class="p" id="ftPrecio"></div>
-            <div class="acciones"><button class="boton b-acento" type="button" id="ftLoQuiero">Lo quiero</button><button class="boton b-linea" type="button" id="ftVer">Ver ficha</button></div>
-          </div>
+      <div class="ficha-tunel" id="fichaTunel">
+        <div>
+          <div class="num" id="ftNum"></div>
+          <h2 class="ancha" id="ftNombre"></h2>
+          <div class="datos-linea" id="ftDatos"></div>
         </div>
-        <div class="pista" id="pista" aria-hidden="true"><i></i>Baja para recorrer la sala</div>
-        <div class="cargando" id="cargando">Abriendo el concesionario…</div>
+        <div class="precio-gr">
+          <div class="p" id="ftPrecio"></div>
+          <div class="acciones"><button class="boton b-acento" type="button" id="ftLoQuiero">Lo quiero</button><button class="boton b-linea" type="button" id="ftVer">Ver ficha</button></div>
+        </div>
       </div>
+      <div class="paseo-fin" id="paseoFin"><h2 class="ancha">La exposición</h2><p>Sigue bajando: cada coche aparece en holograma sobre la plataforma, con su precio.</p></div>
+      <div class="pista" id="paseoPista" aria-hidden="true"><i></i>Baja para entrar</div>
     </div>
   </section>
 
@@ -295,7 +313,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   $('cerrarAviso')?.addEventListener('click', () => { av.remove(); try { sessionStorage.setItem('avisoVisto', '1'); } catch (e) {} });
 
   // barra
-  const barra = $('barra'), tunel = $('tunel');
+  const barra = $('barra'), tunel = $('paseo');
   addEventListener('scroll', () => barra.classList.toggle('solida', scrollY > tunel.offsetTop + tunel.offsetHeight - 80), {passive: true});
 
   // revelados
@@ -389,41 +407,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>
-window.SIN_FACHADA = true;
-window.MODELOS_COCHE = {0: 'hgp_01.glb', 1: 'hgp_02.glb', 2: 'hgp_03.glb', 3: 'hgp_04.glb', 4: 'hgp_05.glb', 5: 'hgp_06.glb'};
-(function(){
-  const sec = document.getElementById('paseo'), v = document.getElementById('paseoVideo');
-  const poster = document.getElementById('paseoPoster'), plat = document.getElementById('paseoPlataforma');
-  const texto = document.getElementById('paseoTexto'), fin = document.getElementById('paseoFin'), pista = document.getElementById('paseoPista');
-  const vert = matchMedia('(max-aspect-ratio: 1/1)').matches, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const suf = vert ? 'v' : 'h';
-  poster.src = 'paseo/inicio_' + suf + '.jpg'; plat.src = 'paseo/plataforma_' + suf + '.jpg';
-  v.src = 'paseo/paseo_' + suf + '.mp4'; v.muted = true;
-  let dur = 7.9, listoV = false, actual = 0, objetivo = 0;
-  v.addEventListener('loadedmetadata', () => { dur = v.duration || dur; });
-  v.addEventListener('canplay', () => { listoV = true; poster.style.opacity = 0; }, {once: true});
-  // en iOS hace falta un play/pause para poder mover el vídeo a mano
-  const desbloquea = () => { const pr = v.play(); pr && pr.then(() => v.pause()).catch(() => {}); removeEventListener('touchstart', desbloquea); };
-  addEventListener('touchstart', desbloquea, {passive: true});
-  v.load();
-  const cl = x => Math.min(Math.max(x, 0), 1), sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-  function bucle(){
-    requestAnimationFrame(bucle);
-    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = cl(-r.top / total);
-    objetivo = sm(.02, .8, p) * (dur - .05);
-    actual += (objetivo - actual) * (quieto ? 1 : .16);
-    if (listoV && Math.abs(v.currentTime - actual) > .03 && !v.seeking) v.currentTime = actual;
-    plat.style.opacity = sm(.8, .92, p);
-    texto.style.opacity = 1 - sm(.02, .14, p); texto.style.transform = 'translateY(' + (-30 * sm(.02, .14, p)) + 'px)';
-    fin.style.opacity = sm(.9, .97, p);
-    pista.style.opacity = 1 - sm(.02, .08, p);
-  }
-  bucle();
-})();
-</script>
-<script type="module" src="showroom.js"></script>
+<script>window.MODELOS_COCHE = {0: 'hgp_01.glb', 1: 'hgp_02.glb', 2: 'hgp_03.glb', 3: 'hgp_04.glb', 4: 'hgp_05.glb', 5: 'hgp_06.glb'};</script>
+<script type="module" src="expo.js"></script>
 </body>
 </html>
