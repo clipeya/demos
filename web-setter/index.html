@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Clipeya · Webs, embudos, WhatsApp y CRM que traen clientes</title>
+<meta name="description" content="Webs, tiendas, CRM, chat y automatizaciones para negocios que quieren más clientes: tiendas online y negocios locales.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="img/clipeya_spark_favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/respaldo.jpg" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" href="img/respaldo_movil.jpg" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+<!-- Revisión 7-dic · se mantiene lo que Gerard aprobó (la galería 3D circular con obra real y la cámara que viaja con el scroll);
+     cambia: ángulo «sistema completo que trae clientes», catálogo entero en 4 familias, más obra real difuminada,
+     tipografía Geist (sin serifa, regla 20), sistema 3D en el centro del anillo, tramos fijados con GSAP ScrollTrigger y calidad adaptativa. -->
+<style>
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --tinta:#0b0b0c;
+  --panel:#141416;
+  --papel:#f0efec;
+  --gris:#a19f9b;
+  --gris-claro:#cdcbc7;
+  --acento:#ff4d1f;
+  --acento-hondo:#e23f12;
+  --linea:rgba(240,239,236,.2);
+  --linea-suave:rgba(240,239,236,.1);
+  --v92:rgba(11,11,12,.92);--v90:rgba(11,11,12,.9);--v80:rgba(11,11,12,.8);--v78:rgba(11,11,12,.78);--v55:rgba(11,11,12,.55);--v45:rgba(11,11,12,.45);
+  --velo-medio:rgba(11,11,12,.5);--velo-nada:rgba(11,11,12,0);
+  --f:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --curva:cubic-bezier(.16,.84,.24,1);
+  --margen:clamp(16px,5vw,72px);
+  --ancho:1280px;
+  interpolate-size:allow-keywords;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tinta);color:var(--papel);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+.saltar{position:absolute;left:12px;top:-80px;z-index:10;background:var(--papel);color:var(--tinta);padding:10px 16px;border-radius:999px;font-weight:600}
+.saltar:focus{top:12px}
+
+#respaldo,#escena{position:fixed;inset:0;width:100%;height:100%}
+#respaldo{background:var(--tinta) url(img/respaldo.jpg) center/cover no-repeat}
+@media (max-aspect-ratio:4/5){#respaldo{background-image:url(img/respaldo_movil.jpg)}}
+#escena{display:block;opacity:0;transition:opacity 1.4s var(--curva)}
+#escena.lista{opacity:1}
+.velo{position:fixed;inset:0;pointer-events:none;background:linear-gradient(to top,var(--v92) 0%,var(--v78) 26%,var(--v55) 38%,var(--velo-nada) 48%)}
+@media (min-width:900px){.velo{background:linear-gradient(90deg,var(--v90) 0%,var(--v90) 24%,var(--v45) 38%,var(--velo-nada) 46%),linear-gradient(to top,var(--velo-medio) 0%,var(--velo-nada) 30%)}}
+.velo,.velo-portada{transition:opacity .8s var(--curva)}
+.velo-portada{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 62% 50% at 50% 64%,var(--velo-medio) 0%,var(--velo-nada) 100%),linear-gradient(to top,var(--velo-medio) 0%,var(--velo-nada) 28%)}
+.en-portada .velo{opacity:0}
+.en-portada .velo-portada{opacity:1}
+.velo-arriba{position:fixed;left:0;right:0;top:0;height:120px;z-index:3;pointer-events:none;background:linear-gradient(to bottom,var(--v92) 0%,var(--v78) 45%,var(--velo-nada) 100%)}
+/* grano fino fijo: profundidad sin fondo plano (no se mueve con el scroll) */
+.grano{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* cabecera: isla flotante */
+.cabecera{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border:1px solid var(--linea-suave);border-radius:999px;background:rgba(20,20,22,.72);width:max-content;max-width:calc(100% - 24px)}
+@supports (backdrop-filter:blur(1px)){.cabecera{background:rgba(20,20,22,.5);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}}
+.cabecera .logo img{height:22px;width:auto;display:block}
+.cabecera nav{display:none;gap:2px;margin:0 6px 0 18px}
+@media (min-width:900px){.cabecera nav{display:flex}}
+.cabecera nav a{font-size:14px;color:var(--gris-claro);text-decoration:none;padding:9px 12px;border-radius:999px;transition:color .25s var(--curva),background-color .25s var(--curva)}
+.cabecera nav a:hover{color:var(--papel);background-color:rgba(240,239,236,.08)}
+.cabecera a.hablar{margin-left:12px;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 16px;border-radius:999px;background:var(--papel);color:var(--tinta);transition:transform .3s var(--curva)}
+.cabecera a.hablar i{width:32px;height:32px;border-radius:50%;background:var(--acento);display:grid;place-items:center;transition:transform .35s var(--curva)}
+.cabecera a.hablar i::before{content:"";width:8px;height:8px;border-top:2px solid var(--tinta);border-right:2px solid var(--tinta);transform:translateX(-1px) rotate(45deg)}
+.cabecera a.hablar:hover i{transform:translateX(2px)}
+.cabecera a.hablar:active{transform:scale(.97)}
+
+main{position:relative;z-index:2}
+.pantalla{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:104px var(--margen) clamp(32px,8vh,88px);max-width:calc(var(--ancho) + 2 * var(--margen));margin:0 auto}
+@media (min-width:900px){.pantalla{align-items:center}}
+.caja{position:relative;max-width:33rem;min-width:0}
+.caja::before{content:"";position:absolute;inset:-14% -22%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--v55) 0%,var(--velo-nada) 100%)}
+@media (min-width:900px){.obra .caja{max-width:min(28rem,36vw)}}
+@media (min-width:900px){.obra .caja::before{inset:-22% -40% -22% -45%;background:radial-gradient(closest-side,rgba(11,11,12,.84),rgba(11,11,12,0))}}
+
+h1,h2,h3,h4{margin:0;overflow-wrap:break-word;min-width:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(46px,7.6vw,112px);line-height:.94;letter-spacing:-.045em;margin-bottom:.3em}
+h2{font-size:clamp(40px,5vw,80px);line-height:.96;letter-spacing:-.04em;margin-bottom:.34em}
+h3{font-size:clamp(22px,2vw,28px);line-height:1.1;letter-spacing:-.02em}
+h4{font:600 18px/1.3 var(--f)}
+.ceja{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gris-claro);background:rgba(11,11,12,.5)}
+.ceja::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acento);box-shadow:0 0 12px var(--acento)}
+.frase{font-size:clamp(18px,1.5vw,22px);line-height:1.5;margin:0 0 1.3em;max-width:30em;text-wrap:pretty;color:var(--gris-claro)}
+.frase strong{color:var(--papel);font-weight:500}
+.pie{color:var(--gris);font-size:15px;margin:0}
+.pie a{color:var(--papel);text-underline-offset:3px}
+
+.portada{justify-content:center;text-align:center;align-items:center}
+.portada .caja{max-width:62rem;margin-top:20vh}
+.portada .caja::before{inset:-6% -4%;background:radial-gradient(closest-side,var(--v78) 0%,var(--v55) 55%,var(--velo-nada) 100%)}
+@media (min-width:900px){.portada .caja{margin-top:28vh}}
+.portada .frase{margin-left:auto;margin-right:auto;max-width:36em}
+.portada h1 .p{display:inline-block;will-change:transform}
+.portada h1 em{font-style:normal;color:var(--acento)}
+.hechos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:22px 0 0;padding:0;font-size:14px;color:var(--gris)}
+.hechos li{display:flex;align-items:center;gap:8px}
+.hechos li::before{content:"";width:14px;height:1.5px;background:var(--acento)}
+
+.rotulo{display:none}
+@media (min-width:900px){
+  .rotulo{display:block;position:absolute;left:67%;bottom:clamp(20px,4.5vh,52px);transform:translate(-50%,0);margin:0;font:600 clamp(26px,2.4vw,40px)/1 var(--f);letter-spacing:-.03em;color:var(--papel);opacity:.94;pointer-events:none;white-space:nowrap}
+  .rotulo span{font:400 14px/1 var(--f);letter-spacing:0;color:var(--gris-claro);margin-left:14px;vertical-align:middle}
+}
+
+.acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 8px 0 24px;border-radius:999px;font:600 16px/1 var(--f);text-decoration:none;border:1px solid transparent;cursor:pointer;background-color:var(--acento);color:var(--tinta);transition:transform .35s var(--curva),background-color .35s var(--curva),border-color .35s var(--curva),color .35s var(--curva)}
+.boton i{width:36px;height:36px;border-radius:50%;background:rgba(11,11,12,.14);display:grid;place-items:center;transition:transform .4s var(--curva)}
+.boton i::before{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-1px) rotate(45deg)}
+.boton:hover{background-color:var(--acento-hondo);transform:translateY(-2px)}
+.boton:hover i{transform:translate(2px,-1px) scale(1.05)}
+.boton.claro{background-color:transparent;color:var(--papel);border-color:var(--linea);padding:0 24px}
+.boton.claro:hover{border-color:var(--papel);background-color:var(--papel);color:var(--tinta)}
+.boton:active{transform:translateY(0) scale(.98)}
+.boton:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* pantallas anchas: panel propio para que el 3D no moleste a la lectura */
+.ancha{align-items:flex-start}
+@media (min-width:900px){.ancha{align-items:center}}
+.ancha .caja{max-width:76rem;width:100%;background-color:var(--v80);border:1px solid var(--linea-suave);border-radius:28px;padding:clamp(24px,3.4vw,52px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ancha .caja::before{display:none}
+.ancha h2{max-width:14em}
+
+/* el sistema: 4 piezas que se encienden una tras otra */
+#sistema .caja{max-width:min(34rem,100%)}
+@media (min-width:900px){#sistema .caja{max-width:min(31rem,40vw)}}
+.flujo{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0}
+.flujo li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--linea-suave);opacity:.42;transition:opacity .5s var(--curva)}
+.flujo li:last-child{border-bottom:1px solid var(--linea-suave)}
+.flujo li.encendido{opacity:1}
+.flujo .n{grid-row:1 / span 2;font:500 13px/1 var(--f);letter-spacing:.08em;color:var(--gris);padding-top:7px}
+.flujo li.encendido .n{color:var(--acento)}
+.flujo h3{font-size:clamp(21px,1.8vw,26px)}
+.flujo p{margin:4px 0 0;font-size:16px;color:var(--gris-claro);line-height:1.45}
+.flujo h3,.flujo p,.flujo small{grid-column:2}
+.flujo small{display:block;margin-top:6px;font-size:13px;color:var(--gris);letter-spacing:.02em}
+.flujo li::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--curva)}
+.flujo li.encendido::after{transform:scaleX(1)}
+
+/* más trabajos: tira horizontal fijada en escritorio, rejilla en móvil */
+#obras{display:block;max-width:none;padding-left:0;padding-right:0;align-items:stretch}
+#obras .cabeza{width:100%}
+#obras .cabeza{max-width:calc(var(--ancho) + 2 * var(--margen));margin:0 auto;padding:0 var(--margen)}
+#obras .cabeza .caja{max-width:40rem}
+.tira{list-style:none;margin:28px 0 0;padding:0 var(--margen);display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:600px) and (max-width:899px){.tira{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){
+  #obras{min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:clip}
+  .tira{display:flex;gap:24px;width:max-content;padding-right:30vw;will-change:transform}
+  .tira li{width:min(36vw,520px);flex:none}
+}
+.carta{position:relative;border-radius:22px;padding:6px;background:var(--panel);border:1px solid var(--linea-suave);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.carta figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--panel)}
+.carta img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--curva)}
+.carta:hover img{transform:scale(1.03)}
+.carta .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:14px 10px 8px}
+.carta h3{font-size:20px}
+.carta p{margin:4px 10px 10px;font-size:15px;color:var(--gris-claro)}
+.carta .fam{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acento);white-space:nowrap}
+
+/* qué montamos */
+.familias{display:grid;gap:28px 40px;margin-top:clamp(20px,2.4vw,28px)}
+@media (min-width:900px){.familias{grid-template-columns:repeat(3,1fr)}}
+.familia{border-top:1px solid var(--linea);padding-top:16px}
+.familia h3{display:flex;align-items:baseline;gap:10px;font-size:clamp(22px,1.9vw,26px)}
+.familia h3 span{font:500 13px/1 var(--f);color:var(--acento);letter-spacing:.06em}
+.ofertas{list-style:none;margin:12px 0 0;padding:0}
+.ofertas li{padding:10px 0;border-bottom:1px solid var(--linea-suave)}
+.ofertas li:last-child{border-bottom:0}
+.ofertas b{display:block;font-size:17px;font-weight:600}
+.ofertas .desc{display:block;color:var(--gris-claro);font-size:15px;line-height:1.45}
+.ofertas .px:empty{display:none}
+.notas-tarifas{margin:28px 0 0;display:grid;gap:10px;padding-top:20px;border-top:1px solid var(--linea)}
+@media (min-width:900px){.notas-tarifas{grid-template-columns:repeat(4,1fr);gap:24px}}
+.notas-tarifas p{margin:0;color:var(--gris-claro);font-size:15px}
+.notas-tarifas strong{display:block;color:var(--papel);font-weight:600;margin-bottom:2px}
+
+/* dos maneras de trabajar */
+.maneras{display:grid;gap:16px;margin-top:8px}
+@media (min-width:900px){.maneras{grid-template-columns:1fr 1fr;gap:20px}}
+.manera{border-radius:22px;padding:6px;background:rgba(240,239,236,.04);border:1px solid var(--linea-suave)}
+.manera > div{border-radius:16px;padding:clamp(20px,2.4vw,32px);background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);height:100%}
+.manera.fuerte > div{background:linear-gradient(160deg,rgba(255,77,31,.16),rgba(20,20,22,1) 55%)}
+.manera .para-quien{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+.manera h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:10px}
+.manera p{margin:0 0 10px;color:var(--gris-claro);font-size:16px}
+.manera ul{margin:10px 0 0;padding:0;list-style:none}
+.manera li{position:relative;padding-left:20px;margin:0 0 8px;font-size:16px}
+.manera li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:1.5px;background-color:var(--acento)}
+
+/* cómo trabajamos */
+.pasos{list-style:none;margin:clamp(20px,2.4vw,32px) 0 0;padding:0;display:grid;gap:24px;counter-reset:paso}
+@media (min-width:900px){.pasos{grid-template-columns:repeat(4,1fr);gap:32px}}
+.pasos li{counter-increment:paso;border-top:1px solid var(--linea);padding-top:16px}
+.pasos li::before{content:"0" counter(paso);display:block;font:500 14px/1 var(--f);letter-spacing:.08em;color:var(--acento);margin-bottom:14px}
+.pasos h3{margin-bottom:8px}
+.pasos p{margin:0;font-size:16px;color:var(--gris-claro)}
+.herramientas{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(24px,3vw,36px) 0 0;padding:0;list-style:none}
+.herramientas li{font-size:14px;padding:8px 14px;border:1px solid var(--linea);border-radius:999px;color:var(--gris-claro)}
+.herramientas li:first-child{border:0;padding-left:0;color:var(--gris)}
+.siempre{margin:20px 0 0;font-size:15px;color:var(--gris);max-width:60em}
+.siempre strong{color:var(--papel);font-weight:600}
+.somos{display:flex;gap:20px;align-items:center;margin-top:clamp(24px,3vw,36px);padding-top:clamp(20px,2.6vw,28px);border-top:1px solid var(--linea)}
+.somos img{width:44px;height:44px;flex:none}
+.somos p{margin:0;font-size:18px;max-width:44em}
+.somos strong{font-weight:600}
+
+/* cierre: formulario y dudas */
+form.enlace{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+form.enlace input{flex:1 1 15rem;min-width:0;min-height:52px;padding:0 20px;border-radius:999px;border:1px solid var(--linea);background-color:var(--panel);color:var(--papel);font:400 16px/1 var(--f)}
+form.enlace input::placeholder{color:var(--gris)}
+form.enlace .acepto{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--gris-claro);text-align:left}
+form.enlace .acepto input{flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;margin:1px 0 0;border-radius:4px;accent-color:var(--acento)}
+form.enlace .acepto a{color:inherit;text-underline-offset:3px}
+@media (max-width:899px){
+  #sistema{align-items:flex-start;padding-top:50svh}
+  #sistema .caja{width:100%}
+  #sistema .caja::before{inset:-8% -12% -2%;background:linear-gradient(to bottom,var(--velo-nada) 0%,var(--v78) 14%,var(--v90) 40%)}
+  #sistema h2{font-size:clamp(44px,12.4vw,60px)}
+  .flujo li{grid-template-columns:62px 1fr;padding:18px 0}
+  .flujo .n{font:600 34px/1 var(--f);letter-spacing:-.04em;padding-top:0}
+  .flujo small{display:none}
+  .flujo p{font-size:15px}
+  .obra h2{font-size:clamp(42px,11.6vw,58px)}
+  .obra .pie{font-size:13px;letter-spacing:.02em}
+  #obras .cabeza h2{font-size:clamp(44px,12.4vw,60px)}
+  .tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--margen) 10px;scroll-padding:0 var(--margen);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .tira::-webkit-scrollbar{display:none}
+  .tira li{flex:0 0 84vw;max-width:380px;scroll-snap-align:start}
+  .tira .carta{height:100%}
+  .tira .carta figure{aspect-ratio:1/1}
+  .tira .carta img{object-position:30% 0}
+}
+.desliza{display:none;align-items:center;gap:10px;margin:14px 0 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.desliza::after{content:"";width:48px;height:1px;background:linear-gradient(90deg,var(--acento),transparent)}
+.tira{counter-reset:obra}
+.tira li{counter-increment:obra}
+.carta::after{content:counter(obra,decimal-leading-zero) " / 09";position:absolute;top:16px;left:16px;padding:6px 10px;border-radius:999px;background:rgba(11,11,12,.72);font:500 12px/1 var(--f);letter-spacing:.08em;color:var(--papel);pointer-events:none}
+@media (max-width:899px){.desliza{display:flex}}
+@media (max-width:899px){
+  #empezar{align-items:flex-start;padding-top:56svh}
+  #empezar .caja{width:100%;max-width:40rem;background-color:var(--panel);border:1px solid var(--linea-suave);border-radius:24px;padding:24px}
+  #empezar .caja::before{display:none}
+}
+.otra{display:inline-block;margin:0 0 16px;font-size:16px;color:var(--gris-claro);text-underline-offset:3px;min-height:44px;line-height:44px}
+.otra:hover{color:var(--papel)}
+.error{color:var(--acento);font-size:15px;margin:0 0 12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dudas{margin-top:clamp(28px,4vh,44px)}
+.dudas h3{margin-bottom:8px}
+.duda{border-top:1px solid var(--linea)}
+.duda:last-child{border-bottom:1px solid var(--linea)}
+.duda summary{list-style:none;cursor:pointer;padding:16px 32px 16px 0;position:relative;font-size:17px;font-weight:600}
+.duda summary::-webkit-details-marker{display:none}
+.duda summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:1.5px solid var(--papel);border-bottom:1.5px solid var(--papel);transform:translateY(-70%) rotate(45deg);transition:transform .4s var(--curva)}
+.duda[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.duda p{margin:0 0 16px;font-size:16px;color:var(--gris-claro)}
+.duda::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--curva),content-visibility .45s allow-discrete}
+.duda[open]::details-content{block-size:auto}
+
+.avance{position:fixed;right:var(--margen);top:50%;z-index:3;display:none;flex-direction:column;gap:10px;transform:translateY(-50%)}
+@media (min-width:900px){.avance{display:flex}}
+.avance a{display:block;width:2px;height:30px;background-color:var(--linea);transform:scaleY(.6);transition:background-color .4s var(--curva),transform .4s var(--curva)}
+.avance a[aria-current="true"]{background-color:var(--acento);transform:none}
+
+/* entradas: el texto de cada tramo sube y se funde (0,9 s, curva propia); un solo tramo con texto a la vez */
+.js .caja > *{opacity:0;transform:translateY(22px);transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.js .caja > *:nth-child(2){transition-delay:.08s}
+.js .caja > *:nth-child(3){transition-delay:.16s}
+.js .caja > *:nth-child(n+4){transition-delay:.24s}
+.js .visto .caja > *{opacity:1;transform:none}
+.js .portada .caja > *{opacity:1;transform:none}
+.js .pantalla .caja,.js .pantalla .rotulo,.js #obras .tira{transition:opacity .22s ease,visibility 0s linear .22s}
+.js .pantalla:not(.activa) .caja,.js .pantalla:not(.activa) .rotulo,.js #obras:not(.activa) .tira{opacity:0!important;visibility:hidden}
+.js .pantalla.activa .caja,.js .pantalla.activa .rotulo,.js #obras.activa .tira{opacity:1;visibility:visible;transition:opacity .45s ease .3s,visibility 0s}
+@media (prefers-reduced-motion:reduce){
+  #escena,.boton,.avance a,.cabecera a.hablar,.flujo li,.carta img{transition:none}
+  .duda::details-content{transition:none}
+  .js .caja > *{opacity:1;transform:none;transition:none}
+  .js .pantalla .caja,.js .pantalla .rotulo{transition:none!important}
+  .flujo li{opacity:1}
+}
+.legal{position:relative;z-index:2;padding:20px var(--margen) 28px;font-size:14px;color:var(--gris);background:var(--tinta);display:flex;gap:16px;flex-wrap:wrap}
+.legal a{color:inherit;min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div id="respaldo" aria-hidden="true"></div>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div class="velo" aria-hidden="true"></div>
+<div class="velo-portada" aria-hidden="true"></div>
+<div class="velo-arriba" aria-hidden="true"></div>
+<div class="grano" aria-hidden="true"></div>
+
+<header class="cabecera">
+  <a class="logo" href="#inicio" aria-label="Clipeya, inicio"><img src="img/clipeya_spark_horizontal_oscuro.svg" alt="Clipeya" width="107" height="26"></a>
+  <nav aria-label="Principal">
+    <a href="#sistema">El sistema</a>
+    <a href="#caso">Trabajos</a>
+    <a href="#servicios">Qué montamos</a>
+    <a href="#maneras">Cómo trabajamos</a>
+  </nav>
+  <a class="hablar" href="https://wa.me/34600235411?text=Hola%2C%20vengo%20de%20la%20web%20de%20Clipeya." target="_blank" rel="noopener">Escríbenos<i aria-hidden="true"></i></a>
+</header>
+
+<nav class="avance" aria-label="Secciones"></nav>
+
+<main id="contenido">
+  <section class="pantalla portada" id="inicio" data-vista="arriba" data-nombre="Inicio">
+    <div class="caja">
+      <p class="ceja">Socio de crecimiento para negocios</p>
+      <h1><span class="p">El</span> <span class="p">sistema</span> <span class="p">que</span> <span class="p">te</span> <span class="p">trae</span> <em><span class="p">clientes</span></em><span class="p">.</span></h1>
+      <p class="frase">Webs, tiendas, CRM, chat y automatizaciones para negocios que quieren más clientes: tiendas online y negocios locales.</p>
+      <div class="acciones">
+        <a class="boton" href="#empezar">Mándanos tu enlace<i aria-hidden="true"></i></a>
+        <a class="boton claro" href="#sistema">Ver el sistema</a>
+      </div>
+      <ul class="hechos" aria-label="Siempre">
+        <li>Todo conectado</li><li>A tu nombre</li><li>Presupuesto cerrado</li><li>Lo cuidamos cada mes</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pantalla" id="sistema" data-vista="sistema" data-nombre="El sistema">
+    <div class="caja">
+      <h2>Cuatro piezas. Un solo sistema.</h2>
+      <p class="frase">Cada pieza hace su trabajo y le pasa el cliente a la siguiente. Empieza por una y suma las demás cuando quieras.</p>
+      <ol class="flujo">
+        <li data-paso="0"><span class="n">01</span><h3>Web y landing</h3><p>La puerta. Carga rápido en el móvil, explica lo que vendes y pide el contacto.</p><small>Web · tienda Shopify · landing de campaña</small></li>
+        <li data-paso="1"><span class="n">02</span><h3>Embudo completo</h3><p>Del anuncio a la llamada: página de registro, vídeo de venta, emails y la cita en tu calendario.</p><small>Embudo · emails · calendario de llamadas</small></li>
+        <li data-paso="2"><span class="n">03</span><h3>WhatsApp y atención</h3><p>Contesta al momento, resuelve dudas, agenda y te pasa la conversación cuando hace falta una persona.</p><small>WhatsApp · Instagram con ManyChat</small></li>
+        <li data-paso="3"><span class="n">04</span><h3>CRM y redes en automático</h3><p>Cada contacto en su sitio y con su siguiente paso. Tus redes publican y contestan solas.</p><small>CRM y panel · flujos con n8n · redes y reels · anuncios de Meta</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pantalla obra" id="caso" data-vista="obra:sis_registro" data-nombre="Caso: sistema de captación">
+    <div class="caja">
+      <h2>Del anuncio a la llamada agendada.</h2>
+      <p class="frase">El sistema entero para una academia online de ticket alto: anuncio, registro, clase en vídeo, llamada en el calendario y un panel con cada registro.</p>
+      <p class="pie">Capturas reales del sistema en marcha. Marca, caras, nombres y cifras, difuminados por privacidad.</p>
+    </div>
+    <p class="rotulo" aria-hidden="true">Academia online<span>[Difuminado por privacidad]</span></p>
+  </section>
+
+  <section class="pantalla obra" id="trabajos" data-vista="obra:nolessia_pc" data-vista-movil="obra:nolessia_movil" data-nombre="Una tienda de verdad">
+    <div class="caja">
+      <h2>Una tienda de verdad.</h2>
+      <p class="frase">Nolessia es nuestra propia tienda, hecha por nosotros y pensada para comprar desde el móvil.</p>
+      <p class="pie">Está en vivo. Grabación real de la tienda.</p>
+    </div>
+    <p class="rotulo" aria-hidden="true">Nolessia<span>tienda en vivo</span></p>
+  </section>
+
+  <section class="pantalla obra" id="inmobiliaria" data-vista="obra:amida3d" data-nombre="Una web que se recorre">
+    <div class="caja">
+      <h2>Una web que se recorre en 3D.</h2>
+      <p class="frase">Para una inmobiliaria: un edificio donde cada ventana es una hora de la semana. Enseña las preguntas que llegan con la oficina cerrada y cómo se contestan.</p>
+      <p class="pie">Demo real que preparamos para el negocio. Marca difuminada.</p>
+    </div>
+    <p class="rotulo" aria-hidden="true">Inmobiliaria<span>demo en 3D</span></p>
+  </section>
+
+  <section class="pantalla obra" id="whatsapp" data-vista="obra:wa_panel" data-nombre="WhatsApp que contesta">
+    <div class="caja">
+      <h2>WhatsApp que contesta y agenda.</h2>
+      <p class="frase">Responde al momento, propone hueco, confirma la cita y te avisa cuando un cliente pide hablar con una persona. Todo queda en un panel.</p>
+      <p class="pie">Nuestro panel de atención, con datos de prueba.</p>
+    </div>
+    <p class="rotulo" aria-hidden="true">Atención por WhatsApp<span>panel real</span></p>
+  </section>
+
+  <section class="pantalla obra" id="panel" data-vista="obra:crm" data-nombre="El panel de contactos">
+    <div class="caja">
+      <h2>Cada cliente, en su sitio.</h2>
+      <p class="frase">Nuestro panel: cada negocio con sus fallos medidos, el primer mensaje listo y lo que toca hacer hoy.</p>
+      <p class="pie">Grabación real del panel. Los datos de los clientes, difuminados por privacidad.</p>
+    </div>
+    <p class="rotulo" aria-hidden="true">Panel de clientes<span>[Difuminado por privacidad]</span></p>
+  </section>
+
+  <section class="pantalla obra" id="reformas" data-vista="obra:reformas_pc" data-nombre="Una web para una empresa de servicios">
+    <div class="caja">
+      <h2>Una web para una empresa de servicios.</h2>
+      <p class="frase">Electricidad y fontanería: recorres la casa cuarto a cuarto y pides presupuesto de lo que falla.</p>
+      <p class="pie">Grabación real de la web que le hicimos. Marca difuminada.</p>
+    </div>
+    <p class="rotulo" aria-hidden="true">Empresa de servicios<span>[Marca difuminada]</span></p>
+  </section>
+
+  <section class="pantalla" id="obras" data-vista="sala:300:1" data-nombre="Más trabajos">
+    <div class="cabeza"><div class="caja">
+      <h2>Más trabajos.</h2>
+      <p class="frase">Webs, landings y altas hechas para negocios reales. Algunas son demos que preparamos antes de hablar con ellos. Marcas y datos, difuminados.</p>
+      <p class="desliza" aria-hidden="true">Desliza</p>
+    </div></div>
+    <ul class="tira">
+      <li class="carta"><figure><img src="obras/dental.jpg" alt="Demo de WhatsApp para una clínica dental, con la marca difuminada" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Clínica dental</h3><span class="fam">WhatsApp</span></div><p>Demo en 3D de cómo contesta y agenda por WhatsApp.</p></li>
+      <li class="carta"><figure><img src="obras/sis_anuncio.jpg" alt="Anuncio de captación de una academia online, con marca y cara difuminadas" width="480" height="600" loading="lazy" decoding="async" style="object-position:50% 20%"></figure><div class="t"><h3>Academia online</h3><span class="fam">Embudo</span></div><p>El anuncio que abre el embudo hasta la llamada.</p></li>
+      <li class="carta"><figure><img src="obras/fisio.jpg" alt="Web de una clínica de fisioterapia, con la marca y el nombre difuminados" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Fisioterapia</h3><span class="fam">Web</span></div><p>Web con reserva de hora en tres pasos.</p></li>
+      <li class="carta"><figure><img src="obras/tatuajes.jpg" alt="Web de un estudio de tatuajes, con el logo difuminado" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Estudio de tatuajes</h3><span class="fam">Web</span></div><p>Portada de trabajo real y reserva con cada tatuador.</p></li>
+      <li class="carta"><figure><img src="obras/coach.jpg" alt="Landing de un entrenador personal, con nombre y cara difuminados" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Entrenador personal</h3><span class="fam">Landing</span></div><p>Landing que lleva directo a una conversación por WhatsApp.</p></li>
+      <li class="carta"><figure><img src="obras/motor.jpg" alt="Web de un concesionario de coches de ocasión, con la marca difuminada" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Concesionario</h3><span class="fam">Web</span></div><p>La exposición en la web, con su stock y contacto directo.</p></li>
+      <li class="carta"><figure><img src="obras/sis_panel.jpg" alt="Panel con cada registro del embudo, con nombres y cifras difuminados" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Panel del embudo</h3><span class="fam">CRM</span></div><p>Quién se registró, quién vio el vídeo y a quién escribir hoy.</p></li>
+      <li class="carta"><figure><img src="obras/asistente.jpg" alt="Alta del asistente de WhatsApp de un negocio, con la marca difuminada" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Alta del asistente</h3><span class="fam">WhatsApp</span></div><p>Diez pasos para que el asistente conteste como el negocio.</p></li>
+      <li class="carta"><figure><img src="obras/alta.jpg" alt="Alta de un cliente: marca, página y sistema de venta, con nombre y cara difuminados" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Alta de un cliente</h3><span class="fam">Embudo</span></div><p>Las preguntas para montarle la marca, la página y el sistema de venta.</p></li>
+    </ul>
+  </section>
+
+  <section class="pantalla ancha" id="servicios" data-vista="sala:120:1" data-nombre="Qué montamos">
+    <div class="caja">
+      <h2>Qué montamos.</h2>
+      <p class="frase">Todo lo que hace falta para que te lleguen clientes y no se pierda ninguno. Pide una pieza o el sistema entero.</p>
+      <!--SERVICIOS:INICIO-->
+      <div class="familias">
+        <div class="familia"><h3><span>01</span>Web y landing</h3><ul class="ofertas">
+          <li data-precio="web"><b>Web élite</b><span class="desc">Diseño a medida con animación y vídeo, móvil primero, textos de venta, WhatsApp, formulario, ficha de Google y medición.</span><span class="px"></span></li>
+          <li data-precio="tienda"><b>Tienda online élite (Shopify)</b><span class="desc">Fichas que venden, pagos, envíos, textos legales, medición y píxel.</span><span class="px"></span></li>
+          <li data-precio="landing"><b>Landing de venta</b><span class="desc">Una página para una campaña o un servicio.</span><span class="px"></span></li>
+        </ul></div>
+        <div class="familia"><h3><span>02</span>Embudos completos</h3><ul class="ofertas">
+          <li data-precio="embudo_completo"><b>Embudo completo</b><span class="desc">Embudo de venta + WhatsApp que contesta + CRM + calendario de llamadas, todo junto.</span><span class="px"></span></li>
+          <li data-precio="embudo"><b>Embudo de venta</b><span class="desc">Landing, página de gracias, 3 emails y píxel.</span><span class="px"></span></li>
+          <li data-precio="emails"><b>Emails automáticos</b><span class="desc">Carrito abandonado, bienvenida y después de la compra.</span><span class="px"></span></li>
+        </ul></div>
+        <div class="familia"><h3><span>03</span>WhatsApp y atención</h3><ul class="ofertas">
+          <li data-precio="whatsapp_ia"><b>WhatsApp que contesta</b><span class="desc">Entrenado con tu negocio: responde, agenda citas y te pasa lo que necesita a una persona.</span><span class="px"></span></li>
+          <li data-precio="setter"><b>Setter</b><span class="desc">Contestamos a quien te escribe por Instagram o WhatsApp y le dejamos una llamada en tu agenda. En marcha en 7 días.</span><span class="px"></span></li>
+          <li data-precio="bot_whatsapp"><b>Bot de WhatsApp</b><span class="desc">Preguntas frecuentes, horario y recogida de datos.</span><span class="px"></span></li>
+          <li data-precio="manychat"><b>Instagram con ManyChat</b><span class="desc">Del comentario al privado: califica y avisa al CRM.</span><span class="px"></span></li>
+        </ul></div>
+        <div class="familia"><h3><span>04</span>CRM y automatización</h3><ul class="ofertas">
+          <li data-precio="crm"><b>CRM y panel</b><span class="desc">Contactos, embudo, calendario, recordatorios y cifras.</span><span class="px"></span></li>
+          <li data-precio="agente_ia"><b>Asistente a medida</b><span class="desc">Conecta tus herramientas con flujos de n8n y hace las tareas internas que hoy haces a mano. Alcance por escrito.</span><span class="px"></span></li>
+        </ul></div>
+        <div class="familia"><h3><span>05</span>Redes y anuncios</h3><ul class="ofertas">
+          <li data-precio="redes_ia"><b>Redes y reels</b><span class="desc">12 publicaciones al mes en 2 redes, con 4 reels con música.</span><span class="px"></span></li>
+          <li data-precio="redes_reels"><b>Redes y reels · Pro</b><span class="desc">20 publicaciones al mes con 10 reels.</span><span class="px"></span></li>
+          <li data-precio="anuncios_meta"><b>Anuncios de Meta</b><span class="desc">Gestión de 1 cuenta, 4 creativos al mes e informe. La inversión, aparte.</span><span class="px"></span></li>
+          <li data-precio="fotos_ia"><b>Fotos de producto</b><span class="desc">10 fotos al mes.</span><span class="px"></span></li>
+          <li data-precio="videos_ia"><b>Vídeos de anuncio</b><span class="desc">5 vídeos al mes, de hasta 30 s.</span><span class="px"></span></li>
+        </ul></div>
+        <div class="familia"><h3><span>06</span>Para empezar</h3><ul class="ofertas">
+          <li data-precio="diagnostico"><b>Diagnóstico</b><span class="desc">Vídeo de 5 minutos sobre tu web o tu tienda con los 3 arreglos que más dinero dan.</span><span class="px"></span></li>
+        </ul></div>
+      </div>
+      <div class="notas-tarifas"><p><strong>Varias piezas</strong>Las juntamos en un proyecto con un presupuesto cerrado por escrito.</p><p><strong>Cómo se paga</strong>La instalación, al empezar. La cuota, cada mes: mínimo 3 meses y después mes a mes.</p><p><strong>Qué es tuyo</strong>Dominio, web, tienda y datos, a tu nombre desde el primer día.</p><p><strong>Qué va aparte</strong>Plan de Shopify, dominio, apps de pago, mensajes de WhatsApp de Meta, licencias y la inversión en anuncios.</p></div>
+      <!--SERVICIOS:FIN-->
+    </div>
+  </section>
+
+  <section class="pantalla ancha" id="maneras" data-vista="sala:40:0" data-nombre="Dos maneras de trabajar">
+    <div class="caja">
+      <h2>Dos maneras de trabajar juntos.</h2>
+      <div class="maneras">
+        <div class="manera"><div>
+          <p class="para-quien">Tiendas y negocios locales</p>
+          <h3>Montaje y cuota.</h3>
+          <p>Pagas el montaje al empezar y una cuota fija cada mes.</p>
+          <ul><li>Vigilamos, arreglamos y mejoramos lo que montamos.</li><li>Sumas piezas cuando las necesites.</li></ul>
+        </div></div>
+        <div class="manera fuerte"><div>
+          <p class="para-quien">Ticket alto: academias, clínicas, servicios caros</p>
+          <h3>Socio de crecimiento.</h3>
+          <p>Montamos el sistema entero y crecemos contigo: montaje al empezar, cuota fija y un porcentaje de las ventas que trae el sistema.</p>
+          <ul><li>Las ventas se miden en un panel que ves tú también.</li><li>La inversión en anuncios la pones tú, a tu nombre.</li></ul>
+        </div></div>
+      </div>
+      <p class="siempre">El precio se cierra en una llamada, por escrito y antes de empezar. <strong>No prometemos cifras de ventas:</strong> te enseñamos cada mes lo que pasa.</p>
+    </div>
+  </section>
+
+  <section class="pantalla ancha" id="como" data-vista="sala:200:0" data-nombre="Así trabajamos">
+    <div class="caja">
+      <h2>Así trabajamos.</h2>
+      <ol class="pasos">
+        <li><h3>Nos mandas tu enlace</h3><p>Miramos tu web, tus redes y cómo te llegan hoy los clientes, en el móvil, como los ve tu cliente.</p></li>
+        <li><h3>Te decimos qué falla</h3><p>Y qué piezas tocan, por WhatsApp y con tu caso delante. Presupuesto cerrado por escrito.</p></li>
+        <li><h3>Pagas el inicio y montamos</h3><p>Conectado a tus cuentas y a tu nombre. Una página de producto, lista en 3 días.</p></li>
+        <li><h3>Cada mes, lo cuidamos</h3><p>Vigilamos, medimos y mejoramos lo que entregamos.</p></li>
+      </ol>
+      <ul class="herramientas" aria-label="Con qué lo montamos"><li>Con qué lo montamos</li><li>Shopify</li><li>n8n</li><li>WhatsApp Business</li><li>Instagram y ManyChat</li><li>Anuncios de Meta</li><li>Paneles a medida</li></ul>
+      <p class="siempre"><strong>Siempre:</strong> cuotas con un mínimo de 3 meses y después mes a mes. Lo que entregamos es tuyo y tus cuentas siguen a tu nombre.</p>
+      <div class="somos">
+        <img src="img/clipeya_spark_favicon.svg" alt="" width="44" height="44">
+        <p><strong>Somos Gerard y Andy.</strong> Clipeya es nuestro estudio, y todo lo que has visto en la pared lo hicimos nosotros.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pantalla obra" id="empezar" data-vista="obra:hueco" data-nombre="Empezar">
+    <div class="caja">
+      <h2>Aquí va tu negocio.</h2>
+      <p class="frase">Mándanos tu enlace y te devolvemos 3 capturas de lo que ve tu cliente en el móvil. Gratis.</p>
+      <form class="enlace" id="form-enlace" novalidate>
+        <label class="oculto" for="campo-enlace">El enlace de tu web, tu tienda o tu Instagram</label>
+        <input id="campo-enlace" name="enlace" type="text" inputmode="url" autocomplete="url" placeholder="El enlace de tu web, tienda o Instagram">
+        <label class="oculto" for="campo-nombre">Tu nombre</label>
+        <input id="campo-nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre">
+        <label class="oculto" for="campo-wa">Tu WhatsApp</label>
+        <input id="campo-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Tu WhatsApp">
+        <label class="acepto"><input id="campo-acepto" name="consentimiento" type="checkbox"> <span>Acepto que Clipeya guarde estos datos para contestarme (<a href="privacidad.html">privacidad</a>).</span></label>
+        <button class="boton" type="submit">Enviar por WhatsApp<i aria-hidden="true"></i></button>
+      </form>
+      <p class="error" id="error-enlace" hidden>Pega un enlace (empieza por http, www o @).</p>
+      <a class="otra" href="https://wa.me/34600235411?text=Hola%2C%20quiero%20hablar%20con%20Clipeya." target="_blank" rel="noopener">Prefiero escribiros</a>
+      <div class="dudas">
+        <h3>Dudas, resueltas.</h3>
+        <details class="duda" name="duda"><summary>¿Tengo que contratarlo todo?</summary><p>No. Puedes empezar por una pieza y sumar las demás cuando quieras; todas se conectan entre sí.</p></details>
+        <details class="duda" name="duda"><summary>¿Cuánto tarda una página?</summary><p>Una página de producto para el móvil, en 3 días. Un sistema entero, según el alcance que cerremos por escrito.</p></details>
+        <details class="duda" name="duda"><summary>¿La web es mía?</summary><p>Sí. Dominio, web, tienda y datos van a tu nombre desde el primer día.</p></details>
+        <details class="duda" name="duda"><summary>¿Y si quiero parar?</summary><p>Las cuotas tienen un mínimo de 3 meses; después, mes a mes. Si paras, terminamos de entregarte el mes que ya has pagado.</p></details>
+        <details class="duda" name="duda"><summary>¿Qué pago aparte?</summary><p>Plan de Shopify, dominio, apps de pago, mensajes de WhatsApp de Meta, licencias y la inversión en anuncios.</p></details>
+        <details class="duda" name="duda"><summary>¿Me prometéis ventas?</summary><p>No. Te entregamos lo acordado y lo medimos cada mes contigo, pero no prometemos cifras de ventas.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a></footer>
+
+<script src="config.js"></script>
+<script>
+  // Sin el 3D ni GSAP la página se lee igual: el texto está en el HTML y el respaldo es una imagen fija.
+  document.documentElement.classList.add('js', 'en-portada');
+  const NUM = (window.CONFIG && CONFIG.WA) || '34600235411';
+  document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + NUM); });
+  const secciones = [...document.querySelectorAll('[data-vista]')];
+  // marcas de avance, una por tramo
+  const avance = document.querySelector('.avance');
+  secciones.forEach((s) => { const a = document.createElement('a'); a.href = '#' + s.id; a.setAttribute('aria-label', s.dataset.nombre || s.id); avance.appendChild(a); });
+  const marcas = [...avance.children];
+  // franja a media pantalla (30 % del alto): un solo tramo activo, el que cruza el centro
+  const vigia = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('visto');
+      secciones.forEach((s) => s.classList.toggle('activa', s === e.target));
+      const i = secciones.indexOf(e.target);
+      marcas.forEach((m, k) => m.setAttribute('aria-current', String(k === i)));
+      document.documentElement.classList.toggle('en-portada', i === 0);
+    }
+  }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
+  secciones.forEach((s) => vigia.observe(s));
+  secciones[0].classList.add('visto', 'activa');
+
+  const form = document.getElementById('form-enlace');
+  const campo = document.getElementById('campo-enlace');
+  const error = document.getElementById('error-enlace');
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const v = campo.value.trim();
+    const falla = (txt, el) => { error.textContent = txt; error.hidden = false; el.focus(); };
+    if (!/^(https?:\/\/|www\.|@)\S+/i.test(v)) return falla('Pega un enlace (empieza por http, www o @).', campo);
+    const cNombre = document.getElementById('campo-nombre'), cWa = document.getElementById('campo-wa'), cOk = document.getElementById('campo-acepto');
+    const nombre = cNombre.value.trim(), wa = cWa.value.trim(), cifras = wa.replace(/\D/g, '');
+    if (nombre.length < 2) return falla('Dinos tu nombre.', cNombre);
+    if (!/^\+?[\d\s().-]+$/.test(wa) || cifras.length < 9 || cifras.length > 15) return falla('Pon tu WhatsApp (de 9 a 15 cifras).', cWa);
+    if (!cOk.checked) return falla('Marca la casilla para que podamos guardar tus datos y contestarte.', cOk);
+    error.hidden = true;
+    // El lead queda apuntado en el CRM de Clipeya; si falla, el WhatsApp sigue saliendo igual.
+    try { fetch('https://agentes-ia-andy-gerard-production.up.railway.app/api/lead-web', { method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enlace: v, nombre, whatsapp: wa, consentimiento: true }) }).catch(() => {}); } catch (e) {}
+    const texto = 'Hola, os mando mi enlace para que me devolváis 3 capturas de lo que ve mi cliente en el móvil: ' + v + ' · Soy ' + nombre + '.';
+    window.open('https://wa.me/' + NUM + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+</script>
+<script>
+  // GSAP y la capa de movimiento se piden después del primer pintado: el texto (LCP en móvil) no espera a nada de fuera
+  (function () {
+    const cargar = (src) => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.body.appendChild(s); });
+    requestAnimationFrame(() => setTimeout(() => {
+      cargar('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js')
+        .then(() => cargar('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js'))
+        .catch(() => {}).then(() => cargar('movimiento.js'));
+    }, 0));
+  })();
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

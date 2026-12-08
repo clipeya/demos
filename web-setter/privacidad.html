@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Privacidad · Clipeya</title><link rel="icon" href="img/clipeya_spark_favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrumentsans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrumentsans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#0b0b0c;color:#f0efec;font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 20px 80px} a{color:#ff6a40} h1{font-size:clamp(34px,6vw,56px);line-height:1;letter-spacing:-.04em;margin:28px 0 8px}
+h2{font-size:21px;margin:34px 0 6px} .dato{font-weight:700} .pie{margin-top:48px;font-size:14px;color:#a19f9b}
+</style><script src="config.js"></script></head>
+<body><main><a href="index.html">← Volver a Clipeya</a><h1>Privacidad</h1><p class="pie">Actualizado: <span data-legal="actualizado"></span></p>
+<h2>Responsable</h2><p><span class="dato" data-legal="titular"></span> · <span class="dato" data-legal="email"></span></p>
+<h2>Qué datos se tratan</h2><p>El formulario de esta web guarda en nuestro gestor de contactos el enlace de tu negocio, tu nombre y tu WhatsApp, solo si marcas la casilla, y además abre WhatsApp con tu mensaje para que lo envíes tú. Esos datos, y los que nos mandes por WhatsApp, se usan solo para contestarte y preparar tu propuesta. Si quieres que los borremos, escríbenos y los quitamos.</p>
+<h2>Cuánto tiempo</h2><p>Mientras dure la conversación o la relación comercial, y después el tiempo que exija la ley.</p>
+<h2>Tus derechos</h2><p>Puedes pedir acceso, rectificación o supresión de tus datos escribiendo al correo del responsable. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<h2>Cookies</h2><p>Esta web no usa cookies de seguimiento ni de publicidad.</p>
+</main>
+<script>document.querySelectorAll('[data-legal]').forEach(e => { e.textContent = (window.CONFIG && CONFIG.LEGAL[e.dataset.legal]) || ''; });</script>
+</body></html>
