@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clipeya · Portafolio</title>
+<meta name="description" content="Trabajos hechos por Clipeya: webs, tiendas, WhatsApp, CRM, embudos, anuncios, correos y contenido para redes.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0c0b">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrumentsans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrumentsans-bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{
+  --tinta:#0d0c0b;--panel:#151411;--panel-2:#1c1a17;--papel:#ece7de;--gris:#aaa398;
+  --acento:#ff4d1f;--linea:rgba(236,231,222,.14);--linea-2:rgba(236,231,222,.24);
+  --curva:cubic-bezier(.16,.84,.24,1);--margen:clamp(18px,5vw,56px);--ancho:1120px;
+  --f:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--tinta);color:var(--papel);font-family:var(--f);font-size:16px;line-height:1.5;overflow-x:clip;
+  background-image:radial-gradient(120% 60% at 85% -10%,rgba(255,77,31,.16),transparent 60%),radial-gradient(80% 50% at -10% 30%,rgba(236,231,222,.05),transparent 70%);background-attachment:fixed}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--ancho);margin:0 auto;padding:0 var(--margen)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--papel);color:var(--tinta);padding:10px 14px;border-radius:10px;z-index:30}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:8px}
+
+/* cabecera */
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:20px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:18px}
+.marca i{width:26px;height:26px;border-radius:50%;background:var(--acento);display:grid;place-items:center;font-style:normal;color:var(--tinta);font-size:15px}
+.pill{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);border:1px solid var(--linea-2);border-radius:999px;padding:6px 12px}
+
+/* portada */
+.hero{padding:40px 0 24px}
+.hero h1{font-size:clamp(36px,9vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--acento)}
+.hero .sub{margin-top:18px;font-size:clamp(17px,4.4vw,21px);color:var(--papel);max-width:38ch}
+.aviso{margin-top:20px;font-size:13px;color:var(--gris);display:flex;gap:8px;align-items:flex-start;max-width:44ch}
+.aviso::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--acento)}
+
+.tira{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.tira .shot{padding:4px;border-radius:16px}
+.tira .shot img{aspect-ratio:9/16;max-height:none;border-radius:12px}
+.tira .zoom{display:none}
+@media (min-width:760px){.tira{max-width:720px;gap:14px}}
+/* indice */
+.indice{padding:18px 0 40px;scroll-margin-top:12px}
+.indice h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);font-weight:600;margin-bottom:12px}
+.indice ol{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.indice a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--linea);text-decoration:none;font-weight:600;font-size:16px;transition:transform .3s var(--curva),border-color .3s var(--curva),background .3s var(--curva)}
+.indice a:hover{border-color:var(--linea-2);background:var(--panel-2);transform:translateY(-2px)}
+.indice a:active{transform:scale(.98)}
+.indice .n{font-size:12px;color:var(--acento);font-variant-numeric:tabular-nums;width:22px}
+.indice .c{margin-left:auto;font-size:12px;color:var(--gris);border:1px solid var(--linea);border-radius:999px;min-width:26px;text-align:center;padding:2px 8px}
+
+/* familias */
+.familia{padding:44px 0 36px;border-top:1px solid var(--linea);scroll-margin-top:12px}
+.fam-head .n{font-size:13px;color:var(--acento);font-weight:700;letter-spacing:.08em}
+.fam-head h2{font-size:clamp(30px,7.6vw,52px);line-height:1.05;letter-spacing:-.03em;margin-top:6px}
+.fam-head .frase{margin-top:12px;font-size:18px;color:var(--papel);opacity:.86;max-width:40ch}
+.casos{display:grid;grid-template-columns:1fr;gap:28px;margin-top:26px}
+.caso .para{margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.caso h3{margin-top:4px;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.shots{display:grid;gap:10px}
+.shots.dos{grid-template-columns:1fr 1fr}
+.shot{position:relative;display:block;width:100%;padding:6px;border:1px solid var(--linea);border-radius:22px;background:rgba(236,231,222,.04);cursor:zoom-in;color:inherit;font:inherit;text-align:left}
+.shot img{width:100%;max-height:560px;object-fit:cover;object-position:top center;border-radius:16px;background:var(--panel);transition:transform .6s var(--curva)}
+.shot{overflow:hidden}
+.shot:hover img{transform:scale(1.025)}
+.shot:active{transform:scale(.99)}
+.zoom{position:absolute;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(13,12,11,.78);color:var(--papel);border:1px solid var(--linea-2)}
+.arriba{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;font-size:14px;color:var(--gris);text-decoration:underline;text-underline-offset:4px}
+
+/* pie */
+.pie{padding:40px 0 110px;border-top:1px solid var(--linea);color:var(--gris);font-size:13px}
+.pie b{color:var(--papel)}
+
+/* boton flotante */
+.flota{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--acento);color:var(--tinta);font-weight:700;text-decoration:none;box-shadow:0 10px 30px -10px rgba(255,77,31,.55);transition:transform .3s var(--curva)}
+.flota:active{transform:scale(.97)}
+
+/* visor */
+dialog.visor{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:rgba(10,9,8,.96);color:var(--papel)}
+dialog.visor::backdrop{background:rgba(10,9,8,.9)}
+dialog.visor[open]{animation:entra .35s var(--curva)}
+.visor .marco{height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:64px 12px 24px;display:flex;justify-content:center;align-items:flex-start}
+.visor img{width:auto;max-width:100%;height:auto;border-radius:12px}
+.visor .cerrar{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;min-width:48px;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--linea-2);background:var(--panel);color:var(--papel);font:600 15px var(--f);cursor:pointer}
+@keyframes entra{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+
+@media (min-width:760px){
+  .indice ol{grid-template-columns:1fr 1fr 1fr}
+  .casos{grid-template-columns:1fr 1fr;gap:36px}
+  .hero{padding:96px 0 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#indice">Saltar al índice</a>
+<div class="wrap">
+  <header class="top">
+    <div class="marca"><i aria-hidden="true">C</i>Clipeya</div>
+    <span class="pill">Portafolio</span>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo">
+      <h1 id="titulo">Lo que montamos para que un negocio <em>venda más.</em></h1>
+      <p class="sub">17 servicios y 34 trabajos hechos, con capturas reales. Toca cualquiera para verla en grande.</p>
+      <div class="tira"><button class="shot" type="button" data-full="img/web-agencia.webp" aria-label="Ampliar: Web de una agencia en el móvil"><img src="img/web-agencia.webp" width="390" height="844" alt="Web de una agencia en el móvil" fetchpriority="high"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="shot" type="button" data-full="img/3d-electricista.webp" aria-label="Ampliar: Web 3D de un electricista"><img src="img/3d-electricista.webp" width="390" height="560" alt="Web 3D de un electricista" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="shot" type="button" data-full="img/whatsapp-citas.webp" aria-label="Ampliar: Panel de citas pedidas por WhatsApp"><img src="img/whatsapp-citas.webp" width="390" height="844" alt="Panel de citas pedidas por WhatsApp" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div>
+      <p class="aviso">Los nombres, logos y datos de cada cliente van tapados a propósito.</p>
+    </section>
+
+    <nav class="indice" id="indice" aria-labelledby="t-indice">
+      <h2 id="t-indice">Servicios</h2>
+      <ol><li><a href="#webs"><span class="n">01</span>Webs y landings<span class="c">2</span></a></li><li><a href="#webs-3d"><span class="n">02</span>Webs 3D<span class="c">2</span></a></li><li><a href="#demos"><span class="n">03</span>Muestras con tu negocio<span class="c">2</span></a></li><li><a href="#embudos"><span class="n">04</span>Embudos de venta<span class="c">2</span></a></li><li><a href="#instagram"><span class="n">05</span>ManyChat y GoHighLevel<span class="c">2</span></a></li><li><a href="#whatsapp"><span class="n">06</span>WhatsApp que atiende solo<span class="c">2</span></a></li><li><a href="#paneles"><span class="n">07</span>CRM y paneles<span class="c">2</span></a></li><li><a href="#portal"><span class="n">08</span>Portal de clientes<span class="c">2</span></a></li><li><a href="#anuncios"><span class="n">09</span>Anuncios<span class="c">2</span></a></li><li><a href="#emails"><span class="n">10</span>Email marketing<span class="c">2</span></a></li><li><a href="#tiendas"><span class="n">11</span>Tiendas online<span class="c">2</span></a></li><li><a href="#redes"><span class="n">12</span>Contenido para redes<span class="c">2</span></a></li><li><a href="#video"><span class="n">13</span>Vídeo<span class="c">2</span></a></li><li><a href="#prospeccion"><span class="n">14</span>Prospección y ventas<span class="c">2</span></a></li><li><a href="#automatizaciones"><span class="n">15</span>Automatizaciones<span class="c">2</span></a></li><li><a href="#guias"><span class="n">16</span>Guías para tu equipo<span class="c">2</span></a></li><li><a href="#auditorias"><span class="n">17</span>Auditorías y diagnósticos<span class="c">2</span></a></li></ol>
+    </nav>
+
+<section class="familia" id="webs" aria-labelledby="t-webs">
+  <header class="fam-head"><span class="n">01</span><h2 id="t-webs">Webs y landings</h2><p class="frase">Una web que dice en cinco segundos qué vendes y lleva al cliente a escribirte.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/web-agencia.webp" aria-label="Ampliar: Web de una agencia con su galería de trabajos"><img src="img/web-agencia.webp" width="390" height="844" alt="Web de una agencia con su galería de trabajos" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Agencia de servicios</p><h3>Web de una agencia con su galería de trabajos</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/web-club.webp" aria-label="Ampliar: Web de un club con alta de socios y panel de fichas"><img src="img/web-club.webp" width="390" height="1000" alt="Web de un club con alta de socios y panel de fichas" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Club deportivo</p><h3>Web de un club con alta de socios y panel de fichas</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="webs-3d" aria-labelledby="t-webs-3d">
+  <header class="fam-head"><span class="n">02</span><h2 id="t-webs-3d">Webs 3D</h2><p class="frase">Tu negocio se recuerda: el cliente lo recorre en la pantalla antes de llamarte.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/3d-electricista.webp" aria-label="Ampliar: La casa en 3D: tocas una habitación y ves qué se arregla en ella"><img src="img/3d-electricista.webp" width="390" height="560" alt="La casa en 3D: tocas una habitación y ves qué se arregla en ella" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Electricista y fontanero</p><h3>La casa en 3D: tocas una habitación y ves qué se arregla en ella</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/3d-concesionario.webp" aria-label="Ampliar: Web que capta propietarios también cuando la oficina está cerrada"><img src="img/3d-concesionario.webp" width="990" height="670" alt="Web que capta propietarios también cuando la oficina está cerrada" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Inmobiliaria</p><h3>Web que capta propietarios también cuando la oficina está cerrada</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="demos" aria-labelledby="t-demos">
+  <header class="fam-head"><span class="n">03</span><h2 id="t-demos">Muestras con tu negocio</h2><p class="frase">Antes de hablar de precio, ves una muestra hecha con tu propio negocio.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/demo-clinica.webp" aria-label="Ampliar: Muestra hecha con el material de una clínica: su WhatsApp dando cita a las 21:47"><img src="img/demo-clinica.webp" width="316" height="682" alt="Muestra hecha con el material de una clínica: su WhatsApp dando cita a las 21:47" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Clínica dental</p><h3>Muestra hecha con el material de una clínica: su WhatsApp dando cita a las 21:47</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/demo-taller.webp" aria-label="Ampliar: Muestra de web para un taller especialista"><img src="img/demo-taller.webp" width="382" height="830" alt="Muestra de web para un taller especialista" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Taller mecánico</p><h3>Muestra de web para un taller especialista</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="embudos" aria-labelledby="t-embudos">
+  <header class="fam-head"><span class="n">04</span><h2 id="t-embudos">Embudos de venta</h2><p class="frase">Un camino guiado desde el anuncio hasta la llamada en tu agenda.</p></header>
+  <div class="casos"><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/embudo-oferta.webp" aria-label="Ampliar: Página de oferta con cuenta atrás y botón para agendar"><img src="img/embudo-oferta.webp" width="390" height="770" alt="Página de oferta con cuenta atrás y botón para agendar" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Academia online</p><h3>Página de oferta con cuenta atrás y botón para agendar</h3></article><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/embudo-formulario.webp" aria-label="Ampliar: Formulario de cita recortado de 13 preguntas a 5"><img src="img/embudo-formulario.webp" width="1000" height="834" alt="Formulario de cita recortado de 13 preguntas a 5" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Academia online</p><h3>Formulario de cita recortado de 13 preguntas a 5</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="instagram" aria-labelledby="t-instagram">
+  <header class="fam-head"><span class="n">05</span><h2 id="t-instagram">ManyChat y GoHighLevel</h2><p class="frase">Mensajes automáticos en Instagram y todo ordenado para que ningún contacto se quede sin respuesta.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/manychat-propio.webp" aria-label="Ampliar: Quien comenta un reel recibe el regalo por mensaje privado"><img src="img/manychat-propio.webp" width="1000" height="358" alt="Quien comenta un reel recibe el regalo por mensaje privado" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Marca personal</p><h3>Quien comenta un reel recibe el regalo por mensaje privado</h3></article><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/manychat-academia.webp" aria-label="Ampliar: Automatizaciones de Instagram ordenadas por carpetas"><img src="img/manychat-academia.webp" width="1000" height="384" alt="Automatizaciones de Instagram ordenadas por carpetas" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Academia online</p><h3>Automatizaciones de Instagram ordenadas por carpetas</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="whatsapp" aria-labelledby="t-whatsapp">
+  <header class="fam-head"><span class="n">06</span><h2 id="t-whatsapp">WhatsApp que atiende solo</h2><p class="frase">Tu WhatsApp contesta, apunta citas y te avisa cuando hace falta una persona.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/whatsapp-citas.webp" aria-label="Ampliar: Panel con las citas pedidas por WhatsApp (datos de ejemplo)"><img src="img/whatsapp-citas.webp" width="390" height="844" alt="Panel con las citas pedidas por WhatsApp (datos de ejemplo)" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Negocio con citas</p><h3>Panel con las citas pedidas por WhatsApp (datos de ejemplo)</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/whatsapp-hilo.webp" aria-label="Ampliar: Detecta una urgencia y la pasa a una persona del equipo (datos de ejemplo)"><img src="img/whatsapp-hilo.webp" width="390" height="844" alt="Detecta una urgencia y la pasa a una persona del equipo (datos de ejemplo)" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Clínica</p><h3>Detecta una urgencia y la pasa a una persona del equipo (datos de ejemplo)</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="paneles" aria-labelledby="t-paneles">
+  <header class="fam-head"><span class="n">07</span><h2 id="t-paneles">CRM y paneles</h2><p class="frase">Ves en una pantalla cuánto vendes, cuántas citas tienes y dónde se te escapa la gente.</p></header>
+  <div class="casos"><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/panel-ventas.webp" aria-label="Ampliar: Panel semanal de agendas, llamadas y cierres"><img src="img/panel-ventas.webp" width="390" height="600" alt="Panel semanal de agendas, llamadas y cierres" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Academia online</p><h3>Panel semanal de agendas, llamadas y cierres</h3></article><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/report-diario.webp" aria-label="Ampliar: Informe diario de captación: registros, coste y llamadas"><img src="img/report-diario.webp" width="520" height="470" alt="Informe diario de captación: registros, coste y llamadas" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Academia online</p><h3>Informe diario de captación: registros, coste y llamadas</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="portal" aria-labelledby="t-portal">
+  <header class="fam-head"><span class="n">08</span><h2 id="t-portal">Portal de clientes</h2><p class="frase">Tu cliente ve el trabajo, lo aprueba o pide cambios en un solo sitio, sin correos sueltos.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/portal-cliente.webp" aria-label="Ampliar: Aprobar o pedir cambios de cada pieza"><img src="img/portal-cliente.webp" width="390" height="1100" alt="Aprobar o pedir cambios de cada pieza" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Negocio de servicios</p><h3>Aprobar o pedir cambios de cada pieza</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/portal-sistema.webp" aria-label="Ampliar: El estado de todos los proyectos de un vistazo"><img src="img/portal-sistema.webp" width="390" height="506" alt="El estado de todos los proyectos de un vistazo" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Negocio de servicios</p><h3>El estado de todos los proyectos de un vistazo</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="anuncios" aria-labelledby="t-anuncios">
+  <header class="fam-head"><span class="n">09</span><h2 id="t-anuncios">Anuncios</h2><p class="frase">Anuncios que frenan el dedo y explican el producto en una imagen.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots dos"><button class="shot" type="button" data-full="img/anuncio-pies-a.webp" aria-label="Ampliar: Anuncios de imagen para un producto de bienestar"><img src="img/anuncio-pies-a.webp" width="1000" height="1250" alt="Anuncios de imagen para un producto de bienestar" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="shot" type="button" data-full="img/anuncio-pies-b.webp" aria-label="Ampliar: Anuncios de imagen para un producto de bienestar (segunda versión)"><img src="img/anuncio-pies-b.webp" width="1000" height="1250" alt="Anuncios de imagen para un producto de bienestar (segunda versión)" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Tienda online</p><h3>Anuncios de imagen para un producto de bienestar</h3></article><article class="caso" data-origen="interno"><div class="shots dos"><button class="shot" type="button" data-full="img/anuncio-pies-c.webp" aria-label="Ampliar: Campaña de cuatro ángulos, con su texto, lista para subir"><img src="img/anuncio-pies-c.webp" width="1000" height="1250" alt="Campaña de cuatro ángulos, con su texto, lista para subir" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="shot" type="button" data-full="img/anuncio-pies-d.webp" aria-label="Ampliar: Campaña de cuatro ángulos, con su texto, lista para subir (segunda versión)"><img src="img/anuncio-pies-d.webp" width="1000" height="1250" alt="Campaña de cuatro ángulos, con su texto, lista para subir (segunda versión)" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Tienda online</p><h3>Campaña de cuatro ángulos, con su texto, lista para subir</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="emails" aria-labelledby="t-emails">
+  <header class="fam-head"><span class="n">10</span><h2 id="t-emails">Email marketing</h2><p class="frase">Correos que recuperan carritos y hacen volver al cliente, escritos y montados.</p></header>
+  <div class="casos"><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/emails-flujo.webp" aria-label="Ampliar: Flujo de bienvenida y recompra: 10 correos en 4 flujos"><img src="img/emails-flujo.webp" width="390" height="1266" alt="Flujo de bienvenida y recompra: 10 correos en 4 flujos" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Tienda de cosmética</p><h3>Flujo de bienvenida y recompra: 10 correos en 4 flujos</h3></article><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/emails-carrito.webp" aria-label="Ampliar: Carrito abandonado: el correo que resuelve la duda antes de comprar"><img src="img/emails-carrito.webp" width="370" height="1020" alt="Carrito abandonado: el correo que resuelve la duda antes de comprar" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Tienda de cosmética</p><h3>Carrito abandonado: el correo que resuelve la duda antes de comprar</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="tiendas" aria-labelledby="t-tiendas">
+  <header class="fam-head"><span class="n">11</span><h2 id="t-tiendas">Tiendas online</h2><p class="frase">Tu tienda lista para vender: portada, fichas y productos cargados.</p></header>
+  <div class="casos"><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/tienda-portada.webp" aria-label="Ampliar: Portada de producto pensada para el móvil"><img src="img/tienda-portada.webp" width="396" height="1320" alt="Portada de producto pensada para el móvil" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Tienda de cosmética</p><h3>Portada de producto pensada para el móvil</h3></article><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/tienda-productos.webp" aria-label="Ampliar: Catálogo importado a la tienda y listo para revisar"><img src="img/tienda-productos.webp" width="1000" height="470" alt="Catálogo importado a la tienda y listo para revisar" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Tienda de cuidado capilar</p><h3>Catálogo importado a la tienda y listo para revisar</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="redes" aria-labelledby="t-redes">
+  <header class="fam-head"><span class="n">12</span><h2 id="t-redes">Contenido para redes</h2><p class="frase">Reels y carruseles con un gancho claro, hechos para guardarse y compartirse.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/reel-whatsapp.webp" aria-label="Ampliar: Reel en formato reto, paso a paso"><img src="img/reel-whatsapp.webp" width="1000" height="430" alt="Reel en formato reto, paso a paso" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Marca personal</p><h3>Reel en formato reto, paso a paso</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/carrusel.webp" aria-label="Ampliar: Carrusel comparativo para Instagram"><img src="img/carrusel.webp" width="354" height="446" alt="Carrusel comparativo para Instagram" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Marca personal</p><h3>Carrusel comparativo para Instagram</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="video" aria-labelledby="t-video">
+  <header class="fam-head"><span class="n">13</span><h2 id="t-video">Vídeo</h2><p class="frase">Vídeos cortos que enseñan tu web o tu producto donde está tu cliente: en el móvil.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/video-web.webp" aria-label="Ampliar: Reel que presenta una web en el móvil"><img src="img/video-web.webp" width="1000" height="1778" alt="Reel que presenta una web en el móvil" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Agencia de servicios</p><h3>Reel que presenta una web en el móvil</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/video-portatil.webp" aria-label="Ampliar: Reel con la web de un electricista en pantalla"><img src="img/video-portatil.webp" width="1000" height="652" alt="Reel con la web de un electricista en pantalla" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Electricista</p><h3>Reel con la web de un electricista en pantalla</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="prospeccion" aria-labelledby="t-prospeccion">
+  <header class="fam-head"><span class="n">14</span><h2 id="t-prospeccion">Prospección y ventas</h2><p class="frase">Buscamos a quién venderle, preparamos el primer mensaje y le enseñamos una muestra suya ya hecha.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/prospeccion-correo.webp" aria-label="Ampliar: Primer correo a una clínica, con su propia muestra hecha"><img src="img/prospeccion-correo.webp" width="614" height="320" alt="Primer correo a una clínica, con su propia muestra hecha" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Clínica dental</p><h3>Primer correo a una clínica, con su propia muestra hecha</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/leads-lista.webp" aria-label="Ampliar: Lista de 373 negocios con lo que le falta a cada uno"><img src="img/leads-lista.webp" width="1000" height="650" alt="Lista de 373 negocios con lo que le falta a cada uno" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Negocios locales</p><h3>Lista de 373 negocios con lo que le falta a cada uno</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="automatizaciones" aria-labelledby="t-automatizaciones">
+  <header class="fam-head"><span class="n">15</span><h2 id="t-automatizaciones">Automatizaciones</h2><p class="frase">Lo que se repite cada día lo hace un flujo, a su hora y sin olvidos.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/flujo-envio.webp" aria-label="Ampliar: Envío diario a la lista, con ritmo humano y apuntado en el CRM"><img src="img/flujo-envio.webp" width="480" height="658" alt="Envío diario a la lista, con ritmo humano y apuntado en el CRM" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Agencia de servicios</p><h3>Envío diario a la lista, con ritmo humano y apuntado en el CRM</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/flujo-respuestas.webp" aria-label="Ampliar: Lee las respuestas y para la secuencia de quien contesta"><img src="img/flujo-respuestas.webp" width="480" height="600" alt="Lee las respuestas y para la secuencia de quien contesta" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Agencia de servicios</p><h3>Lee las respuestas y para la secuencia de quien contesta</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="guias" aria-labelledby="t-guias">
+  <header class="fam-head"><span class="n">16</span><h2 id="t-guias">Guías para tu equipo</h2><p class="frase">Guías paso a paso para que tu equipo lo haga solo, sin depender de nadie.</p></header>
+  <div class="casos"><article class="caso" data-origen="otro"><div class="shots"><button class="shot" type="button" data-full="img/guia-tienda.webp" aria-label="Ampliar: Guía para cambiar moneda, precios y fotos de una tienda"><img src="img/guia-tienda.webp" width="390" height="1100" alt="Guía para cambiar moneda, precios y fotos de una tienda" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Tienda online</p><h3>Guía para cambiar moneda, precios y fotos de una tienda</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/guia-whatsapp.webp" aria-label="Ampliar: Guía para dejar tu WhatsApp atendiendo solo"><img src="img/guia-whatsapp.webp" width="306" height="430" alt="Guía para dejar tu WhatsApp atendiendo solo" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Negocio local</p><h3>Guía para dejar tu WhatsApp atendiendo solo</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+<section class="familia" id="auditorias" aria-labelledby="t-auditorias">
+  <header class="fam-head"><span class="n">17</span><h2 id="t-auditorias">Auditorías y diagnósticos</h2><p class="frase">Te decimos con datos qué le falta a tu web para no perder clientes.</p></header>
+  <div class="casos"><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/auditoria-clinicas.webp" aria-label="Ampliar: 71 webs de clínicas revisadas: carga, WhatsApp, reserva y reseñas"><img src="img/auditoria-clinicas.webp" width="900" height="650" alt="71 webs de clínicas revisadas: carga, WhatsApp, reserva y reseñas" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Clínicas</p><h3>71 webs de clínicas revisadas: carga, WhatsApp, reserva y reseñas</h3></article><article class="caso" data-origen="interno"><div class="shots"><button class="shot" type="button" data-full="img/auditoria-reformas.webp" aria-label="Ampliar: 66 webs de empresas de reformas revisadas con el mismo método"><img src="img/auditoria-reformas.webp" width="900" height="650" alt="66 webs de empresas de reformas revisadas con el mismo método" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div><p class="para">Empresas de reformas</p><h3>66 webs de empresas de reformas revisadas con el mismo método</h3></article></div>
+  <a class="arriba" href="#indice">Volver al índice</a>
+</section>
+  </main>
+
+  <footer class="pie">
+    <p><b>Clipeya</b> · Capturas reales de trabajos hechos. Nombres, logos, caras y datos de clientes tapados.</p>
+  </footer>
+</div>
+
+<a class="flota" href="#indice">Índice</a>
+
+<dialog class="visor" id="visor" aria-label="Captura ampliada">
+  <button class="cerrar" type="button" id="cerrar">Cerrar</button>
+  <div class="marco" id="marco"><img id="grande" alt=""></div>
+</dialog>
+
+<script>
+(function(){
+  var d=document.getElementById('visor'),g=document.getElementById('grande'),m=document.getElementById('marco');
+  function cerrar(){ if(d.open){ d.close(); } }
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=b.querySelector('img'); g.src=b.getAttribute('data-full'); g.alt=i.alt; m.scrollTop=0;
+      if(typeof d.showModal==='function'){ d.showModal(); } else { d.setAttribute('open',''); }
+    });
+  });
+  document.getElementById('cerrar').addEventListener('click',cerrar);
+  m.addEventListener('click',function(e){ if(e.target===m){ cerrar(); } });
+  d.addEventListener('close',function(){ g.removeAttribute('src'); });
+})();
+</script>
+</body>
+</html>
