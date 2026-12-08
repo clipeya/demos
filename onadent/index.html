@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Onadent · lo que pasa a las 21:47</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--negro:#0d0d0e;--gris:#6b6e74;--linea:#e7e7ea;--fondo:#f3f3f5;--wa:#0b8a5f;--wa-fondo:#e9ddd2;--burbuja:#ffffff;--mia:#d7f8c4}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--negro);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
+.franja{background:var(--negro);color:#fff;font-size:12.5px;letter-spacing:.02em;padding:9px 18px;display:flex;justify-content:space-between;gap:12px}
+.franja b{font-weight:600}
+.logo{display:flex;align-items:center;gap:10px;padding:18px 18px 0}
+.logo i{width:30px;height:30px;border-radius:8px;background:radial-gradient(circle at 50% 38%,#fff 0 18%,#c9cbd0 40%,#7e8187 62%,#2b2c2f 63%);display:block}
+.logo span{font-size:17px;letter-spacing:.14em;font-weight:500}
+.logo small{display:block;font-size:9.5px;letter-spacing:.32em;color:var(--gris);margin-top:-2px}
+.hora{padding:26px 18px 8px}
+.hora p{font-size:13px;color:var(--gris);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.hora h1{font-size:30px;line-height:1.12;letter-spacing:-.02em;margin-top:8px;font-weight:750}
+.hora h1 em{font-style:normal;color:var(--gris)}
+/* teléfono con el WhatsApp */
+.movil{margin:18px 14px 6px;border-radius:26px;background:var(--negro);padding:9px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.pantalla{border-radius:19px;overflow:hidden;background:var(--wa-fondo)}
+.cab{display:flex;align-items:center;gap:10px;background:#075e54;color:#fff;padding:11px 12px}
+.cab i{width:34px;height:34px;border-radius:50%;background:#fff url(img/f1.webp) center/cover;flex:none}
+.cab b{font-size:15px;font-weight:600;display:block;line-height:1.2}
+.cab small{font-size:12px;opacity:.85}
+.chat{padding:12px 10px 14px;min-height:430px;display:flex;flex-direction:column;gap:7px}
+.b{max-width:84%;padding:7px 10px 18px;border-radius:9px;font-size:14.5px;line-height:1.38;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.08);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.b.ve{opacity:1;transform:none}
+.sin .b{transition:none}
+.b time{position:absolute;right:8px;bottom:3px;font-size:11px;color:#667}
+.yo{align-self:flex-end;background:var(--mia)}
+.ella{align-self:flex-start;background:var(--burbuja)}
+.escribe{align-self:flex-start;background:#fff;border-radius:9px;padding:9px 12px;display:none}
+.escribe span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#99a;margin:0 2px;animation:p 1s infinite}
+.escribe span:nth-child(2){animation-delay:.15s}.escribe span:nth-child(3){animation-delay:.3s}
+@keyframes p{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.huecos{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.huecos button{font:inherit;font-size:14.5px;font-weight:600;color:var(--wa);background:#fff;border:1px solid #cfe3da;border-radius:8px;min-height:44px;cursor:pointer}
+.huecos button:active{background:#eef8f3}
+.huecos button[disabled]{opacity:.45;cursor:default}
+.huecos button.elegida{opacity:1;background:var(--wa);color:#fff;border-color:var(--wa)}
+.toca{font-size:12.5px;color:var(--gris);text-align:center;padding:4px 18px 0}
+.otra[hidden],.toca[hidden]{display:none}
+.otra{display:block;margin:10px auto 0;font:inherit;font-size:13.5px;color:var(--negro);background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px}
+/* la cifra */
+.cifra{margin:30px 18px 0;padding:22px 20px;border-radius:18px;background:var(--negro);color:#fff}
+.cifra .n{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.04em}
+.cifra .n small{font-size:22px;font-weight:700;letter-spacing:0}
+.cifra p{margin-top:10px;font-size:16px;line-height:1.45;color:#d9dade}
+.cifra p b{color:#fff}
+.barra{margin-top:16px;height:12px;border-radius:6px;background:#2e2f33;overflow:hidden;display:flex}
+.barra span{display:block;height:100%;background:#fff;width:22%}
+.leyenda{display:flex;justify-content:space-between;font-size:12px;color:#a9abb1;margin-top:6px}
+.fuente{font-size:12px;color:#8d9096;margin-top:12px}
+/* vuestra web en el móvil */
+.sec{padding:34px 18px 0}
+.sec h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;font-weight:750}
+.sec .sub{color:var(--gris);margin-top:6px;font-size:15px}
+.web{margin-top:16px;border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.heroweb{position:relative;aspect-ratio:4/3.3;background:#222 url(img/f1.webp) center/cover}
+.heroweb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78))}
+.heroweb div{position:absolute;left:16px;right:16px;bottom:16px;color:#fff;z-index:1}
+.heroweb strong{display:block;font-size:24px;line-height:1.15;font-weight:750;letter-spacing:-.01em}
+.heroweb .est{font-size:13.5px;margin-top:6px;opacity:.92}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--negro);color:#fff;font:inherit;font-size:16px;font-weight:650;cursor:pointer;text-decoration:none}
+.web .cta{width:calc(100% - 28px);margin:14px}
+.trats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 14px}
+.trat{border-radius:12px;overflow:hidden;background:var(--fondo)}
+.trat div{aspect-ratio:1/0.8;background-size:cover;background-position:center}
+.trat p{font-size:13.5px;font-weight:650;padding:8px 10px 10px;line-height:1.25}
+.trat p small{display:block;font-weight:400;color:var(--gris);font-size:12px;margin-top:2px}
+.resena{margin:0 14px 14px;padding:14px;border-radius:12px;background:var(--fondo);font-size:14.5px}
+.resena b{font-size:13px}
+.resena q{display:block;margin-top:4px}
+/* cita en dos toques */
+.hoja{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.hoja.ab{display:flex}
+.hoja>div{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+.hoja h3{font-size:19px}
+.hoja .sub{color:var(--gris);font-size:14px;margin:4px 0 14px}
+.dias{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dias button{font:inherit;font-size:14.5px;min-height:48px;border:1px solid var(--linea);border-radius:10px;background:#fff;cursor:pointer}
+.dias button.si{background:var(--negro);color:#fff;border-color:var(--negro)}
+.hoja .cta{margin-top:14px}
+.ok{display:none;text-align:center;padding:10px 0}
+.ok b{display:block;font-size:20px;margin-bottom:4px}
+/* pregunta final */
+.final{margin:36px 18px 0;padding:24px 20px;border:2px solid var(--negro);border-radius:18px}
+.final h2{font-size:22px;line-height:1.2;font-weight:750}
+.final p{margin-top:8px;color:#36383d;font-size:15.5px}
+.final .cta{margin-top:16px}
+.final .nota{font-size:13px;color:var(--gris);margin-top:10px;text-align:center}
+footer{padding:28px 18px 40px;font-size:12.5px;color:var(--gris)}
+footer b{color:var(--negro)}
+</style>
+</head>
+<body>
+<main>
+  <div class="franja"><span>Hecho para <b>Onadent</b></span><span>1 min</span></div>
+
+  <div class="logo"><img src="img/logo.webp" alt="Onadent" style="height:34px;width:auto;max-width:160px;object-fit:contain"><div><span>ONADENT</span><small>BADALONA</small></div></div>
+
+  <section class="hora">
+    <p>Martes, 21:47 · Badalona</p>
+    <h1>Alguien pregunta por implantes de carga inmediata y os escribe. <em>La clínica está cerrada.</em></h1>
+  </section>
+
+  <div class="movil" aria-label="Conversación de WhatsApp de ejemplo">
+    <div class="pantalla">
+      <div class="cab"><i></i><div><b>Onadent</b><small>en línea</small></div></div>
+      <div class="chat" id="chat">
+        <div class="b yo" data-t="0">¿Hacéis implantes de carga inmediata? ¿Puedo pedir cita para que me los miren?<time>21:47</time></div>
+        <div class="b ella" data-t="1">Sí, en Onadent hacemos implantes con carga inmediata y estudiamos tu caso con escáner intraoral. Abrimos de lunes a viernes por la mañana y por la tarde (sábado cerrado); ¿qué día te va bien para venir?<time>21:47</time></div>
+        <div class="b ella" data-t="2">Te puedo reservar la primera visita ahora mismo. ¿Cuál te va mejor?
+          <div class="huecos" id="huecos">
+            <button type="button" data-h="Mañana a las 10:30">Mañana · 10:30</button>
+            <button type="button" data-h="Mañana a las 11:30">Mañana · 11:30</button>
+            <button type="button" data-h="Mañana a las 16:30">Mañana · 16:30</button>
+          </div><time>21:48</time></div>
+        <div class="escribe" id="escribe"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+  <p class="toca" id="toca">Toca una hora, como lo haría vuestro paciente.</p>
+  <button type="button" class="otra" id="otra" hidden>Ver otra vez</button>
+
+  <section class="cifra">
+    <div class="n">131<small> h</small></div>
+    <p>Son las horas de la semana en que Onadent está cerrada: <b>el 78 %</b>. A esas horas, quien os busca solo encuentra un teléfono que no contesta y la siguiente clínica en Google.</p>
+    <div class="barra" aria-hidden="true"><span></span></div>
+    <div class="leyenda"><span>Abierta: 36,5 h</span><span>Cerrada: 131,5 h</span></div>
+    <p class="fuente">Cálculo con vuestro horario de Google Maps: lunes: 10:00–13:00 y 16:00–20:00; martes: 10:00–13:00 y 16:00–20:00; miércoles: 10:00–13:00 y 16:00–19:30; jueves: 9:00–13:30 y 16:00–19:30; viernes: 9:00–13:30 y 16:00–19:30; sábado: Cerrado; domingo: Cerrado.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Y vuestra web, así en el móvil</h2>
+    <p class="sub">Con vuestras fotos. La cita, en dos toques.</p>
+    <div class="web">
+      <div class="heroweb"><div><strong>Implantes dentales (carga inmediata) en Badalona</strong><span class="est">★ 4,9 · 50 reseñas en Google</span></div></div>
+      <button type="button" class="cta" id="abrir">Pedir cita · 2 toques</button>
+      <div class="trats"><div class="trat"><div style="background-image:url(img/f2.webp)"></div><p>Implantes dentales (carga inmediata)<small>Tratamientos a tu medida con carga inmediata</small></p></div><div class="trat"><div style="background-image:url(img/f3.webp)"></div><p>Ortodoncia<small>Estudian y corrigen la posición de los dientes</small></p></div><div class="trat"><div style="background-image:url(img/f4.webp)"></div><p>Estética dental y blanqueamientos<small>Con escáner intraoral para el estudio de la sonrisa</small></p></div><div class="trat"><div style="background-image:url(img/f5.webp)"></div><p>Odontología conservadora<small>Prevenir y detener caries para conservar el diente natural</small></p></div></div>
+      <div class="resena"><b>★★★★★ · Google</b><q>Ha sido un acierto ponernos en sus manos.</q></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>¿Os lo dejo funcionando con vuestro WhatsApp?</h2>
+    <p>Responde las preguntas de siempre, reserva en vuestra agenda y recuerda la cita el día antes. Vosotros solo veis las citas nuevas por la mañana.</p>
+    <a class="cta" href="#" data-wa="WHATSAPP_PENDIENTE" onclick="this.textContent='Te escribimos hoy mismo';return false">Sí, quiero verlo</a>
+    <p class="nota">Sin compromiso.</p>
+  </section>
+
+  <footer><b>Gerard · Clipeya AI Lab</b> · clipeya.com<br>Ejemplo preparado con la información pública de vuestra web y vuestra ficha de Google. Es una muestra: no es vuestra web oficial.</footer>
+</main>
+
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaT">
+  <div>
+    <div id="paso1">
+      <h3 id="hojaT">Primera visita</h3>
+      <p class="sub">Elige día y hora. Te lo recordamos el día antes.</p>
+      <div class="dias" id="dias"><button type="button">Mié 10:30</button><button type="button">Mié 11:30</button><button type="button">Mié 16:30</button><button type="button">Mié 18:00</button><button type="button">Jue 9:30</button><button type="button">Jue 12:00</button></div>
+      <button type="button" class="cta" id="reservar" disabled>Reservar</button>
+    </div>
+    <div class="ok" id="ok"><b>Cita reservada</b><span id="okTxt"></span><button type="button" class="cta" id="cerrar" style="margin-top:16px">Cerrar</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var chat=document.getElementById('chat'),esc=document.getElementById('escribe'),toca=document.getElementById('toca'),otra=document.getElementById('otra');
+  var base=[].slice.call(chat.querySelectorAll('.b'));
+  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function burbuja(clase,html,hora){var d=document.createElement('div');d.className='b '+clase+' extra';d.innerHTML=html+'<time>'+hora+'</time>';chat.insertBefore(d,esc);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('ve');if(!document.body.classList.contains('sin'))d.scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'})})});return d}
+  function escribiendo(ms,fn){esc.style.display='block';setTimeout(function(){esc.style.display='none';fn()},quieto?0:ms)}
+  function empezar(){
+    base.forEach(function(b){b.classList.remove('ve')});
+    [].slice.call(chat.querySelectorAll('.extra')).forEach(function(e){e.remove()});
+    [].slice.call(document.querySelectorAll('#huecos button')).forEach(function(b){b.disabled=false;b.classList.remove('elegida')});
+    otra.hidden=true;toca.hidden=false;
+    base[0].classList.add('ve');
+    escribiendo(1400,function(){base[1].classList.add('ve');escribiendo(1200,function(){base[2].classList.add('ve')})});
+  }
+  chat.addEventListener('click',function(e){
+    var b=e.target.closest('#huecos button');if(!b||b.disabled)return;
+    [].slice.call(document.querySelectorAll('#huecos button')).forEach(function(x){x.disabled=true});
+    b.classList.add('elegida');var h=b.getAttribute('data-h');toca.hidden=true;
+    burbuja('yo',h+', perfecto.','21:48');
+    escribiendo(1300,function(){
+      burbuja('ella','Hecho ✅ Primera visita: <b>'+h.toLowerCase()+'</b> en Carrer Jacint Verdaguer, 10-12, Loc, 08915 Badalona, Barcelona. Te escribimos el día antes para recordártelo.','21:48');
+      setTimeout(function(){otra.hidden=false},quieto?0:600);
+    });
+  });
+  otra.addEventListener('click',empezar);
+  var hoja=document.getElementById('hoja'),dias=document.getElementById('dias'),res=document.getElementById('reservar'),elegida='';
+  document.getElementById('abrir').addEventListener('click',function(){document.getElementById('paso1').style.display='block';document.getElementById('ok').style.display='none';res.disabled=true;[].slice.call(dias.children).forEach(function(x){x.classList.remove('si')});hoja.classList.add('ab')});
+  dias.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].slice.call(dias.children).forEach(function(x){x.classList.remove('si')});b.classList.add('si');elegida=b.textContent;res.disabled=false});
+  res.addEventListener('click',function(){document.getElementById('paso1').style.display='none';document.getElementById('okTxt').textContent=elegida+' · Onadent. Te lo recordamos el día antes.';document.getElementById('ok').style.display='block'});
+  document.getElementById('cerrar').addEventListener('click',function(){hoja.classList.remove('ab')});
+  hoja.addEventListener('click',function(e){if(e.target===hoja)hoja.classList.remove('ab')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hoja.classList.remove('ab')});
+  if(location.hash==='#fin'){quieto=true;document.body.classList.add('sin');empezar();document.querySelector('#huecos button').click();return}
+  if('IntersectionObserver' in window&&!quieto){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){empezar();io.disconnect()}},{threshold:.35});io.observe(chat)}else{empezar()}
+})();
+</script>
+</body>
+</html>
