@@ -43,8 +43,9 @@ h1{font-size:clamp(40px,5.6vw,76px);line-height:.98;font-weight:900;letter-spaci
 .acciones{display:flex;gap:12px;flex-wrap:wrap}
 /* visor */
 .visor{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -30px rgba(255,63,216,.45),0 0 0 1px #2a2a33}
-.visor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.1s ease,transform 6s linear}
-.visor img.on{opacity:1;transform:scale(1)}
+.visor img,.visor video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.1s ease,transform 6s linear}
+.visor .on{opacity:1;transform:scale(1)}
+.galeria video{width:100%;height:100%;object-fit:cover;display:block}
 .visor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 70%,rgba(0,0,0,.6));pointer-events:none}
 .hud{position:absolute;inset:16px;z-index:2;pointer-events:none;font-size:12px;color:#fff}
 .hud .esq{position:absolute;width:26px;height:26px;border:2px solid rgba(255,255,255,.85)}
@@ -166,11 +167,10 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
     <div class="visor" id="visor">
-      <img class="on" src="img/techno.jpg" alt="" data-q="Sesión Techno · Trance">
+      <video class="on" src="vid/felipe1.mp4" poster="img/felipe.jpg" muted loop playsinline autoplay preload="auto" data-q="Felipe Villota · Hypnotic techno"></video>
+      <video src="vid/hollow.mp4" poster="img/hollowfate.jpg" muted loop playsinline preload="metadata" data-q="HollowFate · Speed House"></video>
+      <video src="vid/felipe2.mp4" muted loop playsinline preload="metadata" data-q="Felipe Villota · Trance"></video>
       <img src="img/lychee.jpg" alt="" data-q="@imalychee en cabina">
-      <img src="img/hollowfate.jpg" alt="" data-q="Sesión con luz rosa">
-      <img src="img/felipe.jpg" alt="" data-q="Hypnotic">
-      <img src="img/pausndr.jpg" alt="" data-q="Chill · Clásicos">
       <div class="hud mono">
         <span class="esq a"></span><span class="esq b"></span><span class="esq c"></span><span class="esq d"></span>
         <div class="rec"><i></i>REC</div>
@@ -203,9 +203,9 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h2 class="rv">Ya han pasado por la cabina</h2>
     <p class="intro rv">Techno, trance, hypnotic, house, minimal, bass, chill… En Hema Nation cabe todo.</p>
     <div class="galeria">
-      <figure class="g1 rv"><img src="img/lychee.jpg" alt="DJ en la cabina de Hema Nation" loading="lazy"><figcaption class="mono">@imalychee</figcaption></figure>
-      <figure class="g2 rv"><img src="img/hollowfate.jpg" alt="Sesión con luz rosa" loading="lazy"></figure>
-      <figure class="g3 rv"><img src="img/felipe.jpg" alt="Sesión en Hema Nation" loading="lazy"></figure>
+      <figure class="g1 rv"><video src="vid/hollow.mp4" poster="img/hollowfate.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption class="mono">@hollowfatemusic</figcaption></figure>
+      <figure class="g2 rv"><video src="vid/felipe3.mp4" poster="img/felipe.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption class="mono">@djfelipevillota</figcaption></figure>
+      <figure class="g3 rv"><img src="img/lychee.jpg" alt="DJ en la cabina de Hema Nation" loading="lazy"><figcaption class="mono">@imalychee</figcaption></figure>
       <figure class="g4 rv"><img src="img/gemelas.jpg" alt="Entrevista en el estudio" loading="lazy" style="object-position:50% 40%"><figcaption class="mono">Entrevistas</figcaption></figure>
       <figure class="g5 rv"><img src="img/pausndr.jpg" alt="Sesión en Hema Nation" loading="lazy"></figure>
     </div>
@@ -302,8 +302,9 @@ const g=['Techno','House','Trance','Hypnotic','Minimal','Bass House','Raw Techno
 const fila=g.map(x=>`<span>${x}</span><em>✦</em>`).join('');
 document.getElementById('pista').innerHTML=`<div class="tramo">${fila}</div><div class="tramo">${fila}</div>`;
 // visor: rotación de fotos
-const fotos=[...document.querySelectorAll('#visor img')],quien=document.getElementById('quien');let i=0;
-setInterval(()=>{fotos[i].classList.remove('on');i=(i+1)%fotos.length;fotos[i].classList.add('on');quien.textContent=fotos[i].dataset.q},3600);
+const fotos=[...document.querySelectorAll('#visor img,#visor video')],quien=document.getElementById('quien');let i=0;
+quien.textContent=fotos[0].dataset.q;
+setInterval(()=>{const a=fotos[i];a.classList.remove('on');i=(i+1)%fotos.length;const b=fotos[i];if(b.tagName==='VIDEO'){b.currentTime=0;b.play().catch(()=>{})}b.classList.add('on');quien.textContent=b.dataset.q;if(a.tagName==='VIDEO')setTimeout(()=>a.pause(),1200)},6000);
 // timecode
 const tc=document.getElementById('tc'),t0=performance.now();
 const dos=n=>String(n).padStart(2,'0');
