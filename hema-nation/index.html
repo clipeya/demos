@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hema Nation · Graba tu set</title>
+<meta name="description" content="Home studio en Barcelona donde DJs y artistas graban sus sesiones en vídeo. Multi-género. Sé tú mismo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--bg2:#111115;--line:#26262d;--txt:#ececf1;--mute:#8d8d99;--rosa:#ff3fd8;--cian:#3fe3ff;--rec:#ff2b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Archivo,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+.env{width:min(1180px,100% - 40px);margin-inline:auto}
+.cromo{background:linear-gradient(180deg,#fff 0%,#d9d9e2 38%,#7d7d8a 52%,#f2f2f7 70%,#a8a8b3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* cabecera */
+.cab{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.cab.solida{background:rgba(9,9,11,.82);backdrop-filter:blur(12px);border-color:var(--line)}
+.cab .env{display:flex;align-items:center;justify-content:space-between;height:64px}
+.cab img{height:30px}
+.cab nav{display:flex;gap:26px;font-size:14px;color:var(--mute)}
+.cab nav a{text-decoration:none}.cab nav a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.prim{background:var(--txt);color:#0a0a0c;box-shadow:0 0 0 0 rgba(255,63,216,.0)}
+.btn.prim:hover{box-shadow:0 10px 40px -8px var(--rosa)}
+.btn.sec{border:1px solid #3a3a44;color:var(--txt);background:transparent}
+.cab .btn{padding:10px 16px;font-size:13px}
+/* portada */
+.portada{min-height:100svh;display:grid;align-items:center;padding:96px 0 56px;position:relative;isolation:isolate}
+.portada::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 78% 40%,rgba(255,63,216,.18),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(63,227,255,.12),transparent 70%)}
+.rejilla{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.logo-grande{width:min(190px,48%);margin:0 0 22px;filter:drop-shadow(0 0 30px rgba(255,255,255,.08))}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:18px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px var(--rec);animation:late 1.2s infinite}
+@keyframes late{50%{opacity:.25}}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:.98;font-weight:900;letter-spacing:-.03em;margin-bottom:20px}
+.sub{font-size:clamp(16px,1.4vw,19px);color:#b9b9c4;max-width:470px;margin-bottom:30px}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+/* visor */
+.visor{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -30px rgba(255,63,216,.45),0 0 0 1px #2a2a33}
+.visor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.1s ease,transform 6s linear}
+.visor img.on{opacity:1;transform:scale(1)}
+.visor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 70%,rgba(0,0,0,.6));pointer-events:none}
+.hud{position:absolute;inset:16px;z-index:2;pointer-events:none;font-size:12px;color:#fff}
+.hud .esq{position:absolute;width:26px;height:26px;border:2px solid rgba(255,255,255,.85)}
+.esq.a{top:0;left:0;border-right:0;border-bottom:0}.esq.b{top:0;right:0;border-left:0;border-bottom:0}
+.esq.c{bottom:0;left:0;border-right:0;border-top:0}.esq.d{bottom:0;right:0;border-left:0;border-top:0}
+.hud .rec{position:absolute;top:8px;left:38px;display:flex;align-items:center;gap:8px;font-weight:600}
+.hud .rec i{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:late 1s infinite}
+.hud .tc{position:absolute;top:8px;right:38px}
+.hud .pie{position:absolute;bottom:8px;left:38px;right:38px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.hud .quien{font-size:14px;font-weight:600}
+.vu{display:flex;gap:3px;align-items:flex-end;height:28px}
+.vu b{width:4px;background:linear-gradient(0deg,var(--cian),#fff 60%,var(--rosa));border-radius:2px;height:20%;transition:height .12s}
+/* cinta */
+.cinta{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.pista{display:flex;width:max-content;animation:corre 38s linear infinite}
+.tramo{display:flex;gap:44px;padding-right:44px;font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.tramo span:nth-child(odd){color:transparent;-webkit-text-stroke:1px #6d6d78}
+.tramo em{font-style:normal;color:var(--rosa)}
+@keyframes corre{to{transform:translate3d(-50%,0,0)}}
+/* secciones */
+section{padding:110px 0}
+.etiqueta{font-size:12px;color:var(--rosa);text-transform:uppercase;letter-spacing:.18em;margin-bottom:14px}
+h2{font-size:clamp(32px,4.2vw,54px);line-height:1.02;font-weight:900;letter-spacing:-.025em;margin-bottom:18px}
+.intro{color:#b4b4bf;max-width:560px;font-size:17px}
+.incluye{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
+.caja{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.caja:hover{border-color:#4a4a55;transform:translateY(-4px)}
+.caja .num{font-size:12px;color:var(--mute)}
+.caja h3{font-size:19px;margin:34px 0 8px;line-height:1.15}
+.caja p{color:var(--mute);font-size:14.5px}
+.caja svg{position:absolute;top:22px;right:22px;width:26px;height:26px;stroke:var(--cian);fill:none;stroke-width:1.6}
+/* galería */
+.galeria{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:12px;margin-top:50px}
+.galeria figure{position:relative;border-radius:16px;overflow:hidden;background:#000}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,filter .5s;filter:saturate(.9)}
+.galeria figure:hover img{transform:scale(1.06);filter:saturate(1.15)}
+.galeria figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+.g1{grid-column:span 3;grid-row:span 2}.g2{grid-column:span 3;grid-row:span 2}
+.g3{grid-column:span 2;grid-row:span 2}.g4{grid-column:span 2;grid-row:span 2}.g5{grid-column:span 2;grid-row:span 2}
+.artistas{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.artistas a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;color:#cfcfd8;transition:all .25s}
+.artistas a:hover{border-color:var(--rosa);color:#fff;box-shadow:0 0 20px -6px var(--rosa)}
+/* espacio */
+.espacio{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.espacio .foto{border-radius:22px;overflow:hidden;position:relative}
+.espacio .foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.lista{list-style:none;margin-top:26px;display:grid;gap:14px}
+.lista li{display:flex;gap:14px;align-items:flex-start;color:#c6c6cf}
+.lista li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--cian);box-shadow:0 0 10px var(--cian)}
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px;counter-reset:p}
+.paso{border-top:1px solid var(--line);padding-top:22px}
+.paso b{display:block;font-size:46px;font-weight:900;line-height:1;margin-bottom:12px}
+.paso p{color:var(--mute)}
+/* contacto */
+.contacto{background:linear-gradient(180deg,var(--bg),#120d14)}
+.contacto .rejilla{align-items:start}
+form{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+input,select,textarea{font:inherit;color:var(--txt);background:#0b0b0e;border:1px solid #2d2d36;border-radius:12px;padding:13px 14px;font-size:15px;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--rosa)}
+textarea{min-height:110px;resize:vertical}
+.tipos{display:flex;flex-wrap:wrap;gap:8px}
+.tipos input{display:none}
+.tipos span{display:inline-block;border:1px solid #33333d;border-radius:999px;padding:9px 14px;font-size:14px;color:#cfcfd8;cursor:pointer;transition:all .2s}
+.tipos input:checked+span{background:var(--txt);color:#0a0a0c;border-color:var(--txt)}
+.directo{display:grid;gap:12px;margin-top:30px}
+.directo a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s}
+.directo a:hover{border-color:#55555f}
+.directo small{color:var(--mute)}
+.ok{display:none;text-align:center;padding:40px 10px}
+.ok b{display:block;font-size:24px;margin-bottom:8px}
+.ok p{color:var(--mute)}
+form.enviado>*:not(.ok){display:none}form.enviado .ok{display:block}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:13px}
+footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ph{color:var(--rosa)}
+/* animación de entrada */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.si{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:900px){
+  .cab nav{display:none}
+  .rejilla,.espacio{grid-template-columns:1fr;gap:36px}
+  .portada{padding-top:84px}
+  .visor{aspect-ratio:4/4.4}
+  .incluye{grid-template-columns:1fr 1fr}
+  .pasos{grid-template-columns:1fr}
+  .galeria{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+  .g1,.g2{grid-column:span 2;grid-row:span 2}.g3,.g4,.g5{grid-column:span 1;grid-row:span 2}.g5{grid-column:span 2}
+  section{padding:80px 0}
+  .fila{grid-template-columns:1fr}
+}
+@media (max-width:520px){.incluye{grid-template-columns:1fr}.logo-grande{width:240px}}
+</style>
+</head>
+<body>
+
+<header class="cab" id="cab">
+  <div class="env">
+    <a href="#"><img src="img/logo.png" alt="Hema Nation"></a>
+    <nav><a href="#incluye">Qué incluye</a><a href="#sesiones">Sesiones</a><a href="#espacio">El espacio</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn prim" href="#contacto">Quiero grabar</a>
+  </div>
+</header>
+
+<main>
+<section class="portada">
+  <div class="env rejilla">
+    <div>
+      <img class="logo-grande" src="img/logo.png" alt="Hema Nation">
+      <div class="chip mono"><i></i> HOME STUDIO · BARCELONA</div>
+      <h1>Tu set, grabado<br><span class="cromo">como se merece.</span></h1>
+      <p class="sub">Un espacio donde DJs y artistas enseñan su estilo detrás de los platos. Vienes, pinchas y te llevas tu sesión en vídeo lista para mover. Cualquier género. Sé tú mismo.</p>
+      <div class="acciones">
+        <a class="btn prim" href="#contacto">Quiero grabar mi set →</a>
+        <a class="btn sec" href="https://www.youtube.com/@hema_nation" target="_blank" rel="noopener">▶ Ver sesiones</a>
+      </div>
+    </div>
+    <div class="visor" id="visor">
+      <img class="on" src="img/techno.jpg" alt="" data-q="Sesión Techno · Trance">
+      <img src="img/lychee.jpg" alt="" data-q="@imalychee en cabina">
+      <img src="img/hollowfate.jpg" alt="" data-q="Sesión con luz rosa">
+      <img src="img/felipe.jpg" alt="" data-q="Hypnotic">
+      <img src="img/pausndr.jpg" alt="" data-q="Chill · Clásicos">
+      <div class="hud mono">
+        <span class="esq a"></span><span class="esq b"></span><span class="esq c"></span><span class="esq d"></span>
+        <div class="rec"><i></i>REC</div>
+        <div class="tc" id="tc">00:00:00:00</div>
+        <div class="pie"><span class="quien" id="quien">Sesión Techno · Trance</span><span class="vu" id="vu"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="pista" id="pista"></div></div>
+
+<section id="incluye">
+  <div class="env">
+    <p class="etiqueta mono rv">Qué te llevas</p>
+    <h2 class="rv">Pinchas una vez.<br>Tienes contenido para meses.</h2>
+    <p class="intro rv">Grabamos tu sesión en el estudio y la estrenamos en nuestros canales. Tú te llevas el vídeo para tus redes y tus press kits.</p>
+    <div class="incluye">
+      <div class="caja rv"><span class="num mono">01</span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><h3>Tu sesión grabada en vídeo</h3><p>Set completo con imagen y sonido de calidad, en un set cuidado.</p></div>
+      <div class="caja rv"><span class="num mono">02</span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><h3>Estreno en YouTube</h3><p>Se publica en el canal de Hema Nation con tu nombre y tus enlaces.</p></div>
+      <div class="caja rv"><span class="num mono">03</span><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="4"/><path d="M9 9l5 3-5 3z"/></svg><h3>Clips para tus redes</h3><p>Cortes verticales para Reels y TikTok y post en @hema_nation mencionándote.</p></div>
+      <div class="caja rv"><span class="num mono">04</span><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Entrevista (opcional)</h3><p>Cuenta tu historia: de dónde vienes, tu sonido y lo que estás moviendo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sesiones" style="padding-top:20px">
+  <div class="env">
+    <p class="etiqueta mono rv">Sesiones</p>
+    <h2 class="rv">Ya han pasado por la cabina</h2>
+    <p class="intro rv">Techno, trance, hypnotic, house, minimal, bass, chill… En Hema Nation cabe todo.</p>
+    <div class="galeria">
+      <figure class="g1 rv"><img src="img/lychee.jpg" alt="DJ en la cabina de Hema Nation" loading="lazy"><figcaption class="mono">@imalychee</figcaption></figure>
+      <figure class="g2 rv"><img src="img/hollowfate.jpg" alt="Sesión con luz rosa" loading="lazy"></figure>
+      <figure class="g3 rv"><img src="img/felipe.jpg" alt="Sesión en Hema Nation" loading="lazy"></figure>
+      <figure class="g4 rv"><img src="img/gemelas.jpg" alt="Entrevista en el estudio" loading="lazy" style="object-position:50% 40%"><figcaption class="mono">Entrevistas</figcaption></figure>
+      <figure class="g5 rv"><img src="img/pausndr.jpg" alt="Sesión en Hema Nation" loading="lazy"></figure>
+    </div>
+    <div class="artistas rv mono">
+      <a href="https://www.instagram.com/hollowfatemusic/" target="_blank" rel="noopener">@hollowfatemusic</a>
+      <a href="https://www.instagram.com/hema_ofc/" target="_blank" rel="noopener">@hema_ofc</a>
+      <a href="https://www.instagram.com/imalychee/" target="_blank" rel="noopener">@imalychee</a>
+      <a href="https://www.instagram.com/lunnabrunnamusic/" target="_blank" rel="noopener">@lunnabrunnamusic</a>
+      <a href="https://www.instagram.com/djfelipevillota/" target="_blank" rel="noopener">@djfelipevillota</a>
+      <a href="https://www.instagram.com/pausndr/" target="_blank" rel="noopener">@pausndr</a>
+      <a href="https://www.instagram.com/rud4___/" target="_blank" rel="noopener">@rud4___</a>
+      <a href="https://www.instagram.com/jauriadj/" target="_blank" rel="noopener">@jauriadj</a>
+      <a href="https://www.instagram.com/subfm_/" target="_blank" rel="noopener">@subfm_</a>
+    </div>
+  </div>
+</section>
+
+<section id="espacio">
+  <div class="env espacio">
+    <div class="foto rv"><img src="img/house.jpg" alt="La cabina de Hema Nation" loading="lazy"></div>
+    <div>
+      <p class="etiqueta mono rv">El espacio</p>
+      <h2 class="rv">Un estudio en casa,<br><span class="cromo">con alma de club.</span></h2>
+      <p class="intro rv">Luz de neón, plantas y El jardín de las delicias detrás de la cabina. Un sitio tranquilo para pinchar como pincharías para tus amigos.</p>
+      <ul class="lista rv">
+        <li>Cabina con monitores de estudio y equipo listo para enchufar tu USB</li>
+        <li>Iluminación LED rosa y azul pensada para cámara</li>
+        <li>Sin público ni prisas: grabas a tu ritmo</li>
+        <li>Equipo concreto: <span class="ph">[modelo de controladora / mesa — lo pone Julio]</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:30px">
+  <div class="env">
+    <p class="etiqueta mono rv">Cómo funciona</p>
+    <h2 class="rv">Tres pasos y estás grabando</h2>
+    <div class="pasos">
+      <div class="paso rv"><b class="cromo">01</b><h3>Escríbenos</h3><p>Rellena el formulario con tu estilo y la fecha que te va bien.</p></div>
+      <div class="paso rv"><b class="cromo">02</b><h3>Cerramos día</h3><p>Te contestamos con disponibilidad, precio y lo que tienes que traer.</p></div>
+      <div class="paso rv"><b class="cromo">03</b><h3>Vienes y pinchas</h3><p>Grabamos, editamos y estrenamos tu sesión en nuestros canales.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="env rejilla">
+    <div>
+      <p class="etiqueta mono rv">Contacto</p>
+      <h2 class="rv">¿Quieres grabar<br>tu sesión?</h2>
+      <p class="intro rv">Cuéntanos quién eres y qué pinchas. Te respondemos con fechas libres y precio.</p>
+      <div class="directo rv">
+        <a href="https://www.instagram.com/hema_nation/" target="_blank" rel="noopener"><span><b>Instagram</b><br><small class="mono">@hema_nation</small></span><span>↗</span></a>
+        <a href="https://www.youtube.com/@hema_nation" target="_blank" rel="noopener"><span><b>YouTube</b><br><small class="mono">@hema_nation</small></span><span>↗</span></a>
+        <a href="#" onclick="return false"><span><b>WhatsApp</b><br><small class="mono ph">[número de contacto]</small></span><span>↗</span></a>
+      </div>
+    </div>
+    <form id="form" class="rv" autocomplete="off">
+      <div class="fila">
+        <label>Nombre artístico<input required name="nombre" placeholder="DJ ..."></label>
+        <label>Instagram<input name="ig" placeholder="@tuusuario"></label>
+      </div>
+      <div class="fila">
+        <label>Email o WhatsApp<input required name="contacto" placeholder="Para responderte"></label>
+        <label>Género principal
+          <select name="genero"><option>Techno</option><option>House / Minimal</option><option>Trance</option><option>Hypnotic</option><option>Bass / UK</option><option>Chill / Downtempo</option><option>Otro</option></select>
+        </label>
+      </div>
+      <label>¿Qué te interesa?
+        <div class="tipos">
+          <label><input type="checkbox" name="t" value="sesion" checked><span>Grabar sesión</span></label>
+          <label><input type="checkbox" name="t" value="clips"><span>Clips para redes</span></label>
+          <label><input type="checkbox" name="t" value="entrevista"><span>Entrevista</span></label>
+        </div>
+      </label>
+      <label>Fecha aproximada<input type="date" name="fecha"></label>
+      <label>Mensaje<textarea name="msg" placeholder="Cuéntanos tu estilo, un link a tu música…"></textarea></label>
+      <button class="btn prim" type="submit" style="justify-content:center">Enviar solicitud →</button>
+      <div class="ok"><b class="cromo">¡Recibido!</b><p>Te escribimos pronto con fechas libres y precio.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="env"><span>© Hema Nation · Barcelona</span><span>Web por Clipeya</span></div></footer>
+
+<script>
+// cabecera
+const cab=document.getElementById('cab');
+addEventListener('scroll',()=>cab.classList.toggle('solida',scrollY>40),{passive:true});
+// cinta de géneros
+const g=['Techno','House','Trance','Hypnotic','Minimal','Bass House','Raw Techno','Chill','UK Bass','Soulful House'];
+const fila=g.map(x=>`<span>${x}</span><em>✦</em>`).join('');
+document.getElementById('pista').innerHTML=`<div class="tramo">${fila}</div><div class="tramo">${fila}</div>`;
+// visor: rotación de fotos
+const fotos=[...document.querySelectorAll('#visor img')],quien=document.getElementById('quien');let i=0;
+setInterval(()=>{fotos[i].classList.remove('on');i=(i+1)%fotos.length;fotos[i].classList.add('on');quien.textContent=fotos[i].dataset.q},3600);
+// timecode
+const tc=document.getElementById('tc'),t0=performance.now();
+const dos=n=>String(n).padStart(2,'0');
+(function tick(){const s=(performance.now()-t0)/1000;tc.textContent=`${dos(Math.floor(s/3600))}:${dos(Math.floor(s/60)%60)}:${dos(Math.floor(s)%60)}:${dos(Math.floor(s*25)%25)}`;requestAnimationFrame(tick)})();
+// vúmetro a 124 bpm
+const vu=document.getElementById('vu');vu.innerHTML='<b></b>'.repeat(10);const barras=[...vu.children];
+setInterval(()=>{const f=performance.now()/1000,golpe=Math.pow(1-((f*124/60)%1),2);barras.forEach((b,k)=>{b.style.height=Math.min(100,15+golpe*70*(1-k/14)+Math.random()*25)+'%'})},90);
+// apariciones
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=(k%4)*70+'ms';io.observe(el)});
+// formulario (demo)
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('enviado')});
+</script>
+</body>
+</html>
