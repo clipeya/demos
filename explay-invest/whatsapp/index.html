@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Explay Invest · WhatsApp, agenda y CRM</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="wa.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca"><b>Explay Invest</b><span>Un cliente escribe por WhatsApp y la visita cae en tu agenda</span></div>
+  <div class="mandos">
+    <button id="b-paso" type="button" title="Siguiente mensaje (tecla →)">Siguiente <kbd>→</kbd></button>
+    <button id="b-play" type="button" class="prim">Reproducir</button>
+    <button id="b-reset" type="button" aria-label="Empezar de nuevo" title="Empezar de nuevo">↺</button>
+  </div>
+</header>
+
+<main class="escena">
+  <!-- 1 · WhatsApp -->
+  <section class="panel p-wa" aria-label="WhatsApp del cliente">
+    <h2 class="rot"><i>1</i> WhatsApp del cliente</h2>
+    <div class="movil">
+      <div class="wa-top">
+        <span class="wa-back" aria-hidden="true">‹</span>
+        <span class="wa-ava">EI</span>
+        <div class="wa-who"><b>Explay Invest <span class="ver" title="Cuenta de empresa">✓</span></b><small id="wa-estado">Cuenta de empresa</small></div>
+        <span class="wa-ico" aria-hidden="true">⋮</span>
+      </div>
+      <div class="wa-chat" id="chat">
+        <div class="wa-dia">Hoy</div>
+      </div>
+      <div class="wa-input"><span>Mensaje</span><i aria-hidden="true"></i></div>
+      <div class="wa-hoja" id="hoja" hidden>
+        <div class="wa-hoja-in">
+          <div class="wa-hoja-tit">Elige día y hora</div>
+          <ul id="hoja-lista"></ul>
+          <button type="button" class="wa-hoja-env" id="hoja-env">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Agenda -->
+  <section class="panel p-cal" aria-label="Agenda de Rubén">
+    <h2 class="rot"><i>2</i> Agenda de Rubén</h2>
+    <div class="cal">
+      <div class="cal-top"><b>Diciembre 2026</b><span>Semana 50</span></div>
+      <div class="cal-grid" id="cal">
+        <div class="cal-h"></div>
+        <div class="cal-h">lun<b>7</b></div><div class="cal-h">mar<b>8</b></div><div class="cal-h hoy">mié<b>9</b></div>
+        <div class="cal-h">jue<b>10</b></div><div class="cal-h">vie<b>11</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · CRM -->
+  <section class="panel p-crm" aria-label="CRM">
+    <h2 class="rot"><i>3</i> CRM · ficha del cliente</h2>
+    <div class="crm">
+      <ol class="tramos" id="tramos">
+        <li data-t="nuevo">Nuevo</li><li data-t="cualif">Cualificado</li><li data-t="visita">Visita agendada</li>
+        <li data-t="hecha">Visita hecha</li><li data-t="oferta">Oferta</li><li data-t="venta">Vendido</li>
+      </ol>
+      <div class="ficha" id="ficha">
+        <div class="f-cab">
+          <span class="f-ava" id="f-ava">?</span>
+          <div><b id="f-nombre">Esperando mensaje…</b><small id="f-origen">—</small></div>
+          <span class="f-tramo" id="f-tramo">—</span>
+        </div>
+        <dl class="f-datos">
+          <div><dt>Busca</dt><dd id="f-busca">—</dd></div>
+          <div><dt>Presupuesto</dt><dd id="f-pres">—</dd></div>
+          <div><dt>Visita</dt><dd id="f-visita">—</dd></div>
+          <div><dt>Lo lleva</dt><dd id="f-quien">—</dd></div>
+        </dl>
+        <div class="f-inm" id="f-inm" hidden>
+          <img id="f-inm-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <div><b id="f-inm-tit"></b><small id="f-inm-sub"></small></div>
+        </div>
+        <div class="f-sig"><span>Siguiente</span><p id="f-sig">—</p></div>
+        <ol class="f-hist" id="f-hist"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+<p class="nota">Inmuebles, fotos, nombres y horas de muestra: aquí van tu cartera y tu agenda reales.</p>
+<script src="wa.js"></script>
+</body>
+</html>
