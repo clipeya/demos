@@ -74,10 +74,13 @@ section{padding:110px 0}
 .temas a span{color:var(--gris);font-size:14px;font-weight:500}
 .escenarios{background:var(--hueso);color:var(--negro)}
 .escenarios .titulo p{color:#5c5760}
-.cinta{overflow:hidden;white-space:nowrap;border-top:2px solid var(--negro);border-bottom:2px solid var(--negro);padding:18px 0;margin-bottom:40px}
-.cinta div{display:inline-block;animation:corre 40s linear infinite;font-family:Anybody;font-weight:800;font-stretch:120%;text-transform:uppercase;font-size:clamp(26px,3.4vw,44px)}
-.cinta div i{font-style:normal;color:var(--rojo);margin:0 22px}
-@keyframes corre{to{transform:translateX(-50%)}}
+.cinta{overflow:hidden;border-top:2px solid var(--negro);border-bottom:2px solid var(--negro);padding:18px 0;margin-bottom:40px;contain:paint}
+.cinta .pista{display:flex;width:max-content}
+.cinta .tramo{flex:none;display:flex;white-space:nowrap;animation:corre 34s linear infinite;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-family:Anybody;font-weight:800;font-stretch:120%;text-transform:uppercase;font-size:clamp(24px,3.4vw,44px);line-height:1.1}
+.cinta .tramo span{flex:none}
+.cinta .tramo i{flex:none;font-style:normal;color:var(--rojo);margin:0 .5em}
+@keyframes corre{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
+@media (max-width:900px){.cinta .tramo{animation-duration:26s}}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 .cols h3{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--rojo2)}
 .cols ul{list-style:none;display:grid;gap:6px;font-weight:600}
@@ -241,7 +244,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
   <section class="escenarios" id="stages">
-    <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+    <div class="cinta" aria-hidden="true"><div class="pista" id="cinta"></div></div>
     <div class="env">
       <div class="titulo"><h2 class="disp">On stage</h2><p>Resident DJ and guest across Barcelona, Havana and Tenerife.</p></div>
       <div class="cols">
@@ -477,8 +480,8 @@ document.querySelectorAll('.cifra b').forEach(b => cuenta.observe(b));
 
 const TEMAS = [['Right Now','7M6vDZIwcPzpQuFtiLMuJE'],['Nightmare Fuel','7lOFmrgAUHAjY8owMaBbnT'],['Open Mind','0HItr3faQPgxI0nD97xmjl'],['Party King','6X6fAHyKSwxUvgMO0SHLkf'],['Mercury','0GMtlsuTQeZ223oTCOkge4'],['Jupiter','2ybYoLxzs7mZxTzWzk2sDE'],['Deforum','162fEiGkLzuFszkVhuxzgC'],['Tomorrow','5tlBoYTVHELegetEM1tZAm'],['Vennus','72Ce3ogkPzCzbFLxLvtwQO'],['Speaker','4kCGvNO0siWBNYObDmM19g'],['Coño Tío','5moXYggfFl0Vb6YVKZHwc5'],['Divinity','7ekjMqFFQmZ4pSO34WpErM']];
 $('temas').innerHTML = TEMAS.map(([n, id], i) => `<li><a href="https://open.spotify.com/track/${id}" target="_blank" rel="noopener">${n}<span>${String(i + 1).padStart(2, '0')} · Spotify ↗</span></a></li>`).join('');
-const fila = ['Pacha Barcelona','City Hall','Otto Zutz','Bunker','Fábrica de Arte Cubano','Surazo Festival','Havana World Music','Skyline Rooftop'].map(e => `${e}<i>✦</i>`).join('');
-$('cinta').innerHTML = fila + fila;
+const fila = ['Pacha Barcelona','City Hall','Otto Zutz','Bunker','Fábrica de Arte Cubano','Surazo Festival','Havana World Music','Skyline Rooftop'].map(e => `<span>${e}</span><i>✦</i>`).join('');
+$('cinta').innerHTML = `<div class="tramo">${fila}</div><div class="tramo">${fila}</div>`;
 
 /* ---------- booking ---------- */
 const pasos = [...document.querySelectorAll('.paso')], barras = [...document.querySelectorAll('.pasos i')];
