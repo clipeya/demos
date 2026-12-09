@@ -40,7 +40,7 @@ img{display:block;max-width:100%}
 #onda{position:absolute;left:0;right:0;bottom:22%;width:100%;height:180px;opacity:.85}
 .portada .env{position:relative;padding-bottom:8vh}
 .etiqueta{color:var(--rojo);font-weight:700;font-size:15px;margin-bottom:14px}
-.nombre{font-size:clamp(44px,14vw,220px);display:flex;flex-wrap:nowrap}
+.nombre{font-size:clamp(44px,12vw,190px);display:flex;flex-wrap:nowrap}
 @media (max-width:700px){.nombre{font-size:13.2vw}}
 .nombre span{display:inline-block;font-variation-settings:"wdth" 100}
 .portada p.lema{max-width:44ch;color:#D7D1DA;font-size:clamp(17px,1.6vw,20px);margin:20px 0 28px}
@@ -143,7 +143,49 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   section{padding:80px 0}
   #onda{bottom:32%;height:120px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- portada con 3D y reserva a la vista ---- */
+.portada .foto img{will-change:transform}
+#vinilo{position:absolute;z-index:1;pointer-events:none;right:1vw;top:11vh;width:min(48vw,660px);height:min(48vw,660px)}
+.portada .env{z-index:2}
+.lema .extra{display:inline}
+.boton .ico{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.rapido{margin-top:26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:rgba(21,19,23,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--linea);border-radius:16px;padding:14px 16px;max-width:860px}
+.rapido .r-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.libres{display:flex;gap:8px}
+.libre{border:1.5px solid rgba(238,233,225,.22);background:rgba(11,10,12,.5);border-radius:10px;padding:7px 11px;font-weight:700;font-size:14px;line-height:1.1;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.libre small{display:block;font-size:11px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
+.libre:hover{border-color:var(--rojo);background:rgba(255,46,46,.14);transform:translateY(-2px)}
+.r-datos{display:flex;gap:20px;border-left:1px solid var(--linea);padding-left:20px}
+.r-datos b{display:block;font-family:Anybody;font-weight:900;font-stretch:120%;font-size:24px;line-height:1}
+.r-datos span{font-size:12px;color:var(--gris)}
+.fecha-nota{display:none;background:rgba(255,46,46,.12);border:1px solid rgba(255,46,46,.5);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+.fecha-nota.ver{display:block}
+.barra-book{position:fixed;left:16px;right:16px;bottom:16px;z-index:35;display:none;justify-content:center;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.barra-book.ver{transform:none}
+.barra-book.alta{bottom:96px}
+.rev{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.dentro{opacity:1;transform:none}
+.sets{perspective:1000px}
+.set{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.set:hover{box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,46,46,.35)}
+.set .info,.set .play{transform:translateZ(40px)}
+@media (min-width:901px){
+  .portada .foto{right:30%}
+  .portada .foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 55%,var(--negro) 100%)}
+}
+@media (max-width:900px){
+  #vinilo{width:58vw;height:58vw;right:-22vw;top:70px}
+  .acciones a[href="#sets"]{display:none}
+  .portada .foto img{object-position:30% 20%}
+  .lema .extra{display:none}
+  .portada p.lema{margin:14px 0 18px}
+  .rapido{gap:14px;padding:12px;margin-top:18px}
+  .r-datos{border-left:0;padding-left:0;width:100%;justify-content:space-between}
+  .barra-book{display:flex}
+  .portada .env{padding-bottom:5vh}
+  .acciones .boton{padding:12px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -156,12 +198,17 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main>
   <section class="portada" style="padding:0">
     <div class="foto"><img src="img/retrato.jpg" alt="HollowFate portrait"></div>
+    <canvas id="vinilo" aria-hidden="true"></canvas>
     <canvas id="onda" aria-hidden="true"></canvas>
     <div class="env">
       <div class="etiqueta">DJ & producer · Barcelona / Cuba</div>
       <h1 class="disp nombre" id="nombre" aria-label="HollowFate">HOLLOWFATE</h1>
-      <p class="lema">Bass house, UK bass and future house, with cross-over moments from reggaeton to amapiano. Built for the dance floor.</p>
-      <div class="acciones"><a class="boton" href="#booking">Check dates & book</a><a class="boton linea" href="#sets">Watch a set</a></div>
+      <p class="lema">Bass house, UK bass and future house<span class="extra">, with cross-over moments from reggaeton to amapiano</span>. Built for the dance floor.</p>
+      <div class="acciones"><a class="boton" href="#booking">Book a set →</a><a class="boton linea" href="https://open.spotify.com/track/7M6vDZIwcPzpQuFtiLMuJE" target="_blank" rel="noopener"><i class="ico"></i>Listen</a><a class="boton linea" href="#sets">Watch a set</a></div>
+      <div class="rapido">
+        <div><div class="r-t">Free dates · tap to book</div><div class="libres" id="libres"></div></div>
+        <div class="r-datos"><div><b>767K</b><span>streams</span></div><div><b>107</b><span>DJ supports</span></div><div><b>Pacha</b><span>City Hall · Otto Zutz</span></div></div>
+      </div>
     </div>
   </section>
   <div class="cifras">
@@ -215,6 +262,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="asistente" id="asistente">
         <div class="pasos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="paso ver" data-paso="0">
+          <div class="fecha-nota" id="fechaNota"></div>
           <h3>What's the event?</h3><p class="sub">Choose one.</p>
           <div class="opciones" data-grupo="tipo">
             <button class="op" type="button">Club night<small>Peak time or warm-up</small></button>
@@ -271,7 +319,9 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </section>
 </main>
 <footer><div class="env"><span>HOLLOWFATE · Barcelona · 2026</span><span><a href="https://linktr.ee/hollowfate" target="_blank" rel="noopener">Linktree</a> · Demo by Clipeya</span></div></footer>
+<a class="boton barra-book" id="barraBook" href="#booking">Book a set · check free dates</a>
 <div class="aviso" id="aviso"><span>Demo made for HollowFate by Clipeya. Try the booking: nothing is sent.</span><button type="button" id="avisoOk">Got it</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -306,8 +356,116 @@ function bucle(t){
     cx.strokeStyle = c === 0 ? 'rgba(255,46,46,.95)' : `rgba(238,233,225,${.18 - c * .05})`;
     cx.lineWidth = (c === 0 ? 2.4 : 1.4) * r; cx.stroke();
   }
+  if (pinta3d) pinta3d(s, golpe);
 }
+
+/* ---------- vinilo 3D saliendo de su funda ---------- */
+let pinta3d = null;
+const puntero = {x: 0, y: 0};
+addEventListener('pointermove', e => { puntero.x = e.clientX / innerWidth * 2 - 1; puntero.y = e.clientY / innerHeight * 2 - 1; }, {passive: true});
+function vinilo(){
+  const cv = $('vinilo');
+  if (!window.THREE) { cv.remove(); return; }
+  let ren; try { ren = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch (e) { cv.remove(); return; }
+  ren.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 50);
+  cam.position.set(0, 0, 8.6);
+  const lienzo = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.anisotropy = ren.capabilities.getMaxAnisotropy(); return t; };
+  // cara del disco: surcos + etiqueta roja
+  const pintaCara = g => {
+    g.fillStyle = '#09090a'; g.beginPath(); g.arc(512, 512, 512, 0, 7); g.fill();
+    for (let r = 505; r > 200; r -= 2) { g.strokeStyle = `rgba(255,255,255,${.04 + .06 * Math.random()})`; g.lineWidth = 1; g.beginPath(); g.arc(512, 512, r, 0, 7); g.stroke(); }
+    [440, 372, 300].forEach(r => { g.strokeStyle = 'rgba(0,0,0,.95)'; g.lineWidth = 6; g.beginPath(); g.arc(512, 512, r, 0, 7); g.stroke(); });
+    g.fillStyle = '#FF2E2E'; g.beginPath(); g.arc(512, 512, 180, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3; g.beginPath(); g.arc(512, 512, 168, 0, 7); g.stroke();
+    g.fillStyle = '#0B0A0C'; g.textAlign = 'center';
+    g.font = '900 50px Anybody, Arial Black, sans-serif'; g.fillText('HOLLOWFATE', 512, 465);
+    g.font = '700 22px Hanken Grotesk, Arial, sans-serif'; g.fillText('BASS HOUSE · UK BASS', 512, 590); g.fillText('BARCELONA', 512, 620);
+    g.beginPath(); g.arc(512, 512, 16, 0, 7); g.fill();
+  };
+  const cara = lienzo(1024, 1024, pintaCara);
+  const negro = new THREE.MeshPhongMaterial({color: 0x0c0c0d, shininess: 60});
+  const capa = new THREE.MeshPhongMaterial({map: cara, shininess: 90, specular: 0x555555});
+  const disco = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, .035, 128), [negro, capa, capa]);
+  const ejeDisco = new THREE.Group(); ejeDisco.rotation.x = Math.PI / 2; ejeDisco.add(disco);
+  // funda con su retrato
+  const img = new Image(); img.src = 'img/retrato.jpg';
+  const fundaCanvas = document.createElement('canvas'); fundaCanvas.width = fundaCanvas.height = 1024;
+  const frente = new THREE.CanvasTexture(fundaCanvas); frente.anisotropy = ren.capabilities.getMaxAnisotropy();
+  const pintaFunda = () => { const g = fundaCanvas.getContext('2d');
+    g.fillStyle = '#151317'; g.fillRect(0, 0, 1024, 1024);
+    if (img.naturalWidth) { const k = Math.max(1024 / img.naturalWidth, 1024 / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+      g.filter = 'grayscale(1) contrast(1.2) brightness(.75)'; g.drawImage(img, (1024 - w) * .55, (1024 - h) * .2, w, h); g.filter = 'none'; }
+    const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(.45, 'rgba(11,10,12,0)'); gr.addColorStop(1, 'rgba(11,10,12,.95)'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+    g.fillStyle = 'rgba(255,46,46,.22)'; g.fillRect(0, 0, 1024, 1024);
+    g.fillStyle = '#EEE9E1'; g.font = '900 118px Anybody, Arial Black, sans-serif'; g.fillText('HOLLOWFATE', 52, 930);
+    g.fillStyle = '#FF2E2E'; g.font = '700 38px Hanken Grotesk, Arial, sans-serif'; g.fillText('RIGHT NOW', 56, 980);
+    frente.needsUpdate = true; };
+  img.onload = pintaFunda; document.fonts?.ready.then(() => { pintaFunda(); pintaCara(cara.image.getContext('2d')); cara.needsUpdate = true; });
+  pintaFunda();
+  const lado = new THREE.MeshPhongMaterial({color: 0x151317, shininess: 20});
+  const funda = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.2, .06), [lado, lado, lado, lado, new THREE.MeshPhongMaterial({map: frente, shininess: 30}), lado]);
+  const grupo = new THREE.Group(); grupo.add(funda, ejeDisco); funda.position.x = -.7; ejeDisco.position.z = -.01;
+  escena.add(grupo);
+  escena.add(new THREE.AmbientLight(0xffffff, .55));
+  const luz = new THREE.DirectionalLight(0xffffff, .9); luz.position.set(-3, 4, 5); escena.add(luz);
+  const roja = new THREE.PointLight(0xff2e2e, 2.4, 14); roja.position.set(3, -1.5, 3); escena.add(roja);
+  function ajusta(){ const w = cv.clientWidth, h = cv.clientHeight; if (!w) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  ajusta(); addEventListener('resize', ajusta);
+  let giro = 0, ultimo = 0;
+  pinta3d = (s, golpe) => {
+    const dt = Math.min(s - ultimo, .05); ultimo = s;
+    const p = Math.min(scrollY / innerHeight, 1);
+    giro += dt * (quieto ? 0 : 2.6 + p * 4);
+    disco.rotation.y = -giro;
+    ejeDisco.position.x = .85 + p * .7 + (quieto ? 0 : golpe * .05);
+    grupo.rotation.y = -.5 + puntero.x * .22 + p * .7;
+    grupo.rotation.x = .12 + puntero.y * .12 + (quieto ? 0 : Math.sin(s * .8) * .05);
+    grupo.position.y = (quieto ? 0 : Math.sin(s * 1.1) * .08) + p * 1.2;
+    roja.intensity = 1.8 + golpe * 1.6;
+    ren.render(escena, cam);
+  };
+}
+try { vinilo(); } catch (e) { $('vinilo')?.remove(); pinta3d = null; }
 requestAnimationFrame(bucle);
+
+/* parallax suave de la foto */
+const fotoP = document.querySelector('.portada .foto img');
+addEventListener('scroll', () => { if (!quieto && scrollY < innerHeight * 1.2) fotoP.style.transform = `translateY(${scrollY * .28}px) scale(1.06)`; }, {passive: true});
+
+/* fechas libres en la portada (calendario de demo) */
+const CORTO = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function fechasLibres(){
+  const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + 1); const lista = [];
+  while (lista.length < (innerWidth < 420 ? 3 : 4)) { if ((d.getDay() === 5 || d.getDay() === 6) && !tomado(d)) lista.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  $('libres').innerHTML = lista.map(x => `<button type="button" class="libre" data-d="${x.getTime()}"><small>${CORTO[x.getDay()]}</small>${x.getDate()} ${MESES[x.getMonth()].slice(0, 3)}</button>`).join('');
+  $('libres').addEventListener('click', e => {
+    const b = e.target.closest('.libre'); if (!b) return;
+    R.fecha = new Date(+b.dataset.d); mes = new Date(R.fecha.getFullYear(), R.fecha.getMonth(), 1); pinta();
+    $('fechaNota').textContent = `Date held: ${R.fecha.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'})}. Now tell us about the night.`;
+    $('fechaNota').classList.add('ver'); ir(0);
+    scrollTo({top: $('asistente').getBoundingClientRect().top + scrollY - 84, behavior: quieto ? 'auto' : 'smooth'});
+  });
+}
+
+/* barra fija de reserva en móvil */
+const barra = $('barraBook');
+const altaBarra = () => barra.classList.toggle('alta', !!$('aviso'));
+altaBarra(); $('avisoOk')?.addEventListener('click', () => setTimeout(altaBarra, 0));
+let enBooking = false; new IntersectionObserver(e => enBooking = e[0].isIntersecting, {threshold: .05}).observe($('booking'));
+const muestraBarra = () => barra.classList.toggle('ver', scrollY > innerHeight * .9 && !enBooking);
+addEventListener('scroll', muestraBarra, {passive: true});
+
+/* aparición al hacer scroll, en cascada */
+const aparece = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dentro'); aparece.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+function marca(sel){ document.querySelectorAll(sel).forEach(el => { const hermanos = [...el.parentElement.children]; el.classList.add('rev'); el.style.transitionDelay = `${Math.min(hermanos.indexOf(el), 8) * 70}ms`; aparece.observe(el); }); }
+
+/* inclinación 3D de los sets */
+if (matchMedia('(hover:hover)').matches && !quieto) document.querySelectorAll('.set').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translateZ(10px)`; });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
 
 /* cifras reales que cuentan al verlas */
 const cuenta = new IntersectionObserver(es => es.forEach(e => {
@@ -331,7 +489,7 @@ document.querySelectorAll('[data-grupo]').forEach(g => {
   g.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (multi){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); R[clave] = [...g.querySelectorAll('[aria-pressed="true"]')].map(x => x.textContent.trim()); }
-    else { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); R[clave] = b.childNodes[0].textContent.trim(); if (clave === 'tipo') setTimeout(() => ir(1), 220); }
+    else { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); R[clave] = b.childNodes[0].textContent.trim(); if (clave === 'tipo') setTimeout(() => ir(R.fecha ? 2 : 1), 220); }
     $('error').textContent = '';
   });
 });
@@ -385,6 +543,8 @@ $('atras').addEventListener('click', () => ir(Math.max(0, actual - 1)));
 $('enviar').addEventListener('click', () => ir(6));
 $('otra').addEventListener('click', () => location.reload());
 ir(0);
+fechasLibres();
+['.titulo', '.set', '#temas li', '.reproductor', '.cols > div', '.cifra', '.lado', '.asistente'].forEach(marca);
 </script>
 </body>
 </html>
