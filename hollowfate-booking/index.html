@@ -175,8 +175,15 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .set:hover{box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,46,46,.35)}
 .set .info,.set .play{transform:translateZ(40px)}
 @media (min-width:901px){
-  .portada .foto{right:30%}
-  .portada .foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 55%,var(--negro) 100%)}
+  .portada{background:radial-gradient(ellipse 45% 60% at 74% 48%,rgba(255,46,46,.22),transparent 70%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(255,46,46,.08),transparent 70%),var(--negro);align-items:center}
+  .portada .foto{display:none}
+  #vinilo{right:0;top:0;width:54vw;height:100%}
+  .portada .env{padding:90px 0 40px}
+  .portada .env > *{max-width:min(41vw,600px)}
+  .nombre{font-size:clamp(44px,5.4vw,86px)}
+  .rapido{max-width:min(41vw,600px)}
+  .rapido .libres .libre:nth-child(4){display:none}
+  #onda{bottom:auto;top:62%;opacity:.3}
 }
 @media (max-width:900px){
   #vinilo{width:58vw;height:58vw;right:-22vw;top:70px}
@@ -399,9 +406,9 @@ function vinilo(){
   const pintaFunda = () => { const g = fundaCanvas.getContext('2d');
     g.fillStyle = '#151317'; g.fillRect(0, 0, 1024, 1024);
     if (img.naturalWidth) { const k = Math.max(1024 / img.naturalWidth, 1024 / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
-      g.filter = 'grayscale(1) contrast(1.2) brightness(.75)'; g.drawImage(img, (1024 - w) * .55, (1024 - h) * .2, w, h); g.filter = 'none'; }
+      g.filter = 'grayscale(1) contrast(1.15) brightness(.85)'; g.drawImage(img, (1024 - w) * .5, (1024 - h) * .15, w, h); g.filter = 'none'; }
     const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(.45, 'rgba(11,10,12,0)'); gr.addColorStop(1, 'rgba(11,10,12,.95)'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
-    g.fillStyle = 'rgba(255,46,46,.22)'; g.fillRect(0, 0, 1024, 1024);
+    g.fillStyle = 'rgba(255,46,46,.14)'; g.fillRect(0, 0, 1024, 1024);
     g.fillStyle = '#EEE9E1'; g.font = '700 40px Hanken Grotesk, Arial, sans-serif'; g.fillText('RIGHT NOW', 56, 970);
     frente.needsUpdate = true; };
   img.onload = pintaFunda; document.fonts?.ready.then(() => { pintaFunda(); pintaCara(cara.image.getContext('2d')); cara.needsUpdate = true; });
@@ -413,7 +420,8 @@ function vinilo(){
   escena.add(new THREE.AmbientLight(0xffffff, .55));
   const luz = new THREE.DirectionalLight(0xffffff, .9); luz.position.set(-3, 4, 5); escena.add(luz);
   const roja = new THREE.PointLight(0xff2e2e, 2.4, 14); roja.position.set(3, -1.5, 3); escena.add(roja);
-  function ajusta(){ const w = cv.clientWidth, h = cv.clientHeight; if (!w) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  let ancho = innerWidth > 900;
+  function ajusta(){ const w = cv.clientWidth, h = cv.clientHeight; if (!w) return; ancho = innerWidth > 900; ren.setSize(w, h, false); cam.aspect = w / h; cam.position.z = ancho ? 7.6 : 8.6; cam.updateProjectionMatrix(); }
   ajusta(); addEventListener('resize', ajusta);
   let giro = 0, ultimo = 0;
   pinta3d = (s, golpe) => {
@@ -422,9 +430,10 @@ function vinilo(){
     giro += dt * (quieto ? 0 : 2.6 + p * 4);
     disco.rotation.y = -giro;
     ejeDisco.position.x = .85 + p * .7 + (quieto ? 0 : golpe * .05);
-    grupo.rotation.y = -.5 + puntero.x * .22 + p * .7;
-    grupo.rotation.x = .12 + puntero.y * .12 + (quieto ? 0 : Math.sin(s * .8) * .05);
-    grupo.position.y = (quieto ? 0 : Math.sin(s * 1.1) * .08) + p * 1.2;
+    grupo.position.x = ancho ? .35 : -.85; grupo.scale.setScalar(ancho ? .9 : 1.15); funda.visible = ancho;
+    grupo.rotation.y = (ancho ? -.24 : -.5) + puntero.x * (ancho ? .12 : .22) + p * .5;
+    grupo.rotation.x = (ancho ? .04 : .12) + puntero.y * .08 + (quieto ? 0 : Math.sin(s * .8) * .04);
+    grupo.position.y = (quieto ? 0 : Math.sin(s * 1.1) * .06) + p * 1.2;
     roja.intensity = 1.8 + golpe * 1.6;
     ren.render(escena, cam);
   };
