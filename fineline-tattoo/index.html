@@ -69,9 +69,9 @@ h1 .script{display:block;font-size:.62em;color:var(--rojo);margin:.15em 0 0 .4em
 @keyframes corre{to{transform:translate3d(-50%,0,0)}}
 /* trabajos */
 .cab-sec{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
-.muro{columns:3 280px;column-gap:16px;margin-top:50px}
-.muro figure{break-inside:avoid;margin-bottom:16px;position:relative;overflow:hidden;border-radius:3px;background:var(--papel2)}
-.muro img{width:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.muro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px}
+.muro figure{position:relative;overflow:hidden;border-radius:3px;background:var(--papel2);aspect-ratio:1}
+.muro img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .muro figure:hover img{transform:scale(1.04)}
 .muro figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;background:rgba(244,240,232,.92);padding:5px 10px;border-radius:999px;opacity:0;transform:translateY(6px);transition:all .3s}
 .muro figure:hover figcaption{opacity:1;transform:none}
@@ -156,6 +156,7 @@ footer img{height:46px;margin-bottom:12px}
   .flash{grid-template-columns:1fr 1fr}
   .flash figure:nth-child(3){display:none}
   section{padding:80px 0}
+  .muro{gap:6px}.muro figcaption{display:none}
   .tarjeta{padding:24px}
 }
 @media (max-width:520px){
@@ -215,11 +216,13 @@ footer img{height:46px;margin-bottom:12px}
     </div>
     <div class="muro">
       <figure class="rv"><img src="img/f07.jpg" alt="Dragón en línea fina" loading="lazy"><figcaption>Fine line</figcaption></figure>
+      <figure class="rv"><img src="img/g25.jpg" alt="Flor con nombre y fecha en línea fina" loading="lazy" style="object-position:50% 45%"><figcaption>Fine line · Tania</figcaption></figure>
       <figure class="rv"><img src="img/f02.jpg" alt="Realismo en antebrazo" loading="lazy"><figcaption>Realismo</figcaption></figure>
-      <figure class="rv"><img src="img/f05.jpg" alt="Minitatuaje de sol" loading="lazy"><figcaption>Mini</figcaption></figure>
       <figure class="rv"><img src="img/f03.jpg" alt="Composición personalizada" loading="lazy"><figcaption>Composición personalizada</figcaption></figure>
-      <figure class="rv"><img src="img/f10.jpg" alt="Lettering a juego" loading="lazy"><figcaption>Lettering a juego</figcaption></figure>
+      <figure class="rv"><img src="img/g22.jpg" alt="Botánica en el brazo" loading="lazy"><figcaption>Botánica · Maíra</figcaption></figure>
       <figure class="rv"><img src="img/f11.jpg" alt="Querubín" loading="lazy"><figcaption>Black &amp; grey</figcaption></figure>
+      <figure class="rv"><img src="img/f10.jpg" alt="Lettering a juego" loading="lazy"><figcaption>Lettering a juego</figcaption></figure>
+      <figure class="rv"><img src="img/f05.jpg" alt="Minitatuaje de sol" loading="lazy" style="object-position:50% 40%"><figcaption>Mini</figcaption></figure>
       <figure class="rv"><img src="img/f12.jpg" alt="Tatuaje en la oreja" loading="lazy"><figcaption>Detalle</figcaption></figure>
     </div>
     <div style="text-align:center;margin-top:30px" class="rv"><a class="btn" href="https://www.instagram.com/finelinetattoogallery_/" target="_blank" rel="noopener">Ver más en @finelinetattoogallery_ ↗</a></div>
