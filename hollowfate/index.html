@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HOLLOWFATE · DJ · Barcelona</title>
+<meta name="description" content="HOLLOWFATE, DJ y productor entre Barcelona y Cuba. Bass house, UK bass, future house. Booking de clubs, eventos privados, bodas, empresas y festivales.">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preload" href="fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero_club.webp" as="image">
+<style>
+@font-face{font-family:'League Gothic';src:url(fonts/league-gothic.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--bg:#121212;--ink:#fff;--mute:#9a9a9a;--line:#3a3a3a;--serif:"Times New Roman",Times,serif;--sans:Arial,Helvetica,sans-serif;--display:'League Gothic',Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:min(1000px,calc(100% - 48px));margin:0 auto}
+.h-display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em;text-align:center;font-size:clamp(64px,8.4vw,124px)}
+.h-sub{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;text-align:center;font-size:clamp(52px,6vw,88px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);text-transform:uppercase;font-size:13px;letter-spacing:.04em;border:1px solid #fff;padding:11px 26px;background:transparent;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:#fff;color:#121212}
+.btn.big{font-size:17px;padding:14px 30px;border-width:2px}
+.btn.solid{background:#fff;color:#121212;border-radius:3px;padding:14px 40px;font-size:14px}
+.btn.solid:hover{background:#d8d8d8}
+.btn[disabled]{opacity:.35;cursor:not-allowed;background:transparent;color:#fff}
+.tag{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- cabecera (logo al centro, menú partido) ---------- */
+header{position:absolute;top:0;left:0;right:0;z-index:20;padding:22px 0}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(1000px,calc(100% - 48px));margin:0 auto}
+.nav ul{list-style:none;display:flex;gap:34px;font-family:var(--serif);font-size:15px;text-transform:uppercase;letter-spacing:.02em}
+.nav ul.l{justify-content:flex-end;padding-right:34px}
+.nav ul.r{justify-content:flex-start;padding-left:34px}
+.nav ul a{opacity:.92;transition:opacity .2s}
+.nav ul a:hover{opacity:.6}
+.logo img{width:132px;height:auto}
+.burger{display:none;background:none;border:0;width:28px;height:20px;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;right:0;height:2px;background:#fff}
+.burger i:nth-child(1){top:2px}.burger i:nth-child(2){top:9px}.burger i:nth-child(3){top:16px}
+.menu-m{position:fixed;inset:0;background:#121212;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.menu-m.open{transform:none}
+.menu-m a{font-family:var(--display);font-size:56px;text-transform:uppercase;line-height:1}
+.menu-m .x{position:absolute;top:18px;left:20px;background:none;border:0;font-size:34px;line-height:1;cursor:pointer}
+
+/* ---------- hero: foto a sangre ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 40%;transform:scale(1.08);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.hero.on img{transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 70%,rgba(18,18,18,1) 100%)}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .genres{position:absolute;left:0;right:0;bottom:34px;z-index:2;text-align:center;font-family:var(--serif);text-transform:uppercase;font-size:13px;letter-spacing:.08em;opacity:0;transition:opacity 1.2s .8s}
+.hero.on .genres{opacity:.85}
+
+/* ---------- vídeo ---------- */
+.video{padding:120px 0 0}
+.yt{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .8s,opacity .4s}
+.yt:hover img{transform:scale(1.03)}
+.yt .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);transition:background .25s}
+.yt:hover .play{background:rgba(0,0,0,.55)}
+.yt .play:before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;font-family:var(--serif);font-size:14px;text-transform:uppercase;letter-spacing:.03em;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
+.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.sets button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.sets img{aspect-ratio:16/9;object-fit:cover;width:100%;opacity:.55;transition:opacity .25s}
+.sets button:hover img,.sets button.act img{opacity:1}
+.sets span{display:block;font-family:var(--serif);font-size:12px;text-transform:uppercase;margin-top:7px;color:#cfcfcf;line-height:1.3}
+.stream{text-align:center;padding:70px 0 0}
+
+/* ---------- lista tipo «shows» ---------- */
+.fechas{padding:110px 0 0}
+.nota{font-family:var(--serif);font-size:13px;text-transform:uppercase;color:var(--mute);margin-bottom:14px;letter-spacing:.03em}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--serif);text-transform:uppercase;font-size:15px;line-height:1.45}
+.row b{display:block;font-weight:700}
+.row .m{color:var(--mute)}
+.row .st-l{color:#fff}
+.row .st-o{color:var(--mute)}
+.row .btn{min-width:128px}
+.powered{text-align:right;font-family:var(--serif);font-size:12px;margin-top:10px;color:#ddd}
+
+/* ---------- música ---------- */
+.musica{padding:150px 0 0}
+.disc{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:56px}
+.disc a{display:block;position:relative;overflow:hidden}
+.disc img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .6s}
+.disc a:hover img{transform:scale(1.06)}
+.disc span{display:block;font-family:var(--serif);font-size:13px;text-transform:uppercase;margin-top:8px}
+.plats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:44px}
+.labels{margin-top:80px;text-align:center}
+.labels .tag{display:block;margin-bottom:26px}
+.labels .lg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px 44px}
+.labels img{height:46px;width:auto;opacity:.75;transition:opacity .2s}
+.labels a:hover img{opacity:1}
+.labels img.ancho{height:22px}
+
+/* ---------- salas ---------- */
+.salas{padding:150px 0 0}
+.salas .rows{margin-top:56px}
+.salas .row{grid-template-columns:1.2fr 1fr}
+.salas .row .k{text-align:right;color:var(--mute)}
+
+/* ---------- galería ---------- */
+.galeria{padding:150px 0 0}
+.mosaico{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:22vw;gap:6px;margin-top:56px;padding:0 6px}
+.mosaico button{border:0;padding:0;background:#000;overflow:hidden;cursor:zoom-in}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.mosaico button:hover img{transform:scale(1.05)}
+.mosaico .t{grid-row:span 2}
+.mosaico .w{grid-column:span 2}
+.credito{text-align:center;margin-top:18px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:40;display:none;align-items:center;justify-content:center;padding:4vw}
+.lb.open{display:flex}
+.lb img{max-height:90vh;width:auto;max-width:100%}
+.lb button{position:absolute;top:16px;right:22px;background:none;border:0;font-size:40px;line-height:1;cursor:pointer}
+
+/* ---------- contacto / booking ---------- */
+.contacto{padding:150px 0 0}
+.bloques{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:70px;align-items:start}
+.bloque .h-sub{margin-bottom:30px}
+.bloque p.info{font-family:var(--sans);text-transform:uppercase;font-size:16px;line-height:1.35;text-align:center}
+.booking-full{grid-column:1/-1}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.campos{display:grid;grid-template-columns:1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-family:var(--serif);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:#ddd}
+.f input,.f select{background:#fff;color:#121212;border:0;border-radius:0;height:48px;padding:0 15px;font-family:var(--serif);font-size:16px;width:100%;appearance:none;-webkit-appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,#121212 50%),linear-gradient(135deg,#121212 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+.f input::placeholder{color:#9a9a9a}
+.f input:focus,.f select:focus{outline:2px solid #fff;outline-offset:2px}
+.cal{background:#0b0b0b;border:1px solid var(--line);padding:18px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:var(--serif);text-transform:uppercase;font-weight:700}
+.cal-h button{background:none;border:1px solid #fff;width:38px;height:38px;cursor:pointer;font-size:18px}
+.cal-h button[disabled]{opacity:.25;cursor:default}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-g .dw{font-family:var(--serif);font-size:11px;text-transform:uppercase;text-align:center;color:var(--mute);padding:4px 0}
+.cal-g button{aspect-ratio:1;border:1px solid #2c2c2c;background:transparent;font-family:var(--serif);font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;min-width:0}
+.cal-g button small{font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.cal-g button.libre:hover{border-color:#fff}
+.cal-g button.ocupado{color:#555;cursor:not-allowed;text-decoration:line-through}
+.cal-g button.ocupado small{text-decoration:none;color:#555}
+.cal-g button.pasado{opacity:.2;cursor:default}
+.cal-g button.sel{background:#fff;color:#121212;border-color:#fff}
+.cal-g button.sel small{color:#121212}
+.leyenda{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;font-family:var(--serif);font-size:12px;text-transform:uppercase;color:var(--mute)}
+.fecha-sel{font-family:var(--serif);text-transform:uppercase;font-size:14px;margin-top:10px;min-height:20px}
+.err{grid-column:1/-1;font-family:var(--serif);font-size:14px;color:#ff8a8a;min-height:18px}
+.enviar{grid-column:1/-1;display:flex;justify-content:center;margin-top:8px}
+.ok{display:none;text-align:center;border:1px solid #fff;padding:40px 24px}
+.ok.show{display:block}
+.ok .h-sub{margin-bottom:16px}
+.ok p{font-family:var(--serif);text-transform:uppercase;font-size:15px;line-height:1.5;margin-bottom:22px}
+.ok .res{font-family:var(--serif);font-size:14px;line-height:1.6;text-transform:none;color:#cfcfcf;text-align:left;max-width:520px;margin:0 auto 24px;white-space:pre-line}
+.prensa{text-align:center}
+.prensa p.bio{font-family:var(--sans);text-transform:uppercase;font-size:14px;line-height:1.5;max-width:420px;margin:0 auto 24px}
+.mail{margin-top:120px}
+.mail form{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mail input{background:#fff;color:#121212;border:0;height:48px;padding:0 15px;font-family:var(--serif);font-size:15px}
+.mail .c{grid-column:1/-1;display:flex;justify-content:center;margin-top:14px}
+.mail .msg{grid-column:1/-1;text-align:center;font-family:var(--serif);text-transform:uppercase;font-size:13px;min-height:18px}
+
+/* ---------- pie ---------- */
+footer{padding:120px 0 34px;text-align:center}
+.social{display:flex;justify-content:center;gap:22px;margin-bottom:22px}
+.social a{width:22px;height:22px;opacity:.95;transition:opacity .2s}
+.social a:hover{opacity:.55}
+.social svg{width:22px;height:22px;fill:#fff}
+.legal{font-family:var(--display);font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+.top{display:inline-block;font-family:var(--display);font-size:13px;text-transform:uppercase;margin-bottom:18px}
+.demo{border-top:1px solid #222;margin-top:34px;padding:12px 16px;font-family:var(--sans);font-size:11px;color:#777;letter-spacing:.02em}
+
+/* ---------- móvil ---------- */
+@media (max-width:820px){
+  .wrap{width:calc(100% - 40px)}
+  header{padding:16px 0}
+  .nav{grid-template-columns:28px 1fr 28px;width:calc(100% - 40px)}
+  .nav ul{display:none}
+  .burger{display:block}
+  .logo{justify-self:center}
+  .logo img{width:108px}
+  .hero{height:88svh;min-height:520px}
+  .hero img{object-position:58% 50%}
+  .hero .genres{font-size:10.5px;letter-spacing:.05em;padding:0 12px}
+  .video{padding-top:80px}
+  .sets{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr;text-align:center;gap:6px;padding:20px 0}
+  .row .btn{justify-self:center;margin-top:6px}
+  .salas .row{grid-template-columns:1fr}
+  .salas .row .k{text-align:center}
+  .disc{grid-template-columns:repeat(3,1fr);gap:10px}
+  .musica,.salas,.galeria,.contacto{padding-top:110px}
+  .mosaico{grid-template-columns:repeat(2,1fr);grid-auto-rows:46vw;gap:4px;padding:0 4px}
+  .mosaico .w{grid-column:span 2}
+  .bloques{grid-template-columns:1fr;gap:70px}
+  .form{grid-template-columns:1fr;gap:16px}
+  .mail form{grid-template-columns:1fr}
+  .labels img{height:38px}
+  .labels .lg{gap:22px 30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <button class="burger" id="burger" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    <ul class="l"><li><a href="#inicio">Inicio</a></li><li><a href="#video">Vídeo</a></li><li><a href="#fechas">Fechas</a></li></ul>
+    <a class="logo" href="#inicio" aria-label="HOLLOWFATE, inicio"><img src="img/logo_blanco.png" alt="HOLLOWFATE" width="551" height="285"></a>
+    <ul class="r"><li><a href="#musica">Música</a></li><li><a href="#booking">Booking</a></li><li><a href="#prensa">Prensa</a></li></ul>
+    <span></span>
+  </nav>
+</header>
+<div class="menu-m" id="menu-m" aria-hidden="true">
+  <button class="x" id="cerrar" aria-label="Cerrar menú">&times;</button>
+  <a href="#inicio">Inicio</a><a href="#video">Vídeo</a><a href="#fechas">Fechas</a><a href="#musica">Música</a><a href="#galeria">Galería</a><a href="#booking">Booking</a><a href="#prensa">Prensa</a>
+</div>
+
+<main>
+  <section class="hero" id="inicio">
+    <img src="img/hero_club.webp" alt="HOLLOWFATE pinchando en directo" width="1920" height="1080" fetchpriority="high">
+    <h1>HOLLOWFATE · DJ y productor · Barcelona</h1>
+    <p class="genres">Bass house · Future house · UK bass · UK garage</p>
+  </section>
+
+  <section class="video wrap reveal" id="video">
+    <div class="yt" id="yt" data-id="zB2pWQYDgtA" role="button" tabindex="0" aria-label="Reproducir vídeo">
+      <img id="yt-img" src="img/set_bunker.webp" alt="Cross-Over Showcase en Bunker 2026" width="1280" height="720">
+      <span class="play" aria-hidden="true"></span>
+      <span class="cap" id="yt-cap">Cross-Over Showcase @ Bunker 2026</span>
+    </div>
+    <div class="sets" id="sets">
+      <button class="act" data-id="zB2pWQYDgtA" data-img="img/set_bunker.webp" data-t="Cross-Over Showcase @ Bunker 2026"><img src="img/set_bunker.webp" alt="" width="1280" height="720" loading="lazy"><span>Cross-Over @ Bunker</span></button>
+      <button data-id="S4DCBlnzYGs" data-img="img/set_cityhall.webp" data-t="Future &amp; Bass House @ City Hall 2026"><img src="img/set_cityhall.webp" alt="" width="1280" height="720" loading="lazy"><span>Future &amp; Bass House @ City Hall</span></button>
+      <button data-id="K4NvWrKyCAA" data-img="img/set_hema.webp" data-t="HollowFate Showcase 2026 · Hema Nation"><img src="img/set_hema.webp" alt="" width="1280" height="720" loading="lazy"><span>Showcase @ Hema Nation</span></button>
+      <button data-id="PIhFpe9SAjU" data-img="img/set_speedhouse.webp" data-t="Speed House &amp; UK Bass / Garage Showcase"><img src="img/set_speedhouse.webp" alt="" width="1280" height="720" loading="lazy"><span>Speed House &amp; UK Bass</span></button>
+    </div>
+    <div class="stream"><a class="btn big" href="https://open.spotify.com/track/7M6vDZIwcPzpQuFtiLMuJE" target="_blank" rel="noopener">Escucha 'Right Now'</a></div>
+  </section>
+
+  <section class="fechas wrap reveal" id="fechas">
+    <p class="nota">[ejemplo] Disponibilidad de los próximos fines de semana</p>
+    <div class="rows" id="rows"></div>
+    <p class="powered">reserva directa · respuesta en 24 h</p>
+  </section>
+
+  <section class="musica reveal" id="musica">
+    <h2 class="h-display">Música</h2>
+    <div class="wrap">
+      <div class="disc">
+        <a href="https://open.spotify.com/track/7M6vDZIwcPzpQuFtiLMuJE" target="_blank" rel="noopener"><img src="img/rel_right-now.webp" alt="Portada de Right Now" width="400" height="400" loading="lazy"><span>Right Now</span></a>
+        <a href="https://open.spotify.com/track/7lOFmrgAUHAjY8owMaBbnT" target="_blank" rel="noopener"><img src="img/rel_nightmare-fuel.webp" alt="Portada de Nightmare Fuel" width="400" height="400" loading="lazy"><span>Nightmare Fuel</span></a>
+        <a href="https://open.spotify.com/track/0HItr3faQPgxI0nD97xmjl" target="_blank" rel="noopener"><img src="img/rel_open-mind.webp" alt="Portada de Open Mind" width="400" height="400" loading="lazy"><span>Open Mind</span></a>
+        <a href="https://open.spotify.com/track/6X6fAHyKSwxUvgMO0SHLkf" target="_blank" rel="noopener"><img src="img/rel_party-king.webp" alt="Portada de Party King" width="400" height="400" loading="lazy"><span>Party King</span></a>
+        <a href="https://open.spotify.com/track/0GMtlsuTQeZ223oTCOkge4" target="_blank" rel="noopener"><img src="img/rel_mercury.webp" alt="Portada de Mercury" width="400" height="400" loading="lazy"><span>Mercury</span></a>
+        <a href="https://open.spotify.com/track/2ybYoLxzs7mZxTzWzk2sDE" target="_blank" rel="noopener"><img src="img/rel_jupiter.webp" alt="Portada de Jupiter" width="400" height="400" loading="lazy"><span>Jupiter</span></a>
+        <a href="https://open.spotify.com/track/162fEiGkLzuFszkVhuxzgC" target="_blank" rel="noopener"><img src="img/rel_deforum.webp" alt="Portada de Deforum" width="400" height="400" loading="lazy"><span>Deforum</span></a>
+        <a href="https://open.spotify.com/track/5tlBoYTVHELegetEM1tZAm" target="_blank" rel="noopener"><img src="img/rel_tomorrow.webp" alt="Portada de Tomorrow" width="400" height="400" loading="lazy"><span>Tomorrow</span></a>
+        <a href="https://open.spotify.com/track/72Ce3ogkPzCzbFLxLvtwQO" target="_blank" rel="noopener"><img src="img/rel_vennus.webp" alt="Portada de Vennus" width="400" height="400" loading="lazy"><span>Vennus</span></a>
+        <a href="https://open.spotify.com/track/4kCGvNO0siWBNYObDmM19g" target="_blank" rel="noopener"><img src="img/rel_speaker.webp" alt="Portada de Speaker" width="400" height="400" loading="lazy"><span>Speaker</span></a>
+        <a href="https://open.spotify.com/track/5moXYggfFl0Vb6YVKZHwc5" target="_blank" rel="noopener"><img src="img/rel_cono-tio.webp" alt="Portada de Coño Tío" width="400" height="400" loading="lazy"><span>Coño Tío</span></a>
+        <a href="https://open.spotify.com/track/7ekjMqFFQmZ4pSO34WpErM" target="_blank" rel="noopener"><img src="img/rel_divinity.webp" alt="Portada de Divinity" width="400" height="400" loading="lazy"><span>Divinity</span></a>
+      </div>
+      <div class="plats">
+        <a class="btn" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO2yNMRq" target="_blank" rel="noopener">Spotify</a>
+        <a class="btn" href="https://soundcloud.com/hollowfate" target="_blank" rel="noopener">SoundCloud</a>
+        <a class="btn" href="https://www.youtube.com/@hollowfate" target="_blank" rel="noopener">YouTube</a>
+      </div>
+      <div class="labels">
+        <span class="tag">Ha publicado con</span>
+        <div class="lg">
+          <a href="https://crackingrecords.com/" target="_blank" rel="noopener"><img src="img/label_cracking.png" alt="Cracking Records" loading="lazy"></a>
+          <a href="https://www.beatport.com/label/bass-house-music/95676" target="_blank" rel="noopener"><img src="img/label_bass-house-music.png" alt="Bass House Music" loading="lazy"></a>
+          <a href="https://www.swerve.cc/" target="_blank" rel="noopener"><img src="img/label_swerve.png" alt="Swerve Collective Creations" loading="lazy"></a>
+          <a href="https://www.youtube.com/@futurizedrecords" target="_blank" rel="noopener"><img class="ancho" src="img/label_futurized.png" alt="Futurized Records" loading="lazy"></a>
+          <a href="https://www.beatport.com/label/chapter-eight/90903" target="_blank" rel="noopener"><img src="img/label_chapter-eight.png" alt="Chapter Eight" loading="lazy"></a>
+          <a href="https://www.dondiablo.com/" target="_blank" rel="noopener"><img src="img/label_hexagon.png" alt="Hexagon HQ" loading="lazy"></a>
+          <a href="https://mntnrecords.com/" target="_blank" rel="noopener"><img src="img/label_mntn.png" alt="MNTN Records" loading="lazy"></a>
+          <a href="https://www.beatport.com/label/addicting-records/69455" target="_blank" rel="noopener"><img class="ancho" src="img/label_addicting.png" alt="Addicting Records" loading="lazy"></a>
+          <a href="https://cafe-de-anatolia.com/" target="_blank" rel="noopener"><img src="img/label_cafe-de-anatolia.png" alt="Café de Anatolia" loading="lazy"></a>
+          <a href="https://www.dffrntrcrds.com/" target="_blank" rel="noopener"><img src="img/label_different.png" alt="Different Records" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="salas reveal" id="salas">
+    <h2 class="h-display">Salas</h2>
+    <div class="wrap">
+      <div class="rows">
+        <div class="row"><span><b>Eleven Shisha Lounge</b></span><span class="k">Residente</span></div>
+        <div class="row"><span><b>Vivo Tapas &amp; Restaurant</b></span><span class="k">Residente</span></div>
+        <div class="row"><span><b>Barcelona City Hall</b></span><span class="k">Ha pinchado</span></div>
+        <div class="row"><span><b>Pacha / Ku Barcelona</b></span><span class="k">Ha pinchado</span></div>
+        <div class="row"><span><b>Otto Zutz Club</b></span><span class="k">Ha pinchado</span></div>
+        <div class="row"><span><b>Bunker</b></span><span class="k">Showcase 2026</span></div>
+        <div class="row"><span><b>Fábrica de Arte Cubano</b></span><span class="k">Residente</span></div>
+        <div class="row"><span><b>Sarao Night Club · Skyline Rooftop Bar · Havana Tenerife</b></span><span class="k">Residente</span></div>
+        <div class="row"><span><b>Eyeife · Surazo · Madwoman Festival</b></span><span class="k">Festivales</span></div>
+        <div class="row"><span><b>Havana World Music · DO2 Fashion Event</b></span><span class="k">Eventos</span></div>
+        <div class="row"><span><b>class.FRNDS</b></span><span class="k">Colectivo residente</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="galeria reveal" id="galeria">
+    <h2 class="h-display">Galería</h2>
+    <div class="mosaico" id="mosaico">
+      <button class="t" data-src="img/retrato_12.webp"><img src="img/retrato_12.webp" alt="HOLLOWFATE de noche en la calle" loading="lazy"></button>
+      <button class="w" data-src="img/live_32.webp"><img src="img/live_32.webp" alt="HOLLOWFATE junto al mar" loading="lazy"></button>
+      <button class="t" data-src="img/retrato_07.webp"><img src="img/retrato_07.webp" alt="Manos en los platos" loading="lazy"></button>
+      <button data-src="img/live_36.webp"><img src="img/live_36.webp" alt="HOLLOWFATE en cabina" loading="lazy"></button>
+      <button data-src="img/live_31.webp"><img src="img/live_31.webp" alt="Público en la pista" loading="lazy"></button>
+      <button class="t" data-src="img/retrato_19.webp"><img src="img/retrato_19.webp" alt="Retrato junto al mar al atardecer" loading="lazy"></button>
+      <button class="w" data-src="img/live_35.webp"><img src="img/live_35.webp" alt="Cabina en rojo" loading="lazy"></button>
+      <button class="t" data-src="img/retrato_10.webp"><img src="img/retrato_10.webp" alt="HOLLOWFATE en la mesa de mezclas" loading="lazy"></button>
+      <button data-src="img/live_26.webp"><img src="img/live_26.webp" alt="Retrato con gafas rojas" loading="lazy"></button>
+      <button data-src="img/live_28.webp"><img src="img/live_28.webp" alt="Detalle de los platos" loading="lazy"></button>
+      <button data-src="img/live_24.webp"><img src="img/live_24.webp" alt="Retrato con gorro" loading="lazy"></button>
+      <button data-src="img/live_37.webp"><img src="img/live_37.webp" alt="Sonrisa en cabina" loading="lazy"></button>
+      <button class="w" data-src="img/live_29.webp"><img src="img/live_29.webp" alt="En la cabina con público" loading="lazy"></button>
+    </div>
+    <p class="tag credito">Fotos: Nosdiel</p>
+  </section>
+
+  <section class="contacto reveal" id="contacto">
+    <h2 class="h-display">Contacto</h2>
+    <div class="wrap bloques">
+      <div class="bloque booking-full" id="booking">
+        <h3 class="h-sub">Bookings</h3>
+        <form class="form" id="form" novalidate>
+          <div class="f">
+            <label>Fecha del evento</label>
+            <div class="cal" id="cal">
+              <div class="cal-h"><button type="button" id="prev" aria-label="Mes anterior">&lsaquo;</button><span id="mes"></span><button type="button" id="next" aria-label="Mes siguiente">&rsaquo;</button></div>
+              <div class="cal-g" id="grid"></div>
+              <div class="leyenda"><span>[ejemplo] Libre / ocupado</span><span>Toca un día libre</span></div>
+              <div class="fecha-sel" id="fsel"></div>
+            </div>
+          </div>
+          <div class="campos">
+          <div class="f"><label for="tipo">Tipo de evento</label>
+            <select id="tipo" name="tipo"><option value="">Elige uno</option><option>Club</option><option>Fiesta privada</option><option>Boda</option><option>Empresa</option><option>Festival</option></select></div>
+          <div class="f"><label for="lugar">Ciudad o sala</label><input id="lugar" name="lugar" placeholder="Barcelona, Sala Apolo…" autocomplete="off"></div>
+          <div class="f"><label for="hora">Hora aproximada</label>
+            <select id="hora" name="hora"><option value="">Elige franja</option><option>Tarde (18:00–21:00)</option><option>Noche (21:00–00:00)</option><option>Madrugada (00:00–03:00)</option><option>After (03:00 en adelante)</option></select></div>
+          <div class="f"><label for="inv">Número de invitados</label><input id="inv" name="inv" type="number" min="1" inputmode="numeric" placeholder="150"></div>
+          <div class="f"><label for="pres">Presupuesto</label>
+            <select id="pres" name="pres"><option>A consultar</option></select></div>
+          <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre"></div>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com"></div>
+          <div class="f"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="+34 600 000 000"></div>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <div class="enviar"><button class="btn solid" type="submit" id="enviar">Pedir esta fecha</button></div>
+        </form>
+        <div class="ok" id="ok" role="status">
+          <h3 class="h-sub">Recibido</h3>
+          <p>Recibido, te contestamos en 24 h</p>
+          <div class="res" id="res"></div>
+          <a class="btn big" id="wa" href="#" target="_blank" rel="noopener">Enviar también por WhatsApp</a>
+          <p style="margin-top:20px"><button class="btn" type="button" id="otra">Pedir otra fecha</button></p>
+        </div>
+      </div>
+      <div class="bloque prensa" id="prensa">
+        <h3 class="h-sub">Prensa</h3>
+        <p class="bio">Productor y DJ entre Barcelona y Cuba. Mezcla géneros dentro del espectro bass: subidas de energía, mashups y bajos con groove para mover la pista.</p>
+        <a class="btn" href="#prensa" id="presskit">Descargar press kit y rider [ejemplo]</a>
+      </div>
+      <div class="bloque prensa">
+        <h3 class="h-sub">Colectivo</h3>
+        <p class="info">class.FRNDS<br><a href="https://www.instagram.com/class.frnds/" target="_blank" rel="noopener">@class.frnds</a></p>
+      </div>
+    </div>
+    <div class="wrap mail">
+      <form id="mail" novalidate>
+        <input name="n" placeholder="Nombre" aria-label="Nombre" autocomplete="given-name">
+        <input name="a" placeholder="Apellido" aria-label="Apellido" autocomplete="family-name">
+        <input name="e" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+        <div class="c"><button class="btn solid" type="submit">Avísame de nuevas fechas</button></div>
+        <p class="msg" id="mailmsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="top" href="#inicio">Volver arriba</a>
+  <div class="social">
+    <a href="https://instagram.com/hollowfatemusic" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 11a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6zm6.9-11.3a1.6 1.6 0 1 1-3.1 0 1.6 1.6 0 0 1 3.1 0z"/></svg></a>
+    <a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO2yNMRq" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.2a.7.7 0 0 1-.9.2c-2.5-1.5-5.6-1.8-9.3-1a.7.7 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.3-2.9a.8.8 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.8.8 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.8c3.7-1.1 9.9-.9 13.8 1.4a1 1 0 0 1-1 1.6z"/></svg></a>
+    <a href="https://soundcloud.com/hollowfate" target="_blank" rel="noopener" aria-label="SoundCloud"><svg viewBox="0 0 24 24"><path d="M1 14.5c0-.3.2-.5.4-.5s.4.2.4.5l.3 2-.3 2c0 .3-.2.5-.4.5s-.4-.2-.4-.5l-.3-2 .3-2zm2.1-1.6c.3 0 .5.2.5.5l.4 3.1-.4 3c0 .3-.2.5-.5.5s-.5-.2-.5-.5l-.3-3 .3-3.1c0-.3.2-.5.5-.5zm2.3-.8c.3 0 .6.3.6.6l.3 3.8-.3 3.4c0 .3-.3.6-.6.6s-.6-.3-.6-.6l-.3-3.4.3-3.8c0-.3.3-.6.6-.6zm2.4-.3c.4 0 .7.3.7.7l.3 4.1-.3 3.5c0 .4-.3.7-.7.7s-.7-.3-.7-.7l-.3-3.5.3-4.1c0-.4.3-.7.7-.7zm2.6-2.6c.4 0 .8.3.8.8l.2 6.6-.2 3.5c0 .4-.4.8-.8.8s-.8-.3-.8-.8l-.2-3.5.2-6.6c0-.5.4-.8.8-.8zm2.6-1.4c.2-.1.4-.1.6-.1 3.1 0 5.6 2.4 5.9 5.5.4-.2.9-.3 1.4-.3a3.6 3.6 0 0 1 0 7.2h-7.7c-.4 0-.7-.3-.7-.7V8.4c0-.3.2-.5.5-.6z"/></svg></a>
+    <a href="https://www.youtube.com/@hollowfate" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+    <a href="https://linktr.ee/hollowfate" target="_blank" rel="noopener" aria-label="Todos los enlaces"><svg viewBox="0 0 24 24"><path d="M10.6 14.6 6.9 18.3l-1.4-1.4 3.7-3.7a4 4 0 0 0-5.6-5.6L2.2 6.2a6 6 0 0 1 8.4 8.4zm2.8-5.2 3.7-3.7 1.4 1.4-3.7 3.7a4 4 0 0 0 5.6 5.6l1.4 1.4a6 6 0 0 1-8.4-8.4zm-4 6.6 6.6-6.6 1.4 1.4-6.6 6.6z"/></svg></a>
+  </div>
+  <p class="legal">© 2026 HOLLOWFATE · Barcelona / Cuba</p>
+  <p class="demo">Demo hecha para HOLLOWFATE por Clipeya · fotos, vídeos y música de hollowfate.com · las fechas libres u ocupadas y el press kit son de ejemplo</p>
+</footer>
+
+<div class="lb" id="lb" aria-hidden="true"><button type="button" id="lbx" aria-label="Cerrar">&times;</button><img id="lbimg" alt=""></div>
+
+<script>
+(function(){
+  'use strict';
+  var WA = 'WHATSAPP_PENDIENTE';
+  var $ = function(id){ return document.getElementById(id); };
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var MCORTO = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+  // ---------- hero y apariciones ----------
+  requestAnimationFrame(function(){ document.querySelector('.hero').classList.add('on'); });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // ---------- menú móvil ----------
+  var mm = $('menu-m');
+  function menu(o){ mm.classList.toggle('open', o); mm.setAttribute('aria-hidden', o ? 'false' : 'true'); }
+  $('burger').addEventListener('click', function(){ menu(true); });
+  $('cerrar').addEventListener('click', function(){ menu(false); });
+  mm.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ menu(false); }); });
+
+  // ---------- vídeo (se carga al tocar) ----------
+  var yt = $('yt');
+  function cargar(){
+    if (yt.querySelector('iframe')) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + yt.dataset.id + '?autoplay=1&rel=0';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = 'Set de HOLLOWFATE';
+    yt.appendChild(f);
+  }
+  yt.addEventListener('click', cargar);
+  yt.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cargar(); } });
+  $('sets').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = yt.querySelector('iframe'); if (f) f.remove();
+      yt.dataset.id = b.dataset.id; $('yt-img').src = b.dataset.img; $('yt-cap').textContent = b.dataset.t;
+      $('sets').querySelectorAll('button').forEach(function(x){ x.classList.toggle('act', x===b); });
+    });
+  });
+
+  // ---------- disponibilidad [ejemplo] ----------
+  var hoy = new Date(); hoy.setHours(0,0,0,0);
+  function clave(d){ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+  function ocupado(d){ // ejemplo fijo: unos fines de semana ocupados, la mayoría libres
+    var n = d.getDate()*7 + (d.getMonth()+1)*13 + d.getFullYear();
+    var w = d.getDay();
+    if (w===5 || w===6) return n % 3 === 0;
+    return n % 11 === 0;
+  }
+  function fechaLarga(d){ return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear(); }
+  function fechaCorta(d){ return MCORTO[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+
+  var sel = null;
+  var rows = $('rows'), d = new Date(hoy), n = 0;
+  while (n < 8) {
+    d.setDate(d.getDate()+1);
+    if (d.getDay()!==5 && d.getDay()!==6) continue;
+    var oc = ocupado(d), r = document.createElement('div'); r.className='row';
+    r.innerHTML = '<span><b>'+fechaCorta(d)+'</b>'+DIAS[d.getDay()]+'</span><span class="'+(oc?'st-o':'st-l')+'">'+(oc?'Ocupado':'Libre')+'</span>';
+    var b = document.createElement('button'); b.type='button'; b.className='btn'; b.textContent = oc ? 'Ocupado' : 'Reservar';
+    if (oc) b.disabled = true; else (function(dd){ b.addEventListener('click', function(){ elegir(new Date(dd)); verMes(new Date(dd)); $('booking').scrollIntoView({behavior:'smooth'}); }); })(d.getTime());
+    r.appendChild(b); rows.appendChild(r); n++;
+  }
+
+  // ---------- calendario ----------
+  var vista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  var tope = new Date(hoy.getFullYear(), hoy.getMonth()+11, 1);
+  function verMes(f){ vista = new Date(f.getFullYear(), f.getMonth(), 1); pintar(); }
+  function elegir(f){ sel = f; $('fsel').textContent = 'Fecha elegida: ' + fechaLarga(f); $('err').textContent=''; pintar(); }
+  function pintar(){
+    $('mes').textContent = MESES[vista.getMonth()] + ' ' + vista.getFullYear();
+    $('prev').disabled = vista <= new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+    $('next').disabled = vista >= tope;
+    var g = $('grid'); g.innerHTML = '';
+    ['L','M','X','J','V','S','D'].forEach(function(x){ var s=document.createElement('span'); s.className='dw'; s.textContent=x; g.appendChild(s); });
+    var pre = (vista.getDay()+6)%7;
+    for (var i=0;i<pre;i++) g.appendChild(document.createElement('span'));
+    var dias = new Date(vista.getFullYear(), vista.getMonth()+1, 0).getDate();
+    for (var k=1;k<=dias;k++){
+      var f = new Date(vista.getFullYear(), vista.getMonth(), k), b = document.createElement('button');
+      b.type='button'; b.dataset.k = clave(f);
+      if (f <= hoy){ b.className='pasado'; b.disabled = true; b.innerHTML = k; }
+      else if (ocupado(f)){ b.className='ocupado'; b.disabled = true; b.innerHTML = k+'<small>ocupado</small>'; b.setAttribute('aria-label', fechaLarga(f)+', ocupado'); }
+      else { b.className='libre'; b.innerHTML = k+'<small>libre</small>'; b.setAttribute('aria-label', fechaLarga(f)+', libre');
+        (function(ff){ b.addEventListener('click', function(){ elegir(ff); }); })(f); }
+      if (sel && clave(sel)===clave(f)) b.classList.add('sel');
+      g.appendChild(b);
+    }
+  }
+  $('prev').addEventListener('click', function(){ vista = new Date(vista.getFullYear(), vista.getMonth()-1, 1); pintar(); });
+  $('next').addEventListener('click', function(){ vista = new Date(vista.getFullYear(), vista.getMonth()+1, 1); pintar(); });
+  pintar();
+
+  // ---------- formulario: no envía nada, confirma y prepara WhatsApp ----------
+  var form = $('form');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return $(id).value.trim(); }, err = $('err');
+    if (!sel){ err.textContent = 'Elige una fecha libre en el calendario.'; $('cal').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    if (!v('tipo')){ err.textContent = 'Elige el tipo de evento.'; $('tipo').focus(); return; }
+    if (v('lugar').length < 2){ err.textContent = 'Escribe la ciudad o la sala.'; $('lugar').focus(); return; }
+    if (!v('hora')){ err.textContent = 'Elige la hora aproximada.'; $('hora').focus(); return; }
+    if (!(parseInt(v('inv'),10) > 0)){ err.textContent = 'Pon un número aproximado de invitados.'; $('inv').focus(); return; }
+    if (v('nombre').length < 2){ err.textContent = 'Escribe tu nombre.'; $('nombre').focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){ err.textContent = 'Revisa el email.'; $('email').focus(); return; }
+    var t = v('tel').replace(/\D/g,''); if (t.length < 9 || t.length > 15){ err.textContent = 'El teléfono tiene que tener de 9 a 15 cifras.'; $('tel').focus(); return; }
+    err.textContent = '';
+    var resumen = 'Fecha: ' + fechaLarga(sel) + '\nEvento: ' + v('tipo') + '\nLugar: ' + v('lugar') + '\nHora: ' + v('hora') +
+      '\nInvitados: ' + v('inv') + '\nPresupuesto: ' + v('pres') + '\nNombre: ' + v('nombre') + '\nEmail: ' + v('email') + '\nTeléfono: ' + v('tel');
+    $('res').textContent = resumen;
+    $('wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola HOLLOWFATE, quiero reservar una fecha.\n' + resumen);
+    form.style.display = 'none'; $('ok').classList.add('show');
+    $('ok').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  $('otra').addEventListener('click', function(){ $('ok').classList.remove('show'); form.style.display=''; });
+
+  $('presskit').addEventListener('click', function(e){ e.preventDefault(); this.textContent = 'Press kit y rider: se añade con el material del artista [ejemplo]'; });
+
+  $('mail').addEventListener('submit', function(e){
+    e.preventDefault();
+    var em = this.e.value.trim();
+    $('mailmsg').textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? 'Apuntado [ejemplo]. Aquí llegarían los avisos de nuevas fechas.' : 'Revisa el email.';
+  });
+
+  // ---------- galería ampliada ----------
+  var lb = $('lb');
+  $('mosaico').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){ $('lbimg').src = b.dataset.src; $('lbimg').alt = b.querySelector('img').alt; lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); });
+  });
+  function cierra(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); }
+  $('lbx').addEventListener('click', cierra);
+  lb.addEventListener('click', function(e){ if (e.target===lb) cierra(); });
+  document.addEventListener('keydown', function(e){ if (e.key==='Escape'){ cierra(); menu(false); } });
+})();
+</script>
+</body>
+</html>
