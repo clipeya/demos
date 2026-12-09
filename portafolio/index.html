@@ -54,6 +54,17 @@ img{display:block;max-width:100%;height:auto}
 .indice a:hover{border-color:var(--linea-2);background:var(--panel-2);transform:translateY(-2px)}
 .indice a:active{transform:scale(.98)}
 .indice .n{font-size:12px;color:var(--acento);font-variant-numeric:tabular-nums;width:22px}
+/* entrada para concesionarios (9-dic): mismo estilo que el índice */
+.sector{padding:28px 0 8px;scroll-margin-top:12px}
+.sector h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acento);font-weight:600;margin-bottom:8px}
+.sector .frase{font-size:18px;color:var(--papel);opacity:.86;max-width:40ch;margin-bottom:14px}
+.sector ol{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.sector a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--linea);text-decoration:none;font-weight:600;font-size:16px;transition:transform .3s var(--curva),border-color .3s var(--curva),background .3s var(--curva)}
+.sector a:hover{border-color:var(--linea-2);background:var(--panel-2);transform:translateY(-2px)}
+.sector a:active{transform:scale(.98)}
+.sector .n{font-size:12px;color:var(--acento);font-variant-numeric:tabular-nums;width:22px;flex:none}
+@media (min-width:760px){.sector ol{grid-template-columns:1fr 1fr 1fr}}
+
 .indice .c{margin-left:auto;font-size:12px;color:var(--gris);border:1px solid var(--linea);border-radius:999px;min-width:26px;text-align:center;padding:2px 8px}
 
 /* familias */
@@ -111,6 +122,11 @@ dialog.visor[open]{animation:entra .35s var(--curva)}
   </header>
 
   <main id="contenido">
+    <nav class="sector" id="concesionarios" aria-labelledby="t-concesionarios">
+      <h2 id="t-concesionarios">Para concesionarios</h2>
+      <p class="frase">Lo que más le sirve a un concesionario, en este orden.</p>
+      <ol><li><a href="#whatsapp"><span class="n">01</span>Cada interesado contestado al momento</a></li><li><a href="#demos"><span class="n">02</span>Una muestra hecha con tu concesionario</a></li><li><a href="#paneles"><span class="n">03</span>Todos tus contactos y su seguimiento en una pantalla</a></li><li><a href="#automatizaciones"><span class="n">04</span>Seguimiento que no se olvida de nadie</a></li><li><a href="#embudos"><span class="n">05</span>Pedir una cita de prueba en pocos pasos</a></li></ol>
+    </nav>
     <section class="hero" aria-labelledby="titulo">
       <h1 id="titulo">Lo que montamos para que un negocio <em>venda más.</em></h1>
       <p class="sub">17 servicios y 34 trabajos hechos, con capturas reales. Toca cualquiera para verla en grande.</p>
