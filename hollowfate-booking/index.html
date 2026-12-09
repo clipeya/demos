@@ -24,7 +24,8 @@ img{display:block;max-width:100%}
 .cab{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s}
 .cab.solida{background:rgba(11,10,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
 .cab .env{display:flex;justify-content:space-between;align-items:center;height:66px}
-.marca{font-family:Anybody;font-weight:900;font-stretch:130%;font-size:18px;letter-spacing:.06em;text-decoration:none}
+.marca{font-family:Anybody;font-weight:900;font-stretch:130%;font-size:18px;letter-spacing:.06em;text-decoration:none;opacity:0;transition:opacity .3s}
+.cab.solida .marca{opacity:1}
 .cab nav{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:600}
 .cab nav a{text-decoration:none;color:#CFC9D2}
 .cab nav a:hover{color:#fff}
@@ -32,12 +33,13 @@ img{display:block;max-width:100%}
 .boton:hover{background:#ff4747}.boton:active{transform:scale(.98)}
 .boton.linea{background:transparent;border:1.5px solid rgba(238,233,225,.35)}
 .boton.linea:hover{border-color:var(--hueso)}
-.cab .boton{padding:10px 18px;font-size:14px;color:#fff}
+.cab .boton{padding:10px 18px;font-size:14px;color:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
+.cab.solida .boton{opacity:1;pointer-events:auto}
 .portada{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end}
 .portada .foto{position:absolute;inset:0}
 .portada .foto img{width:100%;height:100%;object-fit:cover;object-position:60% 20%;filter:grayscale(1) contrast(1.15) brightness(.55)}
 .portada .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,12,.2) 0,rgba(11,10,12,.15) 40%,var(--negro) 96%),radial-gradient(ellipse at 70% 40%,rgba(255,46,46,.28),transparent 60%)}
-#onda{position:absolute;left:0;right:0;bottom:22%;width:100%;height:180px;opacity:.85}
+#onda{position:absolute;left:0;right:0;bottom:22%;width:100%;height:180px;opacity:.4}
 .portada .env{position:relative;padding-bottom:8vh}
 .etiqueta{color:var(--rojo);font-weight:700;font-size:15px;margin-bottom:14px}
 .nombre{font-size:clamp(44px,12vw,190px);display:flex;flex-wrap:nowrap}
@@ -207,10 +209,10 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="etiqueta">DJ & producer · Barcelona / Cuba</div>
       <h1 class="disp nombre" id="nombre" aria-label="HollowFate">HOLLOWFATE</h1>
       <p class="lema">Bass house, UK bass and future house<span class="extra">, with cross-over moments from reggaeton to amapiano</span>. Built for the dance floor.</p>
-      <div class="acciones"><a class="boton" href="#booking">Book a set →</a><a class="boton linea" href="https://open.spotify.com/track/7M6vDZIwcPzpQuFtiLMuJE" target="_blank" rel="noopener"><i class="ico"></i>Listen</a><a class="boton linea" href="#sets">Watch a set</a></div>
+      <div class="acciones"><a class="boton" href="#booking">Book a set →</a><a class="boton linea" href="https://open.spotify.com/track/7M6vDZIwcPzpQuFtiLMuJE" target="_blank" rel="noopener"><i class="ico"></i>Listen</a></div>
       <div class="rapido">
         <div><div class="r-t">Free dates · tap to book</div><div class="libres" id="libres"></div></div>
-        <div class="r-datos"><div><b>767K</b><span>streams</span></div><div><b>107</b><span>DJ supports</span></div><div><b>Pacha</b><span>City Hall · Otto Zutz</span></div></div>
+        <div class="r-datos"><div><b>767K</b><span>streams</span></div><div><b>107</b><span>DJ supports</span></div></div>
       </div>
     </div>
   </section>
@@ -229,7 +231,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="sets">
         <a class="set" href="https://youtu.be/zB2pWQYDgtA" target="_blank" rel="noopener"><img src="img/yt_zB2pWQYDgtA.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>Cross-over showcase @ Bunker</h3><small>2026 · moving between genres</small></div></a>
         <a class="set" href="https://youtu.be/S4DCBlnzYGs" target="_blank" rel="noopener"><img src="img/yt_S4DCBlnzYGs.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>Future & bass house @ City Hall</h3><small>2026 · Barcelona City Hall</small></div></a>
-        <a class="set" href="https://www.youtube.com/watch?v=K4NvWrKyCAA" target="_blank" rel="noopener"><img src="img/yt_K4NvWrKyCAA.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>HollowFate showcase</h3><small>2026 · Hema Nation</small></div></a>
+        <a class="set" href="https://www.youtube.com/watch?v=K4NvWrKyCAA" target="_blank" rel="noopener"><img src="img/yt_K4NvWrKyCAA.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>Showcase @ Hema Nation</h3><small>2026</small></div></a>
         <a class="set" href="https://youtu.be/PIhFpe9SAjU" target="_blank" rel="noopener"><img src="img/yt_PIhFpe9SAjU.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>Speed house & UK bass / garage</h3><small>Fast, bass-heavy showcase</small></div></a>
       </div>
     </div>
@@ -323,7 +325,7 @@ footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </main>
 <footer><div class="env"><span>HOLLOWFATE · Barcelona · 2026</span><span><a href="https://linktr.ee/hollowfate" target="_blank" rel="noopener">Linktree</a> · Demo by Clipeya</span></div></footer>
 <a class="boton barra-book" id="barraBook" href="#booking">Book a set · check free dates</a>
-<div class="aviso" id="aviso"><span>Demo made for HollowFate by Clipeya. Try the booking: nothing is sent.</span><button type="button" id="avisoOk">Got it</button></div>
+<div class="aviso" id="aviso"><span>Demo by Clipeya. Try the booking: nothing is sent.</span><button type="button" id="avisoOk">Got it</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -382,8 +384,7 @@ function vinilo(){
     g.fillStyle = '#FF2E2E'; g.beginPath(); g.arc(512, 512, 180, 0, 7); g.fill();
     g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3; g.beginPath(); g.arc(512, 512, 168, 0, 7); g.stroke();
     g.fillStyle = '#0B0A0C'; g.textAlign = 'center';
-    g.font = '900 50px Anybody, Arial Black, sans-serif'; g.fillText('HOLLOWFATE', 512, 465);
-    g.font = '700 22px Hanken Grotesk, Arial, sans-serif'; g.fillText('BASS HOUSE · UK BASS', 512, 590); g.fillText('BARCELONA', 512, 620);
+    g.font = '900 64px Anybody, Arial Black, sans-serif'; g.fillText('HF', 512, 462);
     g.beginPath(); g.arc(512, 512, 16, 0, 7); g.fill();
   };
   const cara = lienzo(1024, 1024, pintaCara);
@@ -401,8 +402,7 @@ function vinilo(){
       g.filter = 'grayscale(1) contrast(1.2) brightness(.75)'; g.drawImage(img, (1024 - w) * .55, (1024 - h) * .2, w, h); g.filter = 'none'; }
     const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(.45, 'rgba(11,10,12,0)'); gr.addColorStop(1, 'rgba(11,10,12,.95)'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
     g.fillStyle = 'rgba(255,46,46,.22)'; g.fillRect(0, 0, 1024, 1024);
-    g.fillStyle = '#EEE9E1'; g.font = '900 118px Anybody, Arial Black, sans-serif'; g.fillText('HOLLOWFATE', 52, 930);
-    g.fillStyle = '#FF2E2E'; g.font = '700 38px Hanken Grotesk, Arial, sans-serif'; g.fillText('RIGHT NOW', 56, 980);
+    g.fillStyle = '#EEE9E1'; g.font = '700 40px Hanken Grotesk, Arial, sans-serif'; g.fillText('RIGHT NOW', 56, 970);
     frente.needsUpdate = true; };
   img.onload = pintaFunda; document.fonts?.ready.then(() => { pintaFunda(); pintaCara(cara.image.getContext('2d')); cara.needsUpdate = true; });
   pintaFunda();
