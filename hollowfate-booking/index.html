@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HOLLOWFATE · DJ & Producer · Barcelona</title>
+<meta name="description" content="HollowFate: DJ and producer based in Barcelona. Bass house, UK bass, future house. Book a set in two minutes.">
+<meta property="og:title" content="HOLLOWFATE · Book a set">
+<meta property="og:description" content="Bass house, UK bass, future house. Barcelona. Check dates and send a booking request in two minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0B0A0C;--negro2:#151317;--hueso:#EEE9E1;--gris:#8E8892;--rojo:#FF2E2E;--rojo2:#C41616;--linea:rgba(238,233,225,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--hueso);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+.env{width:min(1200px,100% - 32px);margin-inline:auto}
+.disp{font-family:Anybody,sans-serif;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+.cab{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s}
+.cab.solida{background:rgba(11,10,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.cab .env{display:flex;justify-content:space-between;align-items:center;height:66px}
+.marca{font-family:Anybody;font-weight:900;font-stretch:130%;font-size:18px;letter-spacing:.06em;text-decoration:none}
+.cab nav{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:600}
+.cab nav a{text-decoration:none;color:#CFC9D2}
+.cab nav a:hover{color:#fff}
+.boton{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--rojo);color:#fff;font-weight:700;padding:14px 24px;text-decoration:none;transition:transform .15s,background .2s}
+.boton:hover{background:#ff4747}.boton:active{transform:scale(.98)}
+.boton.linea{background:transparent;border:1.5px solid rgba(238,233,225,.35)}
+.boton.linea:hover{border-color:var(--hueso)}
+.cab .boton{padding:10px 18px;font-size:14px;color:#fff}
+.portada{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.portada .foto{position:absolute;inset:0}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:60% 20%;filter:grayscale(1) contrast(1.15) brightness(.55)}
+.portada .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,12,.2) 0,rgba(11,10,12,.15) 40%,var(--negro) 96%),radial-gradient(ellipse at 70% 40%,rgba(255,46,46,.28),transparent 60%)}
+#onda{position:absolute;left:0;right:0;bottom:22%;width:100%;height:180px;opacity:.85}
+.portada .env{position:relative;padding-bottom:8vh}
+.etiqueta{color:var(--rojo);font-weight:700;font-size:15px;margin-bottom:14px}
+.nombre{font-size:clamp(44px,14vw,220px);display:flex;flex-wrap:nowrap}
+@media (max-width:700px){.nombre{font-size:13.2vw}}
+.nombre span{display:inline-block;font-variation-settings:"wdth" 100}
+.portada p.lema{max-width:44ch;color:#D7D1DA;font-size:clamp(17px,1.6vw,20px);margin:20px 0 28px}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.cifras{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);background:var(--negro2);padding-bottom:16px}
+.cifras .env.fila{display:grid;grid-template-columns:repeat(4,1fr)}
+.cifra{padding:34px 22px 18px;border-left:1px solid var(--linea)}
+.cifra:first-child{border-left:0}
+.cifra b{display:block;font-family:Anybody;font-weight:900;font-stretch:120%;font-size:clamp(36px,4.6vw,64px);line-height:1}
+.cifra span{color:var(--gris);font-size:15px}
+.nota-cifras{color:var(--gris);font-size:13px}
+section{padding:110px 0}
+.titulo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.titulo h2{font-size:clamp(46px,7vw,104px)}
+.titulo p{color:var(--gris);max-width:40ch}
+.sets{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.set{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;text-decoration:none;display:block}
+.set img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.7);transition:filter .4s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.set:hover img{filter:none;transform:scale(1.04)}
+.set .info{position:absolute;left:18px;right:18px;bottom:16px}
+.set h3{font-family:Anybody;font-weight:800;font-stretch:110%;text-transform:uppercase;font-size:clamp(20px,2.2vw,28px);line-height:1}
+.set small{color:#E3DDE6}
+.set .play{position:absolute;right:16px;top:16px;width:54px;height:54px;border-radius:50%;background:var(--rojo);display:grid;place-items:center}
+.set .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.lanz{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.reproductor{border-radius:14px;overflow:hidden;background:var(--negro2)}
+.temas{list-style:none;border-top:1px solid var(--linea)}
+.temas li{border-bottom:1px solid var(--linea)}
+.temas a{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;text-decoration:none;font-weight:600;font-size:18px;transition:color .2s,padding .2s}
+.temas a:hover{color:var(--rojo);padding-left:12px}
+.temas a span{color:var(--gris);font-size:14px;font-weight:500}
+.escenarios{background:var(--hueso);color:var(--negro)}
+.escenarios .titulo p{color:#5c5760}
+.cinta{overflow:hidden;white-space:nowrap;border-top:2px solid var(--negro);border-bottom:2px solid var(--negro);padding:18px 0;margin-bottom:40px}
+.cinta div{display:inline-block;animation:corre 40s linear infinite;font-family:Anybody;font-weight:800;font-stretch:120%;text-transform:uppercase;font-size:clamp(26px,3.4vw,44px)}
+.cinta div i{font-style:normal;color:var(--rojo);margin:0 22px}
+@keyframes corre{to{transform:translateX(-50%)}}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cols h3{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--rojo2)}
+.cols ul{list-style:none;display:grid;gap:6px;font-weight:600}
+.booking{background:radial-gradient(ellipse at 80% 0%,rgba(255,46,46,.16),transparent 55%),var(--negro)}
+.caja{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.lado .foto-b{border-radius:16px;overflow:hidden;margin-top:26px;aspect-ratio:4/5}
+.lado .foto-b img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.lado ul{list-style:none;display:grid;gap:10px;margin-top:22px;color:#D7D1DA}
+.lado li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rojo);margin-right:10px}
+.asistente{background:var(--negro2);border:1px solid var(--linea);border-radius:18px;padding:28px}
+.pasos{display:flex;gap:6px;margin-bottom:22px}
+.pasos i{flex:1;height:4px;border-radius:4px;background:rgba(238,233,225,.12);transition:background .3s}
+.pasos i.hecho{background:var(--rojo)}
+.paso{display:none}
+.paso.ver{display:block;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.paso h3{font-family:Anybody;font-weight:800;font-stretch:110%;text-transform:uppercase;font-size:28px;line-height:1;margin-bottom:6px}
+.paso p.sub{color:var(--gris);margin-bottom:18px;font-size:15px}
+.opciones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.op{border:1.5px solid var(--linea);background:transparent;border-radius:12px;padding:14px 16px;text-align:left;font-weight:600;transition:border-color .2s,background .2s}
+.op small{display:block;color:var(--gris);font-weight:500;font-size:13px}
+.op:hover{border-color:rgba(238,233,225,.4)}
+.op[aria-pressed="true"]{border-color:var(--rojo);background:rgba(255,46,46,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--linea);background:transparent;border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{border-color:var(--rojo);background:rgba(255,46,46,.12)}
+.cal-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.cal-cab button{background:none;border:1px solid var(--linea);border-radius:8px;width:36px;height:36px}
+.cal-cab button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dn{font-size:12px;color:var(--gris);text-align:center;padding-bottom:4px}
+.dia{aspect-ratio:1;border-radius:9px;border:1px solid transparent;background:rgba(238,233,225,.06);font-weight:600;font-size:14px}
+.dia:hover:not(:disabled){border-color:rgba(238,233,225,.4)}
+.dia:disabled{opacity:.25;cursor:default}
+.dia.ocupado{background:transparent;border:1px dashed rgba(238,233,225,.22);color:var(--gris);text-decoration:line-through;opacity:.8}
+.dia.elegido{background:var(--rojo);color:#fff}
+.leyenda{font-size:13px;color:var(--gris);margin-top:10px}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#D7D1DA}
+.campo input,.campo select,.campo textarea{width:100%;background:#0E0D10;border:1px solid var(--linea);border-radius:10px;padding:13px 14px;color:var(--hueso);font:inherit;font-size:16px}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--rojo)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nav-pasos{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px}
+.nav-pasos .atras{background:none;border:0;color:var(--gris);font-weight:600}
+.error{color:#ff8a8a;font-size:14px;min-height:20px;margin-top:8px}
+.resumen{border:1px solid var(--linea);border-radius:14px;padding:18px;display:grid;gap:8px;margin-bottom:16px}
+.resumen div{display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.resumen dt{color:var(--gris)}
+.resumen dd{font-weight:700;text-align:right}
+.ok{text-align:center;padding:20px 0}
+.ok b{display:block;font-family:Anybody;font-weight:900;font-stretch:120%;font-size:40px;color:var(--rojo);text-transform:uppercase}
+footer{border-top:1px solid var(--linea);padding:34px 0 110px;color:var(--gris);font-size:14px}
+footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.aviso{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);z-index:40;background:var(--hueso);color:var(--negro);border-radius:12px;padding:12px 14px 12px 16px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.aviso button{border:0;background:var(--negro);color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;white-space:nowrap}
+@media (max-width:900px){
+  .cab nav a:not(.boton){display:none}
+  .cifras .env.fila{grid-template-columns:1fr 1fr}
+  .cifra:nth-child(3){border-left:0}
+  .sets,.lanz,.caja,.cols{grid-template-columns:1fr}
+  .lado .foto-b{display:none}
+  .opciones,.dos{grid-template-columns:1fr}
+  section{padding:80px 0}
+  #onda{bottom:32%;height:120px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="cab" id="cab">
+  <div class="env">
+    <a class="marca" href="#">HOLLOWFATE</a>
+    <nav><a href="#sets">Sets</a><a href="#music">Music</a><a href="#stages">Stages</a><a class="boton" href="#booking">Book a set</a></nav>
+  </div>
+</header>
+<main>
+  <section class="portada" style="padding:0">
+    <div class="foto"><img src="img/retrato.jpg" alt="HollowFate portrait"></div>
+    <canvas id="onda" aria-hidden="true"></canvas>
+    <div class="env">
+      <div class="etiqueta">DJ & producer · Barcelona / Cuba</div>
+      <h1 class="disp nombre" id="nombre" aria-label="HollowFate">HOLLOWFATE</h1>
+      <p class="lema">Bass house, UK bass and future house, with cross-over moments from reggaeton to amapiano. Built for the dance floor.</p>
+      <div class="acciones"><a class="boton" href="#booking">Check dates & book</a><a class="boton linea" href="#sets">Watch a set</a></div>
+    </div>
+  </section>
+  <div class="cifras">
+    <div class="env fila">
+      <div class="cifra"><b data-n="767" data-suf="K">0</b><span>Streams</span></div>
+      <div class="cifra"><b data-n="5.1" data-suf="M" data-dec="1">0</b><span>Playlist reach</span></div>
+      <div class="cifra"><b data-n="107">0</b><span>DJ supports</span></div>
+      <div class="cifra"><b data-n="13.9" data-suf="K" data-dec="1">0</b><span>Followers</span></div>
+    </div>
+    <div class="env nota-cifras">Cross-platform totals, November 2026.</div>
+  </div>
+  <section id="sets">
+    <div class="env">
+      <div class="titulo"><h2 class="disp">Live sets</h2><p>Recorded on stage this year. Press play and you know what the night sounds like.</p></div>
+      <div class="sets">
+        <a class="set" href="https://youtu.be/zB2pWQYDgtA" target="_blank" rel="noopener"><img src="img/yt_zB2pWQYDgtA.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>Cross-over showcase @ Bunker</h3><small>2026 · moving between genres</small></div></a>
+        <a class="set" href="https://youtu.be/S4DCBlnzYGs" target="_blank" rel="noopener"><img src="img/yt_S4DCBlnzYGs.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>Future & bass house @ City Hall</h3><small>2026 · Barcelona City Hall</small></div></a>
+        <a class="set" href="https://www.youtube.com/watch?v=K4NvWrKyCAA" target="_blank" rel="noopener"><img src="img/yt_K4NvWrKyCAA.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>HollowFate showcase</h3><small>2026 · Hema Nation</small></div></a>
+        <a class="set" href="https://youtu.be/PIhFpe9SAjU" target="_blank" rel="noopener"><img src="img/yt_PIhFpe9SAjU.jpg" alt="" loading="lazy"><i class="play"></i><div class="info"><h3>Speed house & UK bass / garage</h3><small>Fast, bass-heavy showcase</small></div></a>
+      </div>
+    </div>
+  </section>
+  <section id="music" style="padding-top:0">
+    <div class="env">
+      <div class="titulo"><h2 class="disp">Releases</h2><p>Signed by Addicting, Cracking, Bass House Music, MNTN, Futurized and more.</p></div>
+      <div class="lanz">
+        <div class="reproductor"><iframe title="Right Now on Spotify" style="border:0;display:block" src="https://open.spotify.com/embed/track/7M6vDZIwcPzpQuFtiLMuJE?utm_source=generator&theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+        <ul class="temas" id="temas"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="escenarios" id="stages">
+    <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+    <div class="env">
+      <div class="titulo"><h2 class="disp">On stage</h2><p>Resident DJ and guest across Barcelona, Havana and Tenerife.</p></div>
+      <div class="cols">
+        <div><h3>Resident now</h3><ul><li>Eleven Shisha Lounge</li><li>Vivo Tapas & Restaurant</li></ul></div>
+        <div><h3>Played at</h3><ul><li>Barcelona City Hall</li><li>Pacha / Ku Barcelona</li><li>Otto Zutz Club</li><li>Bunker</li><li>Surazo Music Festival</li></ul></div>
+        <div><h3>Also resident</h3><ul><li>Fábrica de Arte Cubano</li><li>Sarao Night Club</li><li>Skyline Rooftop Bar</li><li>Vitrola Bar & Restaurant</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="booking" id="booking">
+    <div class="env caja">
+      <div class="lado">
+        <h2 class="disp" style="font-size:clamp(46px,6vw,88px)">Book a set</h2>
+        <p style="color:var(--gris);margin-top:14px;max-width:38ch">Pick a date, tell us about the night and send the request. You get a reply with availability and conditions.</p>
+        <ul><li>Clubs, private events, brands and festivals</li><li>Sets from 1 to 5 hours</li><li>Barcelona, Spain and abroad</li></ul>
+        <div class="foto-b"><img src="img/foto_b.jpg" alt="HollowFate" loading="lazy"></div>
+      </div>
+      <div class="asistente" id="asistente">
+        <div class="pasos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="paso ver" data-paso="0">
+          <h3>What's the event?</h3><p class="sub">Choose one.</p>
+          <div class="opciones" data-grupo="tipo">
+            <button class="op" type="button">Club night<small>Peak time or warm-up</small></button>
+            <button class="op" type="button">Private event<small>Birthday, party, villa</small></button>
+            <button class="op" type="button">Wedding or celebration<small>From dinner to dance floor</small></button>
+            <button class="op" type="button">Brand or fashion event<small>Launches, showrooms, pop-ups</small></button>
+            <button class="op" type="button">Festival<small>Stage slot</small></button>
+            <button class="op" type="button">Restaurant or rooftop<small>Residency or one-off</small></button>
+          </div>
+        </div>
+        <div class="paso" data-paso="1">
+          <h3>Pick a date</h3><p class="sub">Free dates are bright. Crossed-out dates are already taken.</p>
+          <div class="cal-cab"><button type="button" id="mesAnt" aria-label="Previous month">‹</button><span id="mesNombre"></span><button type="button" id="mesSig" aria-label="Next month">›</button></div>
+          <div class="cal" id="cal"></div>
+          <div class="leyenda">Taken dates in this demo are examples.</div>
+        </div>
+        <div class="paso" data-paso="2">
+          <h3>The set</h3><p class="sub">Length and sound.</p>
+          <div class="campo"><label>Set length</label><div class="chips" data-grupo="duracion"><button class="chip" type="button">1 h</button><button class="chip" type="button">2 h</button><button class="chip" type="button">3 h</button><button class="chip" type="button">4 h</button><button class="chip" type="button">5 h +</button></div></div>
+          <div class="campo"><label>Sound (pick any)</label><div class="chips" data-grupo="estilo" data-multi="1"><button class="chip" type="button">Bass house</button><button class="chip" type="button">UK bass / garage</button><button class="chip" type="button">Future house</button><button class="chip" type="button">Speed house</button><button class="chip" type="button">Latin & reggaeton</button><button class="chip" type="button">Afrobeat & amapiano</button><button class="chip" type="button">Open format</button></div></div>
+          <div class="campo"><label>DJ equipment on site?</label><div class="chips" data-grupo="equipo"><button class="chip" type="button">Yes</button><button class="chip" type="button">No, bring it</button><button class="chip" type="button">Not sure</button></div></div>
+        </div>
+        <div class="paso" data-paso="3">
+          <h3>Where?</h3><p class="sub">So we can check travel and timing.</p>
+          <div class="dos">
+            <div class="campo"><label for="ciudad">City</label><input id="ciudad" placeholder="Barcelona"></div>
+            <div class="campo"><label for="aforo">Expected guests</label><select id="aforo"><option value="">Choose</option><option>Under 50</option><option>50 – 150</option><option>150 – 400</option><option>400 – 1,000</option><option>1,000 +</option></select></div>
+          </div>
+          <div class="campo"><label for="sitio">Venue or address</label><input id="sitio" placeholder="Club, restaurant, villa…"></div>
+          <div class="campo"><label for="hora">Start time</label><input id="hora" type="time" value="23:00"></div>
+        </div>
+        <div class="paso" data-paso="4">
+          <h3>Your details</h3><p class="sub">Who should we reply to?</p>
+          <div class="dos">
+            <div class="campo"><label for="nombreC">Name</label><input id="nombreC" autocomplete="name"></div>
+            <div class="campo"><label for="tel">WhatsApp</label><input id="tel" type="tel" autocomplete="tel" placeholder="+34"></div>
+          </div>
+          <div class="campo"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"></div>
+          <div class="campo"><label for="nota">Anything else?</label><textarea id="nota" rows="3" placeholder="Budget range, vibe, references…"></textarea></div>
+        </div>
+        <div class="paso" data-paso="5">
+          <h3>Check your request</h3><p class="sub">This is what HollowFate receives.</p>
+          <dl class="resumen" id="resumen"></dl>
+          <button class="boton" type="button" id="enviar" style="width:100%;justify-content:center">Send booking request</button>
+        </div>
+        <div class="paso" data-paso="6">
+          <div class="ok"><b>Request sent</b><p style="color:var(--gris);margin-top:8px">In the real site this lands on HollowFate's WhatsApp and email at once, with the date held as pending. Nothing was sent in this demo.</p></div>
+          <button class="boton linea" type="button" id="otra" style="width:100%;justify-content:center;margin-top:10px">Make another request</button>
+        </div>
+        <div class="error" id="error" role="alert"></div>
+        <div class="nav-pasos" id="navPasos"><button class="atras" type="button" id="atras">← Back</button><button class="boton" type="button" id="sigue">Next</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="env"><span>HOLLOWFATE · Barcelona · 2026</span><span><a href="https://linktr.ee/hollowfate" target="_blank" rel="noopener">Linktree</a> · Demo by Clipeya</span></div></footer>
+<div class="aviso" id="aviso"><span>Demo made for HollowFate by Clipeya. Try the booking: nothing is sent.</span><button type="button" id="avisoOk">Got it</button></div>
+<script>
+const $ = id => document.getElementById(id);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try { if (sessionStorage.getItem('avisoHF')) $('aviso').remove(); } catch (e) {}
+$('avisoOk')?.addEventListener('click', () => { $('aviso')?.remove(); try { sessionStorage.setItem('avisoHF', '1'); } catch (e) {} });
+const cab = $('cab'); const fija = () => cab.classList.toggle('solida', scrollY > 60);
+addEventListener('scroll', fija, {passive: true}); fija();
+
+/* el nombre respira como un bombo con sidechain (124 bpm) y la línea de bajo late debajo */
+const nombre = $('nombre');
+nombre.innerHTML = [...nombre.textContent].map(c => `<span aria-hidden="true">${c}</span>`).join('');
+const letras = [...nombre.children], beat = 60 / 124;
+let estrecho = innerWidth < 700; addEventListener('resize', () => estrecho = innerWidth < 700);
+const cv = $('onda'), cx = cv.getContext('2d');
+function tam(){ const r = Math.min(devicePixelRatio, 2); cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; }
+tam(); addEventListener('resize', tam);
+let visible = true; new IntersectionObserver(e => visible = e[0].isIntersecting).observe(document.querySelector('.portada'));
+function bucle(t){
+  requestAnimationFrame(bucle);
+  if (!visible) return;
+  const s = t / 1000, fase = (s % beat) / beat, golpe = quieto ? .3 : Math.pow(1 - fase, 3);
+  letras.forEach((l, i) => { const ola = .5 + .5 * Math.sin(s * 2.2 - i * .55);
+    l.style.fontVariationSettings = `"wdth" ${Math.round(estrecho ? 62 + 18 * (quieto ? .5 : ola) + 10 * golpe : 76 + 40 * (quieto ? .5 : ola) + 16 * golpe)}`; });
+  const W = cv.width, H = cv.height, r = Math.min(devicePixelRatio, 2); cx.clearRect(0, 0, W, H);
+  for (let c = 0; c < 3; c++){
+    cx.beginPath();
+    for (let x = 0; x <= W; x += 6){
+      const u = x / W, env = Math.sin(Math.PI * u);
+      const y = H / 2 + env * (H * .32) * (golpe * .9 + .1) * Math.sin(u * (14 + c * 5) - s * (3 + c)) + env * 6 * r * Math.sin(u * 90 + s * 10);
+      x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+    }
+    cx.strokeStyle = c === 0 ? 'rgba(255,46,46,.95)' : `rgba(238,233,225,${.18 - c * .05})`;
+    cx.lineWidth = (c === 0 ? 2.4 : 1.4) * r; cx.stroke();
+  }
+}
+requestAnimationFrame(bucle);
+
+/* cifras reales que cuentan al verlas */
+const cuenta = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cuenta.unobserve(e.target);
+  const el = e.target, n = +el.dataset.n, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '', t0 = performance.now(), d = quieto ? 1 : 1400;
+  (function paso(t){ const k = Math.min((t - t0) / d, 1); el.textContent = (n * (1 - Math.pow(1 - k, 3))).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(paso); })(t0);
+}), {threshold: .5});
+document.querySelectorAll('.cifra b').forEach(b => cuenta.observe(b));
+
+const TEMAS = [['Right Now','7M6vDZIwcPzpQuFtiLMuJE'],['Nightmare Fuel','7lOFmrgAUHAjY8owMaBbnT'],['Open Mind','0HItr3faQPgxI0nD97xmjl'],['Party King','6X6fAHyKSwxUvgMO0SHLkf'],['Mercury','0GMtlsuTQeZ223oTCOkge4'],['Jupiter','2ybYoLxzs7mZxTzWzk2sDE'],['Deforum','162fEiGkLzuFszkVhuxzgC'],['Tomorrow','5tlBoYTVHELegetEM1tZAm'],['Vennus','72Ce3ogkPzCzbFLxLvtwQO'],['Speaker','4kCGvNO0siWBNYObDmM19g'],['Coño Tío','5moXYggfFl0Vb6YVKZHwc5'],['Divinity','7ekjMqFFQmZ4pSO34WpErM']];
+$('temas').innerHTML = TEMAS.map(([n, id], i) => `<li><a href="https://open.spotify.com/track/${id}" target="_blank" rel="noopener">${n}<span>${String(i + 1).padStart(2, '0')} · Spotify ↗</span></a></li>`).join('');
+const fila = ['Pacha Barcelona','City Hall','Otto Zutz','Bunker','Fábrica de Arte Cubano','Surazo Festival','Havana World Music','Skyline Rooftop'].map(e => `${e}<i>✦</i>`).join('');
+$('cinta').innerHTML = fila + fila;
+
+/* ---------- booking ---------- */
+const pasos = [...document.querySelectorAll('.paso')], barras = [...document.querySelectorAll('.pasos i')];
+const R = {tipo: '', fecha: null, duracion: '', estilo: [], equipo: ''};
+let actual = 0;
+document.querySelectorAll('[data-grupo]').forEach(g => {
+  const multi = g.dataset.multi === '1', clave = g.dataset.grupo;
+  g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (multi){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); R[clave] = [...g.querySelectorAll('[aria-pressed="true"]')].map(x => x.textContent.trim()); }
+    else { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); R[clave] = b.childNodes[0].textContent.trim(); if (clave === 'tipo') setTimeout(() => ir(1), 220); }
+    $('error').textContent = '';
+  });
+});
+let mes = new Date(); mes.setDate(1); mes.setHours(0,0,0,0);
+const MESES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function tomado(d){ const n = d.getDate() + d.getMonth() * 31; return (d.getDay() === 5 && n % 3 !== 1) || (d.getDay() === 6 && n % 4 === 0) || n % 11 === 3; }
+function pinta(){
+  $('mesNombre').textContent = MESES[mes.getMonth()] + ' ' + mes.getFullYear();
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const off = (mes.getDay() + 6) % 7, dias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+  let h = ['Mo','Tu','We','Th','Fr','Sa','Su'].map(d => `<div class="dn">${d}</div>`).join('') + '<div></div>'.repeat(off);
+  for (let i = 1; i <= dias; i++){
+    const d = new Date(mes.getFullYear(), mes.getMonth(), i), pasado = d < hoy, oc = !pasado && tomado(d), el = R.fecha && d.getTime() === R.fecha.getTime();
+    h += `<button type="button" class="dia${oc ? ' ocupado' : ''}${el ? ' elegido' : ''}" data-d="${d.getTime()}" ${pasado || oc ? 'disabled' : ''} aria-label="${i} ${MESES[mes.getMonth()]}${oc ? ', taken' : ''}">${i}</button>`;
+  }
+  $('cal').innerHTML = h;
+  const min = new Date(); min.setDate(1); min.setHours(0,0,0,0); $('mesAnt').disabled = mes <= min;
+}
+$('cal').addEventListener('click', e => { const b = e.target.closest('.dia'); if (!b || b.disabled) return; R.fecha = new Date(+b.dataset.d); pinta(); $('error').textContent = ''; });
+$('mesAnt').addEventListener('click', () => { mes.setMonth(mes.getMonth() - 1); pinta(); });
+$('mesSig').addEventListener('click', () => { mes.setMonth(mes.getMonth() + 1); pinta(); });
+pinta();
+function valida(i){
+  if (i === 0 && !R.tipo) return 'Choose the type of event.';
+  if (i === 1 && !R.fecha) return 'Pick a free date.';
+  if (i === 2 && !R.duracion) return 'Choose the set length.';
+  if (i === 3 && !$('ciudad').value.trim()) return 'Add the city.';
+  if (i === 4){ if (!$('nombreC').value.trim()) return 'Add your name.';
+    if ($('tel').value.replace(/\D/g, '').length < 9 && !/.+@.+\..+/.test($('mail').value)) return 'Add a WhatsApp number or an email so we can reply.'; }
+  return '';
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function resumen(){
+  const f = R.fecha.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  const filas = [['Event', R.tipo], ['Date', f], ['Start', $('hora').value || '—'], ['Set', R.duracion], ['Sound', R.estilo.join(', ') || 'Open'], ['Equipment', R.equipo || '—'],
+    ['Where', [$('sitio').value.trim(), $('ciudad').value.trim()].filter(Boolean).join(', ')], ['Guests', $('aforo').value || '—'],
+    ['Name', $('nombreC').value.trim()], ['Contact', [$('tel').value.trim(), $('mail').value.trim()].filter(Boolean).join(' · ')]];
+  $('resumen').innerHTML = filas.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+}
+function ir(i){
+  actual = i;
+  pasos.forEach((p, k) => p.classList.toggle('ver', k === i));
+  barras.forEach((b, k) => b.classList.toggle('hecho', k < Math.min(i, 5)));
+  $('atras').style.visibility = i > 0 && i < 6 ? 'visible' : 'hidden';
+  $('navPasos').style.display = i >= 5 ? 'none' : 'flex';
+  if (i === 5) resumen();
+  $('error').textContent = '';
+}
+$('sigue').addEventListener('click', () => { const e = valida(actual); if (e){ $('error').textContent = e; return; } ir(actual + 1); });
+$('atras').addEventListener('click', () => ir(Math.max(0, actual - 1)));
+$('enviar').addEventListener('click', () => ir(6));
+$('otra').addEventListener('click', () => location.reload());
+ir(0);
+</script>
+</body>
+</html>
