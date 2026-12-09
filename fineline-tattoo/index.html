@@ -131,6 +131,11 @@ input[type=range]{flex:1;accent-color:var(--tinta)}
 .loquiero h2{color:var(--papel)}
 .loquiero p{color:#a9a399;max-width:460px;margin:0 auto 30px}
 .loquiero .btn{background:#C6FF3D;color:#0B0B0C;border-color:#C6FF3D;font-size:17px;padding:18px 34px}
+.cierre{display:block;background:#C6FF3D;color:#0B0B0C;text-decoration:none;text-align:center;padding:56px 20px 64px;border-top:3px solid #0B0B0C;transition:background .25s}
+.cierre:hover{background:#b6f023}
+.cierre small{display:block;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.cierre strong{display:inline-block;font-size:clamp(34px,6vw,64px);font-weight:800;line-height:1;background:#0B0B0C;color:#C6FF3D;padding:22px 44px;border-radius:999px}
+.cierre span{display:block;margin-top:16px;font-size:16px;font-weight:600}
 footer{background:var(--tinta);color:#a9a399;padding:50px 0 30px;font-size:13.5px}
 footer .env{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 footer img{height:46px;margin-bottom:12px}
@@ -315,6 +320,12 @@ footer img{height:46px;margin-bottom:12px}
     <div>Web por Clipeya</div>
   </div>
 </footer>
+
+<a class="cierre" href="presupuesto.html">
+  <small>¿Os gusta esta web?</small>
+  <strong>LO QUIERO →</strong>
+  <span>Ver presupuesto · pago único, sin cuotas</span>
+</a>
 
 <a class="flota" href="#cita" aria-label="Pedir cita por WhatsApp"><svg><use href="#wa"/></svg></a>
 
