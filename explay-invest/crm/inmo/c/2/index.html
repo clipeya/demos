@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Óscar Lleó · CRM Explay Invest</title>
+<link rel="icon" href="/demos/explay-invest/crm/static/img/clipeya_spark_favicon.svg">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/barra.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel_extra.css">
+<style>
+  .ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:14px 20px}
+  .caja{padding:14px}
+  .f-cab{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .f-cab .ava{width:42px;height:42px;font-size:17px}
+  .f-cab b{font-size:18px;display:block}.f-cab small{color:var(--suave);font-size:12.5px}
+  dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 14px}
+  dt{font-size:10.5px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--tenue)}
+  dd{margin:2px 0 0;font-size:14px;font-weight:550}
+  .inm{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;background:var(--capa-1);margin-bottom:12px}
+  .inm img{width:84px;height:58px;border-radius:7px;object-fit:cover}
+  .inm small{display:block;color:var(--suave);font-size:12px}
+  .tramos-sel{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 14px}
+  .tramos-sel button{padding:6px 10px;border-radius:999px;border:1px solid var(--borde-2);background:var(--capa-2);color:var(--suave);font-size:12px;font-weight:600;cursor:pointer}
+  .tramos-sel button[aria-pressed=true]{background:var(--azul);color:#0a0a0b;border-color:var(--azul)}
+  .sig{border-left:3px solid var(--azul);padding:2px 0 2px 10px;margin-bottom:12px;font-size:14px}
+  .sig span{display:block;font-size:10.5px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--tenue)}
+  .conv{display:flex;flex-direction:column;gap:6px;max-height:58vh;overflow:auto;padding:4px}
+  .b{max-width:85%;padding:7px 10px;border-radius:10px;font-size:13px;line-height:1.4;white-space:pre-line}
+  .b.cliente{align-self:flex-start;background:var(--capa-1)}.b.bot,.b.asesor{align-self:flex-end;background:#163a26;color:var(--tinta)}
+  .b.asesor{background:#1b2c47}
+  .b.crm{align-self:center;background:none;color:var(--tenue);font-size:12px;text-align:center;padding:2px}
+  .b time{display:block;font-size:10.5px;color:var(--tenue);margin-top:2px}
+  .b .err{display:block;color:#b3261e;font-size:11px}
+  .volver{color:var(--azul);text-decoration:none;font-weight:600;font-size:13px}
+  .responder{display:flex;gap:8px;margin-top:10px}
+  .responder textarea{flex:1;min-height:44px;resize:vertical;padding:9px 10px;border-radius:10px;border:1px solid var(--borde-2);background:var(--capa-2);color:var(--tinta);font:inherit;font-size:13.5px}
+  .responder button{padding:0 16px;border-radius:10px;border:0;background:var(--azul);color:#0a0a0b;font-weight:650;cursor:pointer}
+  .asis{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--capa-1);font-size:13px;margin-bottom:12px}
+  .asis button{padding:6px 12px;border-radius:999px;border:1px solid var(--borde-2);background:var(--capa-2);color:var(--tinta);font-size:12px;font-weight:650;cursor:pointer}
+  .aviso-24{font-size:12px;color:#e8b04a;margin:6px 0 0}
+  @media (max-width:900px){.ficha{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="">
+<header class="cab"><a class="volver" href="/demos/explay-invest/crm/inmo/leads/">‹ Todos los leads</a><span class="vivo"><i></i>En vivo</span></header>
+<main class="ficha">
+  <section class="caja">
+    <div class="f-cab"><span class="ava m">Ó</span><div><b>Óscar Lleó</b><small>WhatsApp · +34 6•• ••• •19 · desde 10 Dic 12:17</small></div></div>
+    <div class="tramos-sel" role="group" aria-label="Tramo">
+      <button type="button" data-t="nuevo" aria-pressed="true">Nuevo</button><button type="button" data-t="cualificado" aria-pressed="false">Cualificado</button><button type="button" data-t="visita" aria-pressed="false">Visita agendada</button><button type="button" data-t="hecha" aria-pressed="false">Visita hecha</button><button type="button" data-t="no_vino" aria-pressed="false">No vino</button><button type="button" data-t="oferta" aria-pressed="false">Oferta</button><button type="button" data-t="vendido" aria-pressed="false">Vendido</button>
+    </div>
+    <div class="asis"><span>Le contesta el asistente.</span><button type="button" data-pausar="1">Lo llevo yo</button></div>
+    <div class="sig"><span>Siguiente</span>Falta saber su presupuesto</div>
+    <dl>
+      <div><dt>Busca</dt><dd>Chalet</dd></div>
+      <div><dt>Zona</dt><dd>—</dd></div>
+      <div><dt>Presupuesto</dt><dd>—</dd></div>
+      <div><dt>Lo lleva</dt><dd>Asistente</dd></div>
+      <div><dt>Visitas</dt><dd>—</dd></div>
+    </dl>
+    
+  </section>
+  <section class="caja">
+    <h2 style="margin-bottom:10px">Conversación de WhatsApp e historial</h2>
+    <div class="conv" id="conv">
+      <div class="b cliente">Buenas, busco chalet para la familia<time>10 Dic 12:17</time></div><div class="b bot">¡Perfecto, Óscar! ¿Qué presupuesto manejas, más o menos?<time>10 Dic 12:19 · asistente</time></div>
+    </div>
+    <form class="responder" id="f-resp"><label class="sr" for="resp">Contestar</label><textarea id="resp" placeholder="Escríbele por WhatsApp…" maxlength="2000"></textarea><button type="submit">Enviar</button></form>
+    
+  </section>
+</main>
+
+<script>
+(() => {
+  const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  const post = (url, datos) => fetch(url, {method: 'POST', headers: {'X-CSRFToken': csrf}, body: new URLSearchParams(datos)});
+  document.querySelectorAll('.tramos-sel button').forEach(b => b.onclick = () =>
+    post("/demos/explay-invest/crm/inmo/api/tramo/", {contacto: 2, tramo: b.dataset.t}).then(() => location.reload()));
+  document.querySelectorAll('[data-pausar]').forEach(b => b.onclick = () =>
+    post("/demos/explay-invest/crm/inmo/api/asistente/", {contacto: 2, pausar: b.dataset.pausar}).then(() => location.reload()));
+  const ta = document.getElementById('resp');
+  let escribiendo = false;
+  ta.addEventListener('input', () => { escribiendo = !!ta.value; });
+  document.getElementById('f-resp').onsubmit = e => {
+    e.preventDefault();
+    if (!ta.value.trim()) return;
+    post("/demos/explay-invest/crm/inmo/api/escribir/", {contacto: 2, texto: ta.value}).then(r => r.json()).then(d => {
+      if (d.error) alert(d.error); else if (d.error_envio) alert('Guardado, pero WhatsApp no lo aceptó: ' + d.error_envio);
+      location.reload();
+    });
+  };
+  const conv = document.getElementById('conv'); conv.scrollTop = conv.scrollHeight;
+  setInterval(() => { if (!escribiendo && document.activeElement !== ta) location.reload(); }, 6000);
+})();
+</script>
+</body>
+</html>

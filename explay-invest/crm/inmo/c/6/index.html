@@ -77,16 +77,16 @@
   const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
   const post = (url, datos) => fetch(url, {method: 'POST', headers: {'X-CSRFToken': csrf}, body: new URLSearchParams(datos)});
   document.querySelectorAll('.tramos-sel button').forEach(b => b.onclick = () =>
-    post("/inmo/api/tramo/", {contacto: 6, tramo: b.dataset.t}).then(() => location.reload()));
+    post("/demos/explay-invest/crm/inmo/api/tramo/", {contacto: 6, tramo: b.dataset.t}).then(() => location.reload()));
   document.querySelectorAll('[data-pausar]').forEach(b => b.onclick = () =>
-    post("/inmo/api/asistente/", {contacto: 6, pausar: b.dataset.pausar}).then(() => location.reload()));
+    post("/demos/explay-invest/crm/inmo/api/asistente/", {contacto: 6, pausar: b.dataset.pausar}).then(() => location.reload()));
   const ta = document.getElementById('resp');
   let escribiendo = false;
   ta.addEventListener('input', () => { escribiendo = !!ta.value; });
   document.getElementById('f-resp').onsubmit = e => {
     e.preventDefault();
     if (!ta.value.trim()) return;
-    post("/inmo/api/escribir/", {contacto: 6, texto: ta.value}).then(r => r.json()).then(d => {
+    post("/demos/explay-invest/crm/inmo/api/escribir/", {contacto: 6, texto: ta.value}).then(r => r.json()).then(d => {
       if (d.error) alert(d.error); else if (d.error_envio) alert('Guardado, pero WhatsApp no lo aceptó: ' + d.error_envio);
       location.reload();
     });
