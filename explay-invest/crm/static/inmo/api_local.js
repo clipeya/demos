@@ -217,6 +217,7 @@
     const inm = inmueble(c.inmueble) || CARTERA[0];
     db.visitas.filter(v => v.contacto === c.id && v.estado === 'agendada').forEach(v => v.estado = 'cancelada');
     db.visitas.push({id: 'p' + (++db.vis), contacto: c.id, inmueble: inm.titulo, inicio: inicio.toISOString(), min: DURACION, estado: 'agendada', confirmada: false});
+    try { localStorage.setItem('inmo_flash', 'p' + db.vis); } catch (e) {}
     c.tramo = 'visita'; c.quien = ASESOR; c.paso = 'agendado';
     c.siguiente = `Recordatorio 24 h y 2 h antes de la visita del ${huecoTxt(inicio)}`;
     bot(db, c, `✅ Visita confirmada: ${huecoTxt(inicio)}, ${inm.titulo}. Te acompañará ${ASESOR}. Te aviso el día antes 😉`, {botones: ['📍 Abrir en Maps', 'Reagendar'], ids: ['maps', 'reagendar']});

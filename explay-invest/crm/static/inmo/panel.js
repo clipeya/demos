@@ -58,6 +58,8 @@
     const brilla = new Set(antes ? d.contactos.filter(c => !prevC[c.id] || prevC[c.id].tramo !== c.tramo || prevC[c.id].visita !== c.visita).map(c => c.id) : []);
     const nuevas = new Set(antes ? d.visitas.filter(v => !prevV.has(v.id)).map(v => v.id) : []);
 
+    const fl = !antes && localStorage.getItem('inmo_flash');
+    if (fl) { localStorage.removeItem('inmo_flash'); forzarNueva = fl; const vv = d.visitas.find(v => v.id === fl); if (vv && vv.contacto) brilla.add(vv.contacto); }
     document.querySelectorAll('.col').forEach(col => {
       const t = col.id.slice(2), cs = d.contactos.filter(c => c.tramo === t);
       col.querySelector('.n').textContent = cs.length;
