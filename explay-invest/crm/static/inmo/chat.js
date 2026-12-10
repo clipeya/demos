@@ -3,7 +3,7 @@
 (() => {
   const $ = s => document.querySelector(s);
   const chat = $('#chat'), entrada = $('#entrada'), I = window.INMO;
-  const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  const csrf = (document.querySelector('[name=csrfmiddlewaretoken]')||{}).value;
   const espera = ms => new Promise(r => setTimeout(r, ms));
   let contacto = +localStorage.getItem('inmo_contacto') || 0, ultimo = 0, pintando = Promise.resolve(), vivo = false;
 

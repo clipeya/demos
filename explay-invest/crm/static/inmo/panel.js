@@ -2,7 +2,7 @@
    lead nuevo, lead que cambia de tramo y visita que cae en la agenda. */
 (() => {
   const $ = s => document.querySelector(s), I = window.INMO;
-  const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  const csrf = (document.querySelector('[name=csrfmiddlewaretoken]')||{}).value;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const DIAS = ['lun', 'mar', 'mié', 'jue', 'vie'];
   const H0 = 9, H1 = 20;

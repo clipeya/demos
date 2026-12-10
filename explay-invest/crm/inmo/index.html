@@ -93,7 +93,7 @@
 <script>
 document.querySelectorAll('.marcar button').forEach(b => b.onclick = () => {
   b.disabled = true;
-  fetch("/demos/explay-invest/crm/inmo/api/marcar/", {method: 'POST', headers: {'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value},
+  fetch("/demos/explay-invest/crm/inmo/api/marcar/", {method: 'POST', headers: {'X-CSRFToken': (document.querySelector('[name=csrfmiddlewaretoken]')||{}).value},
     body: new URLSearchParams({tipo: b.dataset.t, id: b.dataset.id, estado: b.dataset.e})}).then(() => location.reload());
 });
 setTimeout(() => location.reload(), 120000);

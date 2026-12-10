@@ -46,7 +46,7 @@
 <script>
 document.getElementById('borrar-pruebas').onclick = () => {
   if (!confirm('¿Borrar todas las conversaciones de prueba? Los leads reales no se tocan.')) return;
-  fetch("/demos/explay-invest/crm/inmo/api/borrar-pruebas/", {method: 'POST', headers: {'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value}})
+  fetch("/demos/explay-invest/crm/inmo/api/borrar-pruebas/", {method: 'POST', headers: {'X-CSRFToken': (document.querySelector('[name=csrfmiddlewaretoken]')||{}).value}})
     .then(() => { localStorage.removeItem('inmo_contacto'); location.reload(); });
 };
 </script>

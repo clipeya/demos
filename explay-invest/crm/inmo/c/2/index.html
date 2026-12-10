@@ -74,7 +74,7 @@
 
 <script>
 (() => {
-  const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  const csrf = (document.querySelector('[name=csrfmiddlewaretoken]')||{}).value;
   const post = (url, datos) => fetch(url, {method: 'POST', headers: {'X-CSRFToken': csrf}, body: new URLSearchParams(datos)});
   document.querySelectorAll('.tramos-sel button').forEach(b => b.onclick = () =>
     post("/demos/explay-invest/crm/inmo/api/tramo/", {contacto: 2, tramo: b.dataset.t}).then(() => location.reload()));
