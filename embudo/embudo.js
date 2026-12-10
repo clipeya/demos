@@ -10,7 +10,7 @@
   function cifras(t) { return String(t || '').replace(/\D/g, ''); }
   function waTexto(a) {
     return 'Hola, acepto la propuesta de Clipeya para ' + a.negocio + ': ' + P.producto + ' (' + P.instalacion + ' € de instalación y ' + P.mes +
-      ' € al mes, + IVA, pago por adelantado). Me llamo ' + a.nombre + ' y mi WhatsApp es ' + a.whatsapp + '. ¿Cómo hago el pago?';
+      ' € al mes, ' + (P.iva_incluido ? 'IVA incluido' : '+ IVA') + ', pago por adelantado). Me llamo ' + a.nombre + ' y mi WhatsApp es ' + a.whatsapp + '. ¿Cómo hago el pago?';
   }
   function waHref(a) { return 'https://wa.me/' + cifras(P.wa) + '?text=' + encodeURIComponent(waTexto(a)); }
 
@@ -32,7 +32,7 @@
       var cuerpo = JSON.stringify({
         evento: 'propuesta_aceptada', consentimiento: true, whatsapp: a.whatsapp,
         nombre: (P.prueba ? 'TEST ' : '') + a.nombre, negocio: a.negocio, demo: P.slug, producto: P.clave, importe: P.instalacion,
-        mensaje: 'Acepta ' + P.producto + ': ' + P.instalacion + ' € de instalación y ' + P.mes + ' € al mes (+ IVA), pago por adelantado. Web: ' + P.web + (P.prueba ? ' · TEST' : '')
+        mensaje: 'Acepta ' + P.producto + ': ' + P.instalacion + ' € de instalación y ' + P.mes + ' € al mes' + (P.iva_incluido ? ' (IVA incluido)' : ' (+ IVA)') + ', pago por adelantado. Web: ' + P.web + (P.prueba ? ' · TEST' : '')
       });
       var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
       function sigue(estado) { clearTimeout(t); a.crm = estado; guardar(a); location.href = '../pago/'; }
