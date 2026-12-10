@@ -34,3 +34,14 @@ td{border-bottom-color:var(--borde)}tr.fila:hover td{background:#18181b}
 em.tuyo{background:rgba(201,162,39,.14);color:#C9A227}
 .pagina h1{font-size:28px;letter-spacing:-.02em}
 .copiar button,.tramos-sel button,.asis button{color:var(--tinta);cursor:pointer}
+
+/* textos completos: nada cortado con «…» en tarjetas, agenda ni tabla */
+.tar-l{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+.tar-c{overflow-wrap:anywhere}
+.quien small{white-space:normal;max-width:none;overflow:visible;text-overflow:clip;line-height:1.25}
+.cal{grid-auto-rows:34px}
+.ev{padding:2px 4px;line-height:1.15}
+.ev b{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:10.5px}
+.ev small{white-space:normal;display:block;overflow:hidden;font-size:9.5px}
+@media (max-width:520px){.ev b{font-size:9.5px}.ev small{font-size:9px}}
+@media (max-width:520px){.ev small .inm{display:none}}

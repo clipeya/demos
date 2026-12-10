@@ -6,7 +6,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const DIAS = ['lun', 'mar', 'mié', 'jue', 'vie'];
   const H0 = 9, H1 = 20;
-  let semana = 0, antes = null, firma = '';
+  let semana = 0, antes = null, firma = '', saltado = null, forzarNueva = null;
 
   const urlFicha = id => I.ficha.replace('/0/', `/${id}/`);
   const abrir = id => { location.href = urlFicha(id) + (I.embebido ? '?embed=1' : ''); };
@@ -33,7 +33,7 @@
     cal.innerHTML = h;
     const fin = new Date(lunes); fin.setDate(lunes.getDate() + 4);
     $('#sem-txt').textContent = `${lunes.getDate()}–${fin.getDate()} ${fin.toLocaleDateString('es', {month: 'short'})}`;
-    const cab = cal.querySelector('.cal-h').offsetHeight, fila = 26, col0 = 40, ancho = (cal.clientWidth - col0) / 5;
+    const cab = cal.querySelector('.cal-h').offsetHeight, fila = 34, col0 = 40, ancho = (cal.clientWidth - col0) / 5;
     const pon = (inicio, min, cls, html, href) => {
       const t = new Date(inicio), dia = (t.getDay() + 6) % 7, hh = t.getHours() + t.getMinutes() / 60;
       if (dia > 4 || hh < H0 || hh >= H1) return;
@@ -47,7 +47,7 @@
     d.visitas.forEach(v => {
       const hora = new Date(v.inicio).toTimeString().slice(0, 5);
       pon(v.inicio, v.min, `visita ${v.confirmada ? 'ok' : ''} ${nuevas.has(v.id) ? 'nueva' : ''}`,
-          `<b>Visita · ${esc(v.inmueble)}</b><small>${hora} · ${esc(v.nombre)}</small>`, v.contacto ? urlFicha(v.contacto) + (I.embebido ? '?embed=1' : '') : '');
+          `<b>${esc((v.nombre || 'Visita').split(' ').slice(0, 2).join(' '))}</b><small>${hora}<span class="inm"> · ${esc(v.inmueble)}</span></small>`, v.contacto ? urlFicha(v.contacto) + (I.embebido ? '?embed=1' : '') : '');
     });
   }
 
@@ -65,7 +65,7 @@
     });
     const colores = {nuevo: 'var(--t-nuevo)', cualificado: 'var(--t-cualificado)', visita: 'var(--t-visita)', hecha: 'var(--t-hecha)', no_vino: 'var(--t-no_vino)', oferta: 'var(--t-oferta)', vendido: 'var(--t-vendido)'};
     $('#filas').innerHTML = d.contactos.map(c => `<tr class="fila ${brilla.has(c.id) ? 'flash' : ''}" data-id="${c.id}">
-      <td><div class="quien"><span class="ava ${c.muestra ? 'm' : ''}">${esc(c.inicial)}</span><div>${esc(c.nombre)}${c.muestra ? ` <em class="prueba">${c.origen === 'Prueba' ? 'prueba' : 'ejemplo'}</em>` : ''}${c.pausado ? ' <em class="tuyo">lo llevas tú</em>' : ''}<small>${esc(c.perfil || c.inmueble || c.busca || 'sin inmueble aún')}</small></div></div></td>
+      <td><div class="quien"><span class="ava ${c.muestra ? 'm' : ''}">${esc(c.inicial)}</span><div>${esc(c.nombre)}${c.pausado ? ' <em class="tuyo">lo llevas tú</em>' : ''}<small>${esc(c.perfil || c.inmueble || c.busca || 'sin inmueble aún')}</small></div></div></td>
       <td><span class="pill" style="--c:${colores[c.tramo]}">${esc(c.tramo_txt)}</span></td>
       <td>${c.visita ? esc(c.visita) + (c.confirmada ? ' ✓' : '') : '—'}</td>
       <td>${esc(c.quien)}</td>
@@ -81,12 +81,14 @@
       const el = document.querySelector(`[data-k="${k}"]`);
       if (el.textContent !== String(v)) { el.textContent = v; if (antes) { el.classList.remove('sube'); void el.offsetWidth; el.classList.add('sube'); } }
     }
+    if (forzarNueva) { nuevas.add(forzarNueva); forzarNueva = null; }
     agenda(d, nuevas);
     antes = d;
   }
 
   function tick(forzar) {
     fetch(`${I.estado}?semana=${semana}`).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+      if (d.salto !== undefined && d.salto_id !== saltado) { saltado = d.salto_id; if (d.salto !== semana) { semana = d.salto; forzarNueva = d.visita_nueva; return tick(true); } }
       $('#vivo').classList.remove('caido');
       const f = JSON.stringify([d.ultimo_cambio, d.visitas.map(v => v.id + v.inicio + v.confirmada), d.lunes, d.contactos.length]);
       if (forzar || f !== firma) { firma = f; pinta(d); }

@@ -17,7 +17,7 @@
   const NOMBRE_TIPO = {piso: 'Piso', chalet: 'Chalet', atico: 'Ático', adosado: 'Adosado', local: 'Local', terreno: 'Terreno'};
   const PREGUNTA_VISITA = 'Te envío la ficha con planos y fotos ✅ ¿Quieres que te agende una visita?';
   const B_VISITA = ['Sí, agendar', 'Ver otro'], IDS_VISITA = ['si_agendar', 'ver_otro'];
-  const PERSONA = /\b(persona|humano|asesor|agente|hablar con|llamame|llamadme)\b/;
+  const PERSONA = /\b(persona|humano|asesor|agente|hablar con|llamame|llamadme|llamar|llamarme|llamen|llamas|llamada|telefono)\b/;
   const NUMEROS = {1: 'Uno encaja', 2: 'Dos encajan', 3: 'Tres encajan'};
 
   const CARTERA = [
@@ -50,10 +50,8 @@
   };
   const huecoTxt = d => `${diaTxt(d)} a las ${hh(d)}`;
   const botonHueco = d => {
-    let largo = huecoTxt(d); largo = largo[0].toUpperCase() + largo.slice(1);
-    if (largo.length <= 20) return largo;
-    const n = DIAS[(d.getDay() + 6) % 7].slice(0, 3);
-    return `${n[0].toUpperCase()}${n.slice(1)} ${d.getDate()} · ${hh(d)}`;
+    const n = DIAS[(d.getDay() + 6) % 7], dif = Math.round((dia0(d) - dia0(new Date())) / 864e5);
+    return `${n[0].toUpperCase()}${n.slice(1)}${dif >= 7 ? ' ' + d.getDate() : ''} ${hh(d)}`;
   };
 
   function leerPresupuesto(texto) {
@@ -68,16 +66,41 @@
     }
     return null;
   }
+  const lev = (a, b) => {
+    const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  };
+  const palabras = t => plano(t).replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter(Boolean);
+  const ZONAS = ['sabadell', 'terrassa', 'barcelona', 'castellar', 'cerdanyola', 'barbera', 'rubi', 'sant cugat', 'sant quirze', 'matadepera', 'polinya', 'sentmenat', 'granollers', 'mollet'];
+  const NOM_ZONA = {sabadell: 'Sabadell', terrassa: 'Terrassa', barcelona: 'Barcelona', castellar: 'Castellar', cerdanyola: 'Cerdanyola', barbera: 'Barberà', rubi: 'Rubí', 'sant cugat': 'Sant Cugat', 'sant quirze': 'Sant Quirze', matadepera: 'Matadepera', polinya: 'Polinyà', sentmenat: 'Sentmenat', granollers: 'Granollers', mollet: 'Mollet'};
   function leerZona(texto) {
-    const t = (texto || '').replace(/[\d.,€]+/g, ' ').replace(/\b(hasta|presupuesto|euros?|mil|k|en|por|la|el|de|zona|busco|buscamos|un|una|piso|casa|chalet|atico|ático|villa|adosado|con|habitaciones|hab|y)\b/gi, ' ').replace(/\s+/g, ' ').trim();
-    if (!t || t.length < 3) return '';
-    return t.split(' ').slice(0, 4).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
-  }
-  function leerTipo(texto) {
-    const t = plano(texto);
-    for (const [k, v] of Object.entries(TIPOS)) if (new RegExp('\\b' + k).test(t)) return v;
+    const w = palabras(texto);
+    for (const z of ZONAS) {
+      const zp = z.split(' ');
+      for (let i = 0; i + zp.length <= w.length; i++) {
+        const ok = zp.every((p, k) => w[i + k] === p || (p.length >= 6 && w[i + k].length >= 5 && lev(w[i + k], p) <= 2));
+        if (ok) return NOM_ZONA[z];
+      }
+    }
     return '';
   }
+  const SALUDOS = new Set(['hola', 'ola', 'holaa', 'holaaa', 'buenas', 'buenos', 'dias', 'tardes', 'noches', 'hey', 'ei', 'que', 'tal', 'saludos', 'buen', 'dia', 'buenass', 'hello', 'hi', 'wenas', 'gracias', 'ok']);
+  const esSaludo = t => { const w = palabras(t); return w.length > 0 && w.every(x => SALUDOS.has(x)); };
+  function leerTipo(texto) {
+    const w = palabras(texto).map(x => x.replace(/z/g, 's'));
+    const claves = ['piso', 'pisos', 'apartamento', 'chalet', 'casa', 'casas', 'villa', 'atico', 'adosado', 'pareado', 'local', 'terreno', 'parcela'];
+    for (const x of w) {
+      for (const k of claves) {
+        if (x === k || (k.length >= 4 && x.length >= 4 && lev(x, k) <= 1 && !(k === 'casa' && x !== 'casa') && !(k === 'local' && x !== 'local'))) return TIPOS[k.replace(/s$/, '')] || TIPOS[k];
+      }
+      if (x === 'xalet' || x === 'chale' || x === 'chalets') return 'chalet';
+    }
+    return '';
+  }
+
   function leerHab(texto) {
     const t = plano(texto);
     let m = t.match(/(\d)\s*(hab|dorm|habitaciones|cuartos)/);
@@ -136,38 +159,58 @@
     c.mensajes.push(m); return m;
   }
   const tarjeta = i => ({id: i.id, titulo: i.titulo, precio: i.precio_txt, resumen: i.resumen, foto: i.foto});
+  const variante = (c, lista) => lista[((c.datos && c.datos.n) || 0) % lista.length];
+  const sube = c => { c.datos = c.datos || {}; c.datos.n = (c.datos.n || 0) + 1; };
 
-  function carteraPara(presupuesto, tipo) {
+  function carteraPara(presupuesto, tipo, hab) {
     let qs = CARTERA.slice();
-    if (presupuesto) { const dentro = qs.filter(i => i.precio <= Math.trunc(presupuesto * 1.05)); if (dentro.length) qs = dentro; }
+    if (presupuesto) {
+      const dentro = qs.filter(i => i.precio <= presupuesto);
+      if (!dentro.length) { const l = qs.sort((x, y) => x.precio - y.precio).slice(0, 1); l.fuera = true; return l; }
+      qs = dentro;
+    }
     let lista = qs.sort((a, b) => b.precio - a.precio);
-    if (tipo) lista = lista.filter(i => i.tipo === tipo).concat(lista.filter(i => i.tipo !== tipo));
-    if (!presupuesto) lista = lista.slice().sort((a, b) => a.precio - b.precio);
-    return lista.slice(0, 3);
+    const peso = i => (tipo && i.tipo === tipo ? 2 : 0) + (hab && i.hab >= hab ? 1 : 0);
+    lista = lista.map((i, k) => [i, k]).sort((x, y) => peso(y[0]) - peso(x[0]) || x[1] - y[1]).map(x => x[0]);
+    if (!presupuesto && !tipo && !hab) lista = lista.slice().sort((a, b) => a.precio - b.precio);
+    const r = lista.slice(0, 3); if (tipo && r.length && r[0].tipo !== tipo) r.otro = true;
+    return r;
   }
 
-  function fichas(db, c, lista) {
+  const PREG_VARIAS = ['Si alguno te gusta, te agendo una visita con Rubén 😊', '¿Alguno te encaja? Te agendo una visita con Rubén cuando quieras 😊'];
+  const PREG_UNO = ['¿Quieres verlo en persona? Te agendo una visita 😊', '¿Te agendo una visita para verlo? 😊'];
+
+  function fichas(db, c, lista, intro) {
     c.datos = {...c.datos, ofrecidos: lista.map(i => i.id), idx: 0};
-    c.inmueble = lista[0].id;
-    const p = lista[0];
-    bot(db, c, `${NUMEROS[lista.length]}. El primero: ${p.resumen}, ${p.precio_txt}.`, {tarjetas: lista.map(tarjeta)});
-    bot(db, c, PREGUNTA_VISITA, {botones: B_VISITA, ids: IDS_VISITA});
+    c.inmueble = lista[0].id; sube(c);
+    bot(db, c, intro, {tarjetas: lista.map(tarjeta)});
+    bot(db, c, lista.length > 1 ? variante(c, PREG_VARIAS) : variante(c, PREG_UNO), {botones: B_VISITA, ids: IDS_VISITA});
     c.paso = 'propuesto'; c.siguiente = '¿Agendar visita?';
   }
 
   const botonesHuecos = hs => ({botones: hs.map(botonHueco).concat('Otro día'), ids: hs.map(h => 'hueco:' + h.toISOString()).concat('otro_dia')});
 
-  function ofrecerHuecos(db, c, bl, despuesDe) {
+  function ofrecerHuecos(db, c, bl, despuesDe, intro) {
     const dos = elegirDos(huecosLibres(bl, despuesDe));
     if (!dos.length) {
       bot(db, c, `Ahora mismo ${ASESOR} no tiene huecos libres. Te escribe él para cuadrarlo 🙏`);
       c.siguiente = `${ASESOR}: buscarle hueco`; c.quien = ASESOR; return;
     }
-    c.datos = {...c.datos, huecos: dos.map(h => h.toISOString())};
+    c.datos = {...c.datos, huecos: dos.map(h => h.toISOString()), fb: 0};
     const oferta = dos.length === 2 && dia0(dos[0]) - dia0(dos[1]) === 0
       ? `el ${diaTxt(dos[0])} a las ${hh(dos[0])} o a las ${hh(dos[1])}` : dos.map(h => `el ${huecoTxt(h)}`).join(' o ');
-    bot(db, c, `Tengo hueco ${oferta}. ¿Cuál te viene mejor?`, botonesHuecos(dos));
+    bot(db, c, `${intro || 'Perfecto 🙌'} Tengo hueco ${oferta}. ¿Cuál te viene mejor?`, botonesHuecos(dos));
     c.paso = 'hueco';
+  }
+
+  function ofrecerDia(db, c, bl, dow) {   // el cliente pide un día concreto
+    const libres = huecosLibres(bl, new Date(), 30).filter(h => ((h.getDay() + 6) % 7) === dow);
+    if (!libres.length) return false;
+    const dos = libres.filter(h => dia0(h) - dia0(libres[0]) === 0).slice(0, 2);
+    c.datos = {...c.datos, huecos: dos.map(h => h.toISOString()), fb: 0};
+    const oferta = dos.length === 2 ? `el ${diaTxt(dos[0])} a las ${hh(dos[0])} o a las ${hh(dos[1])}` : `el ${huecoTxt(dos[0])}`;
+    bot(db, c, `Ese día tengo hueco ${oferta}. ¿Te va bien?`, botonesHuecos(dos)); c.paso = 'hueco';
+    return true;
   }
 
   function agendar(db, c, inicio) {
@@ -176,9 +219,11 @@
     db.visitas.push({id: 'p' + (++db.vis), contacto: c.id, inmueble: inm.titulo, inicio: inicio.toISOString(), min: DURACION, estado: 'agendada', confirmada: false});
     c.tramo = 'visita'; c.quien = ASESOR; c.paso = 'agendado';
     c.siguiente = `Recordatorio 24 h y 2 h antes de la visita del ${huecoTxt(inicio)}`;
-    bot(db, c, `✅ Visita confirmada: ${huecoTxt(inicio)}, ${inm.titulo}. Te acompañará ${ASESOR}`, {botones: ['📍 Abrir en Maps', 'Reagendar'], ids: ['maps', 'reagendar']});
+    bot(db, c, `✅ Visita confirmada: ${huecoTxt(inicio)}, ${inm.titulo}. Te acompañará ${ASESOR}. Te aviso el día antes 😉`, {botones: ['📍 Abrir en Maps', 'Reagendar'], ids: ['maps', 'reagendar']});
   }
 
+  const ORD = [[/\b(primer[oa]?|1[oa]?)\b/, 0], [/\b(segund[oa]?|2[oa]?|ultim[oa]|el otro|la otra)\b/, 1]];
+  const DIA_NOM = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
   function huecoDeTexto(c, texto, payload) {
     const huecos = (c.datos.huecos || []).map(h => new Date(h));
     if (payload && payload.startsWith('hueco:')) {
@@ -189,98 +234,156 @@
     const exacto = huecos.filter(h => t.includes(plano(huecoTxt(h))) || t.includes(plano(botonHueco(h))));
     if (exacto.length) return exacto[0];
     const diaDe = h => plano(DIAS[(h.getDay() + 6) % 7]);
-    const horaDe = h => t.includes(hh(h)) || new RegExp('\\b' + h.getHours() + '\\b').test(t);
+    const horaDe = h => t.includes(hh(h)) || new RegExp('\\b' + h.getHours() + '(?!\\d)').test(t);
     const ambos = huecos.filter(h => horaDe(h) && t.includes(diaDe(h)));
     if (ambos.length === 1) return ambos[0];
     const soloHora = huecos.filter(horaDe);
     if (soloHora.length === 1) return soloHora[0];
     const dias = huecos.filter(h => t.includes(diaDe(h)));
     if (dias.length === 1) return dias[0];
-    if (/\b(manana|por la manana)\b/.test(t)) return huecos.find(h => h.getHours() < 14) || null;
+    for (const [re, k] of ORD) if (re.test(t) && huecos[k]) return huecos[k];
+    if (/\b(manana|por la manana|temprano)\b/.test(t)) return huecos.find(h => h.getHours() < 14) || null;
     if (/\btarde\b/.test(t)) return huecos.find(h => h.getHours() >= 14) || null;
+    if (/\b(cualquiera|me da igual|lo que sea|indiferente)\b/.test(t)) return huecos[0] || null;
     return null;
   }
 
-  function cualificar(db, c, texto, soloGuardar) {
-    const pres = leerPresupuesto(texto), tipo = leerTipo(texto), hab = leerHab(texto);
+  const eurosIntro = (c, lista) => {
+    const p = c.presupuesto, n = lista.length;
+    if (!p) return c.datos.precio ? `Los precios van de ${eur(Math.min(...CARTERA.map(i => i.precio)))} a ${eur(Math.max(...CARTERA.map(i => i.precio)))}, según la vivienda. Mira lo que tenemos 👇` : 'Sin problema, te enseño lo que tenemos ahora 👇';
+    if (lista.fuera) return `Justo hasta ${eur(p)} ahora mismo no tengo nada, pero te enseño lo más cercano 👇`;
+    let s = n === 1 ? `Con ${eur(p)} tengo este que te puede encajar 👇` : `Con ${eur(p)} te encajan ${n === 2 ? 'dos' : 'tres'} que creo que te van a gustar 👇`;
+    if (lista.otro && c.busca) s = `Con ${eur(p)} no tengo justo eso, pero mira lo más parecido 👇`;
+    return s;
+  };
+
+  function cualificar(db, c, texto, soloGuardar, reintento) {
+    const pres = leerPresupuesto(texto), tipo = leerTipo(texto), hab = leerHab(texto), zona = leerZona(texto);
     const busca = [NOMBRE_TIPO[tipo] || '', hab ? `${hab} hab` : ''].filter(Boolean);
     if (busca.length) c.busca = busca.join(' · ');
     if (pres) c.presupuesto = pres;
-    const zona = leerZona(texto);
-    if (zona && !c.zona) c.zona = zona;
+    if (zona) c.zona = zona;
     if (soloGuardar) return;
     c.datos = c.datos || {};
-    if (!c.presupuesto && !c.datos.preguntado) {
-      c.datos.preguntado = true;
-      bot(db, c, (c.zona ? `Genial, ${c.zona} 👍 ` : 'Genial 👍 ') + '¿Y hasta qué presupuesto, más o menos? (por ejemplo: 250.000)');
+    if (/\b(cuanto|precio|cuesta|cuestan)\b/.test(plano(texto))) c.datos.precio = true;
+    const saludo = esSaludo(texto), sinInfo = !pres && !tipo && !hab && !zona;
+    if (!c.presupuesto && (c.datos.pidio || 0) < 1) {
+      if (saludo) { bot(db, c, variante(c, ['¡Hola de nuevo! 😊 Cuéntame: ¿qué buscas y hasta qué presupuesto?', '¡Buenas! 😊 Dime qué tipo de vivienda buscas y más o menos tu presupuesto.'])); sube(c); return; }
+      c.datos.pidio = 1;
+      const que = c.busca ? `${c.busca.split(' · ')[0].toLowerCase()}${c.zona ? ' en ' + c.zona : ''}` : '';
+      bot(db, c, sinInfo ? 'Claro 🙂 Para enseñarte lo que encaja necesito un número aproximado: ¿hasta cuánto te quieres gastar? (por ejemplo: 250.000)'
+        : (que ? `Perfecto, ${que} 👍 ` : 'Perfecto 👍 ') + '¿Y hasta qué presupuesto, más o menos? (por ejemplo: 250.000)');
       return;
     }
     c.tramo = 'cualificado';
     if (c.presupuesto && c.presupuesto < 60000) {
-      bot(db, c, `Anotado ✅ Con ${eur(c.presupuesto)} ahora mismo no tengo nada a la venta, pero ${ASESOR} te llama y te cuenta opciones (financiación o lo que vaya entrando). ¿Te va bien?`);
-      c.quien = ASESOR; c.siguiente = `${ASESOR}: llamarle (presupuesto bajo)`; c.paso = 'agendado';
+      bot(db, c, `Anotado ✅ Con ${eur(c.presupuesto)} ahora mismo no tengo nada a la venta, pero ${ASESOR} puede ver contigo opciones (financiación o lo que vaya entrando). ¿Te llama él esta semana?`, {botones: ['Sí, que me llame', 'Mejor ver otras'], ids: ['llamar', 'subir_presupuesto']});
+      c.quien = ASESOR; c.siguiente = `${ASESOR}: llamarle (presupuesto bajo)`; c.paso = 'bajo';
       return;
     }
-    bot(db, c, c.presupuesto ? 'Anotado ✅ Mira lo que encaja:' : 'Sin problema, te enseño lo que tenemos ahora:');
-    const lista = carteraPara(c.presupuesto, tipo || TIPOS[plano(c.busca).split(' ')[0]] || '');
-    if (lista.length) fichas(db, c, lista);
-    else { bot(db, c, `Ahora mismo no tengo nada en ese rango. ${ASESOR} te avisa en cuanto entre algo 🙏`); c.siguiente = `${ASESOR}: avisar cuando entre algo en su rango`; c.quien = ASESOR; }
+    const lista = carteraPara(c.presupuesto, tipo || TIPOS[plano(c.busca).split(' ')[0]] || '', hab || (c.busca && +(c.busca.match(/(\d) hab/) || [])[1]) || null);
+    if (!lista.length) {
+      bot(db, c, `Ahora mismo no tengo nada en ese rango. ${ASESOR} te avisa en cuanto entre algo 🙏`); c.siguiente = `${ASESOR}: avisar cuando entre algo en su rango`; c.quien = ASESOR; return;
+    }
+    let intro = eurosIntro(c, lista);
+    if (c.zona && c.zona !== 'Sabadell') intro = `Ahora mismo lo mío es sobre todo Sabadell y alrededores. ${intro}`;
+    if (reintento) intro = intro.replace(/^Con /, 'Vale, con ');
+    fichas(db, c, lista, intro);
   }
+
+  const detalle = i => `${i.titulo}: ${i.hab} hab, ${i.banos} baños y ${i.m2} m², con ${i.extra}. Zona: ${i.zona}. Sale por ${i.precio_txt}.`;
 
   async function responder(db, c, texto, payload) {
     texto = (texto || '').trim().slice(0, 1000); payload = payload || '';
     c.mensajes.push({id: ++db.msg, de: 'cliente', texto, hora: hh(new Date()), botones: [], ids: [], tarjetas: [], enlace: null});
-    const t = plano(texto), paso = c.paso;
+    const t = plano(texto), paso = c.paso; c.datos = c.datos || {};
     const est = await estatico(), bl = bloques(db, est);
     const visitaDe = () => db.visitas.filter(v => v.contacto === c.id && v.estado === 'agendada').sort((a, b) => new Date(a.inicio) - new Date(b.inicio))[0];
+    const gracias = /\b(gracias|genial|perfecto|ok|vale|de acuerdo|listo|guay|estupendo)\b/.test(t) && t.length < 40;
+    const nueva = leerPresupuesto(texto) || leerTipo(texto) || leerHab(texto) || leerZona(texto);
 
-    if (c.pausado) c.siguiente = `${ASESOR}: contestar su mensaje`;
-    else if ((PERSONA.test(t) || new RegExp('\\b' + plano(ASESOR) + '\\b').test(t)) && paso !== 'inicio') {
-      bot(db, c, `Claro 🙂 Le paso tu mensaje a ${ASESOR} y te escribe él por aquí.`);
-      c.pausado = true; c.quien = ASESOR; c.siguiente = `${ASESOR}: contestarle por WhatsApp`;
+    if (c.pausado) {
+      c.siguiente = `${ASESOR}: contestar su mensaje`;
+      c.datos.pausas = (c.datos.pausas || 0) + 1;
+      if (c.datos.pausas === 1) bot(db, c, gracias ? `¡A ti! 😊 ${ASESOR} te contacta en breve.` : `Anotado 👍 Se lo paso a ${ASESOR} y te contesta él.`);
+    } else if ((PERSONA.test(t) || new RegExp('\\b' + plano(ASESOR) + '\\b').test(t)) && paso !== 'inicio') {
+      bot(db, c, `Claro 🙂 Le aviso a ${ASESOR} para que te llame. Si tienes una franja que te vaya mejor, escríbemela por aquí.`);
+      c.pausado = true; c.quien = ASESOR; c.siguiente = `${ASESOR}: llamarle`;
     } else if (payload.startsWith('ficha:') && paso !== 'inicio') {
       const inm = inmueble(payload.split(':')[1]);
-      if (inm) { c.inmueble = inm.id; bot(db, c, PREGUNTA_VISITA, {botones: B_VISITA, ids: IDS_VISITA}); c.paso = 'propuesto'; }
-    } else if (paso === 'inicio') {
-      bot(db, c, '¡Hola! Para enseñarte lo que mejor encaje: ¿qué presupuesto manejas y en qué zona buscas?');
-      c.paso = 'cualificar'; c.siguiente = 'Saber presupuesto y qué busca';
-      cualificar(db, c, texto, true);
-    } else if (paso === 'cualificar') cualificar(db, c, texto, false);
-    else if (paso === 'propuesto') {
-      if (payload === 'ver_otro' || (t.includes('otro') && !t.includes('dia'))) {
+      if (inm) { c.inmueble = inm.id; bot(db, c, `${detalle(inm)} ¿Te agendo una visita para verlo? 😊`, {botones: B_VISITA, ids: IDS_VISITA}); c.paso = 'propuesto'; }
+    } else if (paso === 'inicio' || paso === 'cualificar') {
+      cualificar(db, c, texto, false);
+    } else if (paso === 'bajo') {
+      if (payload === 'subir_presupuesto' || /\b(mas|otro|subir|aumentar)\b/.test(t) || leerPresupuesto(texto)) {
+        if (leerPresupuesto(texto)) { c.presupuesto = null; c.paso = 'cualificar'; cualificar(db, c, texto, false, true); }
+        else { c.presupuesto = null; c.paso = 'cualificar'; c.datos.pidio = 0; bot(db, c, 'Vale 🙂 ¿Hasta cuánto podrías llegar, más o menos?'); }
+      } else if (payload === 'llamar' || /\b(si|vale|ok|claro|por favor)\b/.test(t)) {
+        bot(db, c, `Hecho ✅ ${ASESOR} te llama esta semana. Si tienes una franja mejor, dímela por aquí.`);
+        c.pausado = true; c.siguiente = `${ASESOR}: llamarle (presupuesto bajo)`;
+      } else bot(db, c, `Sin problema 🙂 Si cambia algo, dime tu presupuesto y te enseño opciones.`);
+    } else if (paso === 'propuesto') {
+      const preguntaPrecio = /\b(cuanto|precio|cuesta|vale|sale)\b/.test(t);
+      if (payload === 'ver_otro' || (/\b(otro|otra|siguiente)\b/.test(t) && !t.includes('dia'))) {
         const ids = c.datos.ofrecidos || [];
+        if (ids.length < 2) { c.datos.solo = (c.datos.solo || 0) + 1; bot(db, c, c.datos.solo > 1 ? 'Es lo único que tengo cerca de ese presupuesto 😅 ¿Te agendo la visita?' : `Por ahora es lo más cercano que tengo 🙂 Si quieres, te agendo una visita con ${ASESOR} y te cuenta qué va a entrar.`, {botones: B_VISITA, ids: IDS_VISITA}); return c.actualizado = new Date().toISOString(); }
         const idx = ((c.datos.idx || 0) + 1) % Math.max(ids.length, 1);
         const inm = ids.length ? inmueble(ids[idx]) : null;
         if (inm) {
-          c.inmueble = inm.id; c.datos = {...c.datos, idx};
-          bot(db, c, `Este otro: ${inm.resumen}, ${inm.precio_txt}.`, {tarjetas: [tarjeta(inm)]});
-          bot(db, c, PREGUNTA_VISITA, {botones: B_VISITA, ids: IDS_VISITA});
+          c.inmueble = inm.id; c.datos = {...c.datos, idx}; sube(c);
+          bot(db, c, variante(c, ['Vale, mira este 👇', 'Te enseño otro 👇']), {tarjetas: [tarjeta(inm)]});
+          bot(db, c, `${inm.titulo}, ${inm.precio_txt}. ¿Te agendo una visita?`, {botones: B_VISITA, ids: IDS_VISITA});
         }
-      } else if (payload === 'si_agendar' || /\b(si|vale|ok|agenda|agendar|visita|claro|perfecto)\b/.test(t)) ofrecerHuecos(db, c, bl);
-      else bot(db, c, '¿Te agendo una visita para verlo?', {botones: B_VISITA, ids: IDS_VISITA});
+      } else if (payload === 'si_agendar' || (/\b(si|vale|ok|agenda|agendar|agendame|visita|visitar|verlo|ver|claro|perfecto|quiero|me gusta|me encanta)\b/.test(t) && !nueva)) ofrecerHuecos(db, c, bl);
+      else if (nueva) {   // cambia presupuesto, zona o tipo: se vuelve a buscar
+        c.datos.pidio = 1; cualificar(db, c, texto, false, true);
+      } else if (preguntaPrecio) {
+        const inm = inmueble(c.inmueble);
+        bot(db, c, `${inm ? inm.titulo + ' sale por ' + inm.precio_txt : 'Cada uno tiene su precio, lo ves en la tarjeta'}. ${ASESOR} te lo detalla en la visita 🙂 ¿Te agendo?`, {botones: B_VISITA, ids: IDS_VISITA});
+      } else if (/\b(no|ninguno|ninguna|nada|caro|muy caro)\b/.test(t)) {
+        bot(db, c, 'Sin problema 🙂 Dime qué cambiarías: el presupuesto, la zona o el tipo de vivienda, y busco otra vez.', {botones: ['Ver otro'], ids: ['ver_otro']});
+      } else if (gracias) bot(db, c, '¡De nada! 😊 Cuando quieras te agendo la visita.', {botones: B_VISITA, ids: IDS_VISITA});
+      else {
+        c.datos.fb = (c.datos.fb || 0) + 1;
+        bot(db, c, c.datos.fb > 1 ? `Si prefieres, se lo paso a ${ASESOR} y te escribe él 🙂 O dime si quieres que te agende una visita.` : 'No sé si te he entendido 😅 ¿Quieres que te agende una visita o prefieres ver otro?', {botones: B_VISITA, ids: IDS_VISITA});
+      }
     } else if (paso === 'hueco') {
-      if (payload === 'otro_dia' || t.includes('otro dia') || t.includes('otra')) {
+      const dow = DIA_NOM.findIndex(d => new RegExp('\\b' + d + '\\b').test(t));
+      if (payload === 'otro_dia' || /\b(otro dia|otra semana|ninguno|ninguna|ninguna de las dos|no puedo|otro horario)\b/.test(t)) {
         const hs = (c.datos.huecos || [new Date().toISOString()]).map(h => new Date(h));
-        ofrecerHuecos(db, c, bl, new Date(Math.max(...hs)));
+        ofrecerHuecos(db, c, bl, new Date(Math.max(...hs)), 'Sin problema 🙂');
+      } else if (/\b(donde|direccion|ubicacion)\b/.test(t)) {
+        bot(db, c, `Te mando el pin exacto en cuanto confirmemos hora 📍 Entonces, ¿cuál te va mejor?`, botonesHuecos((c.datos.huecos || []).map(x => new Date(x))));
       } else {
-        const h = huecoDeTexto(c, texto, payload);
-        if (h && ocupado(bl, h)) { bot(db, c, 'Esa hora se acaba de ocupar 🙏 Te propongo otras:'); ofrecerHuecos(db, c, bl); }
+        let h = huecoDeTexto(c, texto, payload);
+        if (!h && dow >= 0 && ofrecerDia(db, c, bl, dow)) { /* ofrecido el día pedido */ }
+        else if (h && ocupado(bl, h)) { bot(db, c, 'Esa hora se acaba de ocupar 🙏 Te propongo otras:'); ofrecerHuecos(db, c, bl); }
         else if (h) agendar(db, c, h);
-        else bot(db, c, 'Dime cuál de las dos te va mejor 🙂', botonesHuecos((c.datos.huecos || []).map(x => new Date(x))));
+        else {
+          c.datos.fb = (c.datos.fb || 0) + 1;
+          const hs = (c.datos.huecos || []).map(x => new Date(x));
+          bot(db, c, c.datos.fb > 1 ? 'Si no te encajan, dime qué día te va bien y lo miro 🙂' : 'Dime cuál de las dos te va mejor 🙂', botonesHuecos(hs));
+        }
       }
     } else if (paso === 'agendado') {
       const v = visitaDe();
-      if (payload === 'reagendar' || payload === 'cambiar' || t.includes('reagendar') || t.includes('cambiar')) {
+      if (payload === 'reagendar' || payload === 'cambiar' || /\b(reagendar|cambi\w*|mover\w*|no puedo|cancel\w*|otra hora|otro dia)\b/.test(t)) {
         if (v) v.estado = 'cancelada';
         c.tramo = 'cualificado';
-        ofrecerHuecos(db, c, bloques(db, est));
-      } else if (payload === 'maps' || t.includes('maps') || t.includes('ubicacion') || t.includes('donde')) {
+        ofrecerHuecos(db, c, bloques(db, est), null, 'Sin problema 🙂');
+      } else if (DIA_NOM.some(d => new RegExp('\b' + d + '\b').test(t)) && ofrecerDia(db, c, bloques(db, est), DIA_NOM.findIndex(d => new RegExp('\b' + d + '\b').test(t)))) {
+        /* quiere otro día: se le ofrecen huecos de ese día */
+      } else if (payload === 'maps' || /\b(maps|ubicacion|donde|direccion|llegar)\b/.test(t)) {
         const inm = (v && CARTERA.find(i => i.titulo === v.inmueble)) || inmueble(c.inmueble);
         bot(db, c, `📍 ${inm ? inm.titulo : 'El inmueble'}` + (inm && inm.zona ? `, ${inm.zona}` : '') + `. ${ASESOR} te manda el pin exacto antes de la visita.`);
-      } else if (payload === 'voy' || t.startsWith('voy') || t.includes('alli estare')) {
+      } else if (payload === 'voy' || t.startsWith('voy') || t.includes('alli estare') || t.includes('confirmo')) {
         if (v) v.confirmada = true;
         bot(db, c, `¡Perfecto! ${ASESOR} te espera 🙌`);
         if (v) c.siguiente = `Visita ${huecoTxt(new Date(v.inicio))} confirmada`;
+      } else if (/\b(cuando|hora|que dia|a que hora)\b/.test(t) && v) {
+        bot(db, c, `Tu visita es ${huecoTxt(new Date(v.inicio))} 🏡`);
+      } else if (gracias) {
+        bot(db, c, variante(c, ['¡A ti! Nos vemos ahí 😊', '¡Genial! Nos vemos en la visita 😊']));
       } else { bot(db, c, `Apuntado 👍 Se lo paso a ${ASESOR}.`); c.siguiente = `${ASESOR}: contestar su mensaje`; }
     }
     c.actualizado = new Date().toISOString();
@@ -304,9 +407,9 @@
     const contactos = db.contactos.map(c => {
       const v = db.visitas.filter(x => x.contacto === c.id && x.estado === 'agendada' && new Date(x.inicio) >= ahora).sort((a, b) => new Date(a.inicio) - new Date(b.inicio))[0];
       const ult = c.mensajes[c.mensajes.length - 1];
-      return {id: c.id, nombre: c.nombre, inicial: (c.nombre[0] || '?').toUpperCase(), tel: 'prueba', tramo: c.tramo, tramo_txt: TRAMOS[c.tramo],
+      return {id: c.id, nombre: c.nombre, inicial: (c.nombre[0] || '?').toUpperCase(), tel: '', tramo: c.tramo, tramo_txt: TRAMOS[c.tramo],
         busca: c.busca, presupuesto: c.presupuesto, zona: c.zona || '', perfil: [c.busca, c.zona || '', c.presupuesto ? `hasta ${eur(c.presupuesto)}` : ''].filter(Boolean).join(' · '),
-        inmueble: (inmueble(c.inmueble) || {}).titulo || '', quien: c.quien, siguiente: c.siguiente, muestra: true, origen: 'Prueba', pausado: !!c.pausado,
+        inmueble: (inmueble(c.inmueble) || {}).titulo || '', quien: c.quien, siguiente: c.siguiente, muestra: true, origen: 'Cliente', pausado: !!c.pausado,
         visita: v ? huecoTxt(new Date(v.inicio)) : '', visita_iso: v ? v.inicio : '', confirmada: !!(v && v.confirmada),
         ultimo: ult ? ult.texto.slice(0, 70) : '', ultimo_hora: ult ? ult.hora : '', nuevo: false, actualizado: c.actualizado};
     }).reverse();
@@ -316,9 +419,12 @@
     const ocupados = (est.ocupados || []).map(o => ({...o, inicio: desplaza(o.inicio, dd).toISOString()})).filter(o => enVentana(new Date(o.inicio)));
     const prox = db.visitas.filter(v => v.estado === 'agendada' && new Date(v.inicio) >= ahora && new Date(v.inicio) < desplaza(ahora, 7));
     const k = est.kpi || {};
+    const ultV = db.visitas.filter(v => v.estado === 'agendada').slice(-1)[0];
+    const semanaIni = d => { const x = dia0(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
     const todos = contactos.concat(est.contactos || []);
     return {lunes: iso(lunes), hoy: iso(ahora), contactos: todos, visitas: visitasEj.concat(visitasP), ocupados,
       kpi: {leads_hoy: (k.leads_hoy || 0), visitas_7d: (k.visitas_7d || 0) + prox.length, confirmadas: (k.confirmadas || 0) + prox.filter(v => v.confirmada).length, total: todos.length},
+      salto: ultV ? Math.round((lunesDe(0) - semanaIni(new Date(ultV.inicio))) / -6048e5) : undefined, salto_id: ultV ? ultV.id + ultV.inicio : null, visita_nueva: ultV ? ultV.id : null,
       ultimo_cambio: [est.ultimo_cambio || ''].concat(db.contactos.map(c => c.actualizado)).sort().pop()};
   }
 
