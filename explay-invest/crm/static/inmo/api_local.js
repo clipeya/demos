@@ -62,11 +62,16 @@
     if (m) return Math.trunc(parseFloat(m[1].replace(',', '.')) * 1e6);
     m = t.match(/(\d+(?:[.,]\d+)?)\s*(k\b|mil\b)/);
     if (m) return Math.trunc(parseFloat(m[1].replace(',', '.')) * 1000);
-    for (const n of t.match(/\d{1,3}(?:[.\s]\d{3})+|\d{5,}/g) || []) {
+    for (const n of t.match(/\d{1,3}(?:[.\s]\d{3})+|\d{4,}/g) || []) {
       const v = parseInt(n.replace(/\D/g, ''), 10);
-      if (v >= 30000) return v;
+      if (v >= 1000) return v;
     }
     return null;
+  }
+  function leerZona(texto) {
+    const t = (texto || '').replace(/[\d.,€]+/g, ' ').replace(/\b(hasta|presupuesto|euros?|mil|k|en|por|la|el|de|zona|busco|buscamos|un|una|piso|casa|chalet|atico|ático|villa|adosado|con|habitaciones|hab|y)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+    if (!t || t.length < 3) return '';
+    return t.split(' ').slice(0, 4).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
   }
   function leerTipo(texto) {
     const t = plano(texto);
@@ -201,10 +206,22 @@
     const busca = [NOMBRE_TIPO[tipo] || '', hab ? `${hab} hab` : ''].filter(Boolean);
     if (busca.length) c.busca = busca.join(' · ');
     if (pres) c.presupuesto = pres;
+    const zona = leerZona(texto);
+    if (zona && !c.zona) c.zona = zona;
     if (soloGuardar) return;
-    if (!c.presupuesto) { bot(db, c, 'Genial. ¿Y hasta qué presupuesto, más o menos?'); return; }
+    c.datos = c.datos || {};
+    if (!c.presupuesto && !c.datos.preguntado) {
+      c.datos.preguntado = true;
+      bot(db, c, (c.zona ? `Genial, ${c.zona} 👍 ` : 'Genial 👍 ') + '¿Y hasta qué presupuesto, más o menos? (por ejemplo: 250.000)');
+      return;
+    }
     c.tramo = 'cualificado';
-    bot(db, c, 'Anotado ✅');
+    if (c.presupuesto && c.presupuesto < 60000) {
+      bot(db, c, `Anotado ✅ Con ${eur(c.presupuesto)} ahora mismo no tengo nada a la venta, pero ${ASESOR} te llama y te cuenta opciones (financiación o lo que vaya entrando). ¿Te va bien?`);
+      c.quien = ASESOR; c.siguiente = `${ASESOR}: llamarle (presupuesto bajo)`; c.paso = 'agendado';
+      return;
+    }
+    bot(db, c, c.presupuesto ? 'Anotado ✅ Mira lo que encaja:' : 'Sin problema, te enseño lo que tenemos ahora:');
     const lista = carteraPara(c.presupuesto, tipo || TIPOS[plano(c.busca).split(' ')[0]] || '');
     if (lista.length) fichas(db, c, lista);
     else { bot(db, c, `Ahora mismo no tengo nada en ese rango. ${ASESOR} te avisa en cuanto entre algo 🙏`); c.siguiente = `${ASESOR}: avisar cuando entre algo en su rango`; c.quien = ASESOR; }
@@ -288,7 +305,7 @@
       const v = db.visitas.filter(x => x.contacto === c.id && x.estado === 'agendada' && new Date(x.inicio) >= ahora).sort((a, b) => new Date(a.inicio) - new Date(b.inicio))[0];
       const ult = c.mensajes[c.mensajes.length - 1];
       return {id: c.id, nombre: c.nombre, inicial: (c.nombre[0] || '?').toUpperCase(), tel: 'prueba', tramo: c.tramo, tramo_txt: TRAMOS[c.tramo],
-        busca: c.busca, presupuesto: c.presupuesto, zona: '', perfil: [c.busca, c.presupuesto ? `hasta ${eur(c.presupuesto)}` : ''].filter(Boolean).join(' · '),
+        busca: c.busca, presupuesto: c.presupuesto, zona: c.zona || '', perfil: [c.busca, c.zona || '', c.presupuesto ? `hasta ${eur(c.presupuesto)}` : ''].filter(Boolean).join(' · '),
         inmueble: (inmueble(c.inmueble) || {}).titulo || '', quien: c.quien, siguiente: c.siguiente, muestra: true, origen: 'Prueba', pausado: !!c.pausado,
         visita: v ? huecoTxt(new Date(v.inicio)) : '', visita_iso: v ? v.inicio : '', confirmada: !!(v && v.confirmada),
         ultimo: ult ? ult.texto.slice(0, 70) : '', ultimo_hora: ult ? ult.hora : '', nuevo: false, actualizado: c.actualizado};
