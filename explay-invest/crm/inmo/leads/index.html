@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Leads · Explay Invest</title>
+<link rel="icon" href="/demos/explay-invest/crm/static/img/clipeya_spark_favicon.svg">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/barra.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel_extra.css">
+</head>
+<body class="">
+<div id="mm"><div class="mm-in">
+  <a class="mm-marca" href="/demos/explay-invest/crm/inmo/" aria-label="Explay Invest, inicio"><b class="mm-m">E</b><span class="mm-t">Explay Invest</span></a>
+  <nav class="mm-nav" aria-label="Menú del panel">
+    <a href="/demos/explay-invest/crm/inmo/">Panel</a>
+    <a href="/demos/explay-invest/crm/inmo/leads/" aria-current="page">Leads</a>
+    <a href="/demos/explay-invest/crm/inmo/cartera/">Cartera</a>
+    <a href="/demos/explay-invest/crm/inmo/conexion/">WhatsApp y Calendar</a>
+    <a href="/demos/explay-invest/crm/inmo/en-vivo/">Probar</a>
+  </nav>
+  <div class="mm-hora">
+    
+    <span class="estado-wa ">WhatsApp sin conectar</span>
+    <a class="volver-portal" href="/demos/explay-invest/crm/portal/">Tu portal</a>
+  </div>
+</div></div>
+
+<div class="barra">
+  <ul class="kpi" id="kpi">
+    <li><b data-k="leads_hoy">0</b><span>leads hoy</span></li>
+    <li><b data-k="visitas_7d">0</b><span>visitas en 7 días</span></li>
+    <li><b data-k="confirmadas">0</b><span>confirmadas</span></li>
+    <li><b data-k="total">0</b><span>leads en total</span></li>
+  </ul>
+  <span class="vivo" id="vivo"><i></i>En vivo</span>
+</div>
+
+<p class="sis-ej" role="note"><b>Datos de ejemplo.</b> Así se verán tus leads reales: cada uno en su tramo, con lo que busca, la zona y el presupuesto.</p>
+<section class="tablero" aria-label="Tramos">
+  
+  <div class="col" id="t-nuevo" style="--color-tramo: var(--t-nuevo)">
+    <div class="col-cab"><h2>Nuevo</h2><span class="n">0</span></div>
+    <ol class="lista"></ol>
+  </div>
+  
+  <div class="col" id="t-cualificado" style="--color-tramo: var(--t-cualificado)">
+    <div class="col-cab"><h2>Cualificado</h2><span class="n">0</span></div>
+    <ol class="lista"></ol>
+  </div>
+  
+  <div class="col" id="t-visita" style="--color-tramo: var(--t-visita)">
+    <div class="col-cab"><h2>Visita agendada</h2><span class="n">0</span></div>
+    <ol class="lista"></ol>
+  </div>
+  
+  <div class="col" id="t-hecha" style="--color-tramo: var(--t-hecha)">
+    <div class="col-cab"><h2>Visita hecha</h2><span class="n">0</span></div>
+    <ol class="lista"></ol>
+  </div>
+  
+  <div class="col" id="t-no_vino" style="--color-tramo: var(--t-no_vino)">
+    <div class="col-cab"><h2>No vino</h2><span class="n">0</span></div>
+    <ol class="lista"></ol>
+  </div>
+  
+  <div class="col" id="t-oferta" style="--color-tramo: var(--t-oferta)">
+    <div class="col-cab"><h2>Oferta</h2><span class="n">0</span></div>
+    <ol class="lista"></ol>
+  </div>
+  
+  <div class="col" id="t-vendido" style="--color-tramo: var(--t-vendido)">
+    <div class="col-cab"><h2>Vendido</h2><span class="n">0</span></div>
+    <ol class="lista"></ol>
+  </div>
+  
+</section>
+
+<section class="abajo">
+  <div class="caja agenda">
+    <div class="caja-cab"><h2>Agenda de Rubén</h2>
+      <div class="nav"><button type="button" id="sem-ant" aria-label="Semana anterior">‹</button><span id="sem-txt"></span><button type="button" id="sem-sig" aria-label="Semana siguiente">›</button></div>
+    </div>
+    <div class="cal" id="cal"></div>
+  </div>
+  <div class="caja leads">
+    <div class="caja-cab"><h2>Todos tus leads</h2><small>pulsa uno para ver su ficha y contestarle</small></div>
+    <div class="tabla-env">
+      <table>
+        <thead><tr><th>Lead</th><th>Tramo</th><th>Próxima visita</th><th>Lo lleva</th><th>Recordatorio</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+      <p class="vacio-grande" id="sin-leads" hidden>Aún no hay leads. En cuanto alguien escriba a tu WhatsApp, aparece aquí solo.</p>
+    </div>
+  </div>
+</section>
+
+<script>window.INMO = {estado: "/inmo/api/estado/", recordatorio: "/inmo/api/recordatorio/", ficha: "/inmo/c/0/", embebido: false};</script>
+<script src="/demos/explay-invest/crm/static/inmo/panel.js"></script>
+</body>
+</html>

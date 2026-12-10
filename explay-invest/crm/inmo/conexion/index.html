@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WhatsApp y calendario · Explay Invest</title>
+<link rel="icon" href="/demos/explay-invest/crm/static/img/clipeya_spark_favicon.svg">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/barra.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel_extra.css">
+</head>
+<body>
+<div id="mm"><div class="mm-in">
+  <a class="mm-marca" href="/demos/explay-invest/crm/inmo/" aria-label="Explay Invest, inicio"><b class="mm-m">E</b><span class="mm-t">Explay Invest</span></a>
+  <nav class="mm-nav" aria-label="Menú del panel">
+    <a href="/demos/explay-invest/crm/inmo/">Panel</a>
+    <a href="/demos/explay-invest/crm/inmo/leads/">Leads</a>
+    <a href="/demos/explay-invest/crm/inmo/cartera/">Cartera</a>
+    <a href="/demos/explay-invest/crm/inmo/conexion/" aria-current="page">WhatsApp y Calendar</a>
+    <a href="/demos/explay-invest/crm/inmo/en-vivo/">Probar</a>
+  </nav>
+  <div class="mm-hora">
+    
+    <span class="estado-wa ">WhatsApp sin conectar</span>
+    <a class="volver-portal" href="/demos/explay-invest/crm/portal/">Tu portal</a>
+  </div>
+</div></div>
+
+<main class="pagina">
+  <div class="pag-cab"><div><h1>WhatsApp y calendario</h1><p>Lo que conecta el asistente con tu número y con tu agenda.</p></div></div>
+  
+  
+  <div class="dos">
+    <section class="caja pad">
+      <h2>Tu Google Calendar y tus visitas</h2>
+      <form onsubmit="return false" class="form"><input type="hidden" name="accion" value="agenda">
+        <label>Tu página de reservas de Google Calendar (el asistente la manda para que el cliente elija día y hora)
+          <input name="reserva" type="url" value="" placeholder="https://calendar.app.google/…"></label>
+        <p class="sub">En Google Calendar: Crear → Agenda de citas, título «Visita», duración y horas; en el formulario de reserva añade «Teléfono» como obligatorio. Luego «Compartir» → copiar el enlace.</p>
+        <label>Las visitas de tu calendario llevan en el título<input name="titulo_citas" maxlength="60" value="Visita" placeholder="Visita"></label>
+        <div class="fila3">
+          <label>Quién enseña las visitas<input name="asesor" maxlength="40" value="Rubén"></label>
+          <label>Horas que ofrece<input name="franjas" maxlength="60" value="11:00,17:30" placeholder="11:00,17:30"></label>
+          <label>Minutos por visita<input name="duracion" inputmode="numeric" value="60"></label>
+        </div>
+        <label>Tu Google Calendar: «dirección secreta en formato iCal» (para no ofrecer horas en las que ya tienes algo)
+          <input name="ical" type="url" value="" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics"></label>
+        <p class="sub">En Google Calendar: Configuración → tu calendario → Integrar el calendario → Dirección secreta en formato iCal.</p>
+        <div class="acciones"><button class="boton" type="submit">Guardar agenda</button></div>
+      </form>
+      <form onsubmit="return false" class="acciones"><input type="hidden" name="accion" value="leer"><button class="boton sec" type="submit">Leer mi calendario ahora</button></form>
+      <p class="sub"><b>Próximos huecos que ofrecería ahora:</b> viernes a las 17:30 · lunes a las 11:00 · lunes a las 17:30 · martes a las 11:00</p>
+      <hr>
+      <h2>Ver las visitas en tu Google Calendar</h2>
+      <p class="sub">En Google Calendar: Otros calendarios → + → Desde URL, y pega este enlace (es privado, no lo compartas):</p>
+      <p class="copiar"><code id="ical-salida">http://127.0.0.1:8123/inmo/cal/hhTdjsGoaoYuAO_CGTnH_typbMOLCzOY.ics</code><button type="button" data-copiar="ical-salida">Copiar</button></p>
+    </section>
+
+    <section class="caja pad">
+      <h2>Tu WhatsApp</h2>
+      <p class="estado-grande ">Sin conectar. Se conecta en la llamada de alta.</p>
+      
+      <p class="sub">Lo conectamos contigo en la llamada: necesitamos entrar un momento en tu cuenta de Meta Business.</p>
+      
+    </section>
+  </div>
+</main>
+<script>
+document.querySelectorAll('[data-copiar]').forEach(b => b.onclick = () => {
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copiar).textContent).then(() => { b.textContent = 'Copiado'; });
+});
+</script>
+</body>
+</html>

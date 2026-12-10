@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cartera · Explay Invest</title>
+<link rel="icon" href="/demos/explay-invest/crm/static/img/clipeya_spark_favicon.svg">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/barra.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel_extra.css">
+</head>
+<body>
+<div id="mm"><div class="mm-in">
+  <a class="mm-marca" href="/demos/explay-invest/crm/inmo/" aria-label="Explay Invest, inicio"><b class="mm-m">E</b><span class="mm-t">Explay Invest</span></a>
+  <nav class="mm-nav" aria-label="Menú del panel">
+    <a href="/demos/explay-invest/crm/inmo/">Panel</a>
+    <a href="/demos/explay-invest/crm/inmo/leads/">Leads</a>
+    <a href="/demos/explay-invest/crm/inmo/cartera/" aria-current="page">Cartera</a>
+    <a href="/demos/explay-invest/crm/inmo/conexion/">WhatsApp y Calendar</a>
+    <a href="/demos/explay-invest/crm/inmo/en-vivo/">Probar</a>
+  </nav>
+  <div class="mm-hora">
+    
+    <span class="estado-wa ">WhatsApp sin conectar</span>
+    <a class="volver-portal" href="/demos/explay-invest/crm/portal/">Tu portal</a>
+  </div>
+</div></div>
+
+<main class="pagina">
+  <div class="pag-cab"><div><h1>Tu cartera</h1><p>Lo que el asistente enseña por WhatsApp. Solo ofrece lo que está «en venta» y dentro del presupuesto del cliente.</p></div></div>
+  
+  
+  <div class="dos">
+    <section class="caja pad">
+      <h2>Añadir un inmueble</h2>
+      <form onsubmit="return false" enctype="multipart/form-data" class="form">
+        <input type="hidden" name="accion" value="guardar"><input type="hidden" name="pk" value="">
+        <label>Título<input name="titulo" required maxlength="80" value="" placeholder="Chalet con piscina"></label>
+        <div class="fila3">
+          <label>Tipo<select name="tipo"><option value="piso">Piso</option><option value="chalet">Chalet</option><option value="atico">Ático</option><option value="adosado">Adosado</option><option value="local">Local</option><option value="terreno">Terreno</option></select></label>
+          <label>Precio (€)<input name="precio" required inputmode="numeric" value="" placeholder="450000"></label>
+          <label>Referencia<input name="ref" maxlength="20" value="" placeholder="CH-01"></label>
+        </div>
+        <div class="fila3">
+          <label>Habitaciones<input name="hab" inputmode="numeric" value=""></label>
+          <label>Baños<input name="banos" inputmode="numeric" value=""></label>
+          <label>m²<input name="m2" inputmode="numeric" value=""></label>
+        </div>
+        <label>Zona<input name="zona" maxlength="60" value="" placeholder="Barrio o municipio"></label>
+        <label>Lo que más vende<input name="extra" maxlength="80" value="" placeholder="parcela 900 m², terraza, vistas…"></label>
+        <label>Ficha en tu web o en Idealista (https)<input name="enlace" type="url" value=""></label>
+        <div class="fila2">
+          <label>Foto (subir)<input name="imagen" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label>o enlace a la foto (https)<input name="foto" type="url" value=""></label>
+        </div>
+        <div class="acciones"><button class="boton" type="submit">Guardar</button></div>
+      </form>
+      <hr>
+      <h2>Subir toda la cartera de golpe (CSV)</h2>
+      <p class="sub">Una fila por inmueble, con estas columnas: <code>ref,titulo,tipo,precio,hab,banos,m2,zona,extra,foto,enlace</code>. Si la referencia ya existe, se actualiza.</p>
+      <form onsubmit="return false" enctype="multipart/form-data" class="form fila-csv"><input type="hidden" name="accion" value="csv">
+        <input name="csv" type="file" accept=".csv,text/csv" required aria-label="Archivo CSV"><button class="boton sec" type="submit">Subir CSV</button></form>
+    </section>
+    <section class="caja">
+      <div class="caja-cab"><h2>6 inmuebles</h2></div>
+      <ul class="cartera">
+        <li class="">
+          <img src="/demos/explay-invest/crm/static/inmo/img/salon.jpg" alt="" loading="lazy">
+          <div class="ct"><b>Piso reformado</b><span>320.000 € · Piso</span><small>PI-01 · 3 hab · 2 baños · 110 m² · terraza · Centro</small></div>
+          <div class="acc"><a href="?editar=5">Editar</a>
+            <form onsubmit="return false"><input type="hidden" name="accion" value="activo"><input type="hidden" name="pk" value="5"><button type="submit">Quitar de venta</button></form></div>
+        </li><li class="">
+          <img src="/demos/explay-invest/crm/static/inmo/img/estar.jpg" alt="" loading="lazy">
+          <div class="ct"><b>Ático con terraza</b><span>395.000 € · Ático</span><small>AT-01 · 3 hab · 2 baños · 120 m² · terraza 40 m² · Centro</small></div>
+          <div class="acc"><a href="?editar=6">Editar</a>
+            <form onsubmit="return false"><input type="hidden" name="accion" value="activo"><input type="hidden" name="pk" value="6"><button type="submit">Quitar de venta</button></form></div>
+        </li><li class="">
+          <img src="/demos/explay-invest/crm/static/inmo/img/villa3.jpg" alt="" loading="lazy">
+          <div class="ct"><b>Adosado en urbanización</b><span>465.000 € · Adosado</span><small>AD-01 · 4 hab · 2 baños · 190 m² · piscina comunitaria · Urbanización norte</small></div>
+          <div class="acc"><a href="?editar=3">Editar</a>
+            <form onsubmit="return false"><input type="hidden" name="accion" value="activo"><input type="hidden" name="pk" value="3"><button type="submit">Quitar de venta</button></form></div>
+        </li><li class="">
+          <img src="/demos/explay-invest/crm/static/inmo/img/villa1.jpg" alt="" loading="lazy">
+          <div class="ct"><b>Chalet con piscina</b><span>590.000 € · Chalet</span><small>CH-01 · 4 hab · 3 baños · 280 m² · parcela 900 m² · Urbanización norte</small></div>
+          <div class="acc"><a href="?editar=1">Editar</a>
+            <form onsubmit="return false"><input type="hidden" name="accion" value="activo"><input type="hidden" name="pk" value="1"><button type="submit">Quitar de venta</button></form></div>
+        </li><li class="">
+          <img src="/demos/explay-invest/crm/static/inmo/img/villa2.jpg" alt="" loading="lazy">
+          <div class="ct"><b>Chalet de obra nueva</b><span>655.000 € · Chalet</span><small>CH-02 · 5 hab · 4 baños · 320 m² · jardín · Zona residencial</small></div>
+          <div class="acc"><a href="?editar=2">Editar</a>
+            <form onsubmit="return false"><input type="hidden" name="accion" value="activo"><input type="hidden" name="pk" value="2"><button type="submit">Quitar de venta</button></form></div>
+        </li><li class="">
+          <img src="/demos/explay-invest/crm/static/inmo/img/villa4.jpg" alt="" loading="lazy">
+          <div class="ct"><b>Villa con vistas</b><span>780.000 € · Chalet</span><small>CH-03 · 5 hab · 4 baños · 360 m² · parcela 1.200 m² · Zona alta</small></div>
+          <div class="acc"><a href="?editar=4">Editar</a>
+            <form onsubmit="return false"><input type="hidden" name="accion" value="activo"><input type="hidden" name="pk" value="4"><button type="submit">Quitar de venta</button></form></div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>

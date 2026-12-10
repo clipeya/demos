@@ -1,0 +1,36 @@
+/* inmo/panel_extra.css · la misma piel para todas las páginas del CRM */
+:root{--fondo:#0a0a0b;--capa-1:#18181b;--capa-2:#111113;--capa-3:#26262a;--borde:rgba(255,255,255,.10);--borde-2:rgba(255,255,255,.18);
+  --tinta:#f3f1ea;--suave:#c3bfb4;--tenue:#958f84;--azul:#C9A227;--verde:#3fbf5a;--sans:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+html,body{background:#0a0a0b;background-image:radial-gradient(70vw 240px at 50% 0%,rgba(201,162,39,.07),transparent 75%);background-attachment:fixed;color:#f3f1ea;font-family:var(--sans)}
+a{color:#C9A227}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.estado-wa{font-size:12px;font-weight:650;color:#fab219;background:rgba(250,178,25,.12);padding:5px 10px;border-radius:999px;margin:0}
+.estado-wa.on{color:#3fbf5a;background:rgba(63,191,90,.12)}
+.sel-cuenta select{font:600 13px Inter,"Segoe UI",sans-serif;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#111113;color:#f3f1ea}
+.volver-portal{font:600 13px Inter,"Segoe UI",sans-serif;color:#C9A227;text-decoration:none}
+.enl{color:#C9A227;font-weight:600}
+.lista .nom a{color:#f3f1ea;text-decoration:none}.lista .nom a:hover{color:#C9A227}
+.marcar{display:flex;gap:6px}
+.marcar button{border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 12px;background:#111113;color:#f3f1ea;font:600 13px Inter,"Segoe UI",sans-serif;cursor:pointer}
+.marcar button:first-child:hover{border-color:#3fbf5a;color:#3fbf5a}.marcar button:last-child:hover{border-color:#e46a62;color:#e46a62}
+#visitas{max-width:none}
+/* páginas de panel.css en negro: tablero de tramos, agenda, tabla, ficha, cartera, conexión */
+.barra .kpi li{background:#111113;border:1px solid var(--borde)}
+.col{background:#111113}.col-cab{background:#18181b}.tar{background:#18181b}
+.ava.m{background:#4a4740}
+.cal-h{color:#958f84;border-bottom-color:var(--borde)}.cal-h b{color:#f3f1ea}.cal-h.hoy{color:#C9A227}.cal-h.hoy b{background:#C9A227;color:#1a1408}
+.cal-hora{color:#958f84}.cal-c{border-left-color:rgba(255,255,255,.07);border-top-color:rgba(255,255,255,.05)}
+.ev{background:#26262a;color:#f3f1ea;border-color:#0a0a0b}.ev.visita{background:#C9A227;color:#1a1408}.ev.visita.ok{background:#3fbf5a;color:#0a0a0b}
+td{border-bottom-color:var(--borde)}tr.fila:hover td{background:#18181b}
+.tar-v{color:#fab219}.tar-v.ok{color:#3fbf5a}
+.boton{background:#C9A227;border-color:#C9A227;color:#1a1408}.boton.sec{background:#111113;color:#f3f1ea;border-color:var(--borde-2)}
+.form input,.form select,.responder textarea{background:#111113;color:#f3f1ea}
+.msg.ok,.estado-grande.on{background:rgba(63,191,90,.12);color:#7fdc92}.msg.mal{background:rgba(228,106,98,.14);color:#f0a29c}
+.estado-grande{background:rgba(250,178,25,.12);color:#fab219}
+.sub code,.copiar code{background:#18181b;color:#f3f1ea}
+.b.cliente{background:#18181b}.b.bot{background:#1e3a2a}.b.asesor{background:#3a3220}
+.tramos-sel button[aria-pressed=true]{background:#C9A227;color:#1a1408;border-color:#C9A227}
+.asis,.inm{background:#18181b}
+em.tuyo{background:rgba(201,162,39,.14);color:#C9A227}
+.pagina h1{font-size:28px;letter-spacing:-.02em}
+.copiar button,.tramos-sel button,.asis button{color:var(--tinta);cursor:pointer}

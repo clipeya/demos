@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Probar el asistente · Explay Invest</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/wa.css">
+</head>
+<body class="solo-chat">
+<div class="movil">
+  <div class="wa-top">
+    <span class="wa-back" aria-hidden="true">‹</span>
+    <span class="wa-ava">EX</span>
+    <div class="wa-who"><b>Explay Invest <span class="ver" title="Cuenta de empresa">✓</span></b><small id="wa-estado">Cuenta de empresa</small></div>
+    <button type="button" class="wa-ico" id="b-nueva" title="Empezar otra conversación (otro cliente)">⟲</button>
+  </div>
+  <div class="wa-chat" id="chat" aria-live="polite"><div class="wa-dia">Hoy</div></div>
+  <form class="wa-input" id="f-enviar" autocomplete="off">
+    <input id="texto" name="texto" placeholder="Mensaje" aria-label="Mensaje" maxlength="500">
+    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 16 12 3.4 13.8z"/></svg></button>
+  </form>
+  <div class="wa-entrada" id="entrada">
+    <form id="f-empezar" class="wa-entrada-in" autocomplete="off">
+      <b>Nuevo cliente en WhatsApp</b>
+      <label for="nombre">Su nombre (el de su perfil)</label>
+      <input id="nombre" name="nombre" placeholder="Laura Gómez" maxlength="60">
+      <button type="submit">Abrir chat</button>
+      <small>Escribe como si fueras un cliente. Queda en el CRM marcado como prueba.</small>
+    </form>
+  </div>
+</div>
+
+<script>window.INMO = {empezar: "/inmo/api/empezar/", enviar: "/inmo/api/enviar/", mensajes: "/inmo/api/mensajes/", static: "/static/"};</script>
+<script src="/demos/explay-invest/crm/static/inmo/chat.js"></script>
+</body>
+</html>

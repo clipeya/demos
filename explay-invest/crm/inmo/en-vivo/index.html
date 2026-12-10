@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Probar el asistente · Explay Invest</title>
+<link rel="icon" href="/demos/explay-invest/crm/static/img/clipeya_spark_favicon.svg">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/barra.css">
+<link rel="stylesheet" href="/demos/explay-invest/crm/static/inmo/panel_extra.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--fondo);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{display:flex;flex-direction:column}.envivo{flex:1;min-height:0;display:grid;grid-template-columns:400px 1fr;gap:14px;padding:14px}
+  .lado{display:flex;flex-direction:column;gap:8px;min-height:0}
+  .rot{color:var(--suave);font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .rot i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-size:11px}
+  iframe{flex:1;min-height:0;width:100%;border:1px solid var(--borde);border-radius:18px;background:#fff}
+  .rot button{margin-left:auto;font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--borde-2);background:var(--capa-2);text-transform:none;letter-spacing:0}
+  @media (max-width:900px){body{display:block}.envivo{grid-template-columns:1fr;height:auto}iframe{height:760px;flex:none}}
+</style>
+</head>
+<body>
+<div id="mm"><div class="mm-in">
+  <a class="mm-marca" href="/demos/explay-invest/crm/inmo/" aria-label="Explay Invest, inicio"><b class="mm-m">E</b><span class="mm-t">Explay Invest</span></a>
+  <nav class="mm-nav" aria-label="Menú del panel">
+    <a href="/demos/explay-invest/crm/inmo/">Panel</a>
+    <a href="/demos/explay-invest/crm/inmo/leads/">Leads</a>
+    <a href="/demos/explay-invest/crm/inmo/cartera/">Cartera</a>
+    <a href="/demos/explay-invest/crm/inmo/conexion/">WhatsApp y Calendar</a>
+    <a href="/demos/explay-invest/crm/inmo/en-vivo/" aria-current="page">Probar</a>
+  </nav>
+  <div class="mm-hora">
+    
+    <span class="estado-wa ">WhatsApp sin conectar</span>
+    <a class="volver-portal" href="/demos/explay-invest/crm/portal/">Tu portal</a>
+  </div>
+</div></div>
+
+<main class="envivo">
+  <div class="lado"><span class="rot"><i>1</i>Haz de cliente · escribe aquí</span><iframe src="/demos/explay-invest/crm/inmo/chat/" title="WhatsApp de prueba"></iframe></div>
+  <div class="lado"><span class="rot"><i>2</i>Tu CRM · se actualiza solo<button type="button" id="borrar-pruebas">Borrar las pruebas</button></span><iframe src="/demos/explay-invest/crm/inmo/leads/?embed=1" title="CRM en vivo"></iframe></div>
+</main>
+
+<script>
+document.getElementById('borrar-pruebas').onclick = () => {
+  if (!confirm('¿Borrar todas las conversaciones de prueba? Los leads reales no se tocan.')) return;
+  fetch("/demos/explay-invest/crm/inmo/api/borrar-pruebas/", {method: 'POST', headers: {'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value}})
+    .then(() => { localStorage.removeItem('inmo_contacto'); location.reload(); });
+};
+</script>
+</body>
+</html>

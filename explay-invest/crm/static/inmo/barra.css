@@ -1,0 +1,27 @@
+/* inmo/barra.css · barra de arriba */
+#mm{position:sticky;top:0;bottom:auto;left:auto;right:auto;z-index:50;background:#0a0a0b;
+ -webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-bottom:1px solid rgba(255,255,255,.10);box-shadow:none;
+ font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#f3f1ea}
+#mm *{box-sizing:border-box}
+#mm .mm-in{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;min-height:56px;height:auto;max-width:1180px;margin:0 auto;padding:0 20px}
+#mm .mm-marca{display:flex;align-items:center;gap:8px;flex:none;text-decoration:none;color:#f3f1ea}
+#mm .mm-m{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#C9A227;color:#1a1408;font:800 15px/1 Archivo,Inter,"Segoe UI",sans-serif}
+#mm .mm-t{display:inline;font:800 17px/1 Inter,"Segoe UI",sans-serif;letter-spacing:-.01em;color:#f3f1ea}
+#mm .mm-nav{display:flex;gap:2px;flex:none;min-width:0;-webkit-mask-image:none;mask-image:none;padding:0;align-self:center}
+#mm .mm-nav a,#mm .mm-mas summary{display:flex;align-items:center;flex:none;width:auto;min-width:0;min-height:0;
+ padding:8px 12px;border:0;border-radius:8px;background:transparent;color:#c3bfb4;font:600 14px/1.2 Inter,"Segoe UI",sans-serif;
+ text-decoration:none;text-shadow:none;white-space:nowrap;cursor:pointer;list-style:none}
+#mm .mm-nav a svg{display:none}
+#mm .mm-mas summary::-webkit-details-marker{display:none}#mm .mm-mas summary::after{content:"▾";font-size:10px;margin-left:4px}
+#mm .mm-nav a[aria-current],#mm .mm-mas summary.on{background:rgba(201,162,39,.14);color:#C9A227}
+#mm .mm-nav a:hover,#mm .mm-mas summary:hover{color:#f3f1ea;background:rgba(255,255,255,.07)}
+#mm .mm-mas{position:relative;flex:none}
+#mm .mm-mas-l{position:absolute;left:0;top:calc(100% + 6px);background:#111113;border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:6px;display:grid;min-width:210px;
+ box-shadow:0 12px 28px rgba(0,0,0,.55);z-index:51}
+#mm .mm-mas-l a{padding:10px 12px;border-radius:8px;color:#f3f1ea;font:500 14px/1.2 Inter,"Segoe UI",sans-serif;text-decoration:none}
+#mm .mm-mas-l a:hover,#mm .mm-mas-l a[aria-current]{background:rgba(201,162,39,.14);color:#E2C25A}
+#mm .mm-hora{margin-left:auto;display:flex;align-items:center;gap:10px;color:#958f84;font:500 13px Inter,"Segoe UI",sans-serif;white-space:nowrap;flex:none}
+#mm .mm-hora.viejo #mm-hora{color:#e46a62;font-weight:700}
+#mm .mm-roto{display:none}
+#mm #mm-ahora{border:1px solid rgba(255,255,255,.18);background:#111113;color:#f3f1ea;border-radius:8px;padding:6px 12px;font:600 13px Inter,"Segoe UI",sans-serif;cursor:pointer;min-height:0}
+#mm #mm-ahora:disabled{opacity:.6;cursor:wait}
