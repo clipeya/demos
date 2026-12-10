@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu web de DJ · Clipeya</title>
+<meta name="description" content="Escribe tu nombre artístico y mira cómo quedaría tu web de DJ. Web, booking, press kit y clips de tus sets.">
+<meta property="og:title" content="¿Cómo quedaría tu web de DJ?">
+<meta property="og:description" content="Escribe tu nombre artístico y míralo en directo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;800&family=Syne:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--bg2:#101015;--line:#24242c;--txt:#f1f1f4;--mute:#8f8f9b;--lima:#C6FF3D;--wa:#22c35e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Archivo,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.env{width:min(1180px,100% - 32px);margin-inline:auto}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.lima{background:var(--lima);color:#0b0b0c;box-shadow:0 10px 40px -12px rgba(198,255,61,.6)}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 10px 40px -12px rgba(34,195,94,.6)}
+.btn.sec{border:1px solid #3a3a44;color:var(--txt);background:transparent}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.cab{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+.cab.solida{background:rgba(7,7,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.cab .env{display:flex;justify-content:space-between;align-items:center;height:64px}
+.cab img{height:26px}
+.cab .btn{padding:10px 16px;font-size:14px}
+/* portada */
+.portada{min-height:100svh;position:relative;display:grid;align-items:center;padding:90px 0 40px;isolation:isolate;overflow:hidden}
+#tres{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(80% 60% at 20% 50%,rgba(7,7,10,.92),rgba(7,7,10,.35) 60%,transparent)}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--mute);margin-bottom:20px;background:rgba(7,7,10,.6)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--lima);box-shadow:0 0 10px var(--lima)}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,6.4vw,88px);line-height:.95;letter-spacing:-.03em;max-width:760px}
+h1 em{font-style:normal;color:var(--lima)}
+.sub{font-size:clamp(16px,1.5vw,20px);color:#c3c3cc;max-width:520px;margin:20px 0 26px}
+.nombre{display:flex;gap:10px;max-width:520px;flex-wrap:wrap}
+.nombre input{flex:1;min-width:220px;font:inherit;font-size:20px;font-weight:700;color:var(--txt);background:rgba(16,16,21,.85);border:2px solid #34343e;border-radius:16px;padding:16px 18px;outline:none;transition:border-color .2s}
+.nombre input:focus{border-color:var(--lima)}
+.pista{margin-top:12px;font-size:13px;color:var(--mute)}
+/* cinta */
+.cinta{border-block:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--bg2)}
+.cpista{display:flex;width:max-content;animation:corre 36s linear infinite}
+.tramo{display:flex;gap:40px;padding-right:40px;white-space:nowrap;font-family:"Archivo Black",sans-serif;font-size:clamp(20px,2.6vw,30px)}
+.tramo span:nth-child(odd){color:transparent;-webkit-text-stroke:1px #5a5a66}
+.tramo em{font-style:normal;color:var(--lima)}
+@keyframes corre{to{transform:translate3d(-50%,0,0)}}
+section{padding:100px 0}
+.eti{font-size:12px;color:var(--lima);text-transform:uppercase;letter-spacing:.2em;margin-bottom:12px}
+h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,4.4vw,56px);line-height:1;letter-spacing:-.02em;margin-bottom:16px}
+.intro{color:#b0b0bb;max-width:560px;font-size:17px}
+/* configurador */
+.conf{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center;margin-top:44px}
+.opc h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid #34343e;background:transparent;color:var(--txt);cursor:pointer;transition:all .2s}
+.chips button.on{background:var(--txt);color:#0b0b0c;border-color:var(--txt)}
+.extras{display:grid;gap:10px}
+.extras label{display:flex;gap:12px;align-items:center;font-size:15px;cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:12px;transition:border-color .2s}
+.extras input{accent-color:var(--lima);width:18px;height:18px}
+.extras label:has(input:checked){border-color:#4b4b55}
+.opc .btn{margin-top:26px;width:100%}
+/* mock */
+.nav3d{perspective:1400px}
+.mock{border-radius:16px;overflow:hidden;border:1px solid #2c2c35;box-shadow:0 50px 120px -40px var(--acento,#C6FF3D);transform:rotateY(-10deg) rotateX(5deg);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;background:var(--mfondo,#0c0c0f)}
+.nav3d:hover .mock{transform:rotateY(0) rotateX(0)}
+.barra{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#17171c;border-bottom:1px solid #26262e}
+.barra i{width:10px;height:10px;border-radius:50%;background:#3a3a44}
+.barra span{margin-left:10px;font-size:12px;color:#8b8b96;background:#0f0f13;border-radius:6px;padding:4px 10px;flex:1;max-width:280px;font-family:"JetBrains Mono",monospace}
+.mweb{position:relative;min-height:400px;padding:22px 26px;color:var(--mtxt,#fff);overflow:hidden;transition:background .5s}
+.mweb::before{content:"";position:absolute;inset:0;background:var(--mglow);opacity:.9;transition:background .5s}
+.mweb>*{position:relative}
+.mnav{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.85}
+.mnav b{font-size:14px;letter-spacing:.04em}
+.mnav .mb{background:var(--acento);color:var(--macc-txt,#000);padding:6px 12px;border-radius:999px;font-weight:700}
+.mgen{margin-top:54px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--acento)}
+.mnom{font-family:var(--mfuente,"Archivo Black");font-size:clamp(34px,5.4vw,70px);line-height:.95;margin:8px 0 14px;word-break:break-word;transition:font-family .3s}
+.mfrase{max-width:340px;font-size:14px;opacity:.8}
+.mbtns{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.mbtns span{font-size:12px;font-weight:700;padding:9px 14px;border-radius:999px;background:var(--acento);color:var(--macc-txt,#000)}
+.mbtns span+span{background:transparent;color:inherit;border:1px solid currentColor;opacity:.8}
+.mfechas{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.mfechas div{font-size:11px;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;min-width:96px;backdrop-filter:blur(4px)}
+.mfechas b{display:block;font-size:13px}
+.mfechas .libre{border-color:var(--acento)}
+.mfechas .libre b{color:var(--acento)}
+.mextra{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.mextra span{font-size:10.5px;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.08);opacity:0;transform:translateY(6px);transition:all .35s}
+.mextra span.si{opacity:1;transform:none}
+.eq{position:absolute;right:26px;bottom:22px;display:flex;gap:4px;align-items:flex-end;height:60px}
+.eq b{width:6px;border-radius:3px;background:var(--acento);opacity:.85}
+/* servicios */
+.servs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.serv{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;transform-style:preserve-3d}
+.serv:hover{border-color:#4a4a55}
+.serv .n{font-size:12px;color:var(--mute)}
+.serv h3{font-size:20px;margin:26px 0 8px;line-height:1.15}
+.serv p{color:var(--mute);font-size:15px}
+.serv .ico{position:absolute;top:22px;right:22px;font-size:26px}
+/* prueba */
+.prueba{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.marco{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/10;position:relative}
+.marco iframe{width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;pointer-events:none}
+.marco a{position:absolute;inset:0}
+/* cierre */
+.cierre{text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(198,255,61,.14),transparent 70%)}
+.cierre h2{max-width:780px;margin:0 auto 16px}
+.cierre .intro{margin:0 auto 30px}
+.cierre .fila{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:13px}
+footer .env{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer img{height:22px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.rv.si{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:900px){
+  .portada{align-items:end;padding-bottom:50px;min-height:100svh}
+  .portada::after{background:linear-gradient(0deg,rgba(7,7,10,.96) 45%,rgba(7,7,10,.2) 80%,transparent)}
+  .conf,.prueba{grid-template-columns:1fr}
+  .servs{grid-template-columns:1fr 1fr}
+  .mock{transform:none}
+  section{padding:76px 0}
+}
+@media (max-width:560px){.servs{grid-template-columns:1fr}.mweb{min-height:360px;padding:18px}.eq{display:none}.cab .btn span{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.34-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></symbol></svg>
+
+<header class="cab" id="cab"><div class="env">
+  <img src="clipeya_blanco.png" alt="Clipeya AI Lab">
+  <a class="btn lima" href="#monta">⚡ <span>Monta la tuya</span></a>
+</div></header>
+
+<section class="portada">
+  <canvas id="tres"></canvas>
+  <div class="env">
+    <div class="chip mono"><i></i>PARA DJs Y PRODUCTORES</div>
+    <h1>Los promotores te buscan.<br><em>¿Qué encuentran?</em></h1>
+    <p class="sub">Un Linktree no te consigue bolos. Una web con tus sets, tu press kit y tus fechas libres, sí. Escribe tu nombre artístico y mira la tuya.</p>
+    <div class="nombre">
+      <input id="nom" maxlength="22" placeholder="Tu nombre artístico" autocomplete="off">
+      <a class="btn lima" href="#monta">Verla →</a>
+    </div>
+    <p class="pista mono">↑ mira el vinilo mientras escribes</p>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="cpista" id="cpista"></div></div>
+
+<section id="monta">
+  <div class="env">
+    <p class="eti mono rv">Tu web, en directo</p>
+    <h2 class="rv">Elige tu sonido.<br>Mira cómo te verían.</h2>
+    <p class="intro rv">Esto es una vista previa. La de verdad la hacemos con tus fotos, tus sets y tu estilo.</p>
+    <div class="conf">
+      <div class="opc rv">
+        <h4>Tu sonido</h4>
+        <div class="chips" id="generos"></div>
+        <h4>Qué quieres que haga tu web</h4>
+        <div class="extras" id="extras">
+          <label><input type="checkbox" value="Booking con fechas libres" checked>📅 Booking con tus fechas libres</label>
+          <label><input type="checkbox" value="Press kit descargable" checked>📁 Press kit descargable</label>
+          <label><input type="checkbox" value="Reproductor de sets">🎧 Tus sets y temas sonando</label>
+          <label><input type="checkbox" value="Bot de WhatsApp para promotores">🤖 Bot de WhatsApp que atiende a promotores</label>
+          <label><input type="checkbox" value="Clips de mis sets para Reels">🎬 Clips de tus sets para Reels y TikTok</label>
+        </div>
+        <a class="btn wa" id="quiero" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero esta web</a>
+      </div>
+      <div class="nav3d rv">
+        <div class="mock" id="mock">
+          <div class="barra"><i></i><i></i><i></i><span id="murl">tunombre.com</span></div>
+          <div class="mweb" id="mweb">
+            <div class="mnav"><b id="mlogo">TU NOMBRE</b><span>Sets · Fechas · Press</span><span class="mb">Book me</span></div>
+            <div class="mgen" id="mgen">Techno</div>
+            <div class="mnom" id="mnom">Tu nombre</div>
+            <p class="mfrase" id="mfrase"></p>
+            <div class="mbtns"><span>Contratar</span><span>▶ Escuchar</span></div>
+            <div class="mfechas" id="mfechas"></div>
+            <div class="mextra" id="mextra"></div>
+            <div class="eq" id="eq"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="env">
+    <p class="eti mono rv">Lo que hacemos</p>
+    <h2 class="rv">Todo para que te contraten<br>y tú solo pinches</h2>
+    <div class="servs">
+      <div class="serv rv"><span class="ico">🌐</span><span class="n mono">01</span><h3>Web de artista</h3><p>Tu bio, fotos, sets y temas en tu propio dominio. Que un promotor te entienda en 10 segundos.</p></div>
+      <div class="serv rv"><span class="ico">📅</span><span class="n mono">02</span><h3>Booking sin perseguir a nadie</h3><p>Fechas libres visibles y un formulario que te llega con todo: sala, fecha, horario y caché.</p></div>
+      <div class="serv rv"><span class="ico">📁</span><span class="n mono">03</span><h3>Press kit profesional</h3><p>Rider, fotos en alta y bio en un enlace que mandas a cualquier sala.</p></div>
+      <div class="serv rv"><span class="ico">🤖</span><span class="n mono">04</span><h3>Bot de WhatsApp</h3><p>Contesta a los promotores por ti: disponibilidad, condiciones y lo que necesites.</p></div>
+      <div class="serv rv"><span class="ico">🎬</span><span class="n mono">05</span><h3>Clips de tus sets</h3><p>Convertimos tus grabaciones en cortes verticales listos para Reels y TikTok.</p></div>
+      <div class="serv rv"><span class="ico">🚀</span><span class="n mono">06</span><h3>Lanzamientos</h3><p>Una página por tema o EP con enlaces a todas las plataformas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="env prueba">
+    <div>
+      <p class="eti mono rv">Ya hecho</p>
+      <h2 class="rv">Así quedó la de un DJ<br>de este grupo</h2>
+      <p class="intro rv">Web con portada en 3D, sus temas, sus números reales y booking por pasos con sus fechas libres.</p>
+      <div style="margin-top:24px" class="rv"><a class="btn sec" href="https://clipeya.github.io/demos/hollowfate-booking/" target="_blank" rel="noopener">Ver la web completa ↗</a></div>
+    </div>
+    <div class="marco rv"><iframe src="https://clipeya.github.io/demos/hollowfate-booking/" title="Ejemplo de web de DJ" loading="lazy" tabindex="-1"></iframe><a href="https://clipeya.github.io/demos/hollowfate-booking/" target="_blank" rel="noopener" aria-label="Abrir ejemplo"></a></div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="env">
+    <h2 class="rv">¿Te la montamos?</h2>
+    <p class="intro rv">Escríbeme y te preparo una muestra con tu nombre y tu música, sin compromiso. Si no te convence, no pasa nada.</p>
+    <div class="fila rv">
+      <a class="btn wa" id="quiero2" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Escribir a Andy</a>
+      <a class="btn sec" href="https://www.instagram.com/clipeyaailab/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="env"><img src="clipeya_blanco.png" alt="Clipeya AI Lab"><span>Webs y automatizaciones para artistas</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const TEL='34600235411';
+const $=id=>document.getElementById(id);
+addEventListener('scroll',()=>$('cab').classList.toggle('solida',scrollY>30),{passive:true});
+// cinta
+const palabras=['Techno','House','Tech House','Afro House','UK Bass','Hard Techno','Melodic','Latin','Trance','Drum & Bass'];
+const fila=palabras.map(p=>`<span>${p}</span><em>●</em>`).join('');
+$('cpista').innerHTML=`<div class="tramo">${fila}</div><div class="tramo">${fila}</div>`;
+
+// estilos por género
+const G={
+ 'Techno':{a:'#ff2d55',f:'#0a0a0c',glow:'radial-gradient(70% 70% at 90% 0%,rgba(255,45,85,.35),transparent 60%)',font:'"Archivo Black"',fr:'Sesiones oscuras y contundentes para cerrar la noche.',ax:'#fff',bpm:132},
+ 'House':{a:'#ffb547',f:'#140d08',glow:'radial-gradient(70% 70% at 90% 0%,rgba(255,181,71,.35),transparent 60%)',font:'"Syne"',fr:'Groove, calor y pista llena de principio a fin.',ax:'#000',bpm:124},
+ 'Tech House':{a:'#C6FF3D',f:'#0b0d07',glow:'radial-gradient(70% 70% at 90% 0%,rgba(198,255,61,.3),transparent 60%)',font:'"Unbounded"',fr:'Bajos que empujan y drops que se cantan.',ax:'#000',bpm:126},
+ 'Afro House':{a:'#ff7a3d',f:'#120a06',glow:'radial-gradient(70% 70% at 90% 0%,rgba(255,122,61,.35),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(255,200,90,.15),transparent)',font:'"Syne"',fr:'Percusión, voces y atardeceres que no acaban.',ax:'#000',bpm:122},
+ 'UK Bass':{a:'#7c5cff',f:'#08071a',glow:'radial-gradient(70% 70% at 90% 0%,rgba(124,92,255,.4),transparent 60%)',font:'"Space Grotesk"',fr:'Garage, bass y ritmos rotos para la gente que sabe.',ax:'#fff',bpm:134},
+ 'Melodic':{a:'#3fe3ff',f:'#050b10',glow:'radial-gradient(70% 70% at 90% 0%,rgba(63,227,255,.32),transparent 60%)',font:'"Unbounded"',fr:'Viajes emocionales de pista a pista.',ax:'#000',bpm:122},
+ 'Latin':{a:'#ffd23f',f:'#120f05',glow:'radial-gradient(70% 70% at 90% 0%,rgba(255,210,63,.32),transparent 60%),radial-gradient(50% 50% at 0% 100%,rgba(255,60,90,.18),transparent)',font:'"Archivo Black"',fr:'Ritmos latinos con energía de club.',ax:'#000',bpm:100},
+};
+let gen='Techno';
+$('generos').innerHTML=Object.keys(G).map(k=>`<button${k===gen?' class="on"':''}>${k}</button>`).join('');
+$('generos').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;[...$('generos').children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');gen=e.target.textContent;pinta();pintaEtiqueta();});
+document.querySelectorAll('#extras input').forEach(i=>i.addEventListener('change',pinta));
+$('nom').addEventListener('input',()=>{pinta();pintaEtiqueta();});
+
+// fechas: próximos vie/sáb
+const MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'],DIA=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+function fechas(){const out=[];const d=new Date();d.setDate(d.getDate()+3);while(out.length<4){if(d.getDay()===5||d.getDay()===6)out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+const FE=fechas();
+
+function nombre(){return ($('nom').value.trim()||'Tu nombre')}
+function pinta(){
+  const g=G[gen],m=$('mock'),w=$('mweb'),n=nombre();
+  m.style.setProperty('--acento',g.a);w.style.background=g.f;w.style.setProperty('--mglow',g.glow);w.style.setProperty('--mfuente',g.font);w.style.setProperty('--macc-txt',g.ax);
+  $('mnom').textContent=n;$('mlogo').textContent=n.toUpperCase();$('mgen').textContent=gen;$('mfrase').textContent=g.fr;
+  $('murl').textContent=(n==='Tu nombre'?'tunombre':n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,''))+'.com';
+  $('mfechas').innerHTML=FE.map((d,i)=>`<div class="${i%2?'':'libre'}"><b>${DIA[d.getDay()]} ${d.getDate()} ${MES[d.getMonth()]}</b>${i%2?'Reservado':'Libre · Book'}</div>`).join('');
+  const ex=[...document.querySelectorAll('#extras input:checked')].map(i=>i.value);
+  $('mextra').innerHTML=ex.map(x=>`<span>✓ ${x}</span>`).join('');requestAnimationFrame(()=>document.querySelectorAll('#mextra span').forEach((s,k)=>setTimeout(()=>s.classList.add('si'),k*60)));
+  const msg=`Hola Andy! Vi la web de Clipeya en el grupo de DJs 🎧\n\nSoy ${n==='Tu nombre'?'[tu nombre artístico]':n}, pincho ${gen}.\nMe interesa una web con:\n${ex.map(x=>'• '+x).join('\n')||'• Web de artista'}\n\n¿Me preparas una muestra?`;
+  $('quiero').href=`https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`;
+  $('quiero2').href=`https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`;
+  bpm=g.bpm;acento.set(g.a);
+}
+// ecualizador del mock
+$('eq').innerHTML='<b></b>'.repeat(12);const barras=[...$('eq').children];let bpm=132;
+setInterval(()=>{const t=performance.now()/1000,gol=Math.pow(1-((t*bpm/60)%1),2);barras.forEach((b,k)=>b.style.height=(18+gol*55*(1-Math.abs(k-5.5)/8)+Math.random()*25)+'%')},90);
+
+// 3D: plato con vinilo
+const acento=new THREE.Color('#ff2d55');
+let etiquetaTex,pintaEtiqueta=()=>{};
+(function(){
+  const cv=$('tres');let r;
+  try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const esc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);
+  esc.add(new THREE.AmbientLight(0xffffff,.35));
+  const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(3,5,4);esc.add(dl);
+  const pl=new THREE.PointLight(0xff2d55,2.2,14);pl.position.set(-2,1.5,2.5);esc.add(pl);
+  const pl2=new THREE.PointLight(0xC6FF3D,1.2,14);pl2.position.set(3,-1,3);esc.add(pl2);
+  const grupo=new THREE.Group();esc.add(grupo);
+  // base del plato
+  const base=new THREE.Mesh(new THREE.BoxGeometry(4.4,.35,3.6),new THREE.MeshPhongMaterial({color:0x15151a,shininess:60}));base.position.y=-.2;grupo.add(base);
+  const plato=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.55,.12,64),new THREE.MeshPhongMaterial({color:0x2a2a30,shininess:90}));plato.position.set(-.35,.03,0);grupo.add(plato);
+  // vinilo con surcos y etiqueta
+  const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');
+  etiquetaTex=new THREE.CanvasTexture(c);
+  pintaEtiqueta=function(){
+    x.fillStyle='#0b0b0d';x.fillRect(0,0,1024,1024);
+    for(let i=0;i<120;i++){x.beginPath();x.arc(512,512,230+i*2.3,0,Math.PI*2);x.strokeStyle=i%3?'#141418':'#1d1d23';x.lineWidth=1.4;x.stroke()}
+    const g=x.createLinearGradient(0,0,1024,1024);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.07)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(512,512,505,0,Math.PI*2);x.fill();
+    x.beginPath();x.arc(512,512,215,0,Math.PI*2);x.fillStyle='#'+acento.getHexString();x.fill();
+    x.fillStyle=acento.getHSL({}).l>.55?'#0b0b0c':'#fff';x.textAlign='center';x.textBaseline='middle';
+    const n=nombre().toUpperCase();let fs=n.length>12?44:n.length>8?58:72;x.font=`900 ${fs}px "Archivo Black", Archivo, sans-serif`;x.fillText(n,512,470);
+    x.font='600 26px "JetBrains Mono", monospace';x.fillText(gen.toUpperCase()+' · '+bpm+' BPM',512,560);
+    x.beginPath();x.arc(512,512,14,0,Math.PI*2);x.fillStyle='#0b0b0d';x.fill();
+    etiquetaTex.needsUpdate=true;
+  };
+  const vin=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.45,.04,96),[new THREE.MeshPhongMaterial({color:0x0b0b0d}),new THREE.MeshPhongMaterial({map:etiquetaTex,shininess:80,specular:0x444444}),new THREE.MeshPhongMaterial({color:0x0b0b0d})]);
+  vin.position.set(-.35,.11,0);grupo.add(vin);
+  // brazo
+  const brazo=new THREE.Group();brazo.position.set(1.6,.2,-1.2);grupo.add(brazo);
+  const pivote=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.3,24),new THREE.MeshPhongMaterial({color:0x9a9aa6,shininess:120}));brazo.add(pivote);
+  const tubo=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.1,12),new THREE.MeshPhongMaterial({color:0xcfcfd8,shininess:140}));tubo.rotation.z=Math.PI/2;tubo.rotation.y=.55;tubo.position.set(-.88,.16,.55);brazo.add(tubo);
+  const capsula=new THREE.Mesh(new THREE.BoxGeometry(.28,.1,.16),new THREE.MeshPhongMaterial({color:0x111111}));capsula.position.set(-1.78,.12,1.1);capsula.rotation.y=.55;brazo.add(capsula);
+  // pitch y botones
+  const pitch=new THREE.Mesh(new THREE.BoxGeometry(.18,.06,1.3),new THREE.MeshPhongMaterial({color:0x222228}));pitch.position.set(1.75,.0,.55);grupo.add(pitch);
+  const boton=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.05,24),new THREE.MeshPhongMaterial({color:0xffffff,emissive:0x000000}));boton.position.set(1.6,.0,1.35);grupo.add(boton);
+  // partículas
+  const pg=new THREE.BufferGeometry(),N=260,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*8;pos[i*3+2]=(Math.random()-.5)*6-2}
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.03,color:0xffffff,transparent:true,opacity:.5}));esc.add(pts);
+  const ptr={x:0,y:0};addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth*2-1;ptr.y=e.clientY/innerHeight*2-1},{passive:true});
+  function ajusta(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const ancho=w>900;cam.position.set(0,ancho?3.4:4.2,ancho?7.2:9.5);cam.lookAt(0,0,0);grupo.position.set(ancho?2.6:0,ancho?0:1.1,0);grupo.scale.setScalar(ancho?1:.82)}
+  addEventListener('resize',ajusta);ajusta();
+  document.fonts&&document.fonts.ready.then(pintaEtiqueta);pintaEtiqueta();
+  let ang=0,ult=performance.now(),visible=true;
+  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
+  (function bucle(t){requestAnimationFrame(bucle);if(!visible)return;const dt=(t-ult)/1000;ult=t;
+    ang+=dt*(33.3/60)*Math.PI*2;vin.rotation.y=-ang;
+    const gol=Math.pow(1-((t/1000*bpm/60)%1),3);
+    pl.color.copy(acento);pl.intensity=1.6+gol*2.2;boton.material.emissive.copy(acento).multiplyScalar(.6*gol);
+    grupo.rotation.x=.18+ptr.y*.12;grupo.rotation.y=-.35+ptr.x*.35;grupo.position.y+=(((innerWidth>900?0:1.1)+Math.sin(t/1400)*.06)-grupo.position.y)*.1;
+    brazo.rotation.y=-.12+Math.sin(t/3000)*.02;pts.rotation.y=t/40000;
+    r.render(esc,cam)})(performance.now());
+})();
+pinta();pintaEtiqueta();
+// apariciones e inclinación de tarjetas
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=(k%3)*80+'ms';io.observe(el)});
+document.querySelectorAll('.serv').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+</script>
+</body>
+</html>
