@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Jhon Fit · Coach · Entrena con Jhon</title>
+<meta name="description" content="Jhon Fit, coach. Entrena con Jhon: escríbele por Instagram.">
+<meta name="theme-color" content="#06070F">
+<link rel="preload" as="image" href="img/hero_poster.webp" fetchpriority="high">
+<style>
+@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Paleta en escalera, sacada de sus reels: noche de gimnasio, LED azul, menta de sus rótulos */
+:root{
+  --bg:#06070F; --bg-2:#0A0D1A; --bg-3:#11152B; --line:#1C2140;
+  --text:#EEF1F4; --mute:#A4ACC2; --dim:#7E88A6;
+  --acc:#00F5C0; --acc-ink:#03140F;
+  --led:#1F2BFF;
+  --disp:"Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad:clamp(20px, 5vw, 64px);
+  --max:1360px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.k{font:700 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.disp{font-family:var(--disp);font-weight:400;line-height:.9;letter-spacing:.005em;text-transform:uppercase}
+
+/* Botón único: Instagram */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px 0 22px;border-radius:999px;background:var(--acc);color:var(--acc-ink);
+  font:800 16px/1 var(--body);letter-spacing:.01em;text-decoration:none;box-shadow:0 10px 40px -10px rgba(0,245,192,.55);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn .ar{transition:transform .25s var(--ease)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px -12px rgba(0,245,192,.7)}.btn:hover .ar{transform:translateX(4px)}}
+.btn.sm{min-height:44px;padding:0 18px 0 16px;font-size:14px;box-shadow:none}
+.btn.sm svg{width:18px;height:18px}
+
+/* Hueco: dato que falta y hay que pedirle a Jhon */
+.hueco{border:1.5px dashed rgba(0,245,192,.55);border-radius:14px;padding:16px 18px;background:rgba(0,245,192,.05);color:var(--mute);font-size:15px;line-height:1.45}
+.hueco b{display:block;font:800 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+
+/* Cabecera */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,backdrop-filter .3s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.top.on{background:rgba(6,7,15,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--acc)}
+.brand span{font:400 26px/1 var(--disp);letter-spacing:.04em}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:clip}
+.hero .media{position:absolute;inset:0;z-index:-2}
+.hero .media img,.hero .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(6,7,15,.55) 0%,rgba(6,7,15,0) 22%,rgba(6,7,15,0) 38%,rgba(6,7,15,.86) 68%,var(--bg) 100%),
+  radial-gradient(120% 60% at 0% 100%,rgba(31,43,255,.35),transparent 60%)}
+.hero .copy{padding:0 var(--pad) calc(28px + env(safe-area-inset-bottom));width:100%;max-width:var(--max);margin:0 auto}
+.hero h1{font-size:clamp(44px,12vw,148px);margin:14px 0 14px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.02em}
+.hero h1 .l > span{display:block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .sub{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:34ch;margin-bottom:22px}
+.hero .sub strong{color:var(--text);font-weight:700}
+.hero .meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.hero .meta small{font-size:14px;color:var(--dim)}
+.hero .reel{display:none}
+
+@media (min-width:980px){
+  .hero{align-items:center;background:radial-gradient(60% 70% at 78% 40%,rgba(31,43,255,.28),transparent 70%),var(--bg)}
+  .hero .media{display:block}
+  .hero .media video{display:none}
+  .hero .media img{filter:blur(30px) brightness(.38) saturate(1.25);transform:scale(1.15);object-position:70% 40%}
+  .hero::after{background:linear-gradient(90deg,rgba(6,7,15,.92) 0%,rgba(6,7,15,.55) 55%,rgba(6,7,15,.2) 100%),linear-gradient(180deg,transparent 70%,var(--bg) 100%),radial-gradient(45% 60% at 80% 45%,rgba(31,43,255,.35),transparent 70%)}
+  .hero .copy{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding-top:110px;padding-bottom:70px}
+  .hero h1{font-size:clamp(84px,7.4vw,116px)}
+  .hero .reel{display:block;position:relative;justify-self:end;width:min(400px,100%);aspect-ratio:9/16;border-radius:30px;overflow:hidden;
+    box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 120px -30px rgba(31,43,255,.75),0 30px 60px -30px rgba(0,0,0,.9)}
+  .hero .reel img,.hero .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .reel .tag{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;background:rgba(6,7,15,.7);backdrop-filter:blur(8px);font-size:13px;font-weight:700}
+  .hero .reel .tag img{position:static;width:24px;height:24px;border-radius:50%}
+}
+
+/* Cinta de ejercicios */
+.cinta{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg-2)}
+.cinta .t{display:flex;gap:42px;width:max-content;animation:cinta 38s linear infinite}
+.cinta span{font:400 clamp(28px,3.4vw,44px)/1 var(--disp);letter-spacing:.03em;color:transparent;-webkit-text-stroke:1px rgba(238,241,244,.45);white-space:nowrap}
+.cinta span:nth-child(3n+1){color:var(--text);-webkit-text-stroke:0}
+.cinta i{color:var(--acc);font-style:normal;-webkit-text-stroke:0}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* Secciones */
+section.s{padding:clamp(80px,11vw,150px) 0}
+.s h2{font-size:clamp(48px,9vw,112px);margin:16px 0 18px}
+.s h2 em{font-style:normal;color:var(--acc)}
+.s .lead{color:var(--mute);font-size:clamp(17px,1.4vw,19px);max-width:46ch}
+
+/* RUTINA: galería horizontal ligada al scroll */
+.rutina{position:relative;height:calc(100svh + 2200px);background:
+  radial-gradient(70% 50% at 100% 0%,rgba(31,43,255,.22),transparent 70%),var(--bg)}
+.rutina .pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:60px}
+.rutina .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(18px,3vh,36px)}
+.rutina h2{font-size:clamp(44px,8vw,104px);margin:12px 0 6px;max-width:13ch}
+.rutina .de{color:var(--mute);font-size:15px}
+.rutina .de b{color:var(--text)}
+.prog{font:400 clamp(40px,5vw,72px)/1 var(--disp);color:var(--dim);white-space:nowrap}
+.prog b{color:var(--acc);font-weight:400}
+.track{display:flex;gap:clamp(14px,2vw,26px);padding:0 0 0 max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));will-change:transform}
+.track::after{content:"";flex:none;width:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.card{flex:none;width:min(70vw,330px);position:relative;border-radius:22px;overflow:hidden;background:var(--bg-3);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.card img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,7,15,.92) 100%)}
+.card .tx{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.card .n{font:400 18px/1 var(--disp);color:var(--acc);letter-spacing:.08em}
+.card h3{font:400 clamp(32px,3vw,40px)/.95 var(--disp);text-transform:uppercase;margin:6px 0 8px}
+.card .reps{display:inline-block;font:800 13px/1 var(--body);letter-spacing:.08em;padding:8px 10px;border-radius:8px;background:rgba(0,245,192,.14);color:var(--acc)}
+.card.fin{display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:linear-gradient(160deg,var(--bg-3),#0a0f3a);aspect-ratio:4/5;height:auto}
+.card.fin::after{display:none}
+.card.fin p.disp{font-size:clamp(44px,4vw,56px);margin-bottom:18px}
+.card.fin p.disp em{font-style:normal;color:var(--acc)}
+.rutina .bar{height:2px;background:var(--line);margin:clamp(18px,3vh,30px) var(--pad) 0;max-width:calc(var(--max) - 2*var(--pad));border-radius:2px;overflow:hidden}
+.rutina .bar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+
+/* MENTALIDAD: frases suyas */
+.mente{position:relative;overflow:clip}
+.mente .grid{display:grid;gap:40px}
+.frase{border-top:1px solid var(--line);padding:28px 0 6px}
+.frase p{font:400 clamp(40px,6.4vw,84px)/.95 var(--disp);text-transform:uppercase}
+.frase p em{font-style:normal;color:var(--acc)}
+.frase small{display:block;margin-top:12px;color:var(--dim);font-size:14px;letter-spacing:.04em}
+.mente figure{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 30px 90px -40px rgba(31,43,255,.8)}
+.mente figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media (min-width:980px){.mente .grid{grid-template-columns:1.2fr .8fr;gap:72px;align-items:start}.mente figure{position:sticky;top:110px}}
+
+/* CÓMO EMPEZAR */
+.pasos{background:var(--bg-2);border-block:1px solid var(--line)}
+.pasos ol{list-style:none;margin-top:44px;border-bottom:1px solid var(--line)}
+.pasos li{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:start;padding:26px 0 28px;border-top:1px solid var(--line)}
+.pasos li .num{grid-row:span 2;font:400 clamp(84px,22vw,200px)/.78 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--acc);letter-spacing:-.01em}
+.pasos li h3{font:400 clamp(34px,5vw,64px)/.95 var(--disp);text-transform:uppercase;margin:4px 0 8px}
+.pasos li p{color:var(--mute);font-size:17px;max-width:40ch}
+.pasos li .hueco{margin-top:6px;max-width:52ch}
+@media (min-width:860px){
+  .pasos li{grid-template-columns:minmax(180px,.55fr) 1fr 1fr;column-gap:48px;align-items:end;padding:34px 0 36px}
+  .pasos li .num{grid-row:auto}
+  .pasos li h3{margin:0}
+}
+
+/* RESULTADOS y PLANES: huecos */
+.vacios{display:grid;gap:14px;margin-top:36px}
+@media (min-width:860px){.vacios{grid-template-columns:repeat(3,1fr);gap:22px}}
+.vacio{aspect-ratio:4/5;border-radius:20px;border:1.5px dashed rgba(0,245,192,.4);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 14px,transparent 14px 28px),var(--bg-2)}
+.vacio b{font:800 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.vacio span{color:var(--mute);font-size:15px}
+@media (max-width:859px){.vacio{aspect-ratio:auto;min-height:150px}}
+@media (min-width:860px){.vacio{aspect-ratio:16/11}}
+@media (min-width:980px){.rutina h2{max-width:20ch}}
+
+/* FAQ */
+.faq{margin-top:36px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;padding:18px 0;font:700 18px/1.3 var(--body)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .3s var(--ease)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--acc);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq .r{padding:0 0 22px}
+
+/* CIERRE */
+.cierre{position:relative;min-height:92svh;display:flex;align-items:flex-end;isolation:isolate;overflow:clip}
+.cierre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2}
+.cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(6,7,15,.2) 30%,rgba(6,7,15,.35) 55%,rgba(6,7,15,.94) 85%),radial-gradient(80% 50% at 50% 100%,rgba(31,43,255,.35),transparent 70%)}
+.cierre .wrap{width:100%;padding-bottom:clamp(60px,9vw,110px)}
+.cierre h2{font-size:clamp(64px,13vw,176px);margin:14px 0 22px}
+.cierre h2 em{font-style:normal;color:var(--acc)}
+.cierre p{color:var(--mute);max-width:36ch;margin-bottom:24px}
+@media (min-width:980px){.cierre img{object-position:50% 30%}}
+
+footer{padding:34px 0 calc(110px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{text-decoration:none;color:var(--mute)}
+@media (min-width:980px){footer{padding-bottom:34px}}
+
+/* Barra fija en móvil */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 8px 8px 14px;border-radius:999px;background:rgba(10,13,26,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 40px -10px rgba(0,0,0,.8);
+  transform:translateY(140%);transition:transform .5s var(--ease)}
+.dock.on{transform:none}
+.dock .who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;min-width:0}
+.dock .who img{width:32px;height:32px;border-radius:50%}
+.dock .who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:980px){.dock{display:none}}
+
+/* Entradas (solo si hay JS y movimiento permitido) */
+.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.anim .rv.in{opacity:1;transform:none}
+.js .hero h1 .l > span{transform:translateY(105%);transition:transform 1s var(--ease)}
+.js .hero.in h1 .l > span{transform:none}
+.js .hero h1 .l:nth-child(2) > span{transition-delay:.08s}
+.js .hero h1 .l:nth-child(3) > span{transition-delay:.16s}
+.js .hero h1 .l:nth-child(4) > span{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cinta .t{animation:none}
+  .anim .rv,.js .hero h1 .l > span{opacity:1;transform:none;transition:none}
+  .rutina{height:auto}
+  .rutina .pin{position:relative;height:auto;padding:90px 0}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory}
+  .card{scroll-snap-align:start}
+  .rutina .bar{display:none}
+}
+
+/* v2: bloques de venta */
+.nav{display:none}
+@media (min-width:980px){.nav{display:flex;gap:30px;margin-left:auto;margin-right:30px}.nav a{font:700 14px/1 var(--body);letter-spacing:.06em;text-decoration:none;color:var(--mute);padding:12px 0}.nav a:hover{color:var(--acc)}}
+.dos{display:grid;gap:18px;margin-top:40px}
+@media (min-width:860px){.dos{grid-template-columns:repeat(3,1fr);gap:22px}}
+.caja{border:1px solid var(--line);border-radius:22px;padding:28px 26px 30px;background:linear-gradient(160deg,var(--bg-3),var(--bg-2))}
+.caja .n{font:400 22px/1 var(--disp);color:var(--acc);letter-spacing:.08em}
+.caja h3{font:400 clamp(32px,3vw,42px)/.95 var(--disp);text-transform:uppercase;margin:10px 0 10px}
+.caja p{color:var(--mute);font-size:16px}
+.pn{display:grid;gap:18px;margin-top:40px}
+@media (min-width:860px){.pn{grid-template-columns:1fr 1fr;gap:26px}}
+.pn .si,.pn .no{border-radius:22px;padding:30px 28px}
+.pn .si{background:rgba(0,245,192,.07);border:1px solid rgba(0,245,192,.35)}
+.pn .no{background:var(--bg-2);border:1px solid var(--line)}
+.pn h3{font:400 clamp(34px,3.4vw,46px)/.95 var(--disp);text-transform:uppercase;margin-bottom:16px}
+.pn .si h3{color:var(--acc)}
+.pn ul{list-style:none;display:grid;gap:12px}
+.pn li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--text);font-size:17px}
+.pn li::before{content:"✓";color:var(--acc);font-weight:800}
+.pn .no li::before{content:"✕";color:var(--dim)}
+.pn .no li{color:var(--mute)}
+.banda{padding:clamp(56px,8vw,96px) 0;background:linear-gradient(100deg,#0a0f3a,var(--bg-3) 55%,#06210f);border-block:1px solid var(--line)}
+.banda .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.banda h2{font:400 clamp(44px,6.4vw,92px)/.92 var(--disp);text-transform:uppercase;max-width:16ch}
+.banda h2 em{font-style:normal;color:var(--acc)}
+.pruebas{display:grid;gap:16px;margin-top:40px}
+@media (min-width:860px){.pruebas{grid-template-columns:repeat(3,1fr);gap:22px}}
+.pruebas figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.pruebas img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pruebas figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(180deg,transparent,rgba(6,7,15,.92));font:700 15px/1.3 var(--body)}
+.pruebas figcaption small{display:block;color:var(--acc);font:800 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.trato{display:grid;gap:22px;margin-top:40px}
+@media (min-width:860px){.trato{grid-template-columns:1.1fr .9fr;gap:30px;align-items:stretch}}
+.trato .caja.big p{font-size:18px;max-width:44ch}
+.garantia{display:flex;gap:18px;align-items:flex-start;border:1.5px solid var(--acc);border-radius:22px;padding:26px;background:rgba(0,245,192,.06)}
+.garantia svg{flex:none;width:44px;height:44px;color:var(--acc)}
+.garantia h3{font:400 clamp(32px,3vw,42px)/.95 var(--disp);text-transform:uppercase;margin-bottom:8px}
+.garantia p{color:var(--mute);font-size:16px}
+.cont{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 28px;color:var(--mute);font-size:16px}
+.cont b{color:var(--text)}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Jhon Fit, inicio"><img src="img/avatar.webp" alt="" width="96" height="96"><span>JHON FIT</span></a>
+    <nav class="nav" aria-label="Secciones"><a href="#problema">El problema</a><a href="#rutina">Mi método</a><a href="#empezar">Cómo empezar</a><a href="#preguntas">Preguntas</a></nav>
+    <a class="btn sm" href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Escríbeme
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO: su frase, textual; vídeo de su reel, silenciado y con póster -->
+  <section class="hero" id="hero">
+    <div class="media" aria-hidden="true">
+      <img src="img/hero_poster.webp" alt="" width="720" height="1280" fetchpriority="high">
+      <video class="hv" muted loop playsinline preload="none" poster="img/hero_poster.webp" data-src="img/hero.mp4"></video>
+    </div>
+    <div class="copy">
+      <div>
+        <p class="k">@jhon_fitcoach · Coach</p>
+        <h1 class="disp" aria-label="Ir al gimnasio y levantar pesas lo puede hacer cualquiera.">
+          <span class="l" aria-hidden="true"><span>Ir al gimnasio</span></span>
+          <span class="l" aria-hidden="true"><span>y levantar pesas</span></span>
+          <span class="l" aria-hidden="true"><span>lo puede hacer</span></span>
+          <span class="l" aria-hidden="true"><span><em>cualquiera.</em></span></span>
+        </h1>
+        <p class="sub"><strong>Lo difícil es no rendirse.</strong> Si quieres cambiar de verdad, escríbeme y empezamos.</p>
+        <div class="meta">
+          <a class="btn" href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            Escríbeme por Instagram <span class="ar" aria-hidden="true">→</span>
+          </a>
+          <small>Sin formularios. Un mensaje y empezamos.</small>
+        </div>
+      </div>
+      <div class="reel" aria-hidden="true">
+        <img src="img/hero_poster.webp" alt="" width="720" height="1280">
+        <video class="hv" muted loop playsinline preload="none" poster="img/hero_poster.webp" data-src="img/hero.mp4"></video>
+        <span class="tag"><img src="img/avatar.webp" alt="" width="96" height="96">@jhon_fitcoach</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cinta" aria-hidden="true"><div class="t">
+    <span>Press inclinado</span><i>✦</i><span>Press militar</span><i>✦</i><span>Laterales sentado</span><i>✦</i><span>Elevaciones frontales</span><i>✦</i><span>Posteriores en máquina</span><i>✦</i><span>Posterior en polea</span><i>✦</i><span>Encogimientos</span><i>✦</i>
+    <span>Press inclinado</span><i>✦</i><span>Press militar</span><i>✦</i><span>Laterales sentado</span><i>✦</i><span>Elevaciones frontales</span><i>✦</i><span>Posteriores en máquina</span><i>✦</i><span>Posterior en polea</span><i>✦</i><span>Encogimientos</span><i>✦</i>
+  </div></div>
+
+
+  <!-- PROBLEMA y SOLUCIÓN: su idea central (lo difícil es no rendirse), sin cifras inventadas -->
+  <section class="s" id="problema" aria-labelledby="pb">
+    <div class="wrap">
+      <p class="k">El problema</p>
+      <h2 class="disp rv" id="pb">Empezar es fácil. <em>Aguantar, no.</em></h2>
+      <p class="lead rv">Pagar el gimnasio, ver un vídeo o copiar una rutina lo hace cualquiera. Lo que separa a quien cambia de quien lo deja es lo que pasa cuando ya no apetece. Ahí es donde trabajo contigo.</p>
+      <div class="dos">
+        <div class="caja rv"><p class="n">01</p><h3>Sin rumbo</h3><p>Entrenar «lo que salga» cada día no es un plan. Sin saber qué toca hoy, cuesta más volver mañana.</p></div>
+        <div class="caja rv"><p class="n">02</p><h3>Sin ritmo</h3><p>Series, repeticiones y descansos al azar. Si no sabes qué haces ni por qué, es fácil abandonar.</p></div>
+        <div class="caja rv"><p class="n">03</p><h3>Sin nadie al lado</h3><p>Solo, cuando se acaba la motivación se acaba todo. Alguien que te mire y te empuje cambia el resultado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="metodo" aria-labelledby="mtd" style="padding-top:0">
+    <div class="wrap">
+      <p class="k">La solución</p>
+      <h2 class="disp rv" id="mtd">Un plan claro. <em>Y alguien que te lo exige.</em></h2>
+      <p class="lead rv">Así trabajo yo y así lo ves en mi Instagram: rutinas completas con series y repeticiones escritas, la técnica a la vista y una idea fija: no rendirse.</p>
+      <div class="dos">
+        <div class="caja rv"><p class="n">A</p><h3>Rutina escrita</h3><p>Cada ejercicio, con sus series y repeticiones. Sabes qué haces hoy y qué toca mañana.</p></div>
+        <div class="caja rv"><p class="n">B</p><h3>Técnica a la vista</h3><p>Me ves hacer cada movimiento. Lo que enseño lo entreno yo primero.</p></div>
+        <div class="caja rv"><p class="n">C</p><h3>Cabeza de «sin excusas»</h3><p>El cambio cuesta. Te lo digo claro y te acompaño para que no lo dejes a medias.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUTINA: la que él publicó (reel «Si quieres hombros más redondos»), ejercicio a ejercicio -->
+  <section class="rutina" id="rutina" aria-labelledby="rt">
+    <div class="pin">
+      <div class="wrap head">
+        <div>
+          <p class="k">Prueba real · día de hombro</p>
+          <h2 class="disp" id="rt">Si quieres hombros <em style="font-style:normal;color:var(--acc)">más redondos</em></h2>
+          <p class="de"><b>Copia esta rutina completa.</b> Así la entreno yo.</p>
+        </div>
+        <p class="prog" aria-hidden="true"><b id="pn">01</b> / 07</p>
+      </div>
+      <div class="track" id="track">
+        <article class="card"><img src="img/r/x_inclinado.webp" alt="Jhon haciendo press inclinado en máquina" width="720" height="900" loading="lazy"><div class="tx"><p class="n">01</p><h3>Press inclinado</h3><span class="reps">3 × 10–12 reps</span></div></article>
+        <article class="card"><img src="img/r/x_militar.webp" alt="Jhon haciendo press militar con barra" width="720" height="900" loading="lazy"><div class="tx"><p class="n">02</p><h3>Press militar</h3><span class="reps">3 × 6–8 reps</span></div></article>
+        <article class="card"><img src="img/r/x_laterales.webp" alt="Jhon haciendo elevaciones laterales sentado" width="720" height="900" loading="lazy"><div class="tx"><p class="n">03</p><h3>Laterales sentado</h3><span class="reps">3 × 10-10-8 reps</span></div></article>
+        <article class="card"><img src="img/r/x_frontales.webp" alt="Jhon haciendo elevaciones frontales con mancuernas" width="720" height="900" loading="lazy"><div class="tx"><p class="n">04</p><h3>Elevaciones frontales</h3><span class="reps">2 × 10 reps</span></div></article>
+        <article class="card"><img src="img/r/x_posteriores.webp" alt="Jhon de espaldas en la máquina de posteriores" width="720" height="900" loading="lazy"><div class="tx"><p class="n">05</p><h3>Posteriores en máquina</h3><span class="reps">3 × 8–10 reps</span></div></article>
+        <article class="card"><img src="img/r/x_polea.webp" alt="Jhon haciendo posterior en polea" width="720" height="900" loading="lazy"><div class="tx"><p class="n">06</p><h3>Posterior en polea</h3><span class="reps">3 × 10-10-8 reps</span></div></article>
+        <article class="card"><img src="img/r/x_encogimientos.webp" alt="Jhon haciendo encogimientos con barra" width="720" height="900" loading="lazy"><div class="tx"><p class="n">07</p><h3>Encogimientos</h3><span class="reps">3 × 10–12 reps</span></div></article>
+        <article class="card fin"><p class="disp">Guárdala para tu próximo <em>día de hombro.</em></p>
+          <a class="btn sm" href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener">Ver más en mi Instagram <span class="ar" aria-hidden="true">→</span></a></article>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    </div>
+  </section>
+
+  <!-- MENTALIDAD: frases de sus reels, textuales -->
+  <section class="s mente" aria-labelledby="mt">
+    <div class="wrap grid">
+      <div>
+        <p class="k">Cómo pienso</p>
+        <h2 class="disp rv" id="mt">Sin excusas.</h2>
+        <div class="frase rv"><p>El precio de cambiar es alto. <em>El de seguir siendo el mismo es aún mayor.</em></p><small>De uno de mis reels</small></div>
+        <div class="frase rv"><p>El sacrificio de hoy es la <em>recompensa de mañana.</em></p><small>De uno de mis reels</small></div>
+        <div class="frase rv"><p>Lo fácil es ir al gym y levantar pesas. <em>Lo difícil es esto.</em></p><small>De uno de mis reels</small></div>
+      </div>
+      <figure class="rv"><img src="img/cap1_militar.webp" alt="Jhon entrenando press militar en su gimnasio" width="960" height="1200"></figure>
+    </div>
+  </section>
+
+
+  <section class="s" id="paraquien" aria-labelledby="pq">
+    <div class="wrap">
+      <p class="k">Para quién es</p>
+      <h2 class="disp rv" id="pq">¿Es para <em>ti?</em></h2>
+      <div class="pn">
+        <div class="si rv"><h3>Sí, si…</h3><ul>
+          <li>Quieres cambiar de verdad, no probar dos semanas.</li>
+          <li>Estás dispuesto a ponerle esfuerzo, aunque cueste.</li>
+          <li>Quieres saber qué hacer en cada entrenamiento.</li>
+          <li>Necesitas a alguien que te empuje cuando no apetece.</li></ul></div>
+        <div class="no rv"><h3>No, si…</h3><ul>
+          <li>Buscas un atajo o un truco mágico.</li>
+          <li>Quieres resultados sin cambiar nada.</li>
+          <li>Te rindes a la primera semana difícil.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO EMPEZAR -->
+  <section class="s pasos" id="empezar" aria-labelledby="pt">
+    <div class="wrap">
+      <p class="k">Cómo empezar</p>
+      <h2 class="disp rv" id="pt">Tres pasos. <em>El primero, hoy.</em></h2>
+      <ol>
+        <li class="rv"><span class="num">01</span><h3>Escríbeme</h3><p>Un mensaje por Instagram a @jhon_fitcoach. Sin formularios.</p></li>
+        <li class="rv"><span class="num">02</span><h3>Cuéntame tu objetivo</h3><p>Dónde estás hoy y a dónde quieres llegar.</p></li>
+        <li class="rv"><span class="num">03</span><h3>Empezamos</h3><p>Con tu objetivo claro, vamos a por él. Sin rodeos.</p></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <section class="banda" aria-label="Escríbeme"><div class="wrap">
+    <h2 class="rv">El primer paso es <em>un mensaje.</em></h2>
+    <a class="btn" href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Escríbeme por Instagram <span class="ar" aria-hidden="true">→</span></a>
+  </div></section>
+
+  <!-- PRUEBAS -->
+  <section class="s" id="pruebas" aria-labelledby="rs">
+    <div class="wrap">
+      <p class="k">Prueba real</p>
+      <h2 class="disp rv" id="rs">Lo que publico, <em>lo entreno.</em></h2>
+      <p class="lead rv">Nada de fotos de stock. Esto es de mi Instagram: yo, en mi gimnasio, haciendo lo que te digo que hagas.</p>
+      <div class="pruebas">
+        <figure class="rv"><img src="img/cap1_militar.webp" alt="Jhon en press militar" width="960" height="1200" loading="lazy"><figcaption><small>Reel</small>Press militar con barra</figcaption></figure>
+        <figure class="rv"><img src="img/cap2_polea.webp" alt="Jhon en posterior en polea" width="960" height="1200" loading="lazy"><figcaption><small>Reel</small>Posterior en polea</figcaption></figure>
+        <figure class="rv"><img src="img/cap3_laterales.webp" alt="Jhon en laterales sentado" width="960" height="1200" loading="lazy"><figcaption><small>Reel</small>Laterales sentado</figcaption></figure>
+      </div>
+      <p class="rv" style="margin-top:28px"><a class="btn sm" href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener">Ver todos mis reels <span class="ar" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="s" id="trato" aria-labelledby="tr" style="padding-top:0">
+    <div class="wrap">
+      <p class="k">Cómo trabajamos</p>
+      <h2 class="disp rv" id="tr">Tu plan, <em>a tu medida.</em></h2>
+      <div class="trato">
+        <div class="caja big rv"><p class="n">Plan y precio</p><h3>Depende de tu objetivo</h3><p>No es lo mismo ganar músculo que perder grasa o volver a coger ritmo. Cuéntame dónde estás y a dónde quieres llegar y te explico cómo trabajamos y cuánto cuesta.</p></div>
+        <div class="garantia rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>
+          <div><h3>Escribir no te compromete</h3><p>El primer mensaje es solo para conocernos. Sin formularios y sin pagar nada por preguntar.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section class="s" id="preguntas" aria-labelledby="fq" style="padding-top:0">
+    <div class="wrap">
+      <p class="k">Preguntas</p>
+      <h2 class="disp rv" id="fq">Antes de <em>escribirme.</em></h2>
+      <div class="faq">
+        <details open><summary>¿Cuánto cuesta?<i aria-hidden="true"></i></summary><div class="r"><p style="color:var(--mute)">Depende de tu objetivo y de cómo quieras entrenar. Escríbeme por Instagram y te lo cuento con tu caso delante.</p></div></details>
+        <details><summary>¿Es online o presencial?<i aria-hidden="true"></i></summary><div class="r"><p style="color:var(--mute)">Pregúntamelo en el mensaje y te explico cómo trabajamos según dónde estés tú.</p></div></details>
+        <details><summary>¿Necesito experiencia o ir a un gimnasio?<i aria-hidden="true"></i></summary><div class="r"><p style="color:var(--mute)">Cuéntame en el mensaje desde dónde partes y con qué cuentas. Con eso te digo por dónde empezar.</p></div></details>
+        <details><summary>Ya lo he dejado otras veces. ¿Sirve de algo?<i aria-hidden="true"></i></summary><div class="r"><p style="color:var(--mute)">De eso va esto. Lo difícil no es empezar, es no rendirse. Dímelo claro en el mensaje y vamos paso a paso.</p></div></details>
+        <details><summary>¿Cómo empiezo?<i aria-hidden="true"></i></summary><div class="r"><p style="color:var(--mute)">Con un mensaje a @jhon_fitcoach en Instagram. Sin formularios.</p></div></details>
+      </div>
+      <div class="cont rv"><span><b>Instagram</b> · @jhon_fitcoach</span><span><b>Respuesta</b> · por mensaje directo</span></div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="cierre" aria-labelledby="ci">
+    <img src="img/final_frente.webp" alt="Jhon de frente en el gimnasio" width="960" height="1200">
+    <div class="wrap">
+      <p class="k">@jhon_fitcoach</p>
+      <h2 class="disp rv" id="ci">¿Te vas a <em>rendir??</em></h2>
+      <p class="rv">El primer paso es un mensaje. Escríbeme y lo vemos juntos.</p>
+      <a class="btn rv" href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Escríbeme por Instagram <span class="ar" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Jhon Fit | Coach</span>
+    <a href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener">instagram.com/jhon_fitcoach</a>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <span class="who"><img src="img/avatar.webp" alt="" width="96" height="96"><span>Jhon Fit · Coach</span></span>
+  <a class="btn sm" href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener">Escríbeme <span class="ar" aria-hidden="true">→</span></a>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = document.getElementById('hero'), top = document.getElementById('top'), dock = document.getElementById('dock');
+
+  // Entrada del titular
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ hero.classList.add('in'); }); });
+
+  // Vídeo del hero: solo el que se ve, silenciado, tras la carga
+  if(!reduce && !(navigator.connection && navigator.connection.saveData)){
+    window.addEventListener('load', function(){
+      setTimeout(function(){
+        document.querySelectorAll('video.hv').forEach(function(v){
+          if(!v.offsetParent && getComputedStyle(v.parentElement).display === 'none') return;
+          var box = v.parentElement; if(getComputedStyle(box).display === 'none' || getComputedStyle(v).display === 'none') return;
+          v.muted = true; v.src = v.getAttribute('data-src');
+          v.addEventListener('playing', function(){ var im = box.querySelector('img'); if(im) im.style.visibility = 'hidden'; }, {once:true});
+          var p = v.play(); if(p && p.catch) p.catch(function(){});
+        });
+      }, 300);
+    });
+  }
+
+  // Apariciones
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -10% 0px'}) : null;
+  var rvs = document.querySelectorAll('.rv');
+  // Todo se ve por defecto (sin JS, sin scroll, en capturas). Solo cuando la persona empieza a bajar se ocultan
+  // las piezas que aún están por debajo de la pantalla, para que entren al llegar; lo que ya está a la vista no se toca.
+  rvs.forEach(function(el){ el.classList.add('in'); });
+  if(io && !reduce){
+    var armado = false;
+    window.addEventListener('scroll', function(){
+      if(armado) return; armado = true;
+      var alto = window.innerHeight;
+      rvs.forEach(function(el){
+        if(el.getBoundingClientRect().top < alto) return;
+        el.classList.remove('in');
+        var sib = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
+        el.style.transitionDelay = Math.min(sib, 4) * 0.08 + 's';
+        io.observe(el);
+      });
+      document.documentElement.classList.add('anim');
+    }, {passive:true});
+  }
+
+  // Rutina horizontal ligada al scroll
+  var sec = document.getElementById('rutina'), track = document.getElementById('track'), bar = document.getElementById('bar'), pn = document.getElementById('pn');
+  var cards = track.children, ticking = false;
+  function frame(){
+    ticking = false;
+    var y = window.scrollY;
+    top.classList.toggle('on', y > 40);
+    dock.classList.toggle('on', y > window.innerHeight * 0.7);
+    if(reduce) return;
+    var r = sec.getBoundingClientRect(), total = sec.offsetHeight - window.innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / total));
+    var max = track.scrollWidth - window.innerWidth;
+    track.style.transform = 'translate3d(' + (-p * Math.max(0, max)) + 'px,0,0)';
+    bar.style.transform = 'scaleX(' + p + ')';
+    var n = Math.min(7, Math.floor(p * 7.4) + 1);
+    pn.textContent = (n < 10 ? '0' : '') + n;
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  frame();
+})();
+</script>
+</body>
+</html>

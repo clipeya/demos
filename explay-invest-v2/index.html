@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<title>Explay Invest · WhatsApp que contesta solo, CRM y visitas en tu Calendar · Clipeya</title>
+<meta name="description" content="Demo privada para Explay Invest: las 5 opciones de su menú de WhatsApp, siguiendo solas hasta la visita o la llamada.">
+<meta name="theme-color" content="#06080C">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Demo Explay Invest · embudo 3D. Misma plantilla que la demo inmobiliaria aprobada (escena 3D fija que cambia con el scroll, hero → bloques → propuesta).
+   Paleta: noche #06080C, luz de ventana #FFC97A, volt #CCFF00 (lo que contesta el embudo). */
+:root{
+  --noche:#06080C; --noche-2:#0C1018; --linea:rgba(255,255,255,.10); --linea-2:rgba(255,255,255,.18);
+  --texto:#F3F4F1; --gris:#A3A9B3; --luz:#FFC97A; --volt:#CCFF00; --volt-tinta:#0A0C06;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --wrap:min(1240px,100vw - 2*clamp(20px,4vw,56px)); --r:14px; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--noche);color:var(--texto);font-family:var(--f);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit} img{display:block;max-width:100%}
+#escena{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;display:block}
+.respaldo{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 80% at 70% 30%,#16203a 0%,#06080C 60%)}
+.velo{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,12,.94) 0%,rgba(6,8,12,.8) 40%,rgba(6,8,12,.35) 55%,rgba(6,8,12,0) 68%)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--volt);color:var(--volt-tinta);padding:10px 14px;border-radius:8px;font-weight:700}
+.skip:focus{top:12px}
+header.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px max(clamp(20px,4vw,56px),calc((100vw - 1240px)/2));background:linear-gradient(180deg,rgba(6,8,12,.85),rgba(6,8,12,0))}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.marca i{width:22px;height:22px;border-radius:50%;border:3px solid var(--volt);display:inline-block}
+.marca span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--gris);letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:17px;
+  text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background-color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(0) scale(.98)}
+.btn.prim{background:var(--volt);color:var(--volt-tinta);box-shadow:0 10px 40px rgba(204,255,0,.18)}
+.btn.prim:hover{box-shadow:0 14px 50px rgba(204,255,0,.30)}
+.btn.sec{background:rgba(255,255,255,.06);color:var(--texto);border:1px solid var(--linea-2);backdrop-filter:blur(10px)}
+.btn.sec:hover{background:rgba(255,255,255,.12)}
+.btn.chico{min-height:44px;padding:0 18px;font-size:15px}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+main{position:relative;z-index:2}
+section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 80px}
+.wrap{width:var(--wrap);margin:0 auto}
+.col{max-width:580px}
+.kick{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--volt);margin:0 0 18px}
+h1{font-size:clamp(40px,4.5vw,64px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:0 0 22px}
+h1 em{font-style:normal;color:var(--luz)}
+h2{font-size:clamp(32px,4.4vw,58px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:0 0 18px}
+h2 em{font-style:normal;color:var(--volt)} h2 b{color:var(--luz);font-weight:900}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#D6D9DE;margin:0 0 30px;max-width:52ch}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.prueba{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:15px;color:var(--gris)}
+.prueba b{color:var(--texto);font-size:18px}
+.estrellas{color:var(--luz);letter-spacing:2px}
+/* contador de horas */
+.horas{display:flex;align-items:baseline;gap:14px;margin:0 0 22px}
+.horas .n{font-size:clamp(64px,9vw,120px);font-weight:900;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;color:var(--luz);transition:color .6s}
+.horas .de{font-size:22px;color:var(--gris);font-weight:600}
+.horas.todo .n{color:var(--volt)}
+.semana{display:grid;grid-template-columns:52px repeat(24,1fr);gap:3px;max-width:560px;margin:0 0 26px}
+.semana span{height:12px;border-radius:2px;background:rgba(255,255,255,.07)}
+.semana span.on{background:var(--luz)}
+.semana b{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--gris);line-height:12px}
+.horas.todo + .semana span{background:var(--volt)}
+.semana span{transition:background-color .5s}
+.horario{font-size:15px;color:var(--gris);margin:0}
+.horario a{color:var(--gris)}
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.panel{background:rgba(12,16,24,.74);border:1px solid var(--linea);border-radius:var(--r);padding:clamp(22px,2.6vw,34px);}
+.campo{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.campo:first-child{padding-top:0}
+.campo label{font-size:15px;color:#D6D9DE}
+.campo output,.campo .fijo{font-family:var(--mono);font-size:15px;color:var(--texto);text-align:right;white-space:nowrap}
+.campo input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--volt);height:28px;margin:0}
+.campo small{grid-column:1/-1;color:var(--gris);font-size:13px}
+.resultado{margin-top:22px}
+.resultado .cifra{font-size:clamp(48px,6vw,78px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--volt);font-variant-numeric:tabular-nums}
+.resultado p{margin:8px 0 0;color:var(--gris);font-size:15px}
+.nota{font-size:13px;color:var(--gris);margin:14px 0 0}
+/* embudo */
+#embudo{align-items:flex-start;padding-top:92px}
+.pasos{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.lista{list-style:none;margin:0;padding:0;counter-reset:p}
+.lista li{border-top:1px solid var(--linea)}
+.lista li:last-child{border-bottom:1px solid var(--linea)}
+.lista button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;width:100%;padding:16px 4px;cursor:pointer;min-height:44px}
+.lista button:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+.lista .num{font-family:var(--mono);font-size:13px;color:var(--gris);padding-top:5px}
+.lista .t{font-size:clamp(19px,1.6vw,23px);font-weight:800;letter-spacing:-.01em;transition:color .25s}
+.lista .d{grid-column:2;color:var(--gris);font-size:15px;max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.lista li.on .t{color:var(--volt)} .lista li.on .num{color:var(--volt)} .lista li.on .d{max-height:120px}
+.lista button:hover .t{color:#fff}
+.vista{position:sticky;top:96px}
+.pieza{display:none}
+.vista .pieza{background:rgba(8,11,17,.95);border:1px solid var(--linea);border-radius:var(--r);padding:18px}
+@media (min-width:901px){#embudo .pasos{grid-template-columns:minmax(0,.85fr) minmax(0,.6fr) minmax(0,.95fr)} #embudo .lista{grid-column:1} #embudo .vista{grid-column:3;grid-row:1}}
+.pieza.on{display:block;animation:entra .6s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.etq{position:relative;z-index:1;font-family:var(--mono);font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+/* 1 anuncio */
+.anuncio{max-width:400px;background:#fff;color:#111;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.anuncio .cab{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:14px}
+.anuncio .cab i{width:34px;height:34px;border-radius:50%;background:#0d2c54;display:inline-block}
+.anuncio .cab b{display:block} .anuncio .cab span{color:#666;font-size:12px}
+.anuncio p{margin:0;padding:0 14px 12px;font-size:14px;line-height:1.4}
+.anuncio .foto{aspect-ratio:1/1;overflow:hidden} .anuncio .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.anuncio:hover .foto img{transform:scale(1.03)}
+.anuncio .pie{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#f2f3f5;font-size:13px}
+.anuncio .pie b{font-size:15px} .anuncio .pie span.cta{background:#e4e6eb;padding:8px 12px;border-radius:6px;font-weight:700}
+/* 2 landing en móvil */
+.movil{width:300px;aspect-ratio:9/19;border-radius:38px;padding:10px;background:#101318;border:1px solid var(--linea-2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.movil .pant{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column}
+.movil .pant .f{height:46%;position:relative} .movil .pant .f img{width:100%;height:100%;object-fit:cover}
+.movil .pant .c{padding:16px;display:flex;flex-direction:column;gap:10px}
+.movil .pant h4{margin:0;font-size:22px;line-height:1.05;letter-spacing:-.02em}
+.movil .pant .in{border:1px solid #d5d7db;border-radius:10px;padding:12px;font-size:13px;color:#777}
+.movil .pant .bt{background:#0d2c54;color:#fff;border-radius:10px;padding:12px;font-size:14px;font-weight:700;text-align:center}
+.movil .pant small{font-size:11px;color:#666}
+/* 3 WhatsApp */
+.chat{max-width:420px;border-radius:18px;overflow:hidden;background:#0b141a;border:1px solid var(--linea-2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.chat .cab{background:#1f2c34;padding:9px 16px;display:flex;gap:10px;align-items:center;font-size:15px}
+.chat .cab i{width:34px;height:34px;border-radius:50%;background:#0d2c54;display:inline-block}
+.chat .cab span{display:block;font-size:12px;color:#8696a0}
+.chat .cuerpo{padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.32}
+.chat .dia{align-self:center;background:#182229;color:#8696a0;font-size:12px;padding:4px 10px;border-radius:8px}
+.m{max-width:84%;padding:6px 10px;border-radius:10px;opacity:0;transform:translateY(6px)}
+.m.vis{opacity:1;transform:none;transition:opacity .4s,transform .4s var(--ease)}
+.m.el{align-self:flex-end;background:#005c4b} .m.yo{align-self:flex-start;background:#202c33}
+.m time{display:block;text-align:right;font-size:11px;color:#8fa3ad;margin-top:0;line-height:1.2}
+/* 4 CRM */
+.crm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.crm .colu{background:rgba(12,16,24,.96);border:1px solid var(--linea);border-radius:12px;padding:10px;min-height:280px;backdrop-filter:blur(10px)}
+.crm h5{margin:0 0 10px;font-family:var(--mono);font-weight:400;font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+.crm .tar{background:#141a24;border:1px solid var(--linea);border-radius:8px;padding:9px;font-size:13px;margin-bottom:8px;transition:transform .25s var(--ease),border-color .25s}
+.crm .tar:hover{transform:translateY(-2px);border-color:var(--volt)}
+.crm .tar b{display:block;font-size:13px} .crm .tar span{color:var(--gris);font-size:12px}
+.crm .tar.nueva{border-color:var(--volt)}
+/* 5 seguimiento */
+.linea{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--linea-2);max-width:460px}
+.linea li{position:relative;padding:0 0 22px}
+.linea li::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--noche);border:2px solid var(--volt)}
+.linea b{display:block;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--volt);text-transform:uppercase;letter-spacing:.05em}
+.linea p{margin:4px 0 0;font-size:15px;color:#D6D9DE}
+/* 6 medición */
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:480px}
+.cifras div{background:rgba(12,16,24,.96);border:1px solid var(--linea);border-radius:12px;padding:16px;backdrop-filter:blur(10px)}
+.cifras b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cifras span{font-size:13px;color:var(--gris)}
+.ejemplo{font-size:13px;color:var(--gris);margin:12px 0 0}
+/* propuesta */
+.oferta{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
+.precio{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.precio .n{font-size:clamp(56px,7vw,92px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.precio .t{color:var(--gris)}
+.cuota{font-size:20px;font-weight:700;margin:0 0 20px} .cuota span{color:var(--gris);font-weight:500;font-size:16px}
+.inc{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px}
+.inc li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:16px}
+.inc li::before{content:"";width:9px;height:9px;margin-top:8px;border-radius:2px;background:var(--volt)}
+.condic{font-size:14px;color:var(--gris);margin:0 0 6px}
+.firma{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--linea)}
+.firma img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.firma p{margin:0;line-height:1.3}.firma b{display:block;font-size:16px}.firma span{font-size:14px;color:var(--gris)}
+.cierre .acciones{flex-direction:column;align-items:stretch;max-width:420px}
+footer{position:relative;z-index:2;border-top:1px solid var(--linea);padding:26px 0 40px;font-size:13px;color:var(--gris);background:var(--noche)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+[data-enter]>*{opacity:0;transform:translateY(16px);animation:entra .9s var(--ease) forwards}
+[data-enter]>*:nth-child(2){animation-delay:.08s}[data-enter]>*:nth-child(3){animation-delay:.16s}[data-enter]>*:nth-child(4){animation-delay:.24s}[data-enter]>*:nth-child(5){animation-delay:.32s}
+@media (max-width:900px){
+  .velo{background:linear-gradient(180deg,rgba(6,8,12,0) 0%,rgba(6,8,12,.1) 30%,rgba(6,8,12,.82) 50%,rgba(6,8,12,.94) 72%)}
+  #inicio .wrap{padding-top:34svh}
+  .velo{transition:background-color .6s}
+  body:not(.en-inicio) .velo{background:rgba(6,8,12,.7)}
+  #embudo .lista{background:rgba(6,8,12,.92);border-radius:var(--r);padding:0 12px}
+  section{align-items:flex-end;padding:96px 0 64px}
+  #inicio{min-height:100svh}
+  .calc,.pasos,.oferta{grid-template-columns:1fr}
+  .vista{position:static}
+  .crm{grid-template-columns:repeat(2,minmax(0,1fr))} .crm .colu{min-height:0}
+  .movil{width:260px}
+  .acciones .btn{flex:1 1 100%}
+  .semana{grid-template-columns:40px repeat(24,1fr);gap:2px}
+  .marca span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-enter]>*{opacity:1;transform:none}.m{opacity:1;transform:none}}
+
+/* v2: bloques de venta */
+section.v2{min-height:0;padding:clamp(70px,9vw,120px) 0;display:block}
+section.v2 .wrap>.kick{margin-bottom:14px}
+.v2 .lead{max-width:62ch;color:var(--gris);font-size:18px;margin:0 0 28px}
+.precio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px 0 8px}
+.precio .caja{background:rgba(12,16,24,.78);border:1px solid var(--linea-2);border-radius:var(--r);padding:clamp(22px,2.6vw,34px)}
+.precio .caja.hot{border-color:var(--volt)}
+.precio .imp{font-size:clamp(44px,5.4vw,72px);font-weight:900;letter-spacing:-.04em;line-height:1;margin:10px 0 4px}
+.precio .imp small{font-size:.32em;font-weight:600;color:var(--gris);letter-spacing:0}
+.precio p{margin:6px 0 0;color:var(--gris);font-size:15px}
+.nota{font-size:14px;color:var(--gris);max-width:72ch;margin:14px 0 0}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.tres .panel b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--volt);text-transform:uppercase;margin-bottom:10px}
+.tres .panel h3{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}
+.tres .panel p{margin:0;color:var(--gris);font-size:15px}
+.dias{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--linea-2)}
+.dias li{display:grid;grid-template-columns:110px 1fr 120px;gap:16px;padding:16px 0;border-bottom:1px solid var(--linea);font-size:16px}
+.dias li b{font-family:var(--mono);color:var(--volt);font-size:13px;letter-spacing:.04em}
+.dias li span{color:var(--gris);font-size:14px;text-align:right}
+.garant{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;border:1.5px solid var(--volt);border-radius:var(--r);padding:clamp(22px,2.6vw,34px);background:rgba(204,255,0,.05);margin-top:26px}
+.garant svg{width:48px;height:48px;color:var(--volt)}
+.garant h3{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}.garant p{margin:0 0 8px;color:var(--gris)}
+.faqx{margin-top:26px;border-top:1px solid var(--linea-2)}
+.faqx details{border-bottom:1px solid var(--linea)}
+.faqx summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:62px;padding:16px 0;font-weight:700;font-size:18px}
+.faqx summary::-webkit-details-marker{display:none}
+.faqx summary::after{content:"+";font-size:28px;color:var(--volt);transition:transform .25s}
+.faqx details[open] summary::after{transform:rotate(45deg)}
+.faqx .r{padding:0 0 20px;color:var(--gris);max-width:70ch}
+.banda2{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;border:1px solid var(--linea-2);border-radius:var(--r);padding:clamp(22px,3vw,36px);background:rgba(12,16,24,.78)}
+.banda2 h3{margin:0;font-size:clamp(24px,3vw,36px);letter-spacing:-.025em;max-width:22ch}
+.banda2 .acciones{flex-direction:row}
+.nav-links{display:flex;gap:22px;font-size:14px;color:var(--gris)}.nav-links a{text-decoration:none;padding:10px 0}.nav-links a:hover{color:var(--volt)}
+@media (max-width:860px){.precio,.tres{grid-template-columns:1fr}.dias li{grid-template-columns:90px 1fr}.dias li span{display:none}.nav-links{display:none}.garant{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="en-inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="respaldo" aria-hidden="true"></div>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div class="velo" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="marca" href="#inicio"><i aria-hidden="true"></i>Clipeya <span>para Explay Invest</span></a>
+  <nav class="nav-links" aria-label="Secciones"><a href="#embudo">Cómo funciona</a><a href="#precio">Precio</a><a href="#garantia">Garantía</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn prim chico" href="../explay-invest/propuesta/">Ver la propuesta</a>
+</header>
+
+<main id="contenido">
+  <!-- 1 · HERO: el edificio de la semana. Cada ventana es una hora (7 plantas = 7 días, 24 ventanas = 24 horas). -->
+  <section id="inicio" data-modo="horario" data-cam="0">
+    <div class="wrap"><div class="col" data-enter>
+      <p class="kick">Explay Invest · casas y chalets</p>
+      <h1>Quien busca un chalet escribe a cualquier hora. <em>Vuestro menú ya sabe qué quiere.</em></h1>
+      <p class="lead">Vuestro WhatsApp ya separa en 5 opciones a quien compra, vende, pide visita o hipoteca. Este es el embudo que sigue cada opción sola, a cualquier hora, hasta la visita o la llamada con Rubén.</p>
+      <div class="acciones"><a class="btn prim" href="#horas">Ver la semana a oscuras</a><a class="btn sec" href="#coste">Calcular lo que hay en juego</a><a class="btn sec" href="#precio">Ver precio y qué incluye</a></div>
+      <p class="prueba"><span class="estrellas" aria-hidden="true">1·2·3·4·5</span><span><b>5 opciones</b> en vuestro menú de WhatsApp, hoy</span></p>
+    </div></div>
+  </section>
+
+  <!-- 2 · LAS HORAS: 40 encendidas (horario de ejemplo) frente a 168 -->
+  <section id="horas" data-modo="horario" data-cam="1">
+    <div class="wrap"><div class="col">
+      <p class="kick">Una semana, hora a hora</p>
+      <div class="horas" id="horasCaja"><span class="n" id="horasN">40</span><span class="de">de 168 horas con alguien al otro lado</span></div>
+      <div class="semana" id="semana" aria-label="Horas abiertas de lunes a domingo, horario de ejemplo"></div>
+      <h2>Un domingo por la noche, el «1. Quiero comprar» <b>espera hasta el lunes.</b></h2>
+      <p class="lead">Quien busca casa mira anuncios cuando tiene un rato: de noche, en fin de semana. Pulsa una opción del menú y, si la conversación se queda ahí hasta el lunes, la visita se la lleva quien responde antes.</p>
+      <p class="horario">Horario de ejemplo, no el vuestro: lunes a viernes 9:00–14:00 y 16:00–19:00. Al montarlo se pone el real.</p>
+    </div></div>
+  </section>
+
+  <!-- 3 · LO QUE HAY EN JUEGO: calculadora con barras de ejemplo -->
+  <section id="coste" data-modo="coste" data-cam="2">
+    <div class="wrap calc">
+      <div>
+        <p class="kick">Lo que hay en juego, en euros</p>
+        <h2>Una casa de <span id="hPrecio"></span> al <span id="hPct"></span> son <em id="hHon"></em> de honorarios.</h2>
+        <p class="lead">Mueve las barras con vuestros números. Las cuatro empiezan en valores de ejemplo, no en datos de Explay Invest.</p>
+      </div>
+      <div class="panel" id="calculadora">
+        <div class="campo"><label for="c1">Consultas que llegan fuera de horario al mes</label><output id="o1" for="c1">6</output><input type="range" id="c1" min="1" max="40" value="6"></div>
+        <div class="campo"><label for="c2">De cada 10, las que acaban en visita</label><output id="o2" for="c2">3</output><input type="range" id="c2" min="1" max="10" value="3"></div>
+        <div class="campo"><label for="c3">Precio medio de la casa</label><output id="o3" for="c3"></output><input type="range" id="c3" min="150000" max="2000000" step="25000" value="650000"></div>
+        <div class="campo"><label for="c4">Vuestros honorarios</label><output id="o4" for="c4">3 %</output><input type="range" id="c4" min="1" max="6" step="0.5" value="3"></div>
+        <div class="campo"><label>Visitas al mes con estos números</label><span class="fijo" id="visitas"></span><small>Consultas fuera de horario × las que acaban en visita.</small></div>
+        <div class="resultado"><div class="cifra" id="cifra"></div><p>al mes en honorarios detrás de esas visitas, con estos números de ejemplo</p></div>
+        <p class="nota">Las cuatro barras empiezan en números de ejemplo, no en una previsión: cambiadlas por los vuestros.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · EL EMBUDO COMPLETO: las 168 ventanas se encienden; seis piezas -->
+  <section id="embudo" data-modo="embudo" data-cam="3">
+    <div class="wrap">
+      <p class="kick">El embudo completo, montado para Explay Invest</p>
+      <h2>Las 5 opciones del menú, <em>siguiendo solas</em> hasta la visita con Rubén.</h2>
+      <div class="pasos">
+        <ol class="lista" id="lista">
+          <li class="on"><button type="button" data-p="0" aria-expanded="true"><span class="num">01</span><span class="t">Anuncios a quien busca chalet</span><span class="d">Casas de alto nivel en Instagram y Facebook, a gente que busca comprar y puede hacerlo.</span></button></li>
+          <li><button type="button" data-p="1" aria-expanded="false"><span class="num">02</span><span class="t">Página de cada casa</span><span class="d">Fotos, lo esencial y un botón: «Quiero verla». Lleva a vuestro WhatsApp con la casa ya escrita.</span></button></li>
+          <li><button type="button" data-p="2" aria-expanded="false"><span class="num">03</span><span class="t">WhatsApp que sigue el menú a las 23:40</span><span class="d">Comprar: presupuesto, zona e hipoteca, y la visita reservada. Vender: la valoración. Hipoteca al 100 %: ingresos y ahorro, y la llamada.</span></button></li>
+          <li><button type="button" data-p="3" aria-expanded="false"><span class="num">04</span><span class="t">CRM con cada opción en su paso</span><span class="d">Compradores, vendedores e hipotecas: nuevo, cualificado, visita o llamada, reserva.</span></button></li>
+          <li><button type="button" data-p="4" aria-expanded="false"><span class="num">05</span><span class="t">Seguimiento sin olvidos</span><span class="d">Respuesta en minutos y, si no contesta en 24 h, un WhatsApp. Cada aviso, con su nombre y su casa.</span></button></li>
+          <li><button type="button" data-p="5" aria-expanded="false"><span class="num">06</span><span class="t">Medición en euros</span><span class="d">Cuánto cuesta cada visita agendada y cuántas acaban en reserva.</span></button></li>
+        </ol>
+        <div class="vista" aria-live="polite">
+          <div class="pieza on" data-p="0">
+            <p class="etq">Anuncio en Instagram y Facebook · de ejemplo · foto de muestra</p>
+            <div class="anuncio"><div class="cab"><i aria-hidden="true"></i><div><b>Explay Invest</b><span>Publicidad</span></div></div>
+              <p>Chalet con piscina y terrazas, listo para entrar a vivir. ¿Lo quieres ver este fin de semana? Te lo enseñamos en persona.</p>
+              <div class="foto"><img src="img/villa1.jpg" alt="Chalet moderno de muestra" loading="lazy"></div>
+              <div class="pie"><div><span>WhatsApp · Explay Invest</span><br><b>Pide tu visita</b></div><span class="cta">Enviar mensaje</span></div></div>
+          </div>
+          <div class="pieza" data-p="1">
+            <p class="etq">Página de la casa en el móvil · de ejemplo · foto de muestra</p>
+            <div class="movil"><div class="pant"><div class="f"><img src="img/villa2.jpg" alt="Chalet de muestra con jardín" loading="lazy"></div>
+              <div class="c"><h4>Chalet con jardín y garaje doble</h4><div class="in">Tu nombre y tu WhatsApp</div><div class="bt">Quiero verla</div><small>Visita sin compromiso · te contestamos al momento</small></div></div></div>
+          </div>
+          <div class="pieza" data-p="2">
+            <p class="etq">WhatsApp de Explay Invest · conversación de ejemplo</p>
+            <div class="chat"><div class="cab"><i aria-hidden="true"></i><div>Explay Invest<span>en línea · domingo por la noche</span></div></div>
+              <div class="cuerpo" id="chat">
+                <div class="m el">Hola, gracias por contactar con Explay Invest ¿En qué puedo ayudarte ?<br>1. Quiero comprar un piso<br>2. Quiero vender mi piso<br>3. Quiero agendar una visita<br>4. Quiero un préstamo hipotecario al 100%<br>5. Hablar directamente con Ruben<time>23:40</time></div>
+                <div class="m yo">1<time>23:41</time></div>
+                <div class="m el">Genial. ¿Qué presupuesto manejas, en qué zona buscas y vas a necesitar hipoteca?<time>23:41</time></div>
+                <div class="m yo">Hasta 700 mil, con jardín, y sí, con hipoteca<time>23:43</time></div>
+                <div class="m el">Perfecto. Rubén te enseña chalets así: ¿sábado a las 11:00 o lunes a las 18:00?<time>23:43</time></div>
+                <div class="m yo">Sábado a las 11<time>23:44</time></div>
+                <div class="m el">Hecho: sábado a las 11:00. El viernes te lo recordamos por aquí.<time>23:44</time></div>
+              </div></div>
+          </div>
+          <div class="pieza" data-p="3">
+            <p class="etq">CRM de Explay Invest · datos de ejemplo</p>
+            <div class="crm">
+              <div class="colu"><h5>Nuevo</h5><div class="tar nueva"><b>1 · Comprar</b><span>Domingo 23:40 · WhatsApp</span></div><div class="tar"><b>2 · Vender</b><span>Lunes 7:12 · anuncio</span></div></div>
+              <div class="colu"><h5>Cualificado</h5><div class="tar"><b>Comprar · hasta 700 mil</b><span>Con hipoteca</span></div><div class="tar"><b>4 · Hipoteca al 100 %</b><span>Ingresos y ahorro apuntados</span></div></div>
+              <div class="colu"><h5>Visita o llamada</h5><div class="tar"><b>Chalet con piscina</b><span>Sábado 11:00 · visita</span></div><div class="tar"><b>Hipoteca al 100 %</b><span>Martes 17:00 · llamada con Rubén</span></div></div>
+              <div class="colu"><h5>Reserva</h5><div class="tar"><b>Chalet con jardín</b><span>Arras firmadas</span></div></div>
+            </div>
+          </div>
+          <div class="pieza" data-p="4">
+            <p class="etq">Seguimiento automático · de ejemplo</p>
+            <ol class="linea">
+              <li><b>Minutos después · al pulsar una opción</b><p>Las preguntas de esa opción: de compra, de venta o de hipoteca.</p></li>
+              <li><b>24 h · si no ha contestado</b><p>Un WhatsApp con una sola propuesta: la visita o la llamada.</p></li>
+              <li><b>Día anterior a la visita</b><p>Recordatorio por WhatsApp, con la dirección de la casa.</p></li>
+              <li><b>Día 2 tras la visita</b><p>Casas parecidas dentro de su presupuesto y su zona.</p></li>
+              <li><b>Día 7</b><p>«¿Lo hablamos?» con dos huecos para una llamada con Rubén.</p></li>
+            </ol>
+          </div>
+          <div class="pieza" data-p="5">
+            <p class="etq">Panel del mes · cifras de ejemplo</p>
+            <div class="cifras"><div><b>31</b><span>consultas por WhatsApp</span></div><div><b>18</b><span>fuera de horario</span></div><div><b>9</b><span>visitas hechas</span></div><div><b>2</b><span>reservas firmadas</span></div></div>
+            <p class="ejemplo">Estas cifras son un ejemplo, no una previsión. En vuestro panel salen las vuestras, desde el primer día.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · PROPUESTA: precio de TARIFAS.json (precio cerrado por Gerard 10-dic) y la acción -->
+
+  <!-- v2 · BANDA DE LLAMADA tras el embudo -->
+  <section class="v2" id="verlo" data-modo="embudo" data-cam="4">
+    <div class="wrap">
+      <div class="banda2">
+        <h3>¿Lo quieres ver con vuestros datos y no con los de ejemplo?</h3>
+        <div class="acciones"><a class="btn prim" href="../explay-invest/crm/">Ver el CRM de ejemplo</a><a class="btn sec" href="#precio">Ver precio</a></div>
+      </div>
+      <p class="nota">El CRM de ejemplo lleva contactos y conversaciones inventados, solo para que veas cómo queda. Al montarlo, se llena con los vuestros.</p>
+    </div>
+  </section>
+
+  <!-- v2 · OFERTA Y PRECIO (los de la propuesta del 9-dic; nada nuevo) -->
+  <section class="v2" id="precio" data-modo="embudo" data-cam="4">
+    <div class="wrap">
+      <p class="kick">Qué se monta y cuánto cuesta</p>
+      <h2>Tres piezas, <em>un precio claro.</em></h2>
+      <p class="lead">Lo que se monta es esto: un WhatsApp que contesta al momento, un CRM donde queda cada contacto y las visitas en vuestro Google Calendar. Lo demás del embudo se puede añadir más adelante si lo queréis.</p>
+      <div class="tres">
+        <div class="panel"><b>01 · WhatsApp</b><h3>Contesta solo</h3><p>Respuesta automática en ManyChat: pregunta presupuesto, zona y qué busca, y manda a reservar visita.</p></div>
+        <div class="panel"><b>02 · Calendar</b><h3>La visita cae sola</h3><p>Página de reservas en vuestro Google Calendar (gratis). La visita queda agendada sin llamadas de ida y vuelta.</p></div>
+        <div class="panel"><b>03 · CRM</b><h3>Cada lead, en su tramo</h3><p>Panel con cada contacto, su conversación y sus visitas, de nuevo a reserva.</p></div>
+      </div>
+      <div class="precio">
+        <div class="caja hot"><p class="kick" style="margin:0">Puesta en marcha</p><div class="imp">400 € <small>+ IVA</small></div><p>Un solo pago al principio. Con IVA, 484 €.</p></div>
+        <div class="caja"><p class="kick" style="margin:0">Mantenimiento mensual</p><div class="imp">150 € <small>/ mes + IVA</small></div><p>Con IVA, 181,50 €. Mínimo 3 meses. Mantenimiento de todo (WhatsApp, CRM y Calendar) y mejoras.</p></div>
+      </div>
+      <p class="nota">ManyChat Pro va incluido en la cuota: no pagas nada aparte por él. Aparte solo van los mensajes de WhatsApp que cobre Meta, si los hay. Pago 100 % por adelantado: la instalación antes de empezar y la cuota al principio de cada mes, por transferencia. Precios sin IVA (el 21 % va aparte). Antes de empezar se firma un contrato con estas mismas condiciones. Propuesta válida hasta el 21 de diciembre de 2026.</p>
+      <div class="acciones" style="margin-top:26px;flex-direction:row"><a class="btn prim" href="../explay-invest/propuesta/">Aceptar la propuesta</a><a class="btn sec" id="waPrecio" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+    </div>
+  </section>
+
+  <!-- v2 · CÓMO EMPEZAMOS (los plazos que ya salen en la hoja de pago) -->
+  <section class="v2" id="empezamos" data-modo="embudo" data-cam="4">
+    <div class="wrap">
+      <p class="kick">Después del pago</p>
+      <h2>En cinco días, <em>el primer avance en tu móvil.</em></h2>
+      <ul class="dias">
+        <li><b>Día 1</b><div>Te escribimos para confirmar el pago, el contrato y la persona de contacto.</div><span>Clipeya</span></li>
+        <li><b>Día 1-2</b><div>Rellenas el alta y nos mandas el material.</div><span>Tú</span></li>
+        <li><b>Día 2</b><div>Revisamos que está todo y te decimos qué falta, una sola vez y por escrito.</div><span>Clipeya</span></li>
+        <li><b>Día 3</b><div>Llamada de arranque de 20 minutos: objetivos, dudas y tono.</div><span>Los dos</span></li>
+        <li><b>Día 3-5</b><div>Primera configuración y avance enseñado desde el móvil.</div><span>Clipeya</span></li>
+      </ul>
+      <p class="nota">El plazo exacto va por escrito junto con el enlace de pago, antes de que pagues. Los días cuentan desde que nos das todo el material. Vosotros solo ponéis los accesos y los huecos para las visitas.</p>
+    </div>
+  </section>
+
+  <!-- v2 · GARANTÍA -->
+  <section class="v2" id="garantia" data-modo="embudo" data-cam="4">
+    <div class="wrap">
+      <p class="kick">Garantía y condiciones</p>
+      <h2>Si algo falla, <em>lo arreglamos.</em></h2>
+      <div class="garant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>
+        <div><h3>30 días de ajustes sin coste</h3>
+        <p>Durante 30 días corregimos los fallos sin coste. No prometemos resultados de ventas: prometemos que lo que se monta funciona y que lo ajustamos contigo.</p>
+        <p>Tus contactos son tuyos: te los pasamos cuando quieras. Nunca te pediremos contraseñas ni datos de tarjeta por mensaje.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- v2 · PREGUNTAS -->
+  <section class="v2" id="preguntas" data-modo="embudo" data-cam="4">
+    <div class="wrap">
+      <p class="kick">Preguntas</p>
+      <h2>Antes de <em>decidir.</em></h2>
+      <div class="faqx">
+        <details open><summary>¿Qué tengo que hacer yo?</summary><div class="r">Poner los accesos y los huecos para las visitas, y contarnos cómo contestáis hoy. Lo demás lo montamos nosotros.</div></details>
+        <details><summary>¿Cuánto cuesta y qué incluye?</summary><div class="r">400 € + IVA de puesta en marcha, una vez, y 150 € al mes + IVA de mantenimiento, con mínimo 3 meses. Incluye el WhatsApp con ManyChat, el CRM y las visitas en vuestro Google Calendar.</div></details>
+        <details><summary>¿Pago algo aparte por ManyChat?</summary><div class="r">No. ManyChat Pro va incluido en la cuota. Solo irían aparte los mensajes de WhatsApp que cobre Meta, si los hubiera.</div></details>
+        <details><summary>¿Los contactos son míos?</summary><div class="r">Sí. Te los pasamos cuando quieras.</div></details>
+        <details><summary>¿Y si no me convence cómo queda?</summary><div class="r">Durante 30 días ajustamos lo que haga falta sin coste. No prometemos resultados de ventas.</div></details>
+        <details><summary>¿Puedo añadir más cosas después?</summary><div class="r">Sí. Esto es lo que se monta ahora; cualquier pieza más del embudo se puede añadir más adelante.</div></details>
+        <details><summary>¿Cómo pago?</summary><div class="r">Por transferencia, el 100 % por adelantado. En cuanto aceptas la propuesta te mandamos el importe exacto y el plazo por escrito. No empezamos nada hasta que llega el pago.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="propuesta" class="cierre" data-modo="embudo" data-cam="4">
+    <div class="wrap oferta">
+      <div>
+        <p class="kick">Propuesta para Explay Invest</p>
+        <h2>Tu WhatsApp contesta solo <em>y la visita cae en tu Calendar.</em></h2>
+        <p class="cuota" style="font-size:20px">Lo dejamos montado para vosotros. Las condiciones las vemos juntos en una llamada corta.</p>
+        <ul class="inc"><li>Respuesta automática de WhatsApp en ManyChat: contesta al momento, pregunta presupuesto, zona y qué busca, y manda a reservar</li><li>Visitas en tu Google Calendar con tu página de reservas (gratis)</li><li>CRM y panel: cada contacto con su tramo, su conversación y sus visitas</li><li>Cada mes: mantenimiento de todo (WhatsApp, CRM y Calendar) y mejoras</li></ul>
+        <p class="condic">Vosotros solo ponéis los accesos y los huecos para las visitas. Vuestros contactos son vuestros. Durante 30 días ajustamos lo que haga falta.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 8px;font-size:26px;letter-spacing:-.02em">¿Lo montamos para Explay Invest?</h3>
+        <p style="margin:0 0 20px;color:var(--gris)">Lo vemos en una llamada de 15 minutos y os contamos cómo lo dejamos funcionando.</p>
+        <div class="acciones"><a class="btn prim" href="../explay-invest/propuesta/">Aceptar la propuesta</a><a class="btn sec" id="waLead" href="#" target="_blank" rel="noopener">Lo hablamos por WhatsApp</a></div>
+        <div class="firma"><img src="img/firma.webp" alt="Clipeya" width="52" height="52" loading="lazy"><p><b>Clipeya</b><span>Os lo preparamos nosotros</span></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Propuesta privada para Explay Invest, hecha por Clipeya. Fotos de muestra de Pexels (licencia libre): no son casas de Explay Invest. Texturas de fachada: ambientCG (CC0). Menú de WhatsApp: respuesta automática de Explay Invest. Horario, anuncio, conversación, CRM, calculadora y cifras: de ejemplo.</span></div></footer>
+
+<script>
+/* textos y cuentas de la página (sin dependencias) */
+(function(){
+  // semana: 7 filas x 24 horas; horario DE EJEMPLO (lunes a viernes 9-14 y 16-19 = 40 horas)
+  var DIAS=['L','M','X','J','V','S','D'];
+  function abierta(d,h){ if(d<=4) return (h>=9&&h<=13)||(h>=16&&h<=18); return false; }
+  var s=document.getElementById('semana'), n=0;
+  DIAS.forEach(function(nom,d){ var b=document.createElement('b'); b.textContent=nom; s.appendChild(b);
+    for(var h=0;h<24;h++){ var c=document.createElement('span'); if(abierta(d,h)){c.className='on';n++;} s.appendChild(c);} });
+  window.EXP_ABIERTA=abierta; window.EXP_HORAS=n;
+  // calculadora: todos los importes salen de las barras (valores de inicio de ejemplo)
+  var EUR=String.fromCharCode(8364);
+  function miles(x){ return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+  function pct(x){ return String(x).replace('.',',')+' %'; }
+  function calc(){ var a=+c1.value,b=+c2.value,p=+c3.value,h=+c4.value, vis=a*(b/10), hon=p*(h/100);
+    o1.textContent=a; window.EXP_PERDIDAS=a; o2.textContent=b; o3.textContent=miles(p)+' '+EUR; o4.textContent=pct(h);
+    visitas.textContent=String(Math.round(vis*10)/10).replace('.',',');
+    hPrecio.textContent=miles(p)+' '+EUR; hPct.textContent=pct(h); hHon.textContent=miles(hon)+' '+EUR;
+    cifra.textContent=miles(vis*hon)+' '+EUR; }
+  ['c1','c2','c3','c4'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);}); calc();
+  // pasos del embudo
+  var lis=[].slice.call(document.querySelectorAll('#lista li')), piezas=[].slice.call(document.querySelectorAll('.pieza'));
+  function ver(i){ lis.forEach(function(li,k){li.classList.toggle('on',k===i); li.firstElementChild.setAttribute('aria-expanded',k===i);});
+    piezas.forEach(function(p,k){p.classList.toggle('on',k===i);}); if(i===2) chatear(); window.EXP_PASO=i; }
+  lis.forEach(function(li,k){ li.firstElementChild.addEventListener('click',function(){ver(k);}); });
+  var chatT=[]; function chatear(){ chatT.forEach(clearTimeout); var ms=[].slice.call(document.querySelectorAll('#chat .m'));
+    ms.forEach(function(m){m.classList.remove('vis');}); ms.forEach(function(m,k){chatT.push(setTimeout(function(){m.classList.add('vis');},300+k*650));}); }
+  // modo de la escena y número de horas según la sección visible
+  var caja=document.getElementById('horasCaja'), num=document.getElementById('horasN');
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var sec=e.target;
+      window.EXP_CAM=+sec.dataset.cam; window.EXP_MODO=sec.dataset.modo;
+      document.body.classList.toggle('en-inicio', sec.id==='inicio');
+      var todo=sec.dataset.modo==='embudo'; caja.classList.toggle('todo',todo); num.textContent=todo?'168':String(n); }); },{threshold:.45});
+  document.querySelectorAll('main section').forEach(function(sec){io.observe(sec);});
+  // «La quiero»: se para el 3D para que la página siguiente cargue sin esperar al render
+  document.querySelectorAll('a[href="../explay-invest/propuesta/"]').forEach(function(a){a.addEventListener('click',function(){window.EXP_PARAR=true;});});
+  // WhatsApp de Clipeya con el mensaje escrito
+  var wp=document.getElementById('waPrecio'); if(wp) wp.href='https://wa.me/34600235411?text='+encodeURIComponent('Hola, he visto el precio de Explay Invest y tengo una pregunta.');
+  document.getElementById('waLead').href='https://wa.me/34600235411?text='+encodeURIComponent('Hola, he visto la demo del embudo para Explay Invest y quiero hablarlo.');
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+// GSAP: la cámara 3D sigue al scroll (sin saltos) y cada sección entra una vez. Sin GSAP o con movimiento reducido, queda lo de arriba.
+(function(){
+  if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger); gsap.ticker.lagSmoothing(0);
+  var secs=[].slice.call(document.querySelectorAll('main section')), proxy={v:0};
+  var ir=gsap.quickTo(proxy,'v',{duration:1.1,ease:'power3.out',onUpdate:function(){window.EXP_CAMF=proxy.v;}});
+  window.EXP_CAMF=0;
+  function camaraDesdeScroll(){
+    var y=scrollY+innerHeight*.5, f=0;
+    for(var i=0;i<secs.length;i++){ var top=secs[i].offsetTop, h=secs[i].offsetHeight;
+      if(y>=top){ var k=Math.min(1,Math.max(0,(y-(top+h*.55))/(h*.45))); f=+secs[i].dataset.cam+(i<secs.length-1?k*(+secs[i+1].dataset.cam-(+secs[i].dataset.cam)):0); } }
+    ir(f);
+  }
+  ScrollTrigger.create({start:0,end:'max',onUpdate:camaraDesdeScroll,onRefresh:camaraDesdeScroll});
+  // entrada de cada sección (no la portada, que ya entra al cargar)
+  secs.slice(1).forEach(function(sec){
+    var el=sec.querySelectorAll('.kick, h2, .lead, .horas, .semana, .panel, #lista li, .pieza.on, .cierre-grid > *');
+    if(!el.length) return;
+    gsap.from(el,{y:28,autoAlpha:0,duration:.8,ease:'power3.out',stagger:.07,scrollTrigger:{trigger:sec,start:'top 72%',once:true}});
+  });
+  // las horas cuentan hasta las del horario de ejemplo al llegar
+  var n=document.getElementById('horasN'), c={v:0}, H=window.EXP_HORAS||40;
+  ScrollTrigger.create({trigger:'#horas',start:'top 65%',once:true,onEnter:function(){ if(n.textContent!==String(H)) return;
+    gsap.to(c,{v:H,duration:1.4,ease:'power2.out',onUpdate:function(){ if(n.textContent!=='168') n.textContent=Math.round(c.v); }}); }});
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
