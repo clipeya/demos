@@ -225,6 +225,18 @@ ul,ol{list-style:none}
 .faqs .r{padding:0 0 22px;color:var(--mute);max-width:70ch}
 .cont2{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px;font-size:15px}.cont2 a{border-bottom:2px solid var(--acc)}
 @media (max-width:860px){.pb3,.trust{grid-template-columns:1fr}.pb3 li,.pb3 li+li{padding:22px 0 0;border-left:0}.pb3 li+li{border-top:1px solid var(--line);margin-top:22px}}
+
+/* v2 fotos de Sergi */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:clamp(28px,4vw,48px)}
+.gal figure{position:relative;overflow:hidden;border-radius:8px;background:var(--bg2);margin:0}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .g1{grid-column:span 5;aspect-ratio:1/1}
+.gal .g2{grid-column:span 4;aspect-ratio:1/1}
+.gal .g3{grid-column:span 3;aspect-ratio:3/4}
+.gal .g4{grid-column:span 4;aspect-ratio:1/1}
+.gal .g5{grid-column:span 8;aspect-ratio:3/2}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font:700 11px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:3px}
+@media (max-width:860px){.gal{grid-template-columns:repeat(2,1fr)}.gal .g1,.gal .g2,.gal .g3,.gal .g4{grid-column:span 1}.gal .g5{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -239,6 +251,7 @@ ul,ol{list-style:none}
    <li><a href="#sesiones">Sesiones</a></li>
    <li><a href="#lab">Lab</a></li>
    <li><a href="#quien">Quién es</a></li>
+   <li><a href="#galeria">Galería</a></li>
    <li><a href="#faq">Preguntas</a></li>
   </ul></nav>
   <a class="btn" href="#contacto">Contacto</a>
@@ -264,7 +277,7 @@ ul,ol{list-style:none}
   </div>
   <div class="deck" aria-hidden="true">
    <div class="vinyl" id="vinyl"><div class="lab"><img src="img/logo_k.webp" width="512" height="510" alt=""></div></div>
-   <div class="sleeve"><img src="img/v_vinyl.webp" width="405" height="720" alt="" fetchpriority="high"><span class="lb">Soft.B Masta Music</span></div>
+   <div class="sleeve"><img src="img/s2_collage_voxel.webp" width="1000" height="1000" alt="Collage en estilo voxel de Soft.B Masta con gorra, cascos, vinilos y su nombre en grafiti" fetchpriority="high"><span class="lb">Soft.B Masta Music</span></div>
   </div>
  </div>
 </section>
@@ -431,6 +444,22 @@ ul,ol{list-style:none}
  </div>
 </section>
 
+
+<section class="sec g" id="galeria">
+ <div class="wrap">
+  <div class="sh">
+   <div><p class="k">Galería</p><h2 class="d">Detrás de los beats</h2></div>
+   <p>Sergi, su ciudad, su cabina y su personaje en voxel. Material suyo.</p>
+  </div>
+  <div class="gal">
+   <figure class="g1"><img src="img/s2_retrato_bn.webp" width="1000" height="1000" alt="Retrato en blanco y negro de Sergi con gorro y sudadera" loading="lazy"><figcaption>Soft.B Masta</figcaption></figure>
+   <figure class="g2"><img src="img/s2_dj_voxel.webp" width="1000" height="1000" alt="Ilustración voxel de un DJ pinchando vinilo en un estudio con estanterías de discos" loading="lazy"><figcaption>En el estudio</figcaption></figure>
+   <figure class="g3"><img src="img/s2_azotea_bn.webp" width="1000" height="1000" alt="Sergi en una azotea señalando la ciudad, en blanco y negro" loading="lazy"></figure>
+   <figure class="g4"><img src="img/s2_retrato_calle.webp" width="1000" height="1000" alt="Sergi sentado en la calle con gorro" loading="lazy"></figure>
+   <figure class="g5"><img src="img/s2_hoja_personaje.webp" width="1400" height="933" alt="Hoja de personaje voxel del DJ Soft.B Masta con vistas, expresiones y poses" loading="lazy"><figcaption>Su personaje</figcaption></figure>
+  </div>
+ </div>
+</section>
 
 <section class="sec g" id="faq">
  <div class="wrap">
