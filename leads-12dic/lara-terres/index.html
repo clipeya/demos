@@ -1,0 +1,137 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lara Terrés · Entrenadora online · Demo</title><meta name="description" content="Demo preparada por Clipeya con el material público de Lara Terrés."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(fonts/manrope-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+:root{--bg:#FFFFFF;--cd:#F7F2FA;--tx:#26142F;--mu:#5E4B6B;--ac:#8E2F9C;--ac2:#8E2F9C;--ai:#FFFFFF;--ln:#EADFF0;--ln2:#CDB9D9;--hb:rgba(255,255,255,.92)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.demo{background:#000;color:#fff;font:600 12.5px/1.4 "Manrope",sans-serif;text-align:center;padding:9px 16px;letter-spacing:.01em}
+.demo b{color:#F2B134}
+header.top{position:sticky;top:0;z-index:20;background:var(--hb);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header.top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{font-weight:800;letter-spacing:-.01em;font-size:18px;text-decoration:none}
+.brand img{height:40px;width:auto}
+nav.m{display:flex;gap:26px;font-size:14px;font-weight:600}
+nav.m a{text-decoration:none;opacity:.8}nav.m a:hover{opacity:1}
+@media(max-width:760px){nav.m{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--ac);color:var(--ai);font:800 16px/1 "Manrope",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px var(--ac)}
+.btn.s{min-height:42px;padding:0 18px;font-size:14px}
+.btn.g{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ln2)}
+.k{font:800 12px/1 "Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ac2)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(38px,6.2vw,76px)}h2{font-size:clamp(30px,4.2vw,52px)}h3{font-size:22px;letter-spacing:-.015em}
+p.l{font-size:clamp(18px,1.8vw,21px);color:var(--mu);max-width:56ch}
+section{padding:clamp(64px,9vw,120px) 0}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:28px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 "Manrope",sans-serif;padding:9px 14px;border-radius:999px;background:var(--cd);border:1px solid var(--ln)}
+.stars{color:var(--ac);letter-spacing:2px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:58px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:600 16px/1.35 "Manrope",sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover,.opt.on{border-color:var(--ac);background:var(--cd)}
+.bar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}
+.slot{min-height:48px;border-radius:12px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:700 15px "Manrope",sans-serif;cursor:pointer}
+.slot.on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.days{display:flex;gap:10px;overflow:auto;padding-bottom:4px}
+.day{flex:none;min-width:84px;min-height:64px;border-radius:14px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:700 14px/1.25 "Manrope",sans-serif;cursor:pointer}
+.day small{display:block;font-weight:600;opacity:.65}
+.day.on{border-color:var(--ac);background:var(--cd)}
+input,select,textarea{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:600 16px "Manrope",sans-serif}
+label{display:block;font:700 13px/1 "Manrope",sans-serif;margin:16px 0 8px;opacity:.8}
+select option{color:#000}
+.msg{display:none;margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--cd);border:1.5px dashed var(--ac);font-size:15px;color:var(--mu)}
+.msg.show{display:block}.msg b{color:var(--tx)}
+footer{padding:36px 0 56px;border-top:1px solid var(--ln);font-size:13.5px;color:var(--mu)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+@media(max-width:760px){.sticky{display:block}.sticky .btn{width:100%;box-shadow:0 12px 30px -8px rgba(0,0,0,.45)}body{padding-bottom:84px}}
+
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,7vw,96px)}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}}
+.hero h1 span{color:var(--ac)}
+.ph{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--cd)}.ph img{width:100%;height:100%;object-fit:cover}
+.prog{overflow:hidden;padding:0}.prog img{aspect-ratio:3/2;object-fit:cover;width:100%}.prog div{padding:26px 28px 30px}
+.prog ul{list-style:none;margin:14px 0 0;color:var(--mu);font-size:15.5px}.prog li{padding-left:22px;position:relative;margin:6px 0}.prog li:before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--ac)}
+.quiz{background:#26142F;color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);--tx:#fff;--mu:#D9C7E3;--ln:#42295A;--ln2:#6A4A85;--cd:#34204A;--ac:#E9A6F5;--ai:#26142F}
+.quiz h2{color:#fff}
+.q-box{max-width:620px;margin-top:28px}
+.rev blockquote{font-size:18px;line-height:1.5;color:var(--tx)}.rev cite{display:block;margin-top:14px;font:700 14px "Manrope";font-style:normal;color:var(--mu)}
+.rating{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rating strong{font-size:46px;letter-spacing:-.03em;line-height:1}
+.steps{counter-reset:s}.steps .card:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;margin-bottom:16px}
+</style></head><body>
+<div class="demo">Demo preparada para <b>Lara Terrés</b> con el material público de su web. No es su web oficial · <b>Clipeya</b></div>
+<header class="top"><div class="w"><a class="brand" href="#">Lara Terrés</a><nav class="m"><a href="#programas">Programas</a><a href="#test">¿Cuál es el tuyo?</a><a href="#opiniones">Opiniones</a></nav><a class="btn s" href="#test">Haz el test</a></div></header>
+<section class="hero"><div class="w"><div class="rv">
+<p class="k">Entrenadora personal online para mujeres</p>
+<h1 style="margin:18px 0 22px">Tu cuerpo ha cambiado. <span>Tu plan, también.</span></h1>
+<p class="l">Especialista en perimenopausia y menopausia. Entrenamiento, alimentación y hábitos adaptados a ti, con acompañamiento personal.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 26px"><a class="btn" href="#test">Descubre cuál es tu programa</a><a class="btn g" href="#programas">Ver los dos programas</a></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill"><span class="stars">★★★★★</span> 5,0 · 88 reseñas en Google</span><span class="pill">Doctora en Ciencias de la Salud</span></div></div>
+<div class="ph rv"><img src="img/h.webp" alt="Lara Terrés sentada sobre su esterilla" width="900" height="900" fetchpriority="high"></div></div></section>
+
+<section id="programas" style="background:var(--cd)"><div class="w"><p class="k">Dos programas</p><h2 style="margin:14px 0 40px;max-width:16ch">Uno para cada etapa.</h2>
+<div class="grid g2">
+<article class="card prog rv"><img src="img/am.webp" alt="Mujer entrenando con mancuernas en casa" width="1000" height="667" loading="lazy"><div><p class="k">Perimenopausia</p><h3 style="margin:8px 0 10px;font-size:30px">Amanecer</h3><p style="color:var(--mu)">Para mujeres en perimenopausia que quieren entender su cuerpo y entrenar a su favor.</p><ul><li>Entrenamiento adaptado</li><li>Alimentación y hábitos</li><li>Acompañamiento personal</li></ul></div></article>
+<article class="card prog rv"><img src="img/me.webp" alt="Mujer haciendo sentadillas en su salón" width="1000" height="667" loading="lazy"><div><p class="k">Menopausia</p><h3 style="margin:8px 0 10px;font-size:30px">Metamorfosis</h3><p style="color:var(--mu)">Un plan que une ejercicio, alimentación y hábitos para ganar autonomía y mantener una rutina sostenible.</p><ul><li>Ejercicio, alimentación y hábitos en un solo plan</li><li>Rutina que se puede mantener</li><li>Acompañamiento personal</li></ul></div></article></div></div></section>
+
+<section id="test"><div class="w"><div class="quiz rv"><p class="k" style="color:#E9A6F5">Test de 3 preguntas · 1 minuto</p><h2 style="margin:14px 0 0;max-width:18ch">¿Cuál es tu programa?</h2>
+<div class="q-box" id="qz"><div class="bar"><i id="qb"></i></div><div id="qq"></div></div>
+<div data-slots data-ok="Reserva de ejemplo: llamada con Lara el {dia} a las {hora}. Aquí le llegaría el aviso a Lara con tus respuestas, y a ti la confirmación y un recordatorio." id="res" style="display:none;max-width:620px;margin-top:8px">
+<h3 id="rt" style="margin-bottom:10px"></h3><p id="rp" style="color:var(--mu)"></p><p class="k" style="margin:26px 0 4px;color:#E9A6F5">Reserva tu llamada</p><div class="slotsbox"></div><button type="button" class="btn" data-confirm>Reservar llamada</button><div class="msg"></div></div></div></div></section>
+
+<section id="opiniones" class="rev"><div class="w"><div class="rating rv"><strong>5,0</strong><div><div class="stars" style="font-size:22px">★★★★★</div><div style="color:var(--mu);font-weight:600">88 reseñas en Google</div></div></div>
+<div class="grid g3" style="margin-top:34px">
+<div class="card rv"><blockquote>«Qué suerte haber dado con Lara y qué bien que exista una profesional tan formada»</blockquote><cite>Inma T. · nov 2026</cite></div>
+<div class="card rv"><blockquote>«Literalmente me ha llevado a transformarme»</blockquote><cite>Marianela Manzoni · ago 2026</cite></div>
+<div class="card rv"><blockquote>«Y luego encontré a Lara.»</blockquote><cite>Verónica Madrid de la Cruz · sep 2026</cite></div></div></div></section>
+
+<section style="background:var(--cd)"><div class="w grid g2" style="align-items:center;gap:clamp(28px,5vw,64px)"><div class="ph rv" style="aspect-ratio:3/4"><img src="img/alu.webp" alt="Lara saludando a una alumna al aire libre" width="900" height="1200" loading="lazy"></div><div class="rv"><p class="k">Quién te acompaña</p><h2 style="margin:14px 0 20px">Formación de verdad, trato cercano.</h2>
+<p class="l" style="margin-bottom:22px">Doctora en Ciencias de la Salud, licenciada en Ciencias de la Actividad Física y del Deporte, máster en Nutrición y Alimentación y exdeportista profesional.</p>
+<a class="btn" href="#test">Quiero empezar mi cambio</a></div></div></section>
+
+<section><div class="w"><p class="k">Cómo empezar</p><h2 style="margin:14px 0 36px">Tres pasos, sin compromiso.</h2><div class="grid g3 steps">
+<div class="card rv"><h3>Haces el test</h3><p style="color:var(--mu);margin-top:8px">Tres preguntas y sabes qué programa te encaja.</p></div>
+<div class="card rv"><h3>Reservas tu llamada</h3><p style="color:var(--mu);margin-top:8px">Eliges día y hora. Lara llega a la llamada con tus respuestas delante.</p></div>
+<div class="card rv"><h3>Empiezas tu plan</h3><p style="color:var(--mu);margin-top:8px">Entrenamiento, alimentación y hábitos para ti, con acompañamiento.</p></div></div></div></section>
+<footer><div class="w">Demo de Clipeya con textos, reseñas y fotos públicas de laraterres.es. Contenido y marca de Lara Terrés. Instagram @laraterresb.</div></footer>
+<div class="sticky"><a class="btn" href="#test">Haz el test · 1 minuto</a></div>
+<script>
+(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+setTimeout(function(){document.querySelectorAll('.rv').forEach(function(n){var r=n.getBoundingClientRect();if(r.top<innerHeight)n.classList.add('in')})},60);
+document.querySelectorAll('[data-slots]').forEach(function(box){
+ var hrs=['10:00','12:30','16:00','17:30','18:30','19:30'];
+ var now=new Date();var names=['dom','lun','mar','mié','jue','vie','sáb'];var first=true;
+ var dh='<div class="days">';for(var i=1;i<=7;i++){var t=new Date(now.getTime()+i*864e5);if(t.getDay()==0||t.getDay()==6)continue;dh+='<button type="button" class="day'+(first?' on':'')+'" data-d="'+t.getDate()+'/'+(t.getMonth()+1)+'">'+names[t.getDay()]+'<small>'+t.getDate()+'/'+(t.getMonth()+1)+'</small></button>';first=false}
+ dh+='</div><div class="slots">'+hrs.map(function(x){return '<button type="button" class="slot">'+x+'</button>'}).join('')+'</div>';
+ box.querySelector('.slotsbox').innerHTML=dh;
+ box.addEventListener('click',function(e){var a=e.target.closest('.day');if(a){box.querySelectorAll('.day').forEach(function(z){z.classList.remove('on')});a.classList.add('on')}
+  var s=e.target.closest('.slot');if(s){box.querySelectorAll('.slot').forEach(function(z){z.classList.remove('on')});s.classList.add('on')}
+  if(e.target.closest('[data-confirm]')){var dd=box.querySelector('.day.on'),ss=box.querySelector('.slot.on');var m=box.querySelector('.msg');
+   if(!ss){m.className='msg show';m.innerHTML='Elige una hora para ver cómo queda la reserva.';return}
+   m.className='msg show';m.innerHTML=box.getAttribute('data-ok').replace('{dia}','<b>'+dd.getAttribute('data-d')+'</b>').replace('{hora}','<b>'+ss.textContent+'</b>')}})});
+})();
+
+(function(){var Q=[{q:'¿Cómo está tu regla ahora mismo?',o:[['Sigue, pero irregular',1],['Hace más de un año que no la tengo',2],['No lo tengo claro',0]]},
+{q:'¿Qué es lo que más te cuesta?',o:[['Dormir y mantener la energía',1],['Mantener músculo y peso',2],['No sé por dónde empezar',0]]},
+{q:'¿Cuánto tiempo puedes dedicar al entrenamiento?',o:[['2 días por semana',0],['3 días por semana',0],['4 o más',0]]}];
+var i=0,sc=0,qq=document.getElementById('qq'),bar=document.getElementById('qb');
+function show(){if(i>=Q.length){document.getElementById('qz').style.display='none';var r=document.getElementById('res');r.style.display='block';var meno=sc>=3;
+ document.getElementById('rt').textContent=meno?'Tu programa: Metamorfosis':'Tu programa: Amanecer';
+ document.getElementById('rp').textContent=meno?'Es el programa para la menopausia: ejercicio, alimentación y hábitos en un solo plan.':'Es el programa para la perimenopausia: entrenamiento, alimentación y hábitos adaptados a tu etapa.';return}
+ bar.style.width=(i/Q.length*100+10)+'%';var q=Q[i];qq.innerHTML='<h3 style="margin-bottom:18px;font-size:24px">'+q.q+'</h3><div class="opts">'+q.o.map(function(o,k){return '<button type="button" class="opt" data-k="'+k+'">'+o[0]+'</button>'}).join('')+'</div>'}
+qq.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;b.classList.add('on');sc+=Q[i].o[+b.dataset.k][1];i++;setTimeout(show,220)});show();})();
+</script></body></html>

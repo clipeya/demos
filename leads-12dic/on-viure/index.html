@@ -1,0 +1,119 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On Viure · Inmobiliaria en Sant Cugat · Demo</title><meta name="description" content="Demo preparada por Clipeya con el material público de On Viure."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0A1F35">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(fonts/manrope-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+:root{--bg:#0A1F35;--cd:#10304F;--tx:#F4F7FA;--mu:#B7C6D6;--ac:#F2B134;--ac2:#F2B134;--ai:#231703;--ln:#1B3D61;--ln2:#35597F;--hb:rgba(10,31,53,.92)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.demo{background:#000;color:#fff;font:600 12.5px/1.4 "Manrope",sans-serif;text-align:center;padding:9px 16px;letter-spacing:.01em}
+.demo b{color:#F2B134}
+header.top{position:sticky;top:0;z-index:20;background:var(--hb);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header.top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{font-weight:800;letter-spacing:-.01em;font-size:18px;text-decoration:none}
+.brand img{height:40px;width:auto}
+nav.m{display:flex;gap:26px;font-size:14px;font-weight:600}
+nav.m a{text-decoration:none;opacity:.8}nav.m a:hover{opacity:1}
+@media(max-width:760px){nav.m{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--ac);color:var(--ai);font:800 16px/1 "Manrope",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px var(--ac)}
+.btn.s{min-height:42px;padding:0 18px;font-size:14px}
+.btn.g{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ln2)}
+.k{font:800 12px/1 "Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ac2)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(38px,6.2vw,76px)}h2{font-size:clamp(30px,4.2vw,52px)}h3{font-size:22px;letter-spacing:-.015em}
+p.l{font-size:clamp(18px,1.8vw,21px);color:var(--mu);max-width:56ch}
+section{padding:clamp(64px,9vw,120px) 0}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:28px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 "Manrope",sans-serif;padding:9px 14px;border-radius:999px;background:var(--cd);border:1px solid var(--ln)}
+.stars{color:var(--ac);letter-spacing:2px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:58px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:600 16px/1.35 "Manrope",sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover,.opt.on{border-color:var(--ac);background:var(--cd)}
+.bar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}
+.slot{min-height:48px;border-radius:12px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:700 15px "Manrope",sans-serif;cursor:pointer}
+.slot.on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.days{display:flex;gap:10px;overflow:auto;padding-bottom:4px}
+.day{flex:none;min-width:84px;min-height:64px;border-radius:14px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:700 14px/1.25 "Manrope",sans-serif;cursor:pointer}
+.day small{display:block;font-weight:600;opacity:.65}
+.day.on{border-color:var(--ac);background:var(--cd)}
+input,select,textarea{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:600 16px "Manrope",sans-serif}
+label{display:block;font:700 13px/1 "Manrope",sans-serif;margin:16px 0 8px;opacity:.8}
+select option{color:#000}
+.msg{display:none;margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--cd);border:1.5px dashed var(--ac);font-size:15px;color:var(--mu)}
+.msg.show{display:block}.msg b{color:var(--tx)}
+footer{padding:36px 0 56px;border-top:1px solid var(--ln);font-size:13.5px;color:var(--mu)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+@media(max-width:760px){.sticky{display:block}.sticky .btn{width:100%;box-shadow:0 12px 30px -8px rgba(0,0,0,.45)}body{padding-bottom:84px}}
+
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px);background:radial-gradient(1000px 500px at 85% 0,#17426C 0,transparent 60%)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr}}
+.stat{font-size:clamp(44px,6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ac)}
+.val{background:#fff;color:#0A1F35;border-radius:28px;padding:clamp(24px,4vw,40px);--tx:#0A1F35;--mu:#4A5E73;--ln:#E3EAF1;--ln2:#B9C7D6;--cd:#F1F5F9;--ac:#0A1F35;--ai:#fff}
+.val .bar i{background:#F2B134}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+input[type=range]{padding:0;min-height:36px;accent-color:#F2B134;border:0}
+.fee{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.03em}
+.rv2 blockquote{font-size:18px;line-height:1.5}.rv2 cite{display:block;margin-top:14px;font:700 14px "Manrope";font-style:normal;color:var(--mu)}
+</style></head><body>
+<div class="demo">Demo preparada para <b>On Viure</b> con el material público de su web. No es su web oficial · <b>Clipeya</b></div>
+<header class="top"><div class="w"><a class="brand" href="#"><img src="img/logo.png" alt="On Viure, immobiliària familiar a Sant Cugat" width="87" height="40"></a><nav class="m"><a href="#valorar">Valora tu piso</a><a href="#honorarios">Honorarios</a><a href="#opiniones">Opiniones</a></nav><a class="btn s" href="#valorar">Valoración gratis</a></div></header>
+<section class="hero"><div class="w"><div class="rv"><p class="k">Inmobiliaria familiar · Sant Cugat desde 1980</p>
+<h1 style="margin:18px 0 22px">¿Cuánto vale tu piso en Sant Cugat?</h1>
+<p class="l">Más de 40 años vendiendo en Sant Cugat del Vallès. Cuéntanos tu vivienda y un asesor de la casa te llama con una valoración.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 26px"><a class="btn" href="#valorar">Quiero mi valoración</a><a class="btn g" href="#honorarios">Cuánto cuesta vender</a></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill"><span class="stars">★★★★★</span> 4,8 · 477 reseñas en Google</span><span class="pill">Av. Lluís Companys i Jover 52</span></div></div>
+<div class="val rv" id="valorar"><p class="k" style="color:#8A5C00">Valoración gratuita · 4 pasos</p><div style="margin-top:18px" id="vz"><div class="bar"><i id="vb"></i></div><div id="vq"></div></div>
+<div id="vr" style="display:none"><h3 style="margin-bottom:10px">Dejamos tu valoración en manos de un asesor</h3><div data-slots data-ok="Reserva de ejemplo: llamada con un asesor de On Viure el {dia} a las {hora}. Aquí le llegaría el aviso a la agencia con la ficha del piso y el contacto, y al propietario la confirmación por WhatsApp." style="margin-top:4px"><p style="color:var(--mu)">Elige cuándo quieres que te llamen.</p><div class="slotsbox"></div><label>Tu teléfono</label><input type="tel" placeholder="6XX XXX XXX" aria-label="Teléfono"><div style="height:18px"></div><button type="button" class="btn" data-confirm style="width:100%">Que me llamen</button><div class="msg"></div></div></div></div></div></section>
+
+<section id="honorarios" style="background:var(--cd)"><div class="w calc"><div class="rv"><p class="k">Transparencia</p><h2 style="margin:14px 0 18px;max-width:14ch">Cuánto cuesta vender con nosotros.</h2><p class="l">Nuestros honorarios van entre el 3 % y el 5 % + IVA del precio de venta. Mueve el precio y míralo.</p></div>
+<div class="card rv" style="background:var(--bg)"><label style="margin-top:0">Precio de venta</label><div class="fee" id="pv">450.000 €</div><input type="range" id="rg" min="150000" max="1500000" step="10000" value="450000" aria-label="Precio de venta"><div style="display:flex;justify-content:space-between;margin-top:22px;gap:12px"><div><div style="color:var(--mu);font-size:14px;font-weight:600">Desde el 3 %</div><div class="fee" style="font-size:30px" id="f3"></div></div><div style="text-align:right"><div style="color:var(--mu);font-size:14px;font-weight:600">Hasta el 5 %</div><div class="fee" style="font-size:30px" id="f5"></div></div></div><p style="color:var(--mu);font-size:13.5px;margin-top:14px">+ IVA. Cálculo orientativo con los porcentajes publicados en on-viure.com.</p></div></div></section>
+
+<section><div class="w"><div class="grid g3"><div class="rv"><div class="stat">1980</div><p style="color:var(--mu);margin-top:6px">En Sant Cugat desde entonces. Familiar, de aquí.</p></div><div class="rv"><div class="stat">4,8</div><p style="color:var(--mu);margin-top:6px">de media en Google con 477 reseñas.</p></div><div class="rv"><div class="stat">3-5 %</div><p style="color:var(--mu);margin-top:6px">de honorarios + IVA, publicados sin letra pequeña.</p></div></div></div></section>
+
+<section id="opiniones" class="rv2" style="background:var(--cd)"><div class="w"><p class="k">Lo que dicen de nosotros</p><h2 style="margin:14px 0 36px">Reseñas en Google.</h2><div class="grid g3">
+<div class="card rv" style="background:var(--bg)"><div class="stars">★★★★★</div><blockquote style="margin-top:12px">«Molt macos i gran equip.»</blockquote><cite>Sara Ramos D.</cite></div>
+<div class="card rv" style="background:var(--bg)"><div class="stars">★★★★★</div><blockquote style="margin-top:12px">«L'experiència ha estat molt positiva»</blockquote><cite>Núria Cuevas M.</cite></div>
+<div class="card rv" style="background:var(--bg)"><div class="stars">★★★★★</div><blockquote style="margin-top:12px">«Simplemente encantada»</blockquote><cite>Edith Espigares S.</cite></div></div></div></section>
+
+<section><div class="w" style="text-align:center"><h2 class="rv" style="max-width:18ch;margin:0 auto 22px">Cuando quieras saber cuánto vale tu casa.</h2><p class="l rv" style="margin:0 auto 30px">Sin compromiso. Un asesor de la casa te llama el día y la hora que elijas.</p><a class="btn rv" href="#valorar">Quiero mi valoración</a></div></section>
+<footer><div class="w">Demo de Clipeya con textos, reseñas y logotipo públicos de on-viure.com. Marca de On Viure Sant Cugat. Tel. 936 74 77 76.</div></footer>
+<div class="sticky"><a class="btn" href="#valorar">Valoración gratis</a></div>
+<script>
+(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+setTimeout(function(){document.querySelectorAll('.rv').forEach(function(n){var r=n.getBoundingClientRect();if(r.top<innerHeight)n.classList.add('in')})},60);
+document.querySelectorAll('[data-slots]').forEach(function(box){
+ var hrs=['10:00','12:30','16:00','17:30','18:30','19:30'];
+ var now=new Date();var names=['dom','lun','mar','mié','jue','vie','sáb'];var first=true;
+ var dh='<div class="days">';for(var i=1;i<=7;i++){var t=new Date(now.getTime()+i*864e5);if(t.getDay()==0||t.getDay()==6)continue;dh+='<button type="button" class="day'+(first?' on':'')+'" data-d="'+t.getDate()+'/'+(t.getMonth()+1)+'">'+names[t.getDay()]+'<small>'+t.getDate()+'/'+(t.getMonth()+1)+'</small></button>';first=false}
+ dh+='</div><div class="slots">'+hrs.map(function(x){return '<button type="button" class="slot">'+x+'</button>'}).join('')+'</div>';
+ box.querySelector('.slotsbox').innerHTML=dh;
+ box.addEventListener('click',function(e){var a=e.target.closest('.day');if(a){box.querySelectorAll('.day').forEach(function(z){z.classList.remove('on')});a.classList.add('on')}
+  var s=e.target.closest('.slot');if(s){box.querySelectorAll('.slot').forEach(function(z){z.classList.remove('on')});s.classList.add('on')}
+  if(e.target.closest('[data-confirm]')){var dd=box.querySelector('.day.on'),ss=box.querySelector('.slot.on');var m=box.querySelector('.msg');
+   if(!ss){m.className='msg show';m.innerHTML='Elige una hora para ver cómo queda la reserva.';return}
+   m.className='msg show';m.innerHTML=box.getAttribute('data-ok').replace('{dia}','<b>'+dd.getAttribute('data-d')+'</b>').replace('{hora}','<b>'+ss.textContent+'</b>')}})});
+})();
+
+(function(){var Q=[{q:'¿Qué quieres valorar?',o:['Piso','Casa o adosado','Local o terreno']},{q:'¿En qué zona de Sant Cugat?',o:['Centro','Mira-sol / Valldoreix','Otra zona']},{q:'¿Cuántos metros tiene, más o menos?',o:['Menos de 80 m²','80 a 140 m²','Más de 140 m²']},{q:'¿Para cuándo piensas vender?',o:['Ya mismo','En 3 a 6 meses','Solo quiero saber cuánto vale']}];
+var i=0,qq=document.getElementById('vq'),bar=document.getElementById('vb');
+function show(){if(i>=Q.length){document.getElementById('vz').style.display='none';document.getElementById('vr').style.display='block';return}
+ bar.style.width=(i/Q.length*100+8)+'%';var q=Q[i];qq.innerHTML='<h3 style="margin-bottom:16px;font-size:24px">'+q.q+'</h3><div class="opts">'+q.o.map(function(o){return '<button type="button" class="opt">'+o+'</button>'}).join('')+'</div>'}
+qq.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;b.classList.add('on');i++;setTimeout(show,200)});show();
+var rg=document.getElementById('rg');function f(n){return Math.round(n).toLocaleString('es-ES')+' €'}
+function up(){var v=+rg.value;document.getElementById('pv').textContent=f(v);document.getElementById('f3').textContent=f(v*.03);document.getElementById('f5').textContent=f(v*.05)}rg.addEventListener('input',up);up();})();
+</script></body></html>

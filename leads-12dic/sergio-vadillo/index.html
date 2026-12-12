@@ -1,0 +1,126 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sergio Vadillo · Asesoría online · Demo</title><meta name="description" content="Demo preparada por Clipeya con las tarifas públicas de Sergio Vadillo."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B0C0E">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(fonts/manrope-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+:root{--bg:#0B0C0E;--cd:#15171B;--tx:#F3F4F6;--mu:#A3A9B3;--ac:#C6FF3D;--ac2:#C6FF3D;--ai:#0B0C0E;--ln:#23262C;--ln2:#3A3F48;--hb:rgba(11,12,14,.92)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.demo{background:#000;color:#fff;font:600 12.5px/1.4 "Manrope",sans-serif;text-align:center;padding:9px 16px;letter-spacing:.01em}
+.demo b{color:#F2B134}
+header.top{position:sticky;top:0;z-index:20;background:var(--hb);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header.top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{font-weight:800;letter-spacing:-.01em;font-size:18px;text-decoration:none}
+.brand img{height:40px;width:auto}
+nav.m{display:flex;gap:26px;font-size:14px;font-weight:600}
+nav.m a{text-decoration:none;opacity:.8}nav.m a:hover{opacity:1}
+@media(max-width:760px){nav.m{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--ac);color:var(--ai);font:800 16px/1 "Manrope",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px var(--ac)}
+.btn.s{min-height:42px;padding:0 18px;font-size:14px}
+.btn.g{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ln2)}
+.k{font:800 12px/1 "Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ac2)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(38px,6.2vw,76px)}h2{font-size:clamp(30px,4.2vw,52px)}h3{font-size:22px;letter-spacing:-.015em}
+p.l{font-size:clamp(18px,1.8vw,21px);color:var(--mu);max-width:56ch}
+section{padding:clamp(64px,9vw,120px) 0}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:28px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 "Manrope",sans-serif;padding:9px 14px;border-radius:999px;background:var(--cd);border:1px solid var(--ln)}
+.stars{color:var(--ac);letter-spacing:2px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:58px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:600 16px/1.35 "Manrope",sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover,.opt.on{border-color:var(--ac);background:var(--cd)}
+.bar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}
+.slot{min-height:48px;border-radius:12px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:700 15px "Manrope",sans-serif;cursor:pointer}
+.slot.on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.days{display:flex;gap:10px;overflow:auto;padding-bottom:4px}
+.day{flex:none;min-width:84px;min-height:64px;border-radius:14px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:700 14px/1.25 "Manrope",sans-serif;cursor:pointer}
+.day small{display:block;font-weight:600;opacity:.65}
+.day.on{border-color:var(--ac);background:var(--cd)}
+input,select,textarea{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:600 16px "Manrope",sans-serif}
+label{display:block;font:700 13px/1 "Manrope",sans-serif;margin:16px 0 8px;opacity:.8}
+select option{color:#000}
+.msg{display:none;margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--cd);border:1.5px dashed var(--ac);font-size:15px;color:var(--mu)}
+.msg.show{display:block}.msg b{color:var(--tx)}
+footer{padding:36px 0 56px;border-top:1px solid var(--ln);font-size:13.5px;color:var(--mu)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+@media(max-width:760px){.sticky{display:block}.sticky .btn{width:100%;box-shadow:0 12px 30px -8px rgba(0,0,0,.45)}body{padding-bottom:84px}}
+
+.hero{padding:clamp(48px,8vw,120px) 0 clamp(56px,8vw,110px);background:radial-gradient(900px 480px at 80% -10%,#243300 0,transparent 62%)}
+.hero h1{font-size:clamp(40px,8vw,100px);text-transform:uppercase;letter-spacing:-.035em;line-height:.95}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.plan{display:flex;flex-direction:column;gap:6px}
+.plan.hot{border-color:var(--ac)}
+.plan .pr{font-size:clamp(40px,5vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:10px}
+.plan .pr small{font-size:15px;font-weight:600;color:var(--mu);letter-spacing:0}
+.tabs{display:flex;gap:8px;margin:22px 0 4px;flex-wrap:wrap}
+.tab{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ln2);background:transparent;color:var(--tx);font:700 14px "Manrope";cursor:pointer}.tab.on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.plan ul{list-style:none;margin:16px 0 22px;color:var(--mu);font-size:15px;flex:1}.plan li{padding:7px 0 7px 24px;position:relative;border-top:1px solid var(--ln)}.plan li:before{content:"";position:absolute;left:0;top:1.05em;width:12px;height:2px;background:var(--ac)}
+.tag{display:inline-block;font:800 11px/1 "Manrope";letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:var(--ac);color:var(--ai);align-self:flex-start}
+.tag.o{background:transparent;color:#FFB020;box-shadow:inset 0 0 0 1.5px #FFB020}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.wl{grid-template-columns:1fr}}
+.note{font-size:13.5px;color:var(--mu)}
+</style></head><body>
+<div class="demo">Demo preparada para <b>Sergio Vadillo</b> con las tarifas públicas de su asesoría. No es su web oficial · <b>Clipeya</b></div>
+<header class="top"><div class="w"><a class="brand" href="#">SERGIO VADILLO</a><nav class="m"><a href="#planes">Planes</a><a href="#espera">Lista de espera</a><a href="#consultoria">Consultoría</a></nav><a class="btn s" href="#planes">Ver planes</a></div></header>
+<section class="hero"><div class="w rv"><p class="k">Asesoría online · entrenamiento y nutrición</p><h1 style="margin:20px 0 24px;max-width:13ch">Un plan hecho para <em>tu cuerpo</em>, con seguimiento real.</h1>
+<p class="l">Planificación de entrenamiento y nutrición, corrección de tus ejercicios en vídeo y revisiones periódicas. Online, con plataforma propia y trato directo.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px"><a class="btn" href="#planes">Ver planes y precios</a><a class="btn g" href="#consultoria">Reservar consultoría de 1 h</a></div></div></section>
+
+<section id="planes" style="background:var(--cd);padding-bottom:clamp(64px,9vw,110px)"><div class="w"><p class="k">Planes</p><h2 style="margin:14px 0 8px">Elige tu escalón.</h2><p class="note">Precios con IVA incluido.</p>
+<div class="grid g2" style="margin-top:32px;align-items:stretch">
+<article class="card plan rv" style="background:var(--bg)" id="basic"><span class="tag">Plazas abiertas</span><h3 style="margin-top:10px;font-size:28px">Asesoría ONLINE Basic</h3>
+<div class="tabs"><button class="tab" data-p="590|trimestral" type="button">Trimestral</button><button class="tab" data-p="890|semestral" type="button">Semestral</button><button class="tab on" data-p="1.550|anual" type="button">Anual</button></div>
+<div class="pr" id="pb">1.550 €<small> · plan anual</small></div>
+<ul><li>Programación de entrenamiento y nutrición</li><li>Estrategia y mapa individualizado con revisiones online</li><li>Análisis y corrección de ejercicios en vídeo (1 día a la semana)</li><li>Consultoría por WhatsApp, llamada y videollamada</li><li>Acceso inmediato a la plataforma con recursos y actualizaciones</li></ul>
+<a class="btn" href="#consultoria">Quiero empezar</a></article>
+<article class="card plan hot rv" style="background:var(--bg)" id="premium"><span class="tag o">Completo · lista de espera</span><h3 style="margin-top:10px;font-size:28px">Asesoría ONLINE Premium</h3>
+<div class="tabs"><span class="note" style="padding-top:12px">Trimestral 1.000 € · Semestral 1.500 € · Anual 2.500 €</span></div>
+<div class="pr">2.500 €<small> · plan anual</small></div>
+<ul><li>Estudio avanzado de composición corporal (DEXA)</li><li>Revisiones presenciales en Colmenar de Oreja (Madrid) con plicometrías</li><li>Corrección de ejercicios en vídeo, ilimitada</li><li>Entrenamiento personal y análisis técnico presencial en las revisiones</li><li>Todo lo del plan Basic</li></ul>
+<a class="btn" href="#espera">Apuntarme a la lista de espera</a></article></div></div></section>
+
+<section id="espera"><div class="w wl"><div class="rv"><p class="k">Premium sin plazas</p><h2 style="margin:14px 0 18px;max-width:12ch">Entra en la lista de espera.</h2><p class="l">En cuanto se libere una plaza, Sergio te avisa a ti primero. Sin pago ahora.</p></div>
+<div class="card rv" id="wl"><label style="margin-top:0">Nombre</label><input type="text" placeholder="Tu nombre" aria-label="Nombre"><label>WhatsApp</label><input type="tel" placeholder="6XX XXX XXX" aria-label="WhatsApp"><label>Plan que te interesa</label><select aria-label="Plan"><option>Premium anual</option><option>Premium semestral</option><option>Premium trimestral</option></select><div style="height:20px"></div><button class="btn" type="button" id="wlb" style="width:100%">Apuntarme a la lista</button><div class="msg" id="wlm"><b>Demo:</b> así recibiría Sergio el aviso: «Nuevo en lista de espera Premium: nombre, WhatsApp y plan». Y la persona recibe un mensaje de confirmación.</div></div></div></section>
+
+<section id="consultoria" style="background:var(--cd)"><div class="w wl"><div class="rv"><p class="k">Consultoría online · 1 hora</p><h2 style="margin:14px 0 18px;max-width:14ch">250 € y te llevas un plan claro.</h2><p class="l" style="margin-bottom:22px">Videollamada estratégica para resolver dudas de adelgazamiento, pérdida de grasa, ganancia muscular o hábitos, con revisión de tu estrategia y un resumen detallado después.</p><p class="note">IVA incluido. Si después te inscribes en la Asesoría online, el importe de la consultoría se descuenta.</p></div>
+<div class="card rv" data-slots data-ok="Reserva de ejemplo: consultoría de 1 hora con Sergio el {dia} a las {hora}. Aquí se cobraría la reserva y le llegaría el aviso a Sergio con tus dudas, y a ti la confirmación y un recordatorio." style="background:var(--bg)"><h3>Elige tu hueco</h3><div class="slotsbox"></div><button type="button" class="btn" data-confirm style="width:100%">Reservar consultoría · 250 €</button><div class="msg"></div></div></div></section>
+
+<section><div class="w"><p class="k">Cómo funciona</p><h2 style="margin:14px 0 34px">Del primer mensaje a tu plan.</h2><div class="grid g3">
+<div class="card rv"><h3>1 · Eliges</h3><p style="color:var(--mu);margin-top:8px">Plan Basic, lista de espera Premium o consultoría de una hora.</p></div>
+<div class="card rv"><h3>2 · Pagas y accedes</h3><p style="color:var(--mu);margin-top:8px">Tarjeta, transferencia o Bizum. Acceso inmediato a la plataforma con el detalle de tu plan.</p></div>
+<div class="card rv"><h3>3 · Seguimiento</h3><p style="color:var(--mu);margin-top:8px">Revisiones periódicas, corrección en vídeo y consultas por WhatsApp.</p></div></div></div></section>
+<footer><div class="w">Demo de Clipeya con las tarifas públicas de Sergio Vadillo (su página indica que está en proceso de actualización: comprueba los precios con él). Marca y contenido de Sergio Vadillo.</div></footer>
+<div class="sticky"><a class="btn" href="#planes">Ver planes</a></div>
+<script>
+(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+setTimeout(function(){document.querySelectorAll('.rv').forEach(function(n){var r=n.getBoundingClientRect();if(r.top<innerHeight)n.classList.add('in')})},60);
+document.querySelectorAll('[data-slots]').forEach(function(box){
+ var hrs=['10:00','12:30','16:00','17:30','18:30','19:30'];
+ var now=new Date();var names=['dom','lun','mar','mié','jue','vie','sáb'];var first=true;
+ var dh='<div class="days">';for(var i=1;i<=7;i++){var t=new Date(now.getTime()+i*864e5);if(t.getDay()==0||t.getDay()==6)continue;dh+='<button type="button" class="day'+(first?' on':'')+'" data-d="'+t.getDate()+'/'+(t.getMonth()+1)+'">'+names[t.getDay()]+'<small>'+t.getDate()+'/'+(t.getMonth()+1)+'</small></button>';first=false}
+ dh+='</div><div class="slots">'+hrs.map(function(x){return '<button type="button" class="slot">'+x+'</button>'}).join('')+'</div>';
+ box.querySelector('.slotsbox').innerHTML=dh;
+ box.addEventListener('click',function(e){var a=e.target.closest('.day');if(a){box.querySelectorAll('.day').forEach(function(z){z.classList.remove('on')});a.classList.add('on')}
+  var s=e.target.closest('.slot');if(s){box.querySelectorAll('.slot').forEach(function(z){z.classList.remove('on')});s.classList.add('on')}
+  if(e.target.closest('[data-confirm]')){var dd=box.querySelector('.day.on'),ss=box.querySelector('.slot.on');var m=box.querySelector('.msg');
+   if(!ss){m.className='msg show';m.innerHTML='Elige una hora para ver cómo queda la reserva.';return}
+   m.className='msg show';m.innerHTML=box.getAttribute('data-ok').replace('{dia}','<b>'+dd.getAttribute('data-d')+'</b>').replace('{hora}','<b>'+ss.textContent+'</b>')}})});
+})();
+
+document.querySelectorAll('#basic .tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('#basic .tab').forEach(function(z){z.classList.remove('on')});t.classList.add('on');var p=t.dataset.p.split('|');document.getElementById('pb').innerHTML=p[0]+' €<small> · plan '+p[1]+'</small>'})});
+document.getElementById('wlb').addEventListener('click',function(){document.getElementById('wlm').className='msg show'});
+</script></body></html>
