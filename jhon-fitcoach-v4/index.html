@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jhon Fit · Coach · Entrena con plan y no lo dejes</title>
+<meta name="description" content="Vas al gimnasio y tu cuerpo no cambia. Jhon (@jhon_fitcoach) te ayuda a entrenar con plan y a no rendirte. Escríbele y cuéntale tu objetivo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06070F">
+<link rel="icon" href="img/avatar.webp" type="image/webp">
+<meta property="og:title" content="Jhon Fit · Coach">
+<meta property="og:description" content="Vas al gimnasio y tu cuerpo no cambia. Entrena con plan y no lo dejes.">
+<meta property="og:image" content="img/hero_poster.webp">
+<link rel="preload" as="image" href="img/hero_poster.webp" fetchpriority="high">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bebas-latin.woff2" crossorigin>
+<style>
+@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --bg:#06070F; --bg2:#0B0E1C; --bg3:#121731; --line:#1E2442;
+  --text:#EEF1F4; --mute:#A9B1C6; --acc:#00F5C0; --acc-ink:#03140F; --led:#2B37FF;
+  --disp:"Bebas Neue","Arial Narrow",Impact,sans-serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1320px; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:clip}
+img,video{display:block;max-width:100%}
+[class*="grid"]>*{min-width:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--acc-ink);padding:10px 16px;z-index:100;border-radius:8px}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:.95;letter-spacing:.01em}
+h2{font-size:clamp(48px,7.2vw,112px)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(0,245,192,.55)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #39406a}
+.btn.ghost:hover{border-color:var(--acc);box-shadow:none}
+.falta{display:inline-block;border:1px dashed #5b6390;color:#c9cfe4;background:rgba(43,55,255,.08);padding:2px 10px;border-radius:6px;font-size:.88em;font-weight:600}
+
+/* cabecera */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);transition:background .3s}
+.top.solid{background:rgba(6,7,15,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-size:28px;letter-spacing:.04em}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .btn{min-height:44px;padding:0 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-1}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,15,.35) 0%,rgba(6,7,15,.15) 35%,rgba(6,7,15,.85) 72%,var(--bg) 100%)}
+.hero .wrap{width:100%;padding-bottom:clamp(36px,8svh,90px)}
+.hero h1{font-size:clamp(68px,12vw,196px);max-width:12ch}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .l span{display:block}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.sub{max-width:44ch;margin:22px 0 28px;font-size:clamp(17px,1.4vw,20px);color:#d6dbe8}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .who{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--mute);font-size:14px}
+.hero .who img{width:28px;height:28px;border-radius:50%}
+@media (min-width:900px){
+  .hero-media{left:auto;width:min(52vw,760px)}
+  .hero-media::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(6,7,15,.55) 22%,rgba(6,7,15,0) 55%),linear-gradient(180deg,rgba(6,7,15,0) 60%,var(--bg) 100%)}
+  .hero{align-items:center}
+  .hero .wrap{padding-bottom:0}
+}
+
+/* problema (fijado) */
+.prob{position:relative;background:var(--bg)}
+.prob-pin{min-height:100svh;display:grid;align-items:center;padding:90px 0}
+.prob-grid{display:grid;gap:40px}
+.prob-list{list-style:none;display:grid;gap:clamp(18px,3vh,30px);margin-top:28px}
+.prob-list li{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start}
+.prob-list .n{font-family:var(--disp);font-size:44px;color:var(--acc);line-height:1}
+.prob-list h3{font-size:clamp(34px,4.2vw,62px)}
+.prob-list p{color:var(--mute);max-width:46ch;margin-top:6px}
+.prob-pics{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--bg3)}
+.prob-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (min-width:900px){.prob-grid{grid-template-columns:1.15fr .85fr;align-items:center}.prob-pics{max-height:78svh;justify-self:end;width:100%}}
+@media (max-width:899px){.prob-pics{display:none}}
+
+/* rutina horizontal */
+.rut{background:var(--bg2);overflow:hidden}
+.rut-head{padding:110px 0 36px}
+.rut-head p{color:var(--mute);max-width:52ch;margin-top:14px}
+.rut-track{display:flex;gap:18px;padding:0 var(--pad) 110px;width:max-content}
+.card{width:min(78vw,340px);flex:none;border-radius:20px;overflow:hidden;background:var(--bg3);border:1px solid var(--line);text-decoration:none}
+.card figure{aspect-ratio:4/5;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.card:hover img{transform:scale(1.03)}
+.card .b{padding:18px 20px 22px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.card h3{font-size:34px}
+.card .s{font-weight:800;color:var(--acc);white-space:nowrap}
+.card .i{font-family:var(--disp);color:var(--mute);font-size:20px}
+.card.end{display:flex;flex-direction:column;justify-content:center;padding:32px;background:var(--acc);color:var(--acc-ink)}
+.card.end h3{font-size:52px}
+.card.end p{margin:12px 0 22px;font-weight:600}
+.card.end .btn{background:var(--bg);color:var(--text);align-self:flex-start}
+@media (max-width:899px){.rut-scroll{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rut-scroll::-webkit-scrollbar{display:none}.card{scroll-snap-align:center}}
+
+/* vídeo que crece */
+.film{position:relative;min-height:100svh;display:grid;place-items:center;background:var(--bg);overflow:hidden}
+.film-box{position:relative;width:min(92vw,1320px);height:min(86svh,820px);border-radius:26px;overflow:hidden}
+.film-box video,.film-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.film-box::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,15,0) 40%,rgba(6,7,15,.85) 100%)}
+.film-q{position:absolute;left:0;right:0;bottom:clamp(24px,6svh,64px);z-index:2;padding:0 var(--pad);text-align:center}
+.film-q blockquote{font-family:var(--disp);font-size:clamp(44px,7vw,110px);line-height:.95;max-width:16ch;margin:0 auto}
+.film-q cite{display:block;margin-top:14px;font-style:normal;color:var(--mute);font-size:14px}
+
+/* pasos */
+.steps{background:var(--bg);padding:120px 0}
+.steps-grid{display:grid;gap:22px;margin-top:48px;position:relative}
+.step{border-top:1px solid var(--line);padding-top:24px;position:relative}
+.step .bar{position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left}
+.step .n{font-family:var(--disp);font-size:24px;color:var(--acc)}
+.step h3{font-size:clamp(38px,4vw,58px);margin:6px 0 10px}
+.step p{color:var(--mute);max-width:36ch}
+@media (min-width:900px){.steps-grid{grid-template-columns:repeat(3,1fr);gap:40px}}
+
+/* pruebas */
+.proof{background:var(--bg2);padding:120px 0}
+.proof-grid{display:grid;gap:18px;margin-top:44px}
+.pcard{border:1px dashed #3a4170;border-radius:20px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(18,23,49,.5)}
+.pcard .q{font-family:var(--disp);font-size:34px;line-height:1;color:#8f97b8}
+.proof .intro{color:var(--mute);max-width:56ch;margin-top:14px}
+@media (min-width:900px){.proof-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* fotos */
+.wall{background:var(--bg);padding:120px 0 40px}
+.wall-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:40px}
+.wall-row figure{border-radius:18px;overflow:hidden;aspect-ratio:9/14;background:var(--bg3)}
+.wall-row img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.wall-row figure:hover img{transform:scale(1.03)}
+@media (min-width:900px){.wall-row{grid-template-columns:repeat(4,1fr);gap:16px}.wall-row figure:nth-child(even){margin-top:60px}}
+
+/* FAQ */
+.faq{background:var(--bg);padding:100px 0 120px}
+.faq-list{margin-top:36px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font-weight:700;font-size:clamp(18px,1.6vw,22px);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--disp);font-size:36px;color:var(--acc);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:var(--mute);max-width:64ch}
+
+/* cierre */
+.close{position:relative;min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(60% 50% at 50% 60%,rgba(43,55,255,.28),rgba(6,7,15,0) 70%),var(--bg)}
+.close h2{font-size:clamp(72px,14vw,220px)}
+.close p{color:var(--mute);margin:18px auto 30px;max-width:40ch}
+footer{border-top:1px solid var(--line);padding:28px var(--pad) 100px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;color:var(--mute);font-size:14px}
+footer a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer a:hover{color:var(--acc)}
+
+/* barra móvil */
+.mbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:none;transform:translateY(140%);transition:transform .35s var(--ease)}
+.mbar.on{transform:none}
+.mbar .btn{width:100%;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+@media (max-width:899px){.mbar{display:block}.top .btn{display:none}}
+
+
+/* v4: lienzos 3D, grano, cursor, marquesina */
+#heroVid{opacity:0!important;pointer-events:none}
+#glh{z-index:2;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
+#glh.on{opacity:1}
+#glr{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:5;pointer-events:none;display:none}
+#glr.on{display:block}
+.gl-gal .card figure img{opacity:0}
+.hero-media::after{z-index:3;pointer-events:none}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:45;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-reduced-motion:no-preference){.grain{animation:gr 1s steps(6) infinite}}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vig{position:fixed;inset:0;z-index:44;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+.cur{position:fixed;left:0;top:0;z-index:70;width:12px;height:12px;border-radius:50%;background:var(--acc);pointer-events:none;mix-blend-mode:difference;opacity:0;transition:width .25s var(--ease),height .25s var(--ease),opacity .3s;margin:-6px 0 0 -6px}
+.cur.on{opacity:1}.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px}
+@media (pointer:coarse){.cur{display:none}}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:var(--bg)}
+.marq-in{display:flex;gap:40px;width:max-content;font-family:var(--disp);font-size:clamp(34px,5vw,64px);line-height:1;white-space:nowrap;text-transform:uppercase}
+.marq-in span:nth-child(even){color:var(--acc)}
+@media (prefers-reduced-motion:no-preference){.marq-in{animation:mq 38s linear infinite}}
+@keyframes mq{to{transform:translateX(-50%)}}
+.prob .bigw{font-family:var(--disp);font-size:clamp(44px,6vw,96px);line-height:.98;max-width:18ch;margin-top:14px}
+.prob .bigw .w{display:inline-block}
+.btn{will-change:transform}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="glr" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
+<!-- JOHN v4 · three.js en el hero (vídeo como textura + polvo en 3D) y galería de la rutina en WebGL. Antes: JOHN v3 · 14-dic · ángulo: el problema de su cliente (entrena y no cambia / lo deja). Material: brutos de John (Drive, verificados por cara), su reel de hombro, sus frases. GSAP 3.13 + ScrollTrigger locales. -->
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#main" aria-label="Jhon Fit, inicio"><img src="img/avatar.webp" width="34" height="34" alt="Jhon">JHON FIT</a>
+  <a class="btn" href="https://ig.me/m/jhon_fitcoach" target="_blank" rel="noopener">Cuéntame tu objetivo</a>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-media">
+    <img src="img/hero_poster.webp" width="720" height="1280" alt="Jhon entrenando curl con mancuerna en banco inclinado" fetchpriority="high">
+    <canvas id="glh" aria-hidden="true"></canvas>
+    <video id="heroVid" muted loop playsinline preload="none" poster="img/hero_poster.webp" aria-hidden="true"
+      data-src-m="video/hero_m.mp4" data-src-d="video/hero_d.mp4"></video>
+  </div>
+  <div class="wrap">
+    <p class="kicker">@jhon_fitcoach · Coach</p>
+    <h1 id="h1"><span class="l"><span>Vas al gym.</span></span><span class="l"><span>Tu cuerpo</span></span><span class="l"><span><em>no cambia.</em></span></span></h1>
+    <p class="sub">Lo fácil es ir al gym y levantar pesas. Lo difícil es entrenar con un plan y no rendirse. En eso te ayudo yo.</p>
+    <div class="acts">
+      <a class="btn" href="https://ig.me/m/jhon_fitcoach" target="_blank" rel="noopener">Cuéntame tu objetivo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="#rutina">Ver cómo entreno</a>
+    </div>
+    <p class="who"><img src="img/avatar.webp" width="28" height="28" alt="">Un mensaje por Instagram. Sin formularios.</p>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-in"><span>Plan</span><span>Series</span><span>Repeticiones</span><span>Constancia</span><span>Técnica</span><span>Progreso</span><span>Plan</span><span>Series</span><span>Repeticiones</span><span>Constancia</span><span>Técnica</span><span>Progreso</span></div></div>
+
+<section class="prob" id="problema" aria-labelledby="h-prob">
+  <div class="prob-pin">
+    <div class="wrap prob-grid">
+      <div>
+        <p class="kicker">Por qué no cambias</p>
+        <h2 id="h-prob" class="bigw">No es falta de ganas.</h2>
+        <ol class="prob-list">
+          <li><span class="n">01</span><div><h3>Entrenas sin plan.</h3><p>Cada día haces lo que te apetece. Sin series, sin repeticiones y sin saber si vas a más.</p></div></li>
+          <li><span class="n">02</span><div><h3>Comes sin saber qué.</h3><p>Entrenas fuerte y luego la comida tira por tierra lo que has hecho en el gym.</p></div></li>
+          <li><span class="n">03</span><div><h3>A las 3 semanas lo dejas.</h3><p>Sin nadie que te pida cuentas, la motivación se acaba y vuelves a empezar de cero.</p></div></li>
+        </ol>
+      </div>
+      <div class="prob-pics" aria-hidden="true">
+        <img src="img/jhon_sala.webp" width="720" height="1280" alt="" loading="lazy">
+        <img src="img/jhon_cable.webp" width="720" height="1280" alt="" loading="lazy">
+        <img src="img/jhon_banco.webp" width="720" height="1280" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rut" id="rutina" aria-labelledby="h-rut">
+  <div class="wrap rut-head">
+    <p class="kicker">Así entreno yo · día de hombro</p>
+    <h2 id="h-rut">Siete ejercicios. Cero improvisación.</h2>
+    <p>La rutina que publiqué para unos hombros más redondos, con sus series y repeticiones. Así trabajo: cada día sabes qué toca y cuánto.</p>
+  </div>
+  <div class="rut-scroll">
+    <div class="rut-track" id="rutTrack">
+      <article class="card"><figure><img src="img/r/x_inclinado.webp" width="720" height="900" alt="Press inclinado con mancuernas" loading="lazy"></figure><div class="b"><div><span class="i">01</span><h3>Press inclinado</h3></div><span class="s">3 × 10–12</span></div></article>
+      <article class="card"><figure><img src="img/r/x_militar.webp" width="720" height="900" alt="Press militar en multipower" loading="lazy"></figure><div class="b"><div><span class="i">02</span><h3>Press militar</h3></div><span class="s">3 × 6–8</span></div></article>
+      <article class="card"><figure><img src="img/r/x_laterales.webp" width="720" height="900" alt="Elevaciones laterales sentado" loading="lazy"></figure><div class="b"><div><span class="i">03</span><h3>Laterales sentado</h3></div><span class="s">3 × 10-10-8</span></div></article>
+      <article class="card"><figure><img src="img/r/x_frontales.webp" width="720" height="900" alt="Elevaciones frontales con mancuernas" loading="lazy"></figure><div class="b"><div><span class="i">04</span><h3>Frontales</h3></div><span class="s">2 × 10</span></div></article>
+      <article class="card"><figure><img src="img/r/x_posteriores.webp" width="720" height="900" alt="Posteriores en máquina" loading="lazy"></figure><div class="b"><div><span class="i">05</span><h3>Posteriores máquina</h3></div><span class="s">3 × 8–10</span></div></article>
+      <article class="card"><figure><img src="img/r/x_polea.webp" width="720" height="900" alt="Posterior en polea" loading="lazy"></figure><div class="b"><div><span class="i">06</span><h3>Posterior polea</h3></div><span class="s">3 × 10-10-8</span></div></article>
+      <article class="card"><figure><img src="img/r/x_encogimientos.webp" width="720" height="900" alt="Encogimientos con mancuernas" loading="lazy"></figure><div class="b"><div><span class="i">07</span><h3>Encogimientos</h3></div><span class="s">3 × 10–12</span></div></article>
+      <div class="card end"><h3>¿Y tu plan?</h3><p>Cuéntame dónde estás hoy y a dónde quieres llegar.</p><a class="btn" href="https://ig.me/m/jhon_fitcoach" target="_blank" rel="noopener">Escribirme</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film" aria-label="Jhon entrenando espalda">
+  <div class="film-box" id="filmBox">
+    <img src="img/espalda_poster.webp" width="720" height="1280" alt="Jhon haciendo jalón al pecho, de espaldas" loading="lazy">
+    <video id="filmVid" muted loop playsinline preload="none" poster="img/espalda_poster.webp" aria-hidden="true" data-src-m="video/espalda_m.mp4" data-src-d="video/espalda_d.mp4"></video>
+    <div class="film-q"><blockquote>El sacrificio de hoy es la recompensa de mañana.</blockquote><cite>De uno de mis reels</cite></div>
+  </div>
+</section>
+
+<section class="steps" id="empezar" aria-labelledby="h-steps">
+  <div class="wrap">
+    <p class="kicker">Cómo empezar</p>
+    <h2 id="h-steps">Tres pasos. El primero, hoy.</h2>
+    <div class="steps-grid">
+      <div class="step"><span class="bar"></span><span class="n">01</span><h3>Escríbeme</h3><p>Un mensaje por Instagram a @jhon_fitcoach. Sin formularios ni llamadas a ciegas.</p></div>
+      <div class="step"><span class="bar"></span><span class="n">02</span><h3>Tu objetivo</h3><p>Dónde estás hoy, a dónde quieres llegar y cuánto tiempo tienes para entrenar.</p></div>
+      <div class="step"><span class="bar"></span><span class="n">03</span><h3>Empezamos</h3><p>Te cuento cómo lo trabajaría contigo y decides tú si seguimos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wall" aria-labelledby="h-wall">
+  <div class="wrap">
+    <p class="kicker">Entreno de verdad</p>
+    <h2 id="h-wall">Cada día en el gym.</h2>
+    <div class="wall-row">
+      <figure><img src="img/jhon_curl.webp" width="720" height="1280" alt="Jhon haciendo curl de bíceps de pie" loading="lazy"></figure>
+      <figure><img src="img/jhon_press.webp" width="720" height="1280" alt="Jhon en press de hombro en multipower" loading="lazy"></figure>
+      <figure><img src="img/jhon_espalda.webp" width="720" height="1280" alt="Jhon de espaldas en jalón al pecho" loading="lazy"></figure>
+      <figure><img src="img/jhon_maquina.webp" width="720" height="1280" alt="Jhon en máquina de press" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="preguntas" aria-labelledby="h-faq">
+  <div class="wrap">
+    <p class="kicker">Antes de escribirme</p>
+    <h2 id="h-faq">Preguntas.</h2>
+    <div class="faq-list">
+      <details><summary>¿Qué me vas a preguntar?</summary><p>Dónde estás hoy, a dónde quieres llegar y cuánto tiempo tienes para entrenar. Con eso te digo cómo lo trabajaría.</p></details>
+      <details><summary>¿Escribirte me compromete a algo?</summary><p>No. Me cuentas tu objetivo y te digo cómo lo trabajaría. Decides tú.</p></details>
+      <details><summary>¿Tengo que rellenar formularios?</summary><p>No. Es un mensaje por Instagram a @jhon_fitcoach.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <h2 id="h-close">¿Te vas a rendir?</h2>
+    <p>El precio de cambiar es alto. El de seguir siendo el mismo es aún mayor.</p>
+    <a class="btn" href="https://ig.me/m/jhon_fitcoach" target="_blank" rel="noopener">Cuéntame tu objetivo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Jhon Fit | Coach 🇨🇴</span>
+  <a href="https://www.instagram.com/jhon_fitcoach/" target="_blank" rel="noopener">instagram.com/jhon_fitcoach</a>
+</footer>
+
+<div class="mbar"><a class="btn" href="https://ig.me/m/jhon_fitcoach" target="_blank" rel="noopener">Cuéntame tu objetivo</a></div>
+
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
