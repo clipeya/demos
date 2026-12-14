@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soft.B Masta · Bases de boom bap y trap con licencia</title>
+<meta name="description" content="Tienes la letra y te falta la base. Bases de boom bap y trap de Soft.B Masta, productor y DJ de vinilo. Escúchalas y pide la tuya por Instagram.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="img/logo_naranja.webp" type="image/webp">
+<meta property="og:title" content="Soft.B Masta · Bases con licencia">
+<meta property="og:description" content="Tienes la letra. Te falta la base.">
+<meta property="og:image" content="img/sergi_gorro.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/anton.woff2" crossorigin>
+<link rel="preload" as="image" href="img/sergi_gorro_m.webp" media="(max-width: 899px)">
+<link rel="preload" as="image" href="img/sergi_gorro.webp" media="(min-width: 900px)">
+<style>
+@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#121212; --ink2:#1B1B1B; --ink3:#262626;
+  --paper:#EDEDEB; --paper2:#E2E2DF; --white:#FAFAFA;
+  --or:#E33C0F; --or-ink:#FFFFFF; --grey:#6E6E6E; --grey-l:#A3A3A3;
+  --disp:"Anton","Arial Narrow",Impact,sans-serif; --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1320px; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--white);-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+[class*="grid"]>*{min-width:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--or);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+h2{font-size:clamp(52px,8vw,128px)}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tag.box{background:var(--white);color:var(--ink);padding:5px 10px}
+.light{background:var(--paper);color:var(--ink)}
+.light .tag:not(.box){color:var(--or)}
+.dark .tag:not(.box){color:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;background:var(--or);color:var(--or-ink);font-weight:800;font-size:16px;text-decoration:none;text-transform:uppercase;letter-spacing:.04em;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px);background:#F04A1B}
+.btn:active{transform:none;filter:brightness(.95)}
+.btn svg{width:18px;height:18px}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.line:hover{background:transparent;color:var(--or)}
+.falta{display:inline-block;border:1.5px dashed currentColor;opacity:.75;padding:2px 9px;font-size:.86em;font-weight:600;text-transform:none;letter-spacing:0;font-family:var(--body);line-height:1.4}
+
+/* cabecera */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad);transition:background .3s}
+.top.solid{background:rgba(18,18,18,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{width:56px;height:56px}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;min-height:44px;display:inline-flex;align-items:center;position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:13px}
+@media (max-width:899px){.nav a:not(.btn){display:none}}
+
+/* hero con funda y vinilo */
+.hero{position:relative;background:radial-gradient(70% 60% at 75% 45%,#2a1209 0%,var(--ink) 62%)}
+.hero-pin{min-height:100svh;display:grid;align-items:center;padding:96px 0 48px;overflow:hidden}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.hero h1{font-size:clamp(66px,9.6vw,156px)}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:block}
+.hero h1 .o{color:var(--or)}
+.hero .sub{max-width:44ch;margin:22px 0 28px;font-size:clamp(17px,1.35vw,20px);color:#D9D9D9}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .fact{margin-top:22px;color:var(--grey-l);font-size:14px}
+.hero .fact b{color:var(--white)}
+.deck{position:relative;width:min(100%,560px);aspect-ratio:1;justify-self:center}
+.sleeve{position:absolute;inset:0;z-index:2;background:var(--or);padding:4.5%;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.sleeve picture,.sleeve picture img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.sleeve .tag{position:absolute;left:7%;top:7%}
+.sleeve .mark{position:absolute;right:7%;bottom:7%;width:16%;height:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+.discw{position:absolute;inset:4%;z-index:1;transform:translateX(26%)}
+.disci{position:absolute;inset:0}
+.disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,var(--or) 0 15.5%,#0b0b0b 15.8% 17%,transparent 17.2%),
+  repeating-radial-gradient(circle at 50% 50%,#151515 0 1.2px,#1f1f1f 1.6px 3px),#141414;
+  box-shadow:inset 0 0 0 2px #2a2a2a,0 20px 60px -10px rgba(0,0,0,.8)}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,.0),rgba(255,255,255,.10) 8%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 50%,rgba(255,255,255,.08) 58%,rgba(255,255,255,0) 68%)}
+.disc img{position:absolute;left:50%;top:50%;width:24%;transform:translate(-50%,-50%)}
+.disc::after{content:"";position:absolute;left:50%;top:50%;width:2%;height:2%;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}.deck{width:min(40vw,560px);margin-right:8%}}
+@media (max-width:899px){.deck{width:min(78vw,380px);margin-right:16%}}
+
+/* problema */
+.prob{padding:clamp(100px,14vh,160px) 0}
+.prob .big{font-family:var(--disp);text-transform:uppercase;font-size:clamp(40px,5.6vw,88px);line-height:1;max-width:18ch;margin-top:18px}
+.prob .big .w{display:inline-block}
+.prob-grid{display:grid;gap:30px;margin-top:64px}
+.pitem{border-top:3px solid var(--ink);padding-top:20px}
+.pitem .n{font-family:var(--disp);font-size:26px;color:var(--or)}
+.pitem h3{font-size:clamp(30px,2.8vw,42px);margin:6px 0 10px}
+.pitem p{color:#3d3d3d;max-width:38ch}
+@media (min-width:900px){.prob-grid{grid-template-columns:repeat(3,1fr);gap:44px}}
+
+/* bases */
+.bases{background:var(--ink);overflow:hidden}
+.bases-head{padding:110px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.bases-head p{color:var(--grey-l);max-width:42ch;margin-top:14px}
+.track{display:flex;gap:18px;padding:0 var(--pad) 110px;width:max-content}
+.beat{width:min(80vw,420px);flex:none;text-decoration:none;background:var(--ink2);border:1px solid var(--ink3)}
+.beat figure{aspect-ratio:16/9;overflow:hidden;border-bottom:4px solid var(--or)}
+.beat img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.beat:hover img{transform:scale(1.03)}
+.beat .b{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;gap:12px}
+.beat h3{font-size:30px}
+.beat .d{color:var(--grey-l);font-size:14px;font-variant-numeric:tabular-nums}
+.beat .play{width:44px;height:44px;border-radius:50%;background:var(--or);display:grid;place-items:center;flex:none;transition:transform .25s var(--ease)}
+.beat:hover .play{transform:scale(1.08)}
+.beat .play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+.beat.all{display:flex;flex-direction:column;justify-content:center;padding:34px;background:var(--or);border:0}
+.beat.all h3{font-size:56px}
+.beat.all p{margin:10px 0 20px;font-weight:600}
+@media (max-width:899px){.bscroll{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.bscroll::-webkit-scrollbar{display:none}.beat{scroll-snap-align:center}}
+
+/* licencias */
+.lic{padding:120px 0}
+.lic-grid{display:grid;gap:18px;margin-top:50px}
+.lcard{background:var(--white);padding:32px 28px;display:flex;flex-direction:column;gap:14px;border:1px solid #d6d6d3;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.lcard:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.lcard.hot{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.lcard h3{font-size:40px}
+.lcard .p{font-family:var(--disp);font-size:72px;line-height:1;color:var(--or)}
+.lcard .p small{font-family:var(--body);font-size:16px;color:inherit;opacity:.7;font-weight:600}
+.lcard ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.lcard .btn{margin-top:auto;align-self:flex-start}
+@media (min-width:900px){.lic-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* cómo */
+.how{background:var(--ink);padding:120px 0}
+.how-grid{display:grid;gap:26px;margin-top:56px;position:relative}
+.how-line{position:absolute;left:0;right:0;top:34px;height:2px;background:var(--ink3);display:none}
+.how-line i{position:absolute;inset:0;background:var(--or);transform-origin:left}
+.hstep{position:relative}
+.hstep .dot{width:68px;height:68px;border-radius:50%;background:var(--ink2);border:2px solid var(--or);display:grid;place-items:center;font-family:var(--disp);font-size:28px;position:relative;z-index:1}
+.hstep h3{font-size:clamp(34px,3vw,46px);margin:20px 0 10px}
+.hstep p{color:var(--grey-l);max-width:34ch}
+@media (min-width:900px){.how-grid{grid-template-columns:repeat(3,1fr);gap:44px}.how-line{display:block}}
+
+/* sobre */
+.about{padding:120px 0;overflow:hidden}
+.about-grid{display:grid;gap:40px;align-items:center}
+.about figure{position:relative;aspect-ratio:1;overflow:hidden;background:var(--paper2)}
+.about figure img{width:100%;height:118%;object-fit:cover;filter:grayscale(1)}
+.about p{max-width:52ch;margin-top:16px;color:#2e2e2e}
+.about dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:28px;font-size:15px}
+.about dt{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--or);padding-top:3px}
+@media (min-width:900px){.about-grid{grid-template-columns:.9fr 1.1fr;gap:72px}}
+
+/* curso */
+.course{background:var(--ink2);padding:120px 0;position:relative;overflow:hidden}
+.course-grid{display:grid;gap:44px}
+.course .lead{color:#cfcfcf;max-width:48ch;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ink3);margin-top:30px;border:1px solid var(--ink3)}
+.stats div{background:var(--ink2);padding:18px}
+.stats b{display:block;font-family:var(--disp);font-size:44px;line-height:1;color:var(--or)}
+.stats span{font-size:14px;color:var(--grey-l)}
+.mods{list-style:none;border-top:1px solid var(--ink3)}
+.mods li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--ink3);align-items:baseline}
+.mods .n{font-family:var(--disp);color:var(--or);font-size:22px}
+.mods .t{font-weight:700}
+.course .vox{margin-top:30px;max-width:420px;border:4px solid var(--or)}
+.course .price{margin:26px 0 18px}
+@media (min-width:900px){.course-grid{grid-template-columns:.95fr 1.05fr;gap:80px}.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* sesiones */
+.sess{position:relative;min-height:88svh;display:grid;align-items:center;overflow:hidden;background:#0a0a0a}
+.sess .bg{position:absolute;inset:0;background:url(img/sergi_roja.webp) 70% 40%/cover no-repeat;opacity:.55}
+.sess::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a 25%,rgba(10,10,10,.2) 75%)}
+.sess .wrap{position:relative;z-index:1;width:100%}
+.sess p{max-width:44ch;color:#d4d4d4;margin:18px 0 26px}
+.sess .acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* cierre */
+.close{padding:140px 0 120px;text-align:center;background:var(--or);color:#fff;overflow:hidden}
+.close h2{font-size:clamp(84px,17vw,280px)}
+.close p{margin:14px auto 30px;max-width:40ch;font-weight:600}
+.close .btn{background:var(--ink)}
+.close .btn:hover{background:#000}
+footer{background:var(--ink);padding:30px var(--pad) 100px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;color:var(--grey-l);font-size:14px}
+footer a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer a:hover{color:var(--or)}
+
+.mbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:none;transform:translateY(140%);transition:transform .35s var(--ease)}
+.mbar.on{transform:none}
+.mbar .btn{width:100%;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+@media (max-width:899px){.mbar{display:block}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top" id="top">
+  <a class="logo" href="#main" aria-label="Soft.B Masta, inicio"><img src="img/logo_blanco.webp" width="56" height="56" alt="Soft.B Masta"></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#bases">Bases</a><a href="#licencias">Licencias</a><a href="#curso">Curso</a><a href="#sesiones">Sesiones</a>
+    <a class="btn" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">Pedir mi base</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero dark" aria-labelledby="h1">
+  <div class="hero-pin">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag box">Soft.B Masta Music</span>
+        <h1 id="h1" style="margin-top:20px"><span class="l"><span>Tienes la letra.</span></span><span class="l"><span class="o">Te falta</span></span><span class="l"><span class="o">la base.</span></span></h1>
+        <p class="sub">Bases de boom bap y trap hechas a mano por Soft.B Masta, productor y DJ de vinilo. Escúchalas gratis y llévate la tuya con licencia.</p>
+        <div class="acts">
+          <a class="btn" href="#bases">Escuchar las bases
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn line" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">Pedir mi base</a>
+        </div>
+        <p class="fact"><b>27 instrumentales</b> en su canal de YouTube · licencia desde <b>100 €</b></p>
+      </div>
+      <div class="deck" id="deck">
+        <div class="discw" id="discw" aria-hidden="true"><div class="disci" id="disci"><div class="disc" id="disc"><img src="img/logo_blanco.webp" width="120" height="120" alt=""></div></div></div>
+        <div class="sleeve" id="sleeve">
+          <picture>
+            <source media="(max-width: 899px)" srcset="img/sergi_gorro_m.webp">
+            <img src="img/sergi_gorro.webp" width="1100" height="1100" alt="Sergi, Soft.B Masta, con gorro y sudadera negra en una azotea" fetchpriority="high">
+          </picture>
+          <img class="mark" src="img/logo_blanco.webp" width="120" height="120" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prob light" aria-labelledby="h-prob">
+  <div class="wrap">
+    <span class="tag">El problema</span>
+    <h2 id="h-prob" class="big">Rapear sobre la misma base que otros mil.</h2>
+    <div class="prob-grid">
+      <div class="pitem"><span class="n">01</span><h3>Suenas como todos</h3><p>La base gratis de YouTube la usa medio país. Si tu tema suena al de otro, nadie se queda con el tuyo.</p></div>
+      <div class="pitem"><span class="n">02</span><h3>Sin licencia no es tuyo</h3><p>Una base bajada sin permiso puede darte problemas el día que subes el tema a plataformas.</p></div>
+      <div class="pitem"><span class="n">03</span><h3>Nadie te la hace a medida</h3><p>Tienes en la cabeza cómo debería sonar, pero no sabes a quién pedírsela ni cuánto cuesta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bases dark" id="bases" aria-labelledby="h-bases">
+  <div class="wrap bases-head">
+    <div>
+      <span class="tag">Cara A · bases</span>
+      <h2 id="h-bases">Escucha. Elige.</h2>
+      <p>Instrumentales con sample, ritmo de calle y mucho vinilo. Pulsa una y se abre en su canal.</p>
+    </div>
+    <a class="btn line" href="https://www.youtube.com/@soft.b_masta" target="_blank" rel="noopener">Canal de YouTube</a>
+  </div>
+  <div class="bscroll">
+    <div class="track" id="track">
+      <a class="beat" href="https://www.youtube.com/watch?v=197Q7knTNGg" target="_blank" rel="noopener"><figure><img src="img/yt_197Q7knTNGg.webp" width="640" height="360" alt="Portada de la base Real OG" loading="lazy"></figure><div class="b"><div><h3>Real OG</h3><span class="d">3:50</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=ojsdPsCNRPI" target="_blank" rel="noopener"><figure><img src="img/yt_ojsdPsCNRPI.webp" width="640" height="360" alt="Portada de la base Pimp" loading="lazy"></figure><div class="b"><div><h3>Pimp</h3><span class="d">3:48</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=9lykf4Pd7GA" target="_blank" rel="noopener"><figure><img src="img/yt_9lykf4Pd7GA.webp" width="640" height="360" alt="Portada de la base Afro B" loading="lazy"></figure><div class="b"><div><h3>Afro B</h3><span class="d">4:53</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=xNi_n6O_ymc" target="_blank" rel="noopener"><figure><img src="img/yt_xNi_n6O_ymc.webp" width="640" height="360" alt="Portada de la base Tommy gun" loading="lazy"></figure><div class="b"><div><h3>Tommy gun</h3><span class="d">4:29</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=w-wElIbPfmg" target="_blank" rel="noopener"><figure><img src="img/yt_w-wElIbPfmg.webp" width="640" height="360" alt="Portada de la base The Palm" loading="lazy"></figure><div class="b"><div><h3>The Palm</h3><span class="d">3:40</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=t7YvxIVCEPk" target="_blank" rel="noopener"><figure><img src="img/yt_t7YvxIVCEPk.webp" width="640" height="360" alt="Portada de la base La bruja" loading="lazy"></figure><div class="b"><div><h3>La bruja</h3><span class="d">7:15</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=tCk4S0L9XUE" target="_blank" rel="noopener"><figure><img src="img/yt_tCk4S0L9XUE.webp" width="640" height="360" alt="Portada de la base Classic shit" loading="lazy"></figure><div class="b"><div><h3>Classic shit</h3><span class="d">3:54</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=Rrt2YaEWDZA" target="_blank" rel="noopener"><figure><img src="img/yt_Rrt2YaEWDZA.webp" width="640" height="360" alt="Portada de la base Raw" loading="lazy"></figure><div class="b"><div><h3>Raw</h3><span class="d">3:50</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=vugFHkRRv4I" target="_blank" rel="noopener"><figure><img src="img/yt_vugFHkRRv4I.webp" width="640" height="360" alt="Portada de la base Soul" loading="lazy"></figure><div class="b"><div><h3>Soul</h3><span class="d">5:12</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <a class="beat" href="https://www.youtube.com/watch?v=p6lsZU-e2zc" target="_blank" rel="noopener"><figure><img src="img/yt_p6lsZU-e2zc.webp" width="640" height="360" alt="Portada de la base Caribe" loading="lazy"></figure><div class="b"><div><h3>Caribe</h3><span class="d">3:44</span></div><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z"/></svg></span></div></a>
+      <div class="beat all"><h3>¿Te mola una?</h3><p>Dime el nombre por Instagram y te cuento cómo llevártela.</p><a class="btn line" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">Pedir mi base</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="lic light" id="licencias" aria-labelledby="h-lic">
+  <div class="wrap">
+    <span class="tag">Licencias</span>
+    <h2 id="h-lic">Precio claro. Sin sustos.</h2>
+    <div class="lic-grid">
+      <article class="lcard"><h3>Licencia MP3</h3><div class="p">100 €</div><ul><li><span class="falta">[falta de Sergi: qué incluye — usos, streams, vídeos]</span></li></ul><a class="btn" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">La quiero</a></article>
+      <article class="lcard"><h3>Licencia WAV</h3><div class="p">100 €</div><ul><li><span class="falta">[falta de Sergi: qué incluye y en qué se diferencia de la MP3]</span></li></ul><a class="btn" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">La quiero</a></article>
+      <article class="lcard hot"><h3>Base a medida</h3><div class="p">200 €</div><ul><li>Una base hecha para tu tema, desde cero.</li><li><span class="falta">[falta de Sergi: plazo, cambios incluidos y formato de entrega]</span></li></ul><a class="btn" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">Pedir la mía</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="how dark" aria-labelledby="h-how">
+  <div class="wrap">
+    <span class="tag">Cómo va</span>
+    <h2 id="h-how">De la escucha a tu tema.</h2>
+    <div class="how-grid">
+      <div class="how-line" aria-hidden="true"><i id="howLine"></i></div>
+      <div class="hstep"><div class="dot">1</div><h3>Escuchas</h3><p>Pon las bases de su canal y quédate con la que te mueva.</p></div>
+      <div class="hstep"><div class="dot">2</div><h3>Me escribes</h3><p>Un mensaje por Instagram con el nombre de la base o la idea de la tuya.</p></div>
+      <div class="hstep"><div class="dot">3</div><h3>Es tuya</h3><p>Te la paso con su licencia. <span class="falta">[falta de Sergi: cómo cobra — Bizum, PayPal o su BeatStars]</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about light" id="sobre" aria-labelledby="h-about">
+  <div class="wrap about-grid">
+    <figure><img id="aboutImg" src="img/sergi_azotea.webp" width="1000" height="1000" alt="Sergi señalando la ciudad desde una azotea" loading="lazy"></figure>
+    <div>
+      <span class="tag">Quién hay detrás</span>
+      <h2 id="h-about">Soy Sergi.</h2>
+      <p>Produzco beats de hip hop en Ableton Live: boom bap, trap y lo que me pida el cuerpo. Pincho en vinilo rap, soul, funk, boogaloo y música underground. El vinilo es mi forma de escuchar y de buscar sonidos.</p>
+      <dl>
+        <dt>Formación</dt><dd>Professional Music Producer · Sonopro Certification Program</dd>
+        <dt>Escucho</dt><dd>Madlib, Cookin' Soul</dd>
+        <dt>Soy</dt><dd>Autodidacta, inquieto y ecléctico</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="course dark" id="curso" aria-labelledby="h-course">
+  <div class="wrap course-grid">
+    <div>
+      <span class="tag">Edición especial · formación</span>
+      <h2 id="h-course">Haz tu primer beat.</h2>
+      <p class="lead">Un curso de Ableton Live desde cero hasta exportar tu primer beat completo. Sin saber nada de música y sin plugins de pago.</p>
+      <div class="stats">
+        <div><b>10</b><span>módulos</span></div><div><b>50</b><span>lecciones</span></div><div><b>5–15</b><span>min por lección</span></div><div><b>0/10</b><span>nivel de partida</span></div>
+      </div>
+      <p class="price"><span class="falta">[falta de Sergi: precio y fecha de apertura del curso]</span></p>
+      <a class="btn" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">Avísame cuando abra</a>
+      <img class="vox" src="img/voxel_estudio.webp" width="1000" height="1000" alt="Ilustración voxel de Soft.B Masta pinchando un vinilo en su estudio" loading="lazy">
+    </div>
+    <ol class="mods" aria-label="Temario">
+      <li><span class="n">01</span><span class="t">Conoce Ableton y configura tu estudio</span></li>
+      <li><span class="n">02</span><span class="t">Organiza tus archivos y sonidos</span></li>
+      <li><span class="n">03</span><span class="t">Pistas de audio y MIDI</span></li>
+      <li><span class="n">04</span><span class="t">Tu primer ritmo: la batería</span></li>
+      <li><span class="n">05</span><span class="t">Melodías y bajos desde cero</span></li>
+      <li><span class="n">06</span><span class="t">Construye tu primer beat</span></li>
+      <li><span class="n">07</span><span class="t">Efectos básicos para dar forma al sonido</span></li>
+      <li><span class="n">08</span><span class="t">Mezcla básica: que todo conviva</span></li>
+      <li><span class="n">09</span><span class="t">Guardar, recopilar y exportar</span></li>
+      <li><span class="n">10</span><span class="t">Proyecto final: tu primer beat completo</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sess" id="sesiones" aria-labelledby="h-sess">
+  <div class="bg" id="sessBg" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="tag" style="color:var(--or)">Cara B · vinilo</span>
+    <h2 id="h-sess">Una sesión de vinilo en tu local.</h2>
+    <p>Selección de rap, soul, funk y boogaloo en vinilo para locales, asociaciones y espacios culturales.</p>
+    <div class="acts">
+      <a class="btn" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">Contratar una sesión</a>
+      <a class="btn line" href="https://www.youtube.com/watch?v=JSVIX1xGrEw" target="_blank" rel="noopener">Ver una sesión</a>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <h2 id="h-close">Elige tu base.</h2>
+    <p>Escríbeme por Instagram con el nombre de la base o la idea de la tuya.</p>
+    <a class="btn" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">Pedir mi base
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© Soft.B Masta</span>
+  <a href="https://www.instagram.com/softb_masta/" target="_blank" rel="noopener">Instagram @softb_masta</a>
+  <a href="https://www.youtube.com/@soft.b_masta" target="_blank" rel="noopener">YouTube @soft.b_masta</a>
+  <span>WhatsApp: <span class="falta">[falta de Sergi]</span></span>
+</footer>
+
+<div class="mbar"><a class="btn" href="https://ig.me/m/softb_masta" target="_blank" rel="noopener">Pedir mi base</a></div>
+
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
