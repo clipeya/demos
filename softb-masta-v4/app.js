@@ -288,6 +288,8 @@ function motion() {
 
 Object.assign(S, PRE.hero());
 if (reduce) { S.slide = .6; }
+motion();
 if (GL) {
-  startGL().then(motion).catch(err => { console.warn('GL', err); document.documentElement.classList.add('no-gl'); motion(); });
-} else { motion(); }
+  (document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }))).then(() => new Promise(r => setTimeout(r, 150))).then(startGL)
+    .catch(err => { console.warn('GL', err); document.documentElement.classList.add('no-gl'); });
+}

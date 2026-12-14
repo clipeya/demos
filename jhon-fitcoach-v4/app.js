@@ -1,4 +1,4 @@
-﻿// JOHN v4 Â· three.js: (1) hero = su vÃ­deo como textura en un plano con profundidad falsa por luminancia, aberraciÃ³n por velocidad de scroll,
+// JOHN v4 Â· three.js: (1) hero = su vÃ­deo como textura en un plano con profundidad falsa por luminancia, aberraciÃ³n por velocidad de scroll,
 // grano y polvo 3D; (2) galerÃ­a de la rutina en WebGL con curvatura por velocidad (solo escritorio). GSAP + Lenis para el resto.
 import * as THREE from './vendor/three.module.min.js';
 const $ = (s, r) => (r || document).querySelector(s);
@@ -187,6 +187,6 @@ function motion() {
 }
 
 addEventListener('load', () => { armVideo($('#filmVid')); if (!GL) armVideo($('#heroVid')); });
-if (GL) { try { heroGL(); if (!small && !reduce) galleryGL(); } catch (e) { console.warn('GL', e); armVideo($('#heroVid')); } }
+if (GL) { const boot = () => setTimeout(() => { try { heroGL(); if (!small && !reduce) galleryGL(); } catch (e) { console.warn('GL', e); armVideo($('#heroVid')); } }, 150); if (document.readyState === 'complete') boot(); else addEventListener('load', boot, { once: true }); }
 else armVideo($('#heroVid'));
 motion();
