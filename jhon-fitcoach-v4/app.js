@@ -8,6 +8,7 @@ const saveData = navigator.connection && navigator.connection.saveData;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 const top = $('#top'), mbar = $('.mbar');
+const closeEl = document.querySelector('.close'); if (mbar && closeEl && 'IntersectionObserver' in window) new IntersectionObserver(e => mbar.classList.toggle('hide', e[0].isIntersecting), { threshold: .15 }).observe(closeEl);
 const onScroll = () => { top.classList.toggle('solid', scrollY > 40); if (mbar) mbar.classList.toggle('on', scrollY > innerHeight * .7); };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 

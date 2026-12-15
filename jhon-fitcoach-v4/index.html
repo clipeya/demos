@@ -88,7 +88,7 @@ h2{font-size:clamp(48px,7.2vw,112px)}
 
 /* rutina horizontal */
 .rut{background:var(--bg2);overflow:hidden}
-.rut-head{padding:110px 0 36px}
+.rut-head{padding-top:110px;padding-bottom:36px}
 .rut-head p{color:var(--mute);max-width:52ch;margin-top:14px}
 .rut-track{display:flex;gap:18px;padding:0 var(--pad) 110px;width:max-content}
 .card{width:min(78vw,340px);flex:none;border-radius:20px;overflow:hidden;background:var(--bg3);border:1px solid var(--line);text-decoration:none}
@@ -189,6 +189,20 @@ footer a:hover{color:var(--acc)}
 .prob .bigw{font-family:var(--disp);font-size:clamp(44px,6vw,96px);line-height:.98;max-width:18ch;margin-top:14px}
 .prob .bigw .w{display:inline-block}
 .btn{will-change:transform}
+section[id]{scroll-margin-top:76px}
+.hero .kicker{text-shadow:0 1px 12px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9);color:#5dffdc}
+.swipe{display:none;margin-top:18px;color:var(--acc);font-weight:800;font-size:14px;letter-spacing:.04em;align-items:center;gap:8px}
+.mbar.hide{transform:translateY(160%)!important}
+@media (max-width:899px){
+  .swipe{display:flex}
+  .hero-media::after{background:linear-gradient(180deg,rgba(6,7,15,.55) 0%,rgba(6,7,15,.35) 30%,rgba(6,7,15,.9) 62%,var(--bg) 100%)}
+  .prob-pin{min-height:0;padding:70px 0 40px}
+  .rut-head{padding-top:56px;padding-bottom:24px}.rut-track{padding-bottom:56px}
+  .film{min-height:0;padding:40px 0}.film-box{height:min(70svh,640px)}
+  .steps{padding:70px 0}.wall{padding:64px 0 24px}.faq{padding:64px 0 70px}
+  .close{min-height:0;padding:90px 0 130px}
+  .wrap{padding-left:max(20px,var(--pad));padding-right:max(20px,var(--pad))}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -251,6 +265,7 @@ footer a:hover{color:var(--acc)}
     <p class="kicker">Así entreno yo · día de hombro</p>
     <h2 id="h-rut">Siete ejercicios. Cero improvisación.</h2>
     <p>La rutina que publiqué para unos hombros más redondos, con sus series y repeticiones. Así trabajo: cada día sabes qué toca y cuánto.</p>
+    <p class="swipe" aria-hidden="true">Desliza para ver los 7 <span>→</span></p>
   </div>
   <div class="rut-scroll">
     <div class="rut-track" id="rutTrack">

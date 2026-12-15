@@ -11,6 +11,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /* ---------- cabecera y barra móvil ---------- */
 const top = $('#top'), mbar = $('.mbar');
+const closeEl = $('.close'); if (mbar && closeEl && 'IntersectionObserver' in window) new IntersectionObserver(e => mbar.classList.toggle('hide', e[0].isIntersecting), { threshold: .15 }).observe(closeEl);
 const onScroll = () => { top.classList.toggle('solid', scrollY > 40); if (mbar) mbar.classList.toggle('on', scrollY > innerHeight * 0.7); };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -238,7 +239,7 @@ function motion() {
     // titulares: salen de detrás de una línea, como un disco de su funda
     gsap.utils.toArray('h2:not(.big)').forEach(h => {
       if (h.closest('.hero')) return;
-      gsap.from(h, { clipPath: 'inset(0 100% 0 0)', x: -40, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
+      gsap.fromTo(h, { clipPath: 'inset(-25% 100% -25% 0)', x: -40 }, { clipPath: 'inset(-25% -5% -25% -5%)', x: 0, clearProps: 'clipPath,transform', duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
     });
     gsap.fromTo('.prob .big .w', { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.prob .big', start: 'top 80%', end: 'bottom 45%', scrub: .5 } });
     gsap.from('.pitem', { y: 40, opacity: 0, duration: .9, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.prob-grid', start: 'top 85%' } });

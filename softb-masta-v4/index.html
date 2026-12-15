@@ -119,7 +119,7 @@ h2{font-size:clamp(52px,8vw,128px)}
 
 /* bases */
 .bases{overflow:hidden}
-.bases-head{padding:110px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.bases-head{padding-top:110px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
 .bases-head p{color:var(--grey-l);max-width:42ch;margin-top:14px}
 .bscroll{position:relative;z-index:2}
 .track{display:flex;gap:18px;padding:0 var(--pad) 110px;width:max-content}
@@ -219,8 +219,18 @@ footer a:hover{color:var(--or-t)}
 
 .mbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:none;transform:translateY(140%);transition:transform .35s var(--ease)}
 .mbar.on{transform:none}
+.mbar.hide{transform:translateY(160%)!important}
 .mbar .btn{width:100%;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
 @media (max-width:899px){.mbar{display:block}}
+section[id],.how{scroll-margin-top:84px}
+.swipe{display:none;margin-top:16px;color:var(--or-t);font-weight:800;font-size:14px;letter-spacing:.04em;gap:8px;align-items:center}
+@media (max-width:899px){
+  .swipe{display:flex}
+  .bases-head{padding-top:64px;padding-bottom:28px}.track{padding-bottom:64px}
+  .prob{padding:80px 0}.prob-grid{margin-top:44px}.lic,.how,.about,.course{padding:76px 0}.faq{padding:70px 0}
+  .sess{min-height:0;padding:90px 0}.close{padding:90px 0 130px}
+  .wrap{padding-left:max(20px,var(--pad));padding-right:max(20px,var(--pad))}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -283,6 +293,7 @@ footer a:hover{color:var(--or-t)}
       <span class="tag">Cara A · bases</span>
       <h2 id="h-bases">Escucha. Elige.</h2>
       <p>Instrumentales con sample, ritmo de calle y mucho vinilo. Pulsa una y se abre en su canal.</p>
+      <p class="swipe" aria-hidden="true">Desliza para ver más <span>→</span></p>
     </div>
     <a class="btn line" href="https://www.youtube.com/@soft.b_masta" target="_blank" rel="noopener">Canal de YouTube</a>
   </div>
@@ -315,7 +326,7 @@ footer a:hover{color:var(--or-t)}
   </div>
 </section>
 
-<section class="how" aria-labelledby="h-how" data-gl="how">
+<section class="how" id="como" aria-labelledby="h-how" data-gl="how">
   <div class="wrap">
     <span class="tag">Cómo va</span>
     <h2 id="h-how">De la escucha a tu tema.</h2>
