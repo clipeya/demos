@@ -332,6 +332,8 @@ const close=()=>lb.classList.remove('open');document.getElementById('lbx').oncli
 if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.artist').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
 // aparición
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// ocultar botón flotante dentro del formulario
+const fl=document.querySelector('.float');new IntersectionObserver(([e])=>{fl.style.visibility=e.isIntersecting?'hidden':''},{threshold:0}).observe(document.getElementById('cita'));
 // formulario → WhatsApp
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
  if(!v('n')||!v('i')){(v('n')?document.getElementById('i'):document.getElementById('n')).focus();return}
