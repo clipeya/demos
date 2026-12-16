@@ -7,9 +7,9 @@
 <title>North Tattoo · Estudio de tatuajes en Sabadell</title>
 <meta name="description" content="North Tattoo Sabadell. Tatuajes de todos los estilos, eliminación láser, micropigmentación y piercing en Plaça Catalunya 15-16, Sabadell. 4,9 en Google.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--bg2:#121211;--line:#2a2926;--paper:#efeae1;--muted:#97928a;--brass:#c8a66b;--serif:'Bodoni Moda',serif;--sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+:root{--bg:#0a0a0a;--bg2:#121211;--line:#2a2926;--paper:#efeae1;--muted:#97928a;--brass:#c8a66b;--serif:'Montserrat',sans-serif;--sans:'Manrope',system-ui,sans-serif;--mono:'Montserrat',sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--paper);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
@@ -123,10 +123,30 @@ section{padding:90px 0}.hero{padding-bottom:40px}.wall{inset:-5% -40% 30% -10%;t
 .studio-pics img:nth-child(2){margin-top:40px}.info dl div{grid-template-columns:100px 1fr}
 form{grid-template-columns:1fr}.foot-row{grid-template-columns:1fr}.float{display:inline-flex}.marquee div{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* tipografía del rótulo: palo seco ancho en mayúsculas + art déco dorado */
+h1,h2,h3,.big,.rating b,summary{font-family:'Montserrat',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.06em}
+h2{font-size:clamp(34px,4.6vw,66px);line-height:1.04}h2 em,.hero h1 em,.big em{font-style:normal;color:var(--brass)}
+.hero h1{font-size:clamp(50px,10.5vw,168px);line-height:.95;letter-spacing:.07em;font-weight:600}
+.label{font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.32em;font-size:10.5px}
+.artist h3{font-size:24px;letter-spacing:.14em}.svc h3{font-size:22px;letter-spacing:.08em;line-height:1.25}
+.rating b{font-size:46px;font-weight:500;letter-spacing:.02em}
+.rev q{font:500 19px/1.5 'Montserrat',sans-serif;text-transform:none;letter-spacing:0}
+summary{font-size:17px;letter-spacing:.1em}
+.big{font-size:clamp(40px,10.2vw,170px);letter-spacing:.06em;line-height:.95}
+.logo{font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.3em}.logo svg{color:var(--brass);width:38px;height:38px}
+.btn{font-family:'Montserrat',sans-serif;letter-spacing:.18em}
+.est{display:inline-flex;align-items:center;gap:14px;font:600 12px 'Montserrat',sans-serif;letter-spacing:.3em;color:var(--brass);margin-left:22px}.est svg{width:30px;height:30px}
+.deco{position:relative;border:1px solid var(--brass);padding:18px 26px}.deco::before{content:"";position:absolute;inset:5px;border:1px solid rgba(200,166,107,.35);pointer-events:none}
+.deco::after{content:"";position:absolute;inset:-6px;pointer-events:none;background:linear-gradient(var(--brass),var(--brass)) 0 0/14px 1px,linear-gradient(var(--brass),var(--brass)) 0 0/1px 14px,linear-gradient(var(--brass),var(--brass)) 100% 0/14px 1px,linear-gradient(var(--brass),var(--brass)) 100% 0/1px 14px,linear-gradient(var(--brass),var(--brass)) 0 100%/14px 1px,linear-gradient(var(--brass),var(--brass)) 0 100%/1px 14px,linear-gradient(var(--brass),var(--brass)) 100% 100%/14px 1px,linear-gradient(var(--brass),var(--brass)) 100% 100%/1px 14px;background-repeat:no-repeat}
+.rating.deco{border-left:1px solid var(--brass)}
+.rule{display:flex;align-items:center;gap:16px;color:var(--brass);margin:0 0 22px}.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--brass))}.rule::after{background:linear-gradient(270deg,transparent,var(--brass))}.rule svg{width:26px;height:26px}
+.marquee div{font:600 22px/1 'Montserrat',sans-serif;letter-spacing:.24em;text-transform:uppercase}
+@media(max-width:720px){.est{margin:14px 0 0;display:flex}.rating.deco{padding:14px 18px}.marquee div{font-size:17px}h2{font-size:32px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 8h48M8 13h48"/><path d="M14 18v38M20 18v38M44 18v38M50 18v38"/><path d="M14 18l36 38M20 18l30 32"/><path d="M29 13v8M35 13v8"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M10 6v5h44V6M14 11v4h36v-4"/><path d="M28 15v8M36 15v8"/><path d="M8 23v35M14 23v35M8 23h6"/><path d="M50 23v35M56 23v35M50 58h6"/><path d="M14 23l36 35M14 31l28 27M22 23l28 27"/><path d="M4 58h10M50 23h10"/></g></symbol></svg>
 <header class="head" id="head"><div class="wrap head-in">
   <a href="#top" class="logo" aria-label="North Tattoo, inicio"><svg aria-hidden="true"><use href="#nt"/></svg>NORTH TATTOO</a>
   <nav class="nav" id="nav"><a href="#trabajos">Trabajos</a><a href="#artistas">Artistas</a><a href="#servicios">Servicios</a><a href="#estudio">Estudio</a><a href="#faq">Dudas</a></nav>
@@ -142,12 +162,12 @@ form{grid-template-columns:1fr}.foot-row{grid-template-columns:1fr}.float{displa
     <div class="col"><img src="img/edgar-3.jpg" alt=""><img src="img/porti-1.jpg" alt=""><img src="img/trad-1.jpg" alt=""><img src="img/edgar-3.jpg" alt=""><img src="img/porti-1.jpg" alt=""><img src="img/trad-1.jpg" alt=""></div>
   </div>
   <div class="wrap hero-copy">
-    <span class="label">Plaça Catalunya · Sabadell</span>
+    <span class="label">Plaça Catalunya · Sabadell</span><span class="est" aria-hidden="true">20<svg><use href="#nt"/></svg>20</span>
     <h1 id="h1"><span>North</span><span><em>Tattoo</em></span></h1>
     <div class="hero-row">
       <div><p class="lead">Estudio de tatuaje en el centro de Sabadell. Realismo, black &amp; grey, neotribal, tradicional y color, con artistas especializados en cada estilo.</p>
       <a class="btn solid" href="#cita">Reserva tu cita <span aria-hidden="true">→</span></a></div>
-      <div class="rating"><b>4,9</b><div><span class="stars" aria-hidden="true">★★★★★</span><small>108 reseñas<br>en Google</small></div></div>
+      <div class="rating deco"><b>4,9</b><div><span class="stars" aria-hidden="true">★★★★★</span><small>108 reseñas<br>en Google</small></div></div>
     </div>
   </div>
 </section>
@@ -258,7 +278,7 @@ form{grid-template-columns:1fr}.foot-row{grid-template-columns:1fr}.float{displa
 </main>
 
 <footer class="site"><div class="wrap">
-  <div class="big">North <em>Tattoo</em></div>
+  <div class="rule" aria-hidden="true"><svg><use href="#nt"/></svg></div><div class="big">North <em>Tattoo</em></div>
   <div class="foot-row">
     <div><b>Estudio</b>Plaça Catalunya 15-16<br>08206 Sabadell</div>
     <div><b>Horario</b>Mar–vie 10–14 · 16:30–20:30<br>Sáb 10:30–14:30</div>
