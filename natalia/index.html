@@ -263,7 +263,7 @@
       const r = canvas.getBoundingClientRect();
       renderer.setSize(r.width, r.height, false);
       camera.aspect = r.width / r.height;
-      camera.position.z = camera.aspect < .9 ? 9.2 : 7.2;
+      camera.position.z = Math.max(7.2, 5.1 / (0.5735 * camera.aspect));
       camera.updateProjectionMatrix();
     }
     new ResizeObserver(resize).observe(canvas); resize();
