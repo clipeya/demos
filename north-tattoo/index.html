@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>North Tattoo · Estudio de tatuajes en Sabadell</title>
+<meta name="description" content="North Tattoo Sabadell. Tatuajes de todos los estilos, eliminación láser, micropigmentación y piercing en Plaça Catalunya 15-16, Sabadell. 4,9 en Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#121211;--line:#2a2926;--paper:#efeae1;--muted:#97928a;--brass:#c8a66b;--serif:'Bodoni Moda',serif;--sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--paper);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1320px,calc(100% - 80px));margin-inline:auto}
+.label{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(44px,6vw,88px);line-height:.98}h2 em{color:var(--brass)}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:17px 26px;border:1px solid var(--paper);font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn:hover{background:var(--paper);color:var(--bg)}.btn.solid{background:var(--brass);border-color:var(--brass);color:#111}.btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+/* header */
+.head{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.head.scrolled{background:rgba(10,10,10,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:14px;font:600 14px/1 var(--sans);letter-spacing:.32em}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:34px;font:500 13px/1 var(--sans);letter-spacing:.06em}.nav a{opacity:.75;transition:opacity .2s}.nav a:hover{opacity:1}
+.head .btn{padding:12px 18px;font-size:11px}
+.burger{display:none;background:none;border:0;color:var(--paper);font:500 12px var(--mono);letter-spacing:.15em}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;padding:120px 0 56px;perspective:1400px}
+.wall{position:absolute;inset:-10% -10% -10% 30%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transform:rotateY(-18deg) rotateX(6deg) translateZ(-120px);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1);opacity:.9}
+.col{display:flex;flex-direction:column;gap:18px;animation:up 42s linear infinite}.col:nth-child(2){animation-duration:54s;animation-direction:reverse}.col:nth-child(3){animation-duration:48s}
+.col img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.35) contrast(1.05)}
+@keyframes up{to{transform:translateY(-50%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 28%,rgba(10,10,10,.65) 55%,rgba(10,10,10,.2)),linear-gradient(0deg,var(--bg) 4%,transparent 40%);pointer-events:none}
+.hero-copy{position:relative;z-index:2}
+.hero h1{font-size:clamp(68px,12.5vw,210px);line-height:.84;letter-spacing:-.035em;margin:22px 0 30px}
+.hero h1 span{display:block}.hero h1 em{font-style:italic;color:var(--brass)}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.hero p.lead{max-width:430px;color:#c9c4bb;font-size:17px;margin:0 0 30px}
+.rating{display:flex;align-items:center;gap:18px;border-left:1px solid var(--line);padding-left:22px}
+.rating b{font:400 54px/1 var(--serif)}.rating small{display:block;font:500 11px/1.6 var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.stars{color:var(--brass);letter-spacing:3px;font-size:14px}
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.marquee div{display:flex;gap:60px;width:max-content;animation:slide 38s linear infinite;font:italic 400 34px/1 var(--serif)}
+.marquee span::after{content:"✦";font-style:normal;font-size:14px;color:var(--brass);margin-left:60px;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:140px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:60px;flex-wrap:wrap}.sec-head p{max-width:380px;color:var(--muted);margin:0}
+/* works */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.filters button{background:none;border:1px solid var(--line);color:var(--paper);padding:11px 18px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.filters button[aria-pressed=true],.filters button:hover{border-color:var(--brass);color:var(--brass)}
+.grid{columns:4 260px;column-gap:16px}
+.work{break-inside:avoid;margin:0 0 16px;position:relative;overflow:hidden;cursor:zoom-in;background:#151514}
+.work img{width:100%;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s;filter:grayscale(.15)}
+.work:hover img{transform:scale(1.05);filter:none}
+.work figcaption{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:all .4s}
+.work:hover figcaption,.work:focus-visible figcaption{opacity:1;transform:none}.work figcaption i{font-style:normal;color:var(--brass)}
+.work.hide{display:none}
+/* artists */
+.artists{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.artist{position:relative;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.artist:hover{border-color:var(--brass)}
+.artist .ph{aspect-ratio:4/5;overflow:hidden}.artist .ph img{width:100%;height:100%;object-fit:cover}
+.artist .tx{padding:22px 22px 26px}.artist h3{font-size:34px;line-height:1}.artist .handle{font:500 12px var(--mono);color:var(--brass);display:block;margin:10px 0 14px}
+.artist p{margin:0 0 20px;color:var(--muted);font-size:14px}
+.artist a.mini{margin-top:auto;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--brass);padding-bottom:6px;align-self:flex-start}
+.team-note{margin-top:22px;font:12px var(--mono);color:var(--muted)}
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.svc{padding:38px 30px 44px 0;border-right:1px solid var(--line);margin-right:30px}.svc:last-child{border:0;margin:0}
+.svc .n{font:500 12px var(--mono);color:var(--brass)}.svc h3{font-size:34px;line-height:1.05;margin:26px 0 16px}.svc p{color:var(--muted);font-size:14px;margin:0}
+/* studio */
+.studio{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.studio-pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}.studio-pics img{aspect-ratio:3/4;object-fit:cover;width:100%}.studio-pics img:nth-child(2){margin-top:70px}
+.info dl{margin:36px 0 0;display:grid;gap:0}.info dl div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.info dt{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}.info dd{margin:0}
+.map{margin-top:70px;border:1px solid var(--line);height:360px;filter:grayscale(1) invert(.92) contrast(.9)}.map iframe{width:100%;height:100%;border:0}
+/* reviews */
+.reviews{background:var(--paper);color:#111}.reviews .label{color:#8a6a33}.reviews h2 em{color:#8a6a33}.reviews .sec-head p{color:#555}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{border-top:1px solid #111;padding-top:26px}.rev q{display:block;font:400 22px/1.35 var(--serif);quotes:"“" "”"}.rev footer{margin-top:22px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#666}
+.rev .stars{color:#8a6a33}
+/* booking */
+.book{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.book-intro p{color:var(--muted);max-width:380px}
+.steps{list-style:none;padding:0;margin:40px 0 0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-top:1px solid var(--line);font-size:14px;color:#cfcac2}.steps li::before{content:"0" counter(s);font:500 12px var(--mono);color:var(--brass);padding-top:3px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.f{display:flex;flex-direction:column;gap:10px}.f.full{grid-column:1/-1}
+label{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{background:transparent;border:0;border-bottom:1px solid #3a3935;color:var(--paper);font:400 17px var(--sans);padding:10px 0 12px;outline:none;transition:border-color .25s;border-radius:0}
+select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c8a66b' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
+select option{background:#111}
+textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--brass)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips input{position:absolute;opacity:0;pointer-events:none}.chips label{border:1px solid #3a3935;padding:10px 14px;cursor:pointer;color:var(--paper);letter-spacing:.06em;text-transform:none;font:500 13px var(--sans)}.chips input:checked+label{border-color:var(--brass);color:var(--brass)}.chips input:focus-visible+label{outline:2px solid var(--brass)}
+.send{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:6px}.send small{color:var(--muted);font-size:12px;max-width:340px}
+button.btn{cursor:pointer;background:var(--brass);color:#111;border-color:var(--brass)}
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:400 25px/1.2 var(--serif)}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 26px var(--sans);color:var(--brass);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 26px;color:var(--muted);max-width:620px}.ph{color:var(--brass)}
+/* footer */
+footer.site{border-top:1px solid var(--line);padding:90px 0 40px}
+.big{font:400 clamp(60px,14vw,230px)/.8 var(--serif);letter-spacing:-.04em;white-space:nowrap}.big em{color:var(--brass)}
+.foot-row{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:70px;font-size:14px;color:#cfcac2}.foot-row b{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.legal{margin-top:60px;display:flex;justify-content:space-between;font:11px var(--mono);color:#6d6963;letter-spacing:.06em;flex-wrap:wrap;gap:10px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,5,.96);display:none;place-items:center;padding:40px}.lb.open{display:grid}.lb img{max-height:86vh;width:auto}.lb p{position:absolute;bottom:26px;left:0;right:0;text-align:center;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.lb button{position:absolute;top:22px;right:26px;background:none;border:0;color:var(--paper);font:300 40px var(--sans);cursor:pointer}
+.float{position:fixed;right:22px;bottom:22px;z-index:40;display:none}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:1000px){.artists{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:1fr 1fr}.svc:nth-child(2){border:0;margin:0}.studio,.book,.faq{grid-template-columns:1fr;gap:50px}.rev-grid{grid-template-columns:1fr}.foot-row{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.wrap{width:calc(100% - 36px)}.nav,.head .btn{display:none}.burger{display:block}.nav.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 18px 20px}.nav.open a{padding:15px 0;border-bottom:1px solid var(--line);opacity:1}
+section{padding:90px 0}.hero{padding-bottom:40px}.wall{inset:-5% -40% 30% -10%;transform:rotateX(14deg) rotateZ(-6deg) translateZ(-100px);opacity:.55}.hero::after{background:linear-gradient(0deg,var(--bg) 38%,rgba(10,10,10,.5) 75%,rgba(10,10,10,.3))}.rating{border:0;padding:0}
+.grid{columns:2;column-gap:10px}.work{margin-bottom:10px}.work figcaption{opacity:1;transform:none;font-size:9px;padding:30px 10px 10px}
+.artists{grid-template-columns:1fr 1fr;gap:12px}.artist .tx{padding:16px}.artist h3{font-size:26px}.artist p{font-size:13px}
+.services{grid-template-columns:1fr}.svc{border-right:0;margin:0;border-bottom:1px solid var(--line);padding:30px 0}
+.studio-pics img:nth-child(2){margin-top:40px}.info dl div{grid-template-columns:100px 1fr}
+form{grid-template-columns:1fr}.foot-row{grid-template-columns:1fr}.float{display:inline-flex}.marquee div{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 8h48M8 13h48"/><path d="M14 18v38M20 18v38M44 18v38M50 18v38"/><path d="M14 18l36 38M20 18l30 32"/><path d="M29 13v8M35 13v8"/></g></symbol></svg>
+<header class="head" id="head"><div class="wrap head-in">
+  <a href="#top" class="logo" aria-label="North Tattoo, inicio"><svg aria-hidden="true"><use href="#nt"/></svg>NORTH TATTOO</a>
+  <nav class="nav" id="nav"><a href="#trabajos">Trabajos</a><a href="#artistas">Artistas</a><a href="#servicios">Servicios</a><a href="#estudio">Estudio</a><a href="#faq">Dudas</a></nav>
+  <a class="btn" href="#cita">Reservar</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">MENÚ</button>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wall" id="wall" aria-hidden="true">
+    <div class="col"><img src="img/porti-3.jpg" alt=""><img src="img/edgar-2.jpg" alt=""><img src="img/maxi-1.jpg" alt=""><img src="img/porti-3.jpg" alt=""><img src="img/edgar-2.jpg" alt=""><img src="img/maxi-1.jpg" alt=""></div>
+    <div class="col"><img src="img/porti-2.jpg" alt=""><img src="img/natty-t2.jpg" alt=""><img src="img/porti-5.jpg" alt=""><img src="img/porti-2.jpg" alt=""><img src="img/natty-t2.jpg" alt=""><img src="img/porti-5.jpg" alt=""></div>
+    <div class="col"><img src="img/edgar-3.jpg" alt=""><img src="img/porti-1.jpg" alt=""><img src="img/trad-1.jpg" alt=""><img src="img/edgar-3.jpg" alt=""><img src="img/porti-1.jpg" alt=""><img src="img/trad-1.jpg" alt=""></div>
+  </div>
+  <div class="wrap hero-copy">
+    <span class="label">Plaça Catalunya · Sabadell</span>
+    <h1 id="h1"><span>North</span><span><em>Tattoo</em></span></h1>
+    <div class="hero-row">
+      <div><p class="lead">Estudio de tatuaje en el centro de Sabadell. Realismo, black &amp; grey, neotribal, tradicional y color, con artistas especializados en cada estilo.</p>
+      <a class="btn solid" href="#cita">Reserva tu cita <span aria-hidden="true">→</span></a></div>
+      <div class="rating"><b>4,9</b><div><span class="stars" aria-hidden="true">★★★★★</span><small>108 reseñas<br>en Google</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>Realismo</span><span>Black &amp; grey</span><span>Neotribal</span><span>Freehand</span><span>Tradicional</span><span>Color</span><span>Fine line</span><span>Chicano</span><span>Realismo</span><span>Black &amp; grey</span><span>Neotribal</span><span>Freehand</span><span>Tradicional</span><span>Color</span><span>Fine line</span><span>Chicano</span></div></div>
+
+<section id="trabajos"><div class="wrap">
+  <div class="sec-head"><div><span class="label">01 — Portfolio</span><h2>Trabajo <em>real.</em></h2></div><p>Piezas hechas en el estudio y publicadas por nuestros artistas. Filtra por artista y abre cualquier foto.</p></div>
+  <div class="filters" role="group" aria-label="Filtrar por artista">
+    <button aria-pressed="true" data-f="all">Todos</button><button aria-pressed="false" data-f="porti">Porti</button><button aria-pressed="false" data-f="edgar">Edgar</button><button aria-pressed="false" data-f="maxi">Maxi</button><button aria-pressed="false" data-f="natty">Natty</button>
+  </div>
+  <div class="grid" id="grid">
+    <figure class="work" data-a="porti" tabindex="0"><img src="img/porti-3.jpg" alt="Realismo black and grey, dos rostros" loading="lazy"><figcaption><span>Realismo</span><i>Porti</i></figcaption></figure>
+    <figure class="work" data-a="edgar" tabindex="0"><img src="img/edgar-1.jpg" alt="Neotribal freehand en la pierna" loading="lazy"><figcaption><span>Neotribal freehand</span><i>Edgar</i></figcaption></figure>
+    <figure class="work" data-a="maxi" tabindex="0"><img src="img/maxi-3.jpg" alt="Espalda completa a color" loading="lazy"><figcaption><span>Espalda · color</span><i>Maxi</i></figcaption></figure>
+    <figure class="work" data-a="porti" tabindex="0"><img src="img/porti-2.jpg" alt="Caballo realista" loading="lazy"><figcaption><span>Realismo animal</span><i>Porti</i></figcaption></figure>
+    <figure class="work" data-a="natty" tabindex="0"><img src="img/natty-t2.jpg" alt="Tigres tradicionales en la espalda" loading="lazy"><figcaption><span>Tradicional coreano</span><i>Natty</i></figcaption></figure>
+    <figure class="work" data-a="edgar" tabindex="0"><img src="img/edgar-2.jpg" alt="Medusa" loading="lazy"><figcaption><span>Medusa</span><i>Edgar</i></figcaption></figure>
+    <figure class="work" data-a="porti" tabindex="0"><img src="img/porti-5.jpg" alt="Calavera realista en el hombro" loading="lazy"><figcaption><span>Calavera</span><i>Porti</i></figcaption></figure>
+    <figure class="work" data-a="maxi" tabindex="0"><img src="img/maxi-1.jpg" alt="Brazo completo" loading="lazy"><figcaption><span>Manga completa</span><i>Maxi</i></figcaption></figure>
+    <figure class="work" data-a="edgar" tabindex="0"><img src="img/edgar-3.jpg" alt="Mujer con alas de ave" loading="lazy"><figcaption><span>Black &amp; grey</span><i>Edgar</i></figcaption></figure>
+    <figure class="work" data-a="porti" tabindex="0"><img src="img/porti-4.jpg" alt="Fine line en la espalda" loading="lazy"><figcaption><span>Fine line</span><i>Porti</i></figcaption></figure>
+    <figure class="work" data-a="natty" tabindex="0"><img src="img/natty-t1.jpg" alt="Jarrón y bambú" loading="lazy"><figcaption><span>Jarrón y bambú</span><i>Natty</i></figcaption></figure>
+    <figure class="work" data-a="maxi" tabindex="0"><img src="img/maxi-2.jpg" alt="Antebrazo black and grey" loading="lazy"><figcaption><span>Antebrazo</span><i>Maxi</i></figcaption></figure>
+    <figure class="work" data-a="porti" tabindex="0"><img src="img/porti-1.jpg" alt="Manga realista en la pierna" loading="lazy"><figcaption><span>Realismo</span><i>Porti</i></figcaption></figure>
+    <figure class="work" data-a="guest" tabindex="0"><img src="img/trad-1.jpg" alt="Geisha tradicional a color" loading="lazy"><figcaption><span>Tradicional</span><i>@cierzo_tattoo</i></figcaption></figure>
+    <figure class="work" data-a="natty" tabindex="0"><img src="img/natty-t5.jpg" alt="Rana en blackwork" loading="lazy"><figcaption><span>Blackwork</span><i>Natty</i></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="artistas" style="padding-top:40px"><div class="wrap">
+  <div class="sec-head"><div><span class="label">02 — El equipo</span><h2>Un estilo,<br>un <em>artista.</em></h2></div><p>Cada proyecto va con quien mejor domina ese estilo. Dinos qué quieres y te asignamos artista.</p></div>
+  <div class="artists">
+    <article class="artist reveal"><div class="ph"><img src="img/porti-3.jpg" alt="Trabajo de Porti" loading="lazy"></div><div class="tx"><h3>Porti</h3><span class="handle">@porti.tattoo</span><p>Realismo y black &amp; grey: retratos, animales y mangas completas.</p><a class="mini" href="https://www.instagram.com/porti.tattoo/" target="_blank" rel="noopener">Ver Instagram</a></div></article>
+    <article class="artist reveal"><div class="ph"><img src="img/edgar-1.jpg" alt="Trabajo de Edgar" loading="lazy"></div><div class="tx"><h3>Edgar</h3><span class="handle">@ediestattoo</span><p>Freehand neotribal, chicano y piezas en black &amp; grey.</p><a class="mini" href="https://www.instagram.com/ediestattoo/" target="_blank" rel="noopener">Ver Instagram</a></div></article>
+    <article class="artist reveal"><div class="ph"><img src="img/maxi-1.jpg" alt="Trabajo de Maxi" loading="lazy"></div><div class="tx"><h3>Maxi</h3><span class="handle">@maxitattooart</span><p>Proyectos grandes: mangas y espaldas, en negro y a color.</p><a class="mini" href="https://www.instagram.com/maxitattooart/" target="_blank" rel="noopener">Ver Instagram</a></div></article>
+    <article class="artist reveal"><div class="ph"><img src="img/natty-t2.jpg" alt="Trabajo de Natty" loading="lazy"></div><div class="tx"><h3>Natty</h3><span class="handle">@nattyjeong</span><p>Tradicional con raíces coreanas, flash propio y freehand.</p><a class="mini" href="https://www.instagram.com/nattyjeong/" target="_blank" rel="noopener">Ver Instagram</a></div></article>
+  </div>
+  <p class="team-note">[placeholder: confirmar equipo completo y estilos de cada artista con el estudio]</p>
+</div></section>
+
+<section id="servicios" style="padding-top:40px"><div class="wrap">
+  <div class="sec-head"><div><span class="label">03 — Servicios</span><h2>Más que <em>tinta.</em></h2></div></div>
+  <div class="services">
+    <div class="svc reveal"><span class="n">01</span><h3>Tatuajes</h3><p>Todos los estilos, de piezas pequeñas a proyectos de manga o espalda. Diseño personalizado con tu artista.</p></div>
+    <div class="svc reveal"><span class="n">02</span><h3>Eliminación láser</h3><p>Para borrar o aclarar un tatuaje antiguo, o preparar la zona para un cover.</p></div>
+    <div class="svc reveal"><span class="n">03</span><h3>Micropigmentación y microblading</h3><p>Cejas y micropigmentación. Te asesoramos antes de empezar.</p></div>
+    <div class="svc reveal"><span class="n">04</span><h3>Piercing</h3><p>Perforaciones y joyería. Consúltanos zonas y disponibilidad.</p></div>
+  </div>
+</div></section>
+
+<section id="estudio" style="padding-top:40px"><div class="wrap">
+  <div class="studio">
+    <div class="studio-pics"><img class="reveal" src="img/fachada-noche.jpg" alt="Fachada de North Tattoo de noche" loading="lazy"><img class="reveal" src="img/fachada-dia.jpg" alt="Fachada de North Tattoo en Plaça Catalunya" loading="lazy"></div>
+    <div class="info"><span class="label">04 — El estudio</span><h2 style="margin-top:18px">En pleno <em>centro.</em></h2>
+      <dl>
+        <div><dt>Dirección</dt><dd>Plaça Catalunya 15-16<br>08206 Sabadell, Barcelona</dd></div>
+        <div><dt>Horario</dt><dd>Martes a viernes: 10:00–14:00 y 16:30–20:30<br>Sábado: 10:30–14:30<br>Domingo y lunes: cerrado</dd></div>
+        <div><dt>Contacto</dt><dd><a href="tel:+34652593099">652 59 30 99</a><br><a href="mailto:northtattoosabadell@gmail.com">northtattoosabadell@gmail.com</a></dd></div>
+        <div><dt>Espacio</dt><dd>Estudio inclusivo, LGTBIQ+ friendly.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="map"><iframe title="Mapa de North Tattoo Sabadell" loading="lazy" src="https://www.google.com/maps?q=North+Tattoo,+Pla%C3%A7a+de+Catalunya+16,+08206+Sabadell&output=embed"></iframe></div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <div class="sec-head"><div><span class="label">05 — Reseñas</span><h2>4,9 de <em>108.</em></h2></div><p>Opiniones reales publicadas en Google por clientes del estudio.</p></div>
+  <div class="rev-grid">
+    <blockquote class="rev reveal"><span class="stars" aria-label="5 estrellas">★★★★★</span><q>Me he estrenado en el mundo de los tattoos con 4 a la vez y he salido encantada… han quedado justo como yo los quería.</q><footer>María · Google</footer></blockquote>
+    <blockquote class="rev reveal"><span class="stars" aria-label="5 estrellas">★★★★★</span><q>El trato espectacular y profesional y los trabajos que hacen están a otro nivel. Te ayudan en mejorar y extender tattoos.</q><footer>Alex Alonso · Google</footer></blockquote>
+    <blockquote class="rev reveal"><span class="stars" aria-label="5 estrellas">★★★★★</span><q>Son muy agradables y te hacen sentir cómoda en todo momento. Trato excelente y muy profesionales.</q><footer>Lourdes EG · Google</footer></blockquote>
+  </div>
+</div></section>
+
+<section id="cita"><div class="wrap book">
+  <div class="book-intro"><span class="label">06 — Reserva</span><h2 style="margin:18px 0 24px">Cuéntanos tu <em>idea.</em></h2>
+    <p>Rellena el formulario y se abrirá WhatsApp con tu mensaje listo. Te respondemos con artista, presupuesto y fecha.</p>
+    <ol class="steps"><li>Nos cuentas la idea, la zona y el tamaño.</li><li>Te asignamos artista y te pasamos presupuesto.</li><li>Reservas fecha y el artista prepara tu diseño.</li><li>Día de la sesión y cuidados para después.</li></ol>
+  </div>
+  <form id="f" novalidate>
+    <div class="f"><label for="n">Nombre</label><input id="n" required autocomplete="given-name" maxlength="80" placeholder="Tu nombre"></div>
+    <div class="f"><label for="ser">Servicio</label><select id="ser"><option>Tatuaje</option><option>Eliminación láser</option><option>Micropigmentación / microblading</option><option>Piercing</option></select></div>
+    <div class="f full"><span class="label" style="color:var(--muted)">Artista</span><div class="chips" role="radiogroup" aria-label="Artista">
+      <input type="radio" name="art" id="a0" value="Que me recomendéis" checked><label for="a0">Que me recomendéis</label>
+      <input type="radio" name="art" id="a1" value="Porti"><label for="a1">Porti</label>
+      <input type="radio" name="art" id="a2" value="Edgar"><label for="a2">Edgar</label>
+      <input type="radio" name="art" id="a3" value="Maxi"><label for="a3">Maxi</label>
+      <input type="radio" name="art" id="a4" value="Natty"><label for="a4">Natty</label></div></div>
+    <div class="f"><label for="z">Zona del cuerpo</label><input id="z" maxlength="80" placeholder="Antebrazo, espalda…"></div>
+    <div class="f"><label for="t">Tamaño aproximado</label><select id="t"><option>Pequeño (menos de 10 cm)</option><option>Mediano (10–20 cm)</option><option>Grande (más de 20 cm)</option><option>Manga / espalda / proyecto</option><option>No lo sé aún</option></select></div>
+    <div class="f full"><label for="i">Tu idea</label><textarea id="i" required maxlength="1500" placeholder="Qué quieres, estilo, si es cover o retoque… Las fotos de referencia las puedes mandar después por WhatsApp."></textarea></div>
+    <div class="f full"><label for="d">Disponibilidad</label><input id="d" maxlength="120" placeholder="Ej.: sábados o martes por la tarde"></div>
+    <div class="send"><small>Al enviar se abre WhatsApp con tu mensaje. Solo mayores de 18 años para tatuajes.</small><button class="btn" type="submit">Enviar por WhatsApp →</button></div>
+  </form>
+</div></section>
+
+<section id="faq" style="padding-top:40px"><div class="wrap faq">
+  <div><span class="label">07 — Dudas</span><h2 style="margin-top:18px">Antes de <em>venir.</em></h2></div>
+  <div>
+    <details><summary>¿Cómo sé cuánto cuesta mi tatuaje?</summary><p>Depende del tamaño, la zona, el detalle y el artista. Mándanos tu idea por el formulario y te damos presupuesto cerrado antes de reservar.</p></details>
+    <details><summary>¿Hay que dejar señal?</summary><p><span class="ph">[placeholder: importe de la señal y política de cambios de cita del estudio]</span></p></details>
+    <details><summary>¿Puedo tapar o mejorar un tatuaje antiguo?</summary><p>Sí. Valoramos si se puede hacer un cover o mejorarlo, y si conviene aclararlo antes con láser. Mándanos una foto por WhatsApp.</p></details>
+    <details><summary>¿Cómo lo cuido después?</summary><p>Te explicamos los cuidados al terminar la sesión. <span class="ph">[placeholder: guía de cuidados del estudio]</span></p></details>
+    <details><summary>¿Tatuáis a menores?</summary><p>Los tatuajes son para mayores de 18 años. <span class="ph">[placeholder: política para piercings con autorización]</span></p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="big">North <em>Tattoo</em></div>
+  <div class="foot-row">
+    <div><b>Estudio</b>Plaça Catalunya 15-16<br>08206 Sabadell</div>
+    <div><b>Horario</b>Mar–vie 10–14 · 16:30–20:30<br>Sáb 10:30–14:30</div>
+    <div><b>Contacto</b><a href="tel:+34652593099">652 59 30 99</a><br><a href="mailto:northtattoosabadell@gmail.com">northtattoosabadell@gmail.com</a></div>
+    <div><b>Síguenos</b><a href="https://www.instagram.com/northtattoosabadell/" target="_blank" rel="noopener">@northtattoosabadell</a></div>
+  </div>
+  <div class="legal"><span>© North Tattoo Sabadell</span><span>Web demo por Clipeya</span></div>
+</div></footer>
+
+<a class="btn solid float" href="#cita">Reservar</a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button aria-label="Cerrar" id="lbx">×</button><img alt="" id="lbi"><p id="lbp"></p></div>
+
+<script>
+const WA='34652593099';
+const head=document.getElementById('head');addEventListener('scroll',()=>head.classList.toggle('scrolled',scrollY>40),{passive:true});
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+// muro 3D sigue al puntero
+const wall=document.getElementById('wall');
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;wall.style.transform=`rotateY(${-18+x*14}deg) rotateX(${6-y*10}deg) translateZ(-120px)`})}
+// filtros
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',f!=='all'&&w.dataset.a!==f))});
+// lightbox
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbp=document.getElementById('lbp');
+document.querySelectorAll('.work').forEach(w=>{const open=()=>{lbi.src=w.querySelector('img').src;lbi.alt=w.querySelector('img').alt;lbp.textContent=w.querySelector('figcaption').innerText.replace('\n',' · ');lb.classList.add('open')};w.onclick=open;w.onkeydown=e=>{if(e.key==='Enter')open()}});
+const close=()=>lb.classList.remove('open');document.getElementById('lbx').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// tarjetas de artista con inclinación 3D
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.artist').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+// aparición
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// formulario → WhatsApp
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+ if(!v('n')||!v('i')){(v('n')?document.getElementById('i'):document.getElementById('n')).focus();return}
+ const art=document.querySelector('input[name=art]:checked').value;
+ const msg=`Hola North Tattoo, soy ${v('n')}.\n\nServicio: ${v('ser')}\nArtista: ${art}\nZona: ${v('z')||'-'}\nTamaño: ${v('t')}\nDisponibilidad: ${v('d')||'-'}\n\nIdea: ${v('i')}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener')});
+</script>
+</body>
+</html>
