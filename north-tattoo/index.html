@@ -7,9 +7,9 @@
 <title>North Tattoo · Estudio de tatuajes en Sabadell</title>
 <meta name="description" content="North Tattoo Sabadell. Tatuajes de todos los estilos, eliminación láser, micropigmentación y piercing en Plaça Catalunya 15-16, Sabadell. 4,9 en Google.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@400;500;600&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--bg2:#121211;--line:#2a2926;--paper:#efeae1;--muted:#97928a;--brass:#c8a66b;--serif:'Montserrat',sans-serif;--sans:'Manrope',system-ui,sans-serif;--mono:'Montserrat',sans-serif}
+:root{--bg:#0a0a0a;--bg2:#121211;--line:#2a2926;--paper:#efeae1;--muted:#97928a;--brass:#c8a66b;--serif:'Lexend Zetta',sans-serif;--sans:'Lexend',system-ui,sans-serif;--mono:'Lexend',sans-serif;--disp:'Lexend Zetta',sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--paper);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
@@ -125,30 +125,52 @@ form{grid-template-columns:1fr}.foot-row{grid-template-columns:1fr}.float{displa
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* tipografía del rótulo: palo seco ancho en mayúsculas + art déco dorado */
-h1,h2,h3,.big,.rating b,summary{font-family:'Montserrat',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.06em}
+h1,h2,h3,.big,.rating b,summary{font-family:var(--disp);text-transform:uppercase;font-weight:600;letter-spacing:.06em}
 h2{font-size:clamp(34px,4.6vw,66px);line-height:1.04}h2 em,.hero h1 em,.big em{font-style:normal;color:var(--brass)}
 .hero h1{font-size:clamp(50px,10.5vw,168px);line-height:.95;letter-spacing:.07em;font-weight:600}
-.label{font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.32em;font-size:10.5px}
+.label{font-family:var(--disp);font-weight:600;letter-spacing:.32em;font-size:10.5px}
 .artist h3{font-size:24px;letter-spacing:.14em}.svc h3{font-size:22px;letter-spacing:.08em;line-height:1.25}
 .rating b{font-size:46px;font-weight:500;letter-spacing:.02em}
-.rev q{font:500 19px/1.5 'Montserrat',sans-serif;text-transform:none;letter-spacing:0}
+.rev q{font:500 19px/1.5 var(--disp);text-transform:none;letter-spacing:0}
 summary{font-size:17px;letter-spacing:.1em}
 .big{font-size:clamp(40px,10.2vw,170px);letter-spacing:.06em;line-height:.95}
-.logo{font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.3em}.logo svg{color:var(--brass);width:38px;height:38px}
-.btn{font-family:'Montserrat',sans-serif;letter-spacing:.18em}
-.est{display:inline-flex;align-items:center;gap:14px;font:600 12px 'Montserrat',sans-serif;letter-spacing:.3em;color:var(--brass);margin-left:22px}.est svg{width:30px;height:30px}
+.logo{font-family:var(--disp);font-weight:600;letter-spacing:.3em}.logo svg{color:var(--brass);width:38px;height:38px}
+.btn{font-family:var(--disp);letter-spacing:.18em}
+.est{display:inline-flex;align-items:center;gap:14px;font:600 12px var(--disp);letter-spacing:.3em;color:var(--brass);margin-left:22px}.est svg{width:30px;height:30px}
 .deco{position:relative;border:1px solid var(--brass);padding:18px 26px}.deco::before{content:"";position:absolute;inset:5px;border:1px solid rgba(200,166,107,.35);pointer-events:none}
 .deco::after{content:"";position:absolute;inset:-6px;pointer-events:none;background:linear-gradient(var(--brass),var(--brass)) 0 0/14px 1px,linear-gradient(var(--brass),var(--brass)) 0 0/1px 14px,linear-gradient(var(--brass),var(--brass)) 100% 0/14px 1px,linear-gradient(var(--brass),var(--brass)) 100% 0/1px 14px,linear-gradient(var(--brass),var(--brass)) 0 100%/14px 1px,linear-gradient(var(--brass),var(--brass)) 0 100%/1px 14px,linear-gradient(var(--brass),var(--brass)) 100% 100%/14px 1px,linear-gradient(var(--brass),var(--brass)) 100% 100%/1px 14px;background-repeat:no-repeat}
 .rating.deco{border-left:1px solid var(--brass)}
 .rule{display:flex;align-items:center;gap:16px;color:var(--brass);margin:0 0 22px}.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--brass))}.rule::after{background:linear-gradient(270deg,transparent,var(--brass))}.rule svg{width:26px;height:26px}
-.marquee div{font:600 22px/1 'Montserrat',sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.marquee div{font:600 22px/1 var(--disp);letter-spacing:.24em;text-transform:uppercase}
 @media(max-width:720px){.est{margin:14px 0 0;display:flex}.rating.deco{padding:14px 18px}.marquee div{font-size:17px}h2{font-size:32px}}
+
+/* afinado tipográfico: Lexend Zetta (ancha, O redonda) como el rótulo */
+h1,h2,h3,.big,summary,.logo,.est,.rating b{font-family:var(--disp)}
+.hero h1{font-size:clamp(40px,8.6vw,138px);font-weight:500;letter-spacing:.01em;line-height:1.02}
+h2{font-size:clamp(26px,3.3vw,48px);font-weight:500;letter-spacing:.02em;line-height:1.18}
+.artist h3{font-size:19px;font-weight:500;letter-spacing:.04em}.svc h3{font-size:17px;font-weight:500;letter-spacing:.02em;line-height:1.45}
+summary{font-size:14px;font-weight:500;letter-spacing:.04em;line-height:1.5}
+.big{font-size:clamp(30px,8vw,132px);font-weight:500;letter-spacing:.01em}
+.rating b{font-size:40px;font-weight:400;letter-spacing:0}
+.label,.btn,.filters button,label,.info dt,.foot-row b,.work figcaption,.rev footer,.svc .n,.steps li::before,.artist .handle,.legal,.team-note{font-family:'Lexend',sans-serif}
+.label{font-weight:500;letter-spacing:.3em}.btn{font-weight:500;letter-spacing:.2em}
+.logo{font-weight:500;letter-spacing:.06em;font-size:13px}
+.rev q{font:400 18px/1.55 'Lexend',sans-serif}
+/* cabecera: al entrar solo el monograma, el nombre aparece al bajar */
+.logo .lt{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .6s ease,opacity .4s}
+.head.scrolled .logo .lt{max-width:260px;opacity:1}
+/* formulario en tarjeta */
+.card{position:relative;background:linear-gradient(180deg,#151513,#0f0f0e);border:1px solid rgba(200,166,107,.45);padding:46px 46px 40px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(200,166,107,.18);pointer-events:none}
+.card-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.card-top b{font:500 14px var(--disp);letter-spacing:.06em;text-transform:uppercase}.card-top span{display:flex;align-items:center;gap:10px;font:400 12px 'Lexend';color:var(--muted)}.card-top svg{width:26px;height:26px;color:var(--brass)}
+@media(max-width:720px){.card{padding:30px 20px 26px}.hero h1{font-size:clamp(36px,11vw,60px)}h2{font-size:25px}.big{font-size:clamp(26px,8.4vw,60px)}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M10 6v5h44V6M14 11v4h36v-4"/><path d="M28 15v8M36 15v8"/><path d="M8 23v35M14 23v35M8 23h6"/><path d="M50 23v35M56 23v35M50 58h6"/><path d="M14 23l36 35M14 31l28 27M22 23l28 27"/><path d="M4 58h10M50 23h10"/></g></symbol></svg>
 <header class="head" id="head"><div class="wrap head-in">
-  <a href="#top" class="logo" aria-label="North Tattoo, inicio"><svg aria-hidden="true"><use href="#nt"/></svg>NORTH TATTOO</a>
+  <a href="#top" class="logo" aria-label="North Tattoo, inicio"><svg aria-hidden="true"><use href="#nt"/></svg><span class="lt">NORTH TATTOO</span></a>
   <nav class="nav" id="nav"><a href="#trabajos">Trabajos</a><a href="#artistas">Artistas</a><a href="#servicios">Servicios</a><a href="#estudio">Estudio</a><a href="#faq">Dudas</a></nav>
   <a class="btn" href="#cita">Reservar</a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">MENÚ</button>
@@ -248,7 +270,8 @@ summary{font-size:17px;letter-spacing:.1em}
     <p>Rellena el formulario y se abrirá WhatsApp con tu mensaje listo. Te respondemos con artista, presupuesto y fecha.</p>
     <ol class="steps"><li>Nos cuentas la idea, la zona y el tamaño.</li><li>Te asignamos artista y te pasamos presupuesto.</li><li>Reservas fecha y el artista prepara tu diseño.</li><li>Día de la sesión y cuidados para después.</li></ol>
   </div>
-  <form id="f" novalidate>
+  <form id="f" class="card" novalidate>
+    <div class="card-top"><b>Solicitud de cita</b><span><svg aria-hidden="true"><use href="#nt"/></svg>Respuesta por WhatsApp</span></div>
     <div class="f"><label for="n">Nombre</label><input id="n" required autocomplete="given-name" maxlength="80" placeholder="Tu nombre"></div>
     <div class="f"><label for="ser">Servicio</label><select id="ser"><option>Tatuaje</option><option>Eliminación láser</option><option>Micropigmentación / microblading</option><option>Piercing</option></select></div>
     <div class="f full"><span class="label" style="color:var(--muted)">Artista</span><div class="chips" role="radiogroup" aria-label="Artista">
