@@ -58,7 +58,7 @@ h1 span{background:linear-gradient(100deg,#fff 0%,#c4b5fd 35%,#7dd3fc 65%,var(--
 .vtabs span{position:relative;z-index:2;font-size:12px;font-weight:600;padding:6px 12px;color:var(--mute);border-radius:999px;cursor:pointer;transition:color .3s}
 .vtabs span.on{color:#0a0a0b}
 .vtabs b{position:absolute;z-index:1;top:4px;bottom:4px;border-radius:999px;background:#fff;transition:left .55s cubic-bezier(.3,1.4,.5,1),width .55s cubic-bezier(.3,1.4,.5,1)}
-.vmarco{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:960/552;background:#0b0b0d;border:1px solid var(--line)}
+.vmarco{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1280/736;background:#0b0b0d;border:1px solid var(--line)}
 .vmarco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);filter:blur(8px);transition:opacity .7s,transform .7s,filter .7s}
 .vmarco video.on{opacity:1;transform:none;filter:none}
 .vpie{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 4px;font-size:13px;color:var(--mute)}
@@ -177,13 +177,12 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
       <div class="brillo"></div>
       <div class="vcard cristal" id="vcard">
         <div class="vtop"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-          <div class="vtabs" id="vtabs"><b></b><span class="on" data-i="0">Panel</span><span data-i="1">Embudo</span></div></div>
+          <span class="pill" style="margin-left:auto;background:rgba(198,255,61,.14);color:var(--lima)">● Tu panel de DJ</span></div>
         <div class="vmarco">
-          <video class="on" src="v/panel.mp4" poster="v/panel.jpg" muted playsinline loop autoplay preload="auto"></video>
-          <video src="v/seda.mp4" poster="v/seda.jpg" muted playsinline loop preload="auto"></video>
+          <video class="on" src="v/panel_djs.mp4" poster="v/panel_djs.jpg" muted playsinline loop autoplay preload="auto"></video>
         </div>
         <div class="barra"><i id="vbar"></i></div>
-        <div class="vpie"><span><b id="vtit">Panel de control</b> · <span id="vsub">resumen, equipo, facturas y agenda</span></span><span>Hecho por Clipeya</span></div>
+        <div class="vpie"><span><b id="vtit">Bolos, agenda, música y mensajes</b></span><span>Hecho por Clipeya</span></div>
       </div>
     </div>
   </div>
@@ -299,14 +298,8 @@ document.querySelectorAll('.rev').forEach((el,i)=>{el.style.transitionDelay=((i%
 // inclinación 3D sutil de la escena con el ratón
 const esc=document.getElementById('escena');
 const vc=document.getElementById('vcard');addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;vc.style.transform=`rotateY(${x*7}deg) rotateX(${-y*5}deg)`});
-// tarjeta de vídeo: pestañas + cambio automático al terminar cada clip
-const vids=[...document.querySelectorAll('.vmarco video')],vt=[...document.querySelectorAll('#vtabs span')],vp=document.querySelector('#vtabs b'),bar=document.getElementById('vbar');
-const INFO=[['Panel de control','resumen, equipo, facturas y agenda'],['Embudo sobre seda','ventas, agenda del equipo y tratos']];let vi=0,vueltas=0;
-function pon(i){vi=i;ult=0;vt.forEach((t,j)=>t.classList.toggle('on',j===i));vp.style.left=vt[i].offsetLeft+'px';vp.style.width=vt[i].offsetWidth+'px';
- vids.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j===i){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});document.getElementById('vtit').textContent=INFO[i][0];document.getElementById('vsub').textContent=INFO[i][1];vueltas=0}
-vt.forEach((t,i)=>t.addEventListener('click',()=>pon(i)));
-let ult=0;vids.forEach((v,j)=>v.addEventListener('timeupdate',()=>{if(j!==vi)return;bar.style.width=(v.currentTime/v.duration*100)+'%';if(v.currentTime<ult-1){vueltas++;if(vueltas>=(j===1?2:1))pon((vi+1)%2)}ult=v.currentTime}));
-addEventListener('load',()=>pon(0));
+// tarjeta de vídeo: barra de progreso
+const vid=document.querySelector('.vmarco video'),bar=document.getElementById('vbar');vid.addEventListener('timeupdate',()=>{bar.style.width=(vid.currentTime/vid.duration*100)+'%'});addEventListener('load',()=>vid.play().catch(()=>{}));
 // pestañas del CRM con píldora que se desliza
 const tabs=[...document.querySelectorAll('#tabs span')],pild=document.querySelector('#tabs b');
 function marca(i){tabs.forEach((t,j)=>t.classList.toggle('on',j===i));pild.style.left=tabs[i].offsetLeft+'px';pild.style.width=tabs[i].offsetWidth+'px';
