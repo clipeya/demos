@@ -30,9 +30,7 @@ a{color:inherit;text-decoration:none}
 /* nav */
 nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;width:min(1120px,100% - 24px);display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;border-radius:999px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.2px}
-.logo b{width:30px;height:30px;border-radius:9px;background:#0b0b0d;border:1px solid rgba(255,255,255,.2);position:relative;display:block}
-.logo b:before{content:"";position:absolute;left:6px;top:6px;width:14px;height:14px;border:4px solid #fff;border-right-color:transparent;border-radius:50%}
-.logo b:after{content:"";position:absolute;right:4px;top:11px;width:6px;height:6px;border-radius:2px;background:var(--lima)}
+.logo img{width:32px;height:32px;border-radius:9px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .navlinks{display:flex;gap:24px;font-size:14px;color:var(--mute)}
 .navlinks a:hover{color:var(--txt)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
@@ -50,20 +48,24 @@ h1{font-size:clamp(42px,6.4vw,84px);line-height:1.02;letter-spacing:-.045em;font
 h1 span{background:linear-gradient(100deg,#fff 0%,#c4b5fd 35%,#7dd3fc 65%,var(--lima) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:520px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-/* escena 3D: vinilo + tarjeta de cristal */
-.escena{position:relative;height:520px;perspective:1200px}
-.vinilo{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(0deg);animation:gira 9s linear infinite;
- background:repeating-radial-gradient(circle,#111 0 2px,#1b1b1f 2px 4px),#111;box-shadow:0 60px 80px rgba(0,0,0,.6)}
-.vinilo:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 40deg,rgba(255,255,255,.18) 60deg,transparent 80deg 220deg,rgba(255,255,255,.12) 240deg,transparent 260deg)}
-.vinilo:after{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,#0b0b0d 0 7px,var(--lima) 8px 52%,#8ad400 100%)}
-@keyframes gira{to{transform:rotateX(62deg) rotateZ(360deg)}}
-.flotante{position:absolute;padding:18px;width:250px;animation:sube 6s ease-in-out infinite alternate}
-@keyframes sube{to{transform:translateY(-14px)}}
-.f1{right:0;top:30px}.f2{left:0;bottom:30px;animation-delay:-3s}
-.f-t{font-size:12px;color:var(--mute)}.f-n{font-size:26px;font-weight:700;letter-spacing:-.5px}
-.onda{display:flex;gap:3px;align-items:center;height:36px;margin-top:10px}
-.onda i{flex:1;border-radius:3px;background:linear-gradient(var(--lima),#38bdf8);animation:ecu 1.1s ease-in-out infinite alternate;display:block}
-@keyframes ecu{from{height:20%}to{height:100%}}
+/* tarjeta de vídeo con los reels */
+.escena{position:relative;perspective:1400px}
+.vcard{padding:12px;border-radius:30px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:sube 7s ease-in-out infinite alternate}
+@keyframes sube{to{translate:0 -10px}}
+.vtop{display:flex;align-items:center;gap:8px;padding:4px 6px 12px}
+.vtop .dots i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.vtabs{display:flex;gap:4px;margin-left:auto;background:rgba(255,255,255,.06);padding:4px;border-radius:999px;position:relative}
+.vtabs span{position:relative;z-index:2;font-size:12px;font-weight:600;padding:6px 12px;color:var(--mute);border-radius:999px;cursor:pointer;transition:color .3s}
+.vtabs span.on{color:#0a0a0b}
+.vtabs b{position:absolute;z-index:1;top:4px;bottom:4px;border-radius:999px;background:#fff;transition:left .55s cubic-bezier(.3,1.4,.5,1),width .55s cubic-bezier(.3,1.4,.5,1)}
+.vmarco{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:960/552;background:#0b0b0d;border:1px solid var(--line)}
+.vmarco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);filter:blur(8px);transition:opacity .7s,transform .7s,filter .7s}
+.vmarco video.on{opacity:1;transform:none;filter:none}
+.vpie{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 4px;font-size:13px;color:var(--mute)}
+.vpie b{color:var(--txt);font-weight:600}
+.barra{height:3px;border-radius:9px;background:rgba(255,255,255,.12);margin:0 6px 6px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c4b5fd,#7dd3fc,var(--lima))}
+.brillo{position:absolute;inset:-30% -10% auto auto;width:60%;height:60%;background:radial-gradient(circle,rgba(198,255,61,.25),transparent 70%);filter:blur(30px);z-index:-1}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
 /* secciones */
 section{padding:110px 0}
@@ -137,9 +139,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
 @media (max-width:900px){
  .navlinks{display:none}
  .hero .env{grid-template-columns:1fr}
- .escena{height:380px}
- .vinilo{width:260px;height:260px;margin:-130px 0 0 -130px}
- .flotante{width:200px;padding:14px}.f-n{font-size:20px}
+ .escena{margin-top:10px}
  .grid,.pasos{grid-template-columns:1fr}
  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}.kpi{padding:12px}.kpi b{font-size:18px}
  .cols{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -157,7 +157,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
 <div class="aurora"><i></i><i></i><i></i></div><div class="grano"></div>
 
 <nav class="cristal">
-  <div class="logo"><b></b>clipeya</div>
+  <div class="logo"><img src="logo.png" alt="Clipeya" width="32" height="32">clipeya</div>
   <div class="navlinks"><a href="#que">Qué incluye</a><a href="#crm">El CRM</a><a href="#como">Cómo va</a><a href="#dudas">Dudas</a></div>
   <a class="btn btn-wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="#04210f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>Me interesa</a>
 </nav>
@@ -174,15 +174,16 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
       </div>
     </div>
     <div class="escena" id="escena">
-      <div class="vinilo"></div>
-      <div class="flotante f1 cristal">
-        <div class="f-t">Próximo bolo · sáb 22:00</div>
-        <div class="f-n">Sala Apolo</div>
-        <span class="pill" style="background:rgba(198,255,61,.15);color:var(--lima);margin-top:8px">● Confirmado · rider enviado</span>
-      </div>
-      <div class="flotante f2 cristal">
-        <div class="f-t">Reproduciendo · tu último set</div>
-        <div class="onda" id="onda"></div>
+      <div class="brillo"></div>
+      <div class="vcard cristal" id="vcard">
+        <div class="vtop"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+          <div class="vtabs" id="vtabs"><b></b><span class="on" data-i="0">Panel</span><span data-i="1">Embudo</span></div></div>
+        <div class="vmarco">
+          <video class="on" src="v/panel.mp4" poster="v/panel.jpg" muted playsinline loop autoplay preload="auto"></video>
+          <video src="v/seda.mp4" poster="v/seda.jpg" muted playsinline loop preload="auto"></video>
+        </div>
+        <div class="barra"><i id="vbar"></i></div>
+        <div class="vpie"><span><b id="vtit">Panel de control</b> · <span id="vsub">resumen, equipo, facturas y agenda</span></span><span>Hecho por Clipeya</span></div>
       </div>
     </div>
   </div>
@@ -292,14 +293,20 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
 const TEL='34600235411';
 const MSG='Hola Andy, me interesa la web + CRM para DJs y productores. ¿Me cuentas?';
 document.querySelectorAll('.js-wa').forEach(a=>{a.href=`https://wa.me/${TEL}?text=${encodeURIComponent(MSG)}`;a.target='_blank';a.rel='noopener'});
-// ecualizador
-const onda=document.getElementById('onda');for(let i=0;i<26;i++){const b=document.createElement('i');b.style.animationDelay=(-Math.random()*1.1).toFixed(2)+'s';b.style.animationDuration=(.7+Math.random()*.8).toFixed(2)+'s';onda.appendChild(b)}
 // revelado al hacer scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rev').forEach((el,i)=>{el.style.transitionDelay=((i%3)*.08)+'s';io.observe(el)});
 // inclinación 3D sutil de la escena con el ratón
 const esc=document.getElementById('escena');
-addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;esc.style.transform=`rotateY(${x*8}deg) rotateX(${-y*6}deg)`});
+const vc=document.getElementById('vcard');addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;vc.style.transform=`rotateY(${x*7}deg) rotateX(${-y*5}deg)`});
+// tarjeta de vídeo: pestañas + cambio automático al terminar cada clip
+const vids=[...document.querySelectorAll('.vmarco video')],vt=[...document.querySelectorAll('#vtabs span')],vp=document.querySelector('#vtabs b'),bar=document.getElementById('vbar');
+const INFO=[['Panel de control','resumen, equipo, facturas y agenda'],['Embudo sobre seda','ventas, agenda del equipo y tratos']];let vi=0,vueltas=0;
+function pon(i){vi=i;ult=0;vt.forEach((t,j)=>t.classList.toggle('on',j===i));vp.style.left=vt[i].offsetLeft+'px';vp.style.width=vt[i].offsetWidth+'px';
+ vids.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j===i){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});document.getElementById('vtit').textContent=INFO[i][0];document.getElementById('vsub').textContent=INFO[i][1];vueltas=0}
+vt.forEach((t,i)=>t.addEventListener('click',()=>pon(i)));
+let ult=0;vids.forEach((v,j)=>v.addEventListener('timeupdate',()=>{if(j!==vi)return;bar.style.width=(v.currentTime/v.duration*100)+'%';if(v.currentTime<ult-1){vueltas++;if(vueltas>=(j===1?2:1))pon((vi+1)%2)}ult=v.currentTime}));
+addEventListener('load',()=>pon(0));
 // pestañas del CRM con píldora que se desliza
 const tabs=[...document.querySelectorAll('#tabs span')],pild=document.querySelector('#tabs b');
 function marca(i){tabs.forEach((t,j)=>t.classList.toggle('on',j===i));pild.style.left=tabs[i].offsetLeft+'px';pild.style.width=tabs[i].offsetWidth+'px';
