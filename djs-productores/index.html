@@ -129,6 +129,7 @@ section{padding:110px 0}
 .movil::after{content:"";position:absolute;inset:10px;border-radius:36px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 35%)}
 .movil-pie{display:flex;gap:14px;justify-content:space-between;width:300px;margin-top:16px;font-size:12px;color:var(--mute)}
 .movil-pie span:first-child{color:var(--txt);font-weight:600}
+#escena,#elite,#que,#como,#dudas{scroll-margin-top:90px}
 /* pasos */
 .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
 .paso{padding:28px}
@@ -176,7 +177,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
 
 <nav class="cristal">
   <div class="logo"><img src="logo.png" alt="Clipeya" width="32" height="32">clipeya</div>
-  <div class="navlinks"><a href="#que">Qué incluye</a><a href="#crm">El CRM</a><a href="#elite">Webs</a><a href="#como">Cómo va</a><a href="#dudas">Dudas</a></div>
+  <div class="navlinks"><a href="#que">Qué incluye</a><a href="#escena">Ejemplos de CRM</a><a href="#elite">Ejemplos de webs</a><a href="#como">Cómo va</a><a href="#dudas">Dudas</a></div>
   <a class="btn btn-wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="#04210f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>Me interesa</a>
 </nav>
 
@@ -188,7 +189,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
       <p class="sub">Web con tus sets y lanzamientos, formulario de booking y un CRM para llevar bolos, promotores y cobros. Te lo dejamos funcionando; tú solo pinchas.</p>
       <div class="cta">
         <a class="btn btn-wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="#04210f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>Me interesa</a>
-        <a class="btn btn-cristal" href="#crm">Ver el CRM ↓</a><a class="btn btn-cristal" href="#elite">Ver webs ↓</a>
+        <a class="btn btn-cristal" href="#elite">Ver webs que hemos hecho ↓</a>
       </div>
     </div>
     <div class="escena" id="escena">
@@ -219,57 +220,6 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
       <div class="tarjeta cristal rev"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><h3>Press kit siempre al día</h3><p>Bio, fotos, rider técnico y logos descargables. Lo mandas con un enlace.</p></div>
       <div class="tarjeta cristal rev"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></div><h3>WhatsApp automático</h3><p>Avisos de bolo, horario de prueba de sonido y recordatorio de cobro, sin escribirlos tú.</p></div>
       <div class="tarjeta cristal rev"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div><h3>Tus números claros</h3><p>Bolos del mes, caché medio y qué promotores repiten. Para decidir con datos.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="crm">
-  <div class="env">
-    <h2 class="titsec rev">Así se ve tu CRM.</h2>
-    <p class="rev">Pulsa las pestañas. Es un ejemplo con datos inventados para que veas cómo funciona.</p>
-    <div class="demo cristal rev">
-      <div class="demo-top">
-        <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-        <div class="tabs" id="tabs"><b></b><span class="on" data-v="0">Bolos</span><span data-v="1">Agenda</span><span data-v="2">Mensajes</span></div>
-      </div>
-      <div class="vistas">
-        <div class="vista on" id="v0">
-          <div class="kpis">
-            <div class="kpi aparece"><small>Bolos este mes</small><b data-n="9">0</b></div>
-            <div class="kpi aparece" style="transition-delay:.08s"><small>Caché confirmado</small><b data-n="5400" data-s=" €">0</b></div>
-            <div class="kpi aparece" style="transition-delay:.16s"><small>Pendiente de cobro</small><b data-n="1200" data-s=" €">0</b></div>
-          </div>
-          <div class="cols">
-            <div class="col c1"><h4>CONTACTADO <span>3</span></h4><div class="bolo aparece"><b>Club Razzmatazz</b><small>Promotor · Marc</small><div class="p">— €</div></div><div class="bolo aparece" style="transition-delay:.1s"><b>Festival Sónar Off</b><small>Booker · Laia</small><div class="p">— €</div></div></div>
-            <div class="col c2"><h4>PROPUESTA <span>2</span></h4><div class="bolo aparece" style="transition-delay:.12s" id="mover"><b>Boda en el Empordà</b><small>Sáb 14 jun</small><div class="p">900 €</div></div><div class="bolo aparece" style="transition-delay:.18s"><b>Beach club Sitges</b><small>Dom 22 jun</small><div class="p">700 €</div></div></div>
-            <div class="col c3"><h4>CONFIRMADO <span>3</span></h4><div class="bolo aparece" style="transition-delay:.2s"><b>Sala Apolo</b><small>Sáb 20 dic · 22:00</small><div class="p">600 €</div></div><div class="bolo aparece" style="transition-delay:.26s"><b>Nochevieja Hotel W</b><small>Mié 31 dic</small><div class="p">1.500 €</div></div></div>
-            <div class="col c4"><h4>COBRADO <span>4</span></h4><div class="bolo aparece" style="transition-delay:.3s"><b>Moog Barcelona</b><small>Pagado por Bizum</small><div class="p">450 €</div></div><div class="bolo aparece" style="transition-delay:.36s"><b>Fiesta privada</b><small>Pagado</small><div class="p">800 €</div></div></div>
-          </div>
-        </div>
-        <div class="vista" id="v1">
-          <div class="kpis"><div class="kpi aparece"><small>Esta semana</small><b>3 bolos</b></div><div class="kpi aparece" style="transition-delay:.08s"><small>Pruebas de sonido</small><b>2</b></div><div class="kpi aparece" style="transition-delay:.16s"><small>Días libres</small><b>4</b></div></div>
-          <div class="agenda">
-            <div class="dia aparece"><b>Lun 15</b>Estudio</div>
-            <div class="dia aparece" style="transition-delay:.05s"><b>Mar 16</b><div class="ev" style="background:#7dd3fc">Mezcla EP</div></div>
-            <div class="dia aparece" style="transition-delay:.1s"><b>Mié 17</b></div>
-            <div class="dia aparece" style="transition-delay:.15s"><b>Jue 18</b><div class="ev" style="background:#c4b5fd">Llamada booker</div></div>
-            <div class="dia aparece" style="transition-delay:.2s"><b>Vie 19</b><div class="ev" style="background:#fda4af">Prueba 19:00</div></div>
-            <div class="dia aparece" style="transition-delay:.25s"><b>Sáb 20</b><div class="ev" style="background:var(--lima)">Sala Apolo 22:00</div></div>
-            <div class="dia aparece" style="transition-delay:.3s"><b>Dom 21</b><div class="ev" style="background:var(--lima)">Sitges 18:00</div></div>
-          </div>
-        </div>
-        <div class="vista" id="v2">
-          <div class="chat">
-            <div class="lista"><div class="fila on aparece"><span class="av" style="background:#c4b5fd">SA</span><div><b>Sala Apolo</b><br><small style="color:var(--mute)">¿Confirmas el rider?</small></div></div><div class="fila aparece" style="transition-delay:.08s"><span class="av" style="background:#7dd3fc">BE</span><div><b>Beach club Sitges</b><br><small style="color:var(--mute)">Propuesta enviada</small></div></div><div class="fila aparece" style="transition-delay:.16s"><span class="av" style="background:var(--lima)">LA</span><div><b>Laia · booker</b><br><small style="color:var(--mute)">Te paso fechas</small></div></div></div>
-            <div class="conv">
-              <div class="burb el aparece">Hola, ¿nos confirmas el rider para el sábado?</div>
-              <div class="burb yo aparece" style="transition-delay:.25s">¡Hola! Te lo acabo de enviar: 2 CDJ-3000, DJM-V10 y monitores. Prueba de sonido a las 19:00 👌</div>
-              <div class="burb el aparece" style="transition-delay:.5s">Perfecto, apuntado. ¡Nos vemos!</div>
-              <small class="aparece" style="transition-delay:.7s;color:var(--mute);font-size:12px">Mensaje automático con el rider · enviado por tu CRM</small>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -348,16 +298,7 @@ const vids=[...document.querySelectorAll('.vmarco video')],bar=document.getEleme
 function pon(i){vids[vi].pause();vi=i;vids.forEach((v,j)=>v.classList.toggle('on',j===i));vt.forEach((t,j)=>t.classList.toggle('on',j===i));vp.style.left=vt[i].offsetLeft+'px';vp.style.width=vt[i].offsetWidth+'px';vtit.textContent=vids[i].dataset.t;vids[i].currentTime=0;vids[i].play().catch(()=>{})}
 vids.forEach((v,j)=>{v.addEventListener('timeupdate',()=>{if(j===vi)bar.style.width=(v.currentTime/v.duration*100)+'%'});v.addEventListener('ended',()=>{if(j===vi)pon((vi+1)%vids.length)})});
 vt.forEach((t,i)=>t.addEventListener('click',()=>pon(i)));addEventListener('load',()=>pon(0));
-// pestañas del CRM con píldora que se desliza
-const tabs=[...document.querySelectorAll('#tabs span')],pild=document.querySelector('#tabs b');
-function marca(i){tabs.forEach((t,j)=>t.classList.toggle('on',j===i));pild.style.left=tabs[i].offsetLeft+'px';pild.style.width=tabs[i].offsetWidth+'px';
- document.querySelectorAll('.vista').forEach((v,j)=>v.classList.toggle('on',j===i));if(i===0)cuenta()}
-tabs.forEach((t,i)=>t.addEventListener('click',()=>{marca(i);auto=false}));
-function cuenta(){document.querySelectorAll('#v0 [data-n]').forEach(el=>{const n=+el.dataset.n,s=el.dataset.s||'';const t0=performance.now();
- (function f(t){const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString('es-ES')+s;if(p<1)requestAnimationFrame(f)})(t0)})}
-let auto=true,act=0;
-const demo=document.querySelector('.demo');new IntersectionObserver(es=>{if(es[0].isIntersecting){marca(0);setInterval(()=>{if(auto){act=(act+1)%3;marca(act)}},4200)}},{threshold:.4}).observe(demo);
-addEventListener("load",()=>{marca(0);window.listo=true});
+addEventListener("load",()=>{window.listo=true});
 // ejemplo élite: la landing del móvil baja y sube sola mientras se ve; si la tocan, la dejamos en sus manos
 const ifr=document.getElementById('ejemplo');let manual=false,visible=false,pos=0,dir=1,pausa=0;
 ['pointerdown','wheel','touchstart'].forEach(ev=>ifr.parentElement.addEventListener(ev,()=>{manual=true;ifr.setAttribute('scrolling','yes')},{passive:true}));
