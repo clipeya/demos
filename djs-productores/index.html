@@ -13,7 +13,7 @@
 <style>
 :root{--bg:#050507;--txt:#f5f5f7;--mute:#a1a1aa;--line:rgba(255,255,255,.14);--glass:rgba(255,255,255,.07);--lima:#c6ff3d;--violeta:#8b5cf6;--azul:#38bdf8;--coral:#fb7185;--wa:#25d366}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
 a{color:inherit;text-decoration:none}
 .env{width:min(1120px,100% - 32px);margin-inline:auto}
@@ -113,15 +113,15 @@ section{padding:110px 0}
 .burb.el{background:rgba(255,255,255,.1)}
 .aparece{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .vista.on .aparece{opacity:1;transform:none}
-/* pack élite con ejemplo real */
+/* webs que hemos hecho, dentro de un móvil */
 .elite{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.packs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-.pack{padding:18px 18px 20px;border-radius:22px}
-.pack small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.pack b{display:block;font-size:19px;letter-spacing:-.3px;margin:6px 0 6px}
-.pack span{font-size:14px;color:var(--mute)}
-.pack.top{border-color:rgba(198,255,61,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(198,255,61,.2),0 20px 60px rgba(198,255,61,.12)}
-.pack.top small{color:var(--lima)}
+.webs{display:grid;gap:10px;margin-top:28px}
+.web{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:20px;transition:border-color .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.web b{font-size:18px;letter-spacing:-.3px}
+.web span{font-size:13px;color:var(--mute);text-align:right}
+.web:hover{transform:translateX(4px)}
+.web.on{border-color:rgba(198,255,61,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(198,255,61,.2),0 20px 60px rgba(198,255,61,.1)}
+.web.on b{color:var(--lima)}
 .movil-esc{display:grid;justify-items:center;perspective:1400px}
 .movil{position:relative;width:300px;height:620px;border-radius:46px;padding:10px;background:linear-gradient(145deg,#3a3a40,#111114);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px rgba(0,0,0,.55),0 0 80px rgba(198,255,61,.12);transform:rotateY(-8deg) rotateX(3deg);animation:sube 7s ease-in-out infinite alternate}
 .movil .isla{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:86px;height:24px;border-radius:20px;background:#000;z-index:3}
@@ -158,7 +158,6 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
  .escena{margin-top:10px}
  .grid,.pasos{grid-template-columns:1fr}
  .elite{grid-template-columns:1fr;gap:36px}
- .packs{grid-template-columns:1fr}
  .movil{transform:none}
  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}.kpi{padding:12px}.kpi b{font-size:18px}
  .cols{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -177,7 +176,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
 
 <nav class="cristal">
   <div class="logo"><img src="logo.png" alt="Clipeya" width="32" height="32">clipeya</div>
-  <div class="navlinks"><a href="#que">Qué incluye</a><a href="#crm">El CRM</a><a href="#elite">Pack élite</a><a href="#como">Cómo va</a><a href="#dudas">Dudas</a></div>
+  <div class="navlinks"><a href="#que">Qué incluye</a><a href="#crm">El CRM</a><a href="#elite">Webs</a><a href="#como">Cómo va</a><a href="#dudas">Dudas</a></div>
   <a class="btn btn-wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="#04210f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>Me interesa</a>
 </nav>
 
@@ -189,19 +188,21 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
       <p class="sub">Web con tus sets y lanzamientos, formulario de booking y un CRM para llevar bolos, promotores y cobros. Te lo dejamos funcionando; tú solo pinchas.</p>
       <div class="cta">
         <a class="btn btn-wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="#04210f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>Me interesa</a>
-        <a class="btn btn-cristal" href="#crm">Ver el CRM ↓</a>
+        <a class="btn btn-cristal" href="#crm">Ver el CRM ↓</a><a class="btn btn-cristal" href="#elite">Ver webs ↓</a>
       </div>
     </div>
     <div class="escena" id="escena">
       <div class="brillo"></div>
       <div class="vcard cristal" id="vcard">
         <div class="vtop"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-          <span class="pill" style="margin-left:auto;background:rgba(198,255,61,.14);color:var(--lima)">● Tu panel de DJ</span></div>
+          <div class="vtabs" id="vtabs"><b></b><span class="on">DJ</span><span>Panel</span><span>Agenda</span></div></div>
         <div class="vmarco">
-          <video class="on" src="v/panel_djs.mp4" poster="v/panel_djs.jpg" muted playsinline loop autoplay preload="auto"></video>
+          <video class="on" src="v/panel_djs.mp4" poster="v/panel_djs.jpg" muted playsinline autoplay preload="auto" data-t="Bolos, agenda, música y mensajes"></video>
+          <video src="v/panel_cristal.mp4" poster="v/panel_cristal.jpg" muted playsinline preload="metadata" data-t="Panel de control con tus números"></video>
+          <video src="v/panel_seda.mp4" poster="v/panel_seda.jpg" muted playsinline preload="metadata" data-t="Agenda del equipo y embudo de ventas"></video>
         </div>
         <div class="barra"><i id="vbar"></i></div>
-        <div class="vpie"><span><b id="vtit">Bolos, agenda, música y mensajes</b></span><span>Hecho por Clipeya</span></div>
+        <div class="vpie"><span><b id="vtit">Bolos, agenda, música y mensajes</b></span><span>CRM hechos por Clipeya</span></div>
       </div>
     </div>
   </div>
@@ -276,23 +277,24 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px;text-align:center}
 <section id="elite">
   <div class="env elite">
     <div>
-      <span class="eyebrow"><i></i>Pack élite</span>
-      <h2 class="titsec rev" style="margin-top:18px">¿Quieres algo que nadie más tenga?</h2>
-      <p class="rev">Además del CRM, te hacemos una landing con efectos a medida: tu disco que sale de la funda, animaciones al hacer scroll y tu música sonando. Este es un ejemplo real que hemos hecho para un productor.</p>
-      <div class="packs rev">
-        <div class="pack cristal"><small>Pack pro</small><b>Web + CRM</b><span>Lo que has visto arriba: web con tu música, booking y CRM de bolos.</span></div>
-        <div class="pack cristal top"><small>Pack élite</small><b>Landing animada + CRM</b><span>Diseño propio con efectos como el del ejemplo, más todo el pack pro.</span></div>
+      <span class="eyebrow"><i></i>Webs que hemos hecho</span>
+      <h2 class="titsec rev" style="margin-top:18px">Tu web, con tu estética y tu música.</h2>
+      <p class="rev">Tres webs que hemos hecho para gente de la música. Cada una con su estilo: discos que salen de la funda, vídeo de fondo y animaciones al hacer scroll. La tuya se conecta a tu CRM: cada petición de booking entra sola.</p>
+      <div class="webs rev" id="webs">
+        <button class="web cristal on" data-src="../softb-masta-v6/index.html" data-n="Soft.B Masta · productor"><b>Soft.B Masta</b><span>Productor · bases y vinilo</span></button>
+        <button class="web cristal" data-src="../hollowfate-booking/index.html" data-n="Hollowfate · DJ y productor"><b>Hollowfate</b><span>DJ y productor · booking de bolos</span></button>
+        <button class="web cristal" data-src="../hema-nation/index.html" data-n="Hema Nation · estudio"><b>Hema Nation</b><span>Estudio · graba tu set</span></button>
       </div>
       <div class="cta rev">
-        <a class="btn btn-cristal" href="../softb-masta-v6/" target="_blank" rel="noopener">Ver el ejemplo en grande ↗</a>
+        <a class="btn btn-cristal" id="webgrande" href="../softb-masta-v6/" target="_blank" rel="noopener">Abrir esta web en grande ↗</a>
       </div>
     </div>
     <div class="movil-esc rev">
       <div class="movil">
         <div class="isla"></div>
-        <iframe id="ejemplo" src="../softb-masta-v6/index.html" title="Ejemplo de landing animada: Soft.B Masta" loading="lazy" scrolling="no"></iframe>
+        <iframe id="ejemplo" src="../softb-masta-v6/index.html" title="Web hecha por Clipeya" loading="lazy" scrolling="no"></iframe>
       </div>
-      <div class="movil-pie"><span>Soft.B Masta · productor</span><span>Se mueve sola, toca para verla</span></div>
+      <div class="movil-pie"><span id="webnom">Soft.B Masta · productor</span><span>Se mueve sola, toca para verla</span></div>
     </div>
   </div>
 </section>
@@ -341,8 +343,11 @@ document.querySelectorAll('.rev').forEach((el,i)=>{el.style.transitionDelay=((i%
 // inclinación 3D sutil de la escena con el ratón
 const esc=document.getElementById('escena');
 const vc=document.getElementById('vcard');addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;vc.style.transform=`rotateY(${x*7}deg) rotateX(${-y*5}deg)`});
-// tarjeta de vídeo: barra de progreso
-const vid=document.querySelector('.vmarco video'),bar=document.getElementById('vbar');vid.addEventListener('timeupdate',()=>{bar.style.width=(vid.currentTime/vid.duration*100)+'%'});addEventListener('load',()=>vid.play().catch(()=>{}));
+// tarjeta de vídeo: tres CRM reales que se van turnando, con barra de progreso y pestañas
+const vids=[...document.querySelectorAll('.vmarco video')],bar=document.getElementById('vbar'),vt=[...document.querySelectorAll('#vtabs span')],vp=document.querySelector('#vtabs b'),vtit=document.getElementById('vtit');let vi=0;
+function pon(i){vids[vi].pause();vi=i;vids.forEach((v,j)=>v.classList.toggle('on',j===i));vt.forEach((t,j)=>t.classList.toggle('on',j===i));vp.style.left=vt[i].offsetLeft+'px';vp.style.width=vt[i].offsetWidth+'px';vtit.textContent=vids[i].dataset.t;vids[i].currentTime=0;vids[i].play().catch(()=>{})}
+vids.forEach((v,j)=>{v.addEventListener('timeupdate',()=>{if(j===vi)bar.style.width=(v.currentTime/v.duration*100)+'%'});v.addEventListener('ended',()=>{if(j===vi)pon((vi+1)%vids.length)})});
+vt.forEach((t,i)=>t.addEventListener('click',()=>pon(i)));addEventListener('load',()=>pon(0));
 // pestañas del CRM con píldora que se desliza
 const tabs=[...document.querySelectorAll('#tabs span')],pild=document.querySelector('#tabs b');
 function marca(i){tabs.forEach((t,j)=>t.classList.toggle('on',j===i));pild.style.left=tabs[i].offsetLeft+'px';pild.style.width=tabs[i].offsetWidth+'px';
@@ -357,9 +362,11 @@ addEventListener("load",()=>{marca(0);window.listo=true});
 const ifr=document.getElementById('ejemplo');let manual=false,visible=false,pos=0,dir=1,pausa=0;
 ['pointerdown','wheel','touchstart'].forEach(ev=>ifr.parentElement.addEventListener(ev,()=>{manual=true;ifr.setAttribute('scrolling','yes')},{passive:true}));
 new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.3}).observe(ifr);
+// elegir cuál de las tres webs se ve en el móvil
+const wb=[...document.querySelectorAll('#webs .web')];wb.forEach(b=>b.addEventListener('click',()=>{wb.forEach(x=>x.classList.toggle('on',x===b));ifr.src=b.dataset.src;document.getElementById('webnom').textContent=b.dataset.n;document.getElementById('webgrande').href=b.dataset.src.replace('index.html','');manual=false;ifr.setAttribute('scrolling','no');pos=0;dir=1;pausa=1.2}));
 let tPrev=0;(function paso(t){requestAnimationFrame(paso);const dt=Math.min(.05,(t-tPrev)/1000||0);tPrev=t;if(manual||!visible)return;
  try{const w=ifr.contentWindow,max=w.document.documentElement.scrollHeight-w.innerHeight;if(max<=0)return;
-  if(pausa>0){pausa-=dt;return}pos+=dir*dt*260;if(pos>=max){pos=max;dir=-1;pausa=1.5}else if(pos<=0){pos=0;dir=1;pausa=2.5}w.scrollTo(0,pos)}catch(e){}})(0);
+  if(pausa>0){pausa-=dt;return}pos+=dir*dt*260;if(pos>=max){pos=max;dir=-1;pausa=1.5}else if(pos<=0){pos=0;dir=1;pausa=2.5}w.scrollTo({top:pos,behavior:'instant'})}catch(e){}})(0);
 </script>
 </body>
 </html>
