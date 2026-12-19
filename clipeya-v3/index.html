@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Clipeya · Tu embudo completo, montado y llevado</title>
+<meta name="description" content="Para formadores, coaches y academias: anuncio, clase o vídeo, llamada y panel. Lo montamos con tu marca y lo llevamos cada mes.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Geist (OFL, fonts/Geist-OFL.txt), autoalojada */
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Paleta del Instagram de Clipeya: negro, blanco y lima (#caf756), sobre fondos claros */
+:root{
+  --bg:#ffffff; --bg-2:#f5f5f7; --ink:#0b0b0b; --ink-2:#5c5f66; --line:rgba(11,11,11,.08);
+  --lime:#caf756; --lime-2:#e9fbb8; --dark:#0b0b0b;
+  --r-xl:28px; --r-l:20px;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.32,.72,0,1);
+  --font:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:30}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:12px}
+
+/* Logo: el del Instagram (C blanca y cuadro lima sobre negro) */
+.mark{flex:none;width:32px;height:32px;border-radius:9px}
+
+/* Cabecera */
+.nav{position:fixed;inset:12px 0 auto;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:28px;width:min(var(--wrap),100% - 24px);padding:6px 6px 6px 8px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line),0 8px 30px -14px rgba(11,11,11,.22)}
+@media (min-width:821px) and (hover:hover){
+  @supports (backdrop-filter:blur(1px)){.nav-in{background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(16px)}}
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em;min-height:44px;padding-right:6px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;color:var(--ink-2);transition:color .25s var(--ease),background-color .25s var(--ease)}
+.nav-links a:hover{color:var(--ink);background:var(--bg-2)}
+
+/* Botones: uno solo, negro con el punto lima */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 7px 0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:16px;letter-spacing:-.01em;transition:transform .5s var(--spring),box-shadow .5s var(--ease)}
+.btn .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--ink);transition:transform .5s var(--spring)}
+.btn .ic svg{width:14px;height:14px}
+.btn:hover{box-shadow:0 12px 30px -12px rgba(11,11,11,.5)}
+.btn:hover .ic{transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.btn-s{font-size:15px;min-height:44px;padding:0 5px 0 18px}
+.btn-s .ic{width:32px;height:32px}
+.btn-l{font-size:18px;min-height:60px;padding:0 9px 0 28px}
+.btn-l .ic{width:42px;height:42px}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:500}
+.link span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.link:hover span{background-size:100% 1px}
+.link svg{width:12px;height:12px;transition:transform .4s var(--spring)}
+.link:hover svg{transform:translateY(3px)}
+
+/* 1 · Inicio */
+.hero{position:relative;padding:150px 0 0;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink-2);padding:7px 14px;border-radius:999px;background:var(--bg-2)}
+.eyebrow i{width:8px;height:8px;border-radius:2px;background:var(--lime);box-shadow:0 0 0 1px rgba(11,11,11,.12)}
+h1{margin:22px auto 0;max-width:13ch;font-size:clamp(44px,7vw,96px);line-height:1;font-weight:600;letter-spacing:-.045em}
+.lead{margin:22px auto 0;max-width:36ch;font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:var(--ink-2);letter-spacing:-.01em}
+.acts{margin-top:32px;display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}
+.stage{position:relative;margin:clamp(48px,6vw,72px) auto 0;width:min(980px,100%)}
+.stage::before{content:"";position:absolute;inset:18% -6% -8%;background:radial-gradient(50% 55% at 50% 60%,var(--lime-2),transparent 72%);z-index:-1}
+.browser{border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(11,11,11,.35);overflow:hidden;text-align:left}
+.browser .top{display:flex;gap:6px;padding:12px 14px;background:#fafafa;border-bottom:1px solid var(--line)}
+.browser .top i{width:9px;height:9px;border-radius:50%;background:#dcdde0}
+.browser img{width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* Secciones */
+section{position:relative}
+.sec{padding:clamp(96px,12vw,150px) 0}
+.alt{background:var(--bg-2)}
+h2{font-size:clamp(36px,5vw,64px);line-height:1.04;font-weight:600;letter-spacing:-.04em;text-align:center;max-width:16ch;margin-inline:auto}
+.sub{margin:16px auto 0;max-width:40ch;text-align:center;font-size:clamp(17px,1.4vw,19px);color:var(--ink-2)}
+
+/* 2 · El embudo: cuatro piezas con capturas reales */
+.grid4{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(2,1fr);gap:20px;list-style:none}
+.card{background:#fff;border-radius:var(--r-xl);padding:10px;box-shadow:0 0 0 1px var(--line);transition:transform .6s var(--spring),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),0 30px 60px -34px rgba(11,11,11,.3)}
+.vis{aspect-ratio:16/11;border-radius:calc(var(--r-xl) - 8px);background:var(--bg-2);overflow:hidden;display:grid;place-items:center;padding:28px 28px 0;align-content:end}
+.vis img{width:100%;border-radius:12px 12px 0 0;box-shadow:0 0 0 1px var(--line),0 20px 40px -24px rgba(11,11,11,.35);transition:transform .7s var(--spring)}
+.vis.tall{padding:24px 0 0;align-content:start}
+.vis.tall img{width:min(56%,260px);border-radius:18px}
+.card:hover .vis img{transform:translateY(-4px) scale(1.02)}
+.txt{padding:24px 18px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
+.num{font-size:14px;font-weight:600;color:var(--ink);background:var(--lime);border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.txt h3{font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.03em}
+.txt p{grid-column:2;margin-top:6px;color:var(--ink-2);max-width:34ch}
+
+/* 3 · Así trabajamos */
+.steps{margin-top:clamp(56px,7vw,80px);display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:1px;background:var(--ink);opacity:.14;transform-origin:left;transform:scaleX(var(--draw,1));transition:transform 1.2s var(--ease)}
+.step .n{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:19px;font-weight:600;transition:background-color .3s var(--ease),transform .5s var(--spring)}
+.step:hover .n{background:var(--lime);transform:translateY(-2px)}
+.step h3{margin-top:24px;font-size:24px;font-weight:600;letter-spacing:-.03em}
+.step p{margin-top:8px;color:var(--ink-2);max-width:30ch}
+.solo{margin-top:clamp(56px,7vw,80px);padding-top:32px;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.solo p{font-weight:500;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{font-size:15px;padding:7px 14px;border-radius:999px;background:var(--bg-2);color:var(--ink-2)}
+
+/* 4 · Cierre: el negro del Instagram */
+.close{padding:clamp(24px,4vw,48px) 0 clamp(48px,6vw,72px)}
+.panel{border-radius:36px;background:var(--dark);color:#fff;text-align:center;padding:clamp(72px,10vw,128px) 24px;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;inset:auto -10% -55% -10%;height:90%;background:radial-gradient(45% 50% at 50% 50%,rgba(202,247,86,.22),transparent 70%)}
+.panel>*{position:relative}
+.panel .mark{width:64px;height:64px;border-radius:18px;margin:0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.panel h2{margin-top:28px;font-size:clamp(40px,6.4vw,84px);color:#fff}
+.panel .sub{color:rgba(255,255,255,.68)}
+.panel .btn{margin-top:36px;background:#fff;color:var(--ink)}
+.note{margin-top:22px;font-size:15px;color:rgba(255,255,255,.6)}
+
+footer{padding:8px 0 40px;font-size:14px;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+footer .who{display:flex;align-items:center;gap:10px}
+footer .who .mark{width:24px;height:24px;border-radius:7px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer a:hover{color:var(--ink)}
+
+/* Movimiento: el estado oculto solo existe si hay JS y movimiento permitido. Solo transform y opacity. */
+.m .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.m .rv.in{opacity:1;transform:none}
+.m .steps{--draw:0}.m .steps.in{--draw:1}
+
+@media (max-width:820px){
+  .nav-links{display:none}
+  .grid4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:32px}
+  .steps::before{top:28px;bottom:28px;left:27px;right:auto;width:1px;height:auto;transform-origin:top;transform:scaleY(var(--draw,1))}
+  .step{display:grid;grid-template-columns:56px 1fr;column-gap:20px}
+  .step h3{margin-top:12px;font-size:22px}
+  .step p{grid-column:2}
+}
+@media (max-width:480px){
+  .wrap{width:calc(100% - 40px)}
+  .hero{padding-top:116px}
+  .acts{flex-direction:column;gap:6px}
+  .acts .btn{width:100%;justify-content:space-between}
+  .browser{border-radius:14px}
+  .browser .top{padding:9px 12px}
+  .vis{padding:18px 18px 0}
+  .txt{padding:20px 10px 12px}
+  .txt h3{font-size:22px}
+  .panel{border-radius:28px}
+  .panel .btn{width:100%;justify-content:space-between}
+  .solo{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#inicio" aria-label="Clipeya, inicio"><img class="mark" src="img/logo.svg" alt="" width="32" height="32">Clipeya</a>
+    <nav class="nav-links" aria-label="Secciones"><a href="#embudo">El embudo</a><a href="#trabajamos">Cómo trabajamos</a></nav>
+    <a class="btn btn-s" href="https://wa.me/34600235411?text=Hola%2C%20quiero%20reservar%20una%20llamada%20con%20Clipeya." target="_blank" rel="noopener">Reservar llamada<span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- 1 · Qué vendemos, en una frase. Quitado: los 4 «sellos» y el subtítulo largo de la versión corta -->
+<section class="hero" id="inicio" aria-labelledby="t1">
+  <div class="wrap">
+    <span class="eyebrow rv"><i aria-hidden="true"></i>Para formadores, coaches y academias</span>
+    <h1 id="t1" class="rv">Tu embudo completo, montado y llevado.</h1>
+    <p class="lead rv">Del anuncio a la llamada de venta. Lo montamos con tu marca y lo cuidamos cada mes.</p>
+    <div class="acts rv">
+      <a class="btn" href="https://wa.me/34600235411?text=Hola%2C%20quiero%20reservar%20una%20llamada%20con%20Clipeya." target="_blank" rel="noopener">Reservar llamada<span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="link" href="#embudo"><span>Ver el embudo</span><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="stage">
+      <div class="browser">
+        <div class="top" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="img/sis_registro_960.webp" srcset="img/sis_registro_640.webp 640w, img/sis_registro_960.webp 960w" sizes="(max-width:1000px) 100vw, 980px" width="960" height="600" alt="Página de registro a una clase gratuita, hecha por Clipeya; marca y cara difuminadas" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · El embudo entero en cuatro piezas, cada una con su captura real. Quitado: la sala 3D, los 6 trabajos y las etiquetas de herramientas -->
+<section class="sec alt" id="embudo" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2" class="rv">Cuatro piezas. Un solo embudo.</h2>
+    <p class="sub rv">Capturas reales de un embudo que llevamos. Marca y caras, difuminadas.</p>
+    <ol class="grid4">
+      <li class="card rv">
+        <div class="vis tall"><img src="img/sis_anuncio_480.webp" width="480" height="600" alt="Anuncio para Instagram de una academia online" loading="lazy" decoding="async"></div>
+        <div class="txt"><span class="num">01</span><h3>Anuncio</h3><p>Te descubre quien encaja contigo, no todo el mundo.</p></div>
+      </li>
+      <li class="card rv">
+        <div class="vis"><img src="img/sis_video_800.webp" width="800" height="500" alt="Página con la clase grabada y el botón para reservar llamada" loading="lazy" decoding="async"></div>
+        <div class="txt"><span class="num">02</span><h3>Clase o vídeo</h3><p>Se registra, ve tu clase y llega sabiendo qué vendes.</p></div>
+      </li>
+      <li class="card rv">
+        <div class="vis"><img src="img/sis_llamada_800.webp" width="800" height="500" alt="Página para reservar una llamada 1 a 1 con día y hora" loading="lazy" decoding="async"></div>
+        <div class="txt"><span class="num">03</span><h3>Llamada</h3><p>Elige día y hora. Le recordamos la cita para que venga.</p></div>
+      </li>
+      <li class="card rv">
+        <div class="vis"><img src="img/sis_panel_800.webp" width="800" height="500" alt="Panel con registrados, quién vio el vídeo y quién agendó" loading="lazy" decoding="async"></div>
+        <div class="txt"><span class="num">04</span><h3>Panel</h3><p>Ves quién entró, quién vio la clase y quién agendó.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3 · Cómo trabajamos y el resto del catálogo en una línea. Quitado: las 17 fichas de servicios y las «dos maneras» -->
+<section class="sec" id="trabajamos" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3" class="rv">Tú, a lo tuyo. Nosotros, al embudo.</h2>
+    <ol class="steps rv">
+      <li class="step"><span class="n">1</span><h3>Hablamos</h3><p>Vemos cómo te llega hoy la gente y dónde se pierde.</p></li>
+      <li class="step"><span class="n">2</span><h3>Lo montamos</h3><p>Con tu marca y en tus cuentas. Tú nos pasas textos y calendario.</p></li>
+      <li class="step"><span class="n">3</span><h3>Lo llevamos</h3><p>Cada mes medimos, arreglamos y mejoramos.</p></li>
+    </ol>
+    <div class="solo rv">
+      <p>¿Solo te falta una pieza? También va suelta:</p>
+      <ul class="chips"><li>Webs</li><li>Tiendas Shopify</li><li>Landings</li><li>Anuncios de Meta</li><li>Redes y reels</li><li>Emails</li><li>Instagram y WhatsApp</li><li>CRM y panel</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Reservar llamada. Quitado: el formulario largo y las 5 dudas -->
+<section class="close" id="reservar" aria-labelledby="t4">
+  <div class="wrap">
+    <div class="panel">
+      <img class="mark rv" src="img/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <h2 id="t4" class="rv">¿Hablamos de tu embudo?</h2>
+      <p class="sub rv">Miramos tu caso y te decimos qué montaríamos.</p>
+      <a class="btn btn-l rv" href="https://wa.me/34600235411?text=Hola%2C%20quiero%20reservar%20una%20llamada%20con%20Clipeya." target="_blank" rel="noopener">Reservar llamada<span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <p class="note rv">No prometemos cifras. Los números los ves tú, en tu panel.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="who"><img class="mark" src="img/logo.svg" alt="" width="24" height="24" loading="lazy">Clipeya · Gerard y Andy</span>
+    <nav aria-label="Enlaces"><a href="https://www.instagram.com/clipeyaailab/" target="_blank" rel="noopener">Instagram</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  root.classList.add('m');
+  // Inicio: entra una vez, en orden (uno pasa el testigo al siguiente)
+  var hero = document.querySelectorAll('.hero .rv');
+  hero.forEach(function(el, i){ el.style.transitionDelay = (0.06 + i * 0.1) + 's'; });
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ hero.forEach(function(el){ el.classList.add('in'); }); }); });
+  // Resto: cada bloque sube una vez al verse; las tarjetas, en cadena corta
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -10% 0px', threshold:0.1});
+  document.querySelectorAll('main section:not(.hero) .rv').forEach(function(el){
+    if (el.classList.contains('card')) el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentElement.children, el) % 2 * 0.08) + 's';
+    io.observe(el);
+  });
+  // Acabada la entrada, sin retraso, para que el hover responda al momento
+  document.addEventListener('transitionend', function(ev){
+    var t = ev.target;
+    if (t.classList && t.classList.contains('rv') && ev.propertyName === 'transform') t.style.transitionDelay = '';
+  });
+})();
+</script>
+</body>
+</html>
