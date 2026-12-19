@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Tu propuesta · Clipeya</title><meta name="description" content="Propuesta de Clipeya con el precio cerrado. Pago por adelantado."><meta name="theme-color" content="#070708">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml"><link rel="preload" href="../assets/fonts/sofia-xc.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/embudo.css"></head>
+<body data-p="propuesta" data-xp="80"><div class="fondo" style="--img:url(../assets/img/sis_panel_800.webp)" aria-hidden="true"></div>
+<div class="xp" aria-hidden="true"><i></i></div>
+<header class="cab"><a class="marca" href="../"><i></i>CLIPEYA</a><span class="nivel">NIVEL <b>4</b>/4</span></header>
+<main id="main">
+
+<section class="pantalla">
+ <p class="cuenta" id="para"></p><h1 class="g1" id="nombre"></h1>
+ <div class="cifras"><div class="cifra"><small>Instalación</small><b id="inst"></b></div><div class="cifra"><small>Cada mes</small><b id="mes"></b></div></div>
+ <ul class="lista" id="incluye"></ul>
+ <a class="bt" href="#aceptar">Seguir <i aria-hidden="true">→</i></a>
+</section>
+<section class="pantalla" id="aceptar">
+ <h2 class="g1">Cómo <span class="li">se paga</span></h2>
+ <ul class="lista" id="condiciones"></ul>
+ <p class="fine"><a id="otra" href="#"></a></p>
+ <label class="chk"><input type="checkbox" id="ok"><span>Acepto la propuesta y las condiciones. El pago es por adelantado y lo confirma una persona de Clipeya.</span></label>
+ <p class="err" id="errp" role="alert"></p>
+ <button class="bt" id="acepto" type="button">Aceptar y pagar <i aria-hidden="true">→</i></button>
+ <div id="aceptada" class="oculto subida">
+  <span class="xp-chip">+20 XP · Nivel 4 superado</span><h2 class="g1">Aceptada.</h2>
+  <div id="malp" class="aviso mal oculto">Tu aceptación no ha llegado a nuestro sistema. Envíala con el botón de WhatsApp.</div>
+  <a class="bt oculto" id="stripe" href="#" target="_blank" rel="noopener">Pagar la instalación <i aria-hidden="true">→</i></a>
+  <div class="hueco oculto" id="hueco"><b>HUECO · F-92 · solo Gerard.</b> Aquí va el enlace de pago de Stripe. No existe todavía: se crea en la cuenta de Stripe y se pega en <code>assets/config.js</code> (STRIPE). Mientras, el pago se coordina por WhatsApp.</div>
+  <a class="bt fantasma" id="wapago" href="#" target="_blank" rel="noopener">Recibir el enlace por WhatsApp <i aria-hidden="true">→</i></a>
+ </div>
+</section>
+</main>
+<footer><a href="../../clipeya-v4/privacidad.html">Privacidad</a><a href="../../clipeya-v4/aviso-legal.html">Aviso legal</a><a href="../../clipeya-v4/">Clipeya</a></footer>
+<script src="../assets/config.js"></script><script src="../assets/embudo.js"></script></body></html>

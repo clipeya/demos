@@ -1,0 +1,74 @@
+/* Embudo de Clipeya · estilo GAMIFICADO (Gerard y Andy, 19-dic 11:18): el sistema de las webs de Sergi (Soft.B v6) y John (v6/v7).
+   Negro casi puro, tipografía condensada gigante en mayúsculas, un solo color (lima de Clipeya), pantallas completas, poco texto, una llamada a la acción por pantalla,
+   barra de nivel y XP. Solo transform y opacity en las animaciones (fluido en móvil); sin WebGL ni librerías. Fuentes Sofia Sans (OFL). */
+@font-face{font-family:"Sofia XC";src:url(fonts/sofia-xc.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{--n:#070708;--n2:#111214;--n3:#1a1c1f;--b:#f4f5f2;--g:#9a9ca1;--li:#caf756;--bad:#ff6b5e;--m:clamp(18px,5vw,56px);--c:cubic-bezier(.2,.8,.2,1);--xp:0%}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--n);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font:500 18px/1.4 "Sofia Sans",system-ui,sans-serif;color:var(--b);background:var(--n);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100svh}
+a{color:inherit}ul,ol{list-style:none}img,video{display:block;max-width:100%;height:auto}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--li);outline-offset:3px}
+.oculto{display:none!important}
+.g0,.g1,.g2,.q,.cifra b,.marca,.nivel,.xp-chip{font-family:"Sofia XC",Impact,"Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+.g0{font-size:min(23vw,16svh)}.g1{font-size:min(15vw,10.5svh)}.g2{font-size:min(10.5vw,7.4svh);line-height:.95}
+.li{color:var(--li)}.sub{color:var(--g);font-size:19px;max-width:30ch}
+/* fondo: pantalla real de nuestros sistemas, oscurecida y fija (una sola capa, sin repintar) */
+.fondo{position:fixed;inset:0;z-index:0;background:var(--n) var(--img) 62% 40%/cover no-repeat;opacity:.5}
+.fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.7),rgba(7,7,8,.35) 30%,rgba(7,7,8,.92) 85%)}
+main{position:relative;z-index:1}
+.pantalla{min-height:100svh;padding:calc(88px + env(safe-area-inset-top)) var(--m) calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
+.pantalla.centro{justify-content:center}
+/* cabecera: marca, nivel y barra de XP */
+.cab{position:fixed;z-index:5;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) var(--m) 0;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(7,7,8,.92),rgba(7,7,8,0));height:84px}
+.marca{font-size:28px;text-decoration:none;display:flex;align-items:center;gap:8px}.marca i{width:10px;height:10px;border-radius:50%;background:var(--li)}
+.nivel{font-size:15px;letter-spacing:.06em;padding:8px 12px 6px;border:1.5px solid rgba(244,245,242,.28);border-radius:4px;line-height:1}.nivel b{color:var(--li)}
+.xp{position:fixed;z-index:6;left:0;top:0;height:4px;width:100%;background:rgba(244,245,242,.1)}.xp i{display:block;height:100%;width:100%;background:var(--li);transform-origin:left;transform:scaleX(calc(var(--xp)/100%));transition:transform .6s var(--c)}
+/* botón: un solo estilo, grande */
+.bt{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;width:100%;padding:0 10px 0 22px;background:var(--li);color:#0c1004;font:900 22px/1 "Sofia XC",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;text-decoration:none;border:0;border-radius:4px;cursor:pointer;transition:transform .25s var(--c),background .25s var(--c)}
+.bt i{display:grid;place-items:center;width:44px;height:44px;border-radius:3px;background:#0c1004;color:var(--li);font:700 22px/1 "Sofia Sans",sans-serif}
+.bt:active{transform:scale(.97)}.bt[disabled]{opacity:.35;pointer-events:none}
+.bt.claro{background:rgba(244,245,242,.96)}.bt.claro i{color:var(--b)}
+.bt.fantasma{background:transparent;color:var(--b);border:1.5px solid rgba(244,245,242,.3)}.bt.fantasma i{background:var(--li);color:#0c1004}
+@media(min-width:800px){.pantalla{max-width:760px;margin-inline:auto;width:100%}.bt{max-width:460px}.g0{font-size:min(9vw,16svh)}.g1{font-size:min(7vw,11svh)}.g2{font-size:min(5vw,7.4svh)}}
+/* chips de lo que te llevas */
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:8px 12px;border:1.5px solid rgba(244,245,242,.22);border-radius:4px;font-size:15px;font-weight:700;background:rgba(7,7,8,.55)}.chips span:before{content:"+ ";color:var(--li)}
+.fine{font-size:14px;color:var(--g)}.fine a{text-decoration:underline}
+/* registro por pasos: un campo por pantalla */
+.campo{display:none;flex-direction:column;gap:12px}.campo.on{display:flex;animation:entra .45s var(--c)}
+.campo label{font:900 min(13vw,9svh)/.9 "Sofia XC",Impact,sans-serif;text-transform:uppercase}.campo label small{font:500 16px "Sofia Sans";color:var(--g);text-transform:none;display:block;margin-top:8px}
+.campo input[type=text],.campo input[type=tel],.campo input[type=email]{width:100%;min-height:68px;padding:0 18px;border:2px solid rgba(244,245,242,.3);border-radius:4px;background:rgba(7,7,8,.7);font-size:24px;font-weight:700}
+.campo input:focus{border-color:var(--li);outline:0}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--g);line-height:1.35}.chk input{margin-top:2px;width:22px;height:22px;accent-color:var(--li);flex:none}
+.err{color:var(--bad);font-weight:700;min-height:22px;font-size:16px}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(.95)}100%{transform:scale(1)}}
+/* clase */
+.video{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1.5px solid rgba(244,245,242,.18)}.video video{width:100%;height:100%;object-fit:contain}
+/* pregunta del filtro: opciones como casillas grandes */
+.q{font-size:min(13.6vw,9svh);line-height:.9}
+.opts{display:grid;gap:10px}.opts.dos{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;min-height:64px;padding:8px 16px;border:2px solid rgba(244,245,242,.22);border-radius:4px;background:rgba(7,7,8,.6);cursor:pointer;font:900 21px/1.05 "Sofia XC",Impact,sans-serif;text-transform:uppercase;text-align:left;transition:transform .2s var(--c),border-color .2s,background .2s}
+.opt:active{transform:scale(.97)}.opt[aria-pressed=true]{border-color:var(--li);background:rgba(202,247,86,.16);animation:pop .3s var(--c)}
+.dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1);padding:0 var(--m)}.dias::-webkit-scrollbar{display:none}
+.dia{flex:none;min-width:84px;min-height:64px;padding:8px 10px;border:2px solid rgba(244,245,242,.22);border-radius:4px;background:rgba(7,7,8,.6);font:900 20px/1 "Sofia XC",Impact,sans-serif;text-transform:uppercase;cursor:pointer;text-align:center}.dia small{display:block;font:600 13px "Sofia Sans";color:var(--g);margin-top:5px;text-transform:none}
+.dia[aria-pressed=true]{border-color:var(--li);color:var(--li)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.slot{min-height:60px;border:2px solid rgba(244,245,242,.22);border-radius:4px;background:rgba(7,7,8,.6);font:900 22px "Sofia XC",Impact,sans-serif;cursor:pointer;transition:transform .2s var(--c)}.slot:active{transform:scale(.95)}
+.slot[aria-pressed=true]{background:var(--li);color:#0c1004;border-color:var(--li)}.slot.otro{border-color:rgba(202,247,86,.45)}
+.cuenta{font:900 18px "Sofia XC",Impact,sans-serif;text-transform:uppercase;color:var(--g)}.cuenta b{color:var(--li)}
+/* subida de nivel */
+.subida{display:flex;flex-direction:column;gap:14px;animation:entra .5s var(--c)}
+.xp-chip{display:inline-block;align-self:flex-start;padding:8px 12px 6px;background:var(--li);color:#0c1004;font-size:17px;border-radius:3px;line-height:1;animation:pop .6s var(--c)}
+.aviso{border-left:4px solid var(--li);padding:10px 14px;background:rgba(202,247,86,.1);font-size:16px}.aviso.mal{border-color:var(--bad);background:rgba(255,107,94,.1)}
+.aviso a{text-decoration:underline;font-weight:700}
+.vista{position:relative;z-index:7;background:#2a2410;color:#f2dd8b;font-size:12.5px;text-align:center;padding:6px 12px;margin-top:4px}
+/* propuesta */
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cifra{border:2px solid rgba(244,245,242,.22);border-radius:4px;padding:14px;background:rgba(7,7,8,.6)}.cifra small{color:var(--g);font-size:14px;display:block}.cifra b{font-size:min(15vw,9svh);color:var(--li);display:block;margin-top:6px}
+.lista li{padding:9px 0 9px 24px;position:relative;border-top:1px solid rgba(244,245,242,.14);font-size:18px}.lista li:before{content:"";position:absolute;left:0;top:17px;width:10px;height:10px;background:var(--li);border-radius:2px}
+.hueco{border:2px dashed var(--li);border-radius:4px;padding:14px;background:rgba(202,247,86,.08);font-size:15px}
+footer{padding:24px var(--m) calc(24px + env(safe-area-inset-bottom));position:relative;z-index:1;font-size:14px;color:var(--g);display:flex;gap:18px;flex-wrap:wrap}
+/* panel y mapa */
+table{width:100%;border-collapse:collapse}th,td{padding:12px 6px;border-bottom:1px solid rgba(244,245,242,.14);text-align:left;font-size:16px}td.n,th.n{text-align:right}td.n{font-weight:800}th[scope=row]{font-weight:600}
+.mapa{display:grid;gap:10px}.mapa a{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;padding:14px;border:2px solid rgba(244,245,242,.2);border-radius:4px;text-decoration:none;background:rgba(7,7,8,.6)}.mapa a:active{transform:scale(.98)}
+.mapa .nn{display:grid;place-items:center;width:48px;height:48px;background:var(--li);color:#0c1004;font:900 26px "Sofia XC",Impact,sans-serif;border-radius:3px}.mapa b{display:block;font:900 22px/1 "Sofia XC",Impact,sans-serif;text-transform:uppercase}.mapa small{color:var(--g);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
