@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nocturna · Automóviles de alta gama</title>
+<meta name="description" content="Deportivos y coches de alta gama revisados, con historial y entrega a domicilio. Pide tu prueba privada.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ece7de' stroke-width='5'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/porsche_estudio.webp" fetchpriority="high">
+<link rel="prefetch" href="img/faro.webp">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="skip" href="#stock">Ir al stock</a>
+
+<!-- capas fijas de la parte de cine -->
+<div id="escena" aria-hidden="true">
+  <img class="plano" data-p="0" src="img/porsche_estudio.webp" width="1920" height="1080" alt="" fetchpriority="high">
+  <img class="plano" data-p="1" src="img/faro.webp" width="1920" height="1080" alt="" loading="lazy">
+  <img class="plano estilo on-e" data-p="2" data-e="0" src="img/porsche_estudio_b.webp" width="1920" height="1080" alt="" loading="lazy">
+  <img class="plano estilo" data-p="2" data-e="1" src="img/mustang_perfil.webp" width="1920" height="1080" alt="" loading="lazy">
+  <img class="plano estilo" data-p="2" data-e="2" src="img/amg_gt.webp" width="1920" height="1080" alt="" loading="lazy">
+  <img class="plano estilo" data-p="2" data-e="3" src="img/bmw_m4.webp" width="1920" height="1080" alt="" loading="lazy">
+  <img class="plano" data-p="3" src="img/camaro_zl1.webp" width="1920" height="1080" alt="" loading="lazy">
+  <div id="barrido"></div>
+</div>
+<div id="sombra" aria-hidden="true"></div>
+<div id="iris" aria-hidden="true"></div>
+<div id="grano" aria-hidden="true"></div>
+
+<header>
+  <a class="marca" href="#arranque" aria-label="Nocturna, al principio"><span class="m">NOCTURNA</span><span class="s">Automóviles de alta gama</span></a>
+  <nav aria-label="Secciones"><a href="#stock">Stock</a><a href="#financia">Financiación</a><a href="#cierre">Visítanos</a></nav>
+  <a class="cta js-wa" href="#" data-msg="Hola, quiero pedir una prueba privada.">Pide tu prueba</a>
+</header>
+
+<main>
+<!-- CINE: el scroll mueve la cámara y las luces del coche -->
+<section id="cine" aria-label="Presentación">
+  <div class="panel on" data-a="0" data-b=".2" id="arranque">
+    <p class="kick r">Sabadell · Sant Cugat · Barcelona</p>
+    <h1><span class="l"><i>No vendemos coches.</i></span><span class="l"><i>Entregamos llaves.</i></span></h1>
+    <p class="r">Deportivos y alta gama elegidos uno a uno, revisados y con historial. Listos para que te los lleves.</p>
+    <p class="pista r" aria-hidden="true"><b></b>Baja y enciende el motor</p>
+  </div>
+  <div class="panel" data-a=".24" data-b=".46">
+    <h2><span class="l"><i>Enciende.</i></span><span class="l"><i>Escucha.</i></span></h2>
+    <p class="r">Antes de que salga a la venta, cada coche pasa por el taller: motor, frenos, neumáticos y carrocería.</p>
+  </div>
+  <div class="panel der" data-a=".5" data-b=".74">
+    <h2><span class="l"><i>Tu estilo.</i></span><span class="l"><i>Tu coche.</i></span></h2>
+    <p class="r">Dinos qué te va y te enseñamos lo que tenemos en stock, o te lo buscamos.</p>
+    <div class="colores r" role="radiogroup" aria-label="Qué estilo te va">
+      <button type="button" role="radio" aria-checked="true" data-e="0"><span>Deportivo</span></button>
+      <button type="button" role="radio" aria-checked="false" data-e="1"><span>Americano</span></button>
+      <button type="button" role="radio" aria-checked="false" data-e="2"><span>Gran turismo</span></button>
+      <button type="button" role="radio" aria-checked="false" data-e="3"><span>Bávaro</span></button>
+    </div>
+  </div>
+  <div class="panel" data-a=".78" data-b="1.01">
+    <h2><span class="l"><i>Gama alta,</i></span><span class="l"><i>sin rodeos.</i></span></h2>
+    <p class="r">Precio cerrado, papeles hechos y entrega en tu puerta.</p>
+  </div>
+</section>
+
+<!-- PROFUNDIDAD: el titular queda detrás del coche -->
+<section id="fondo" aria-label="Destacado">
+  <div class="fondo-in">
+    <p class="kick">En stock esta semana</p>
+    <div class="capa">
+      <span class="gigante" aria-hidden="true">GT3</span>
+      <img class="coche" src="img/porsche_recorte.webp" width="1904" height="1078" alt="Porsche 911 GT3 negro" loading="lazy">
+    </div>
+    <div class="ficha-d">
+      <h2>Porsche 911 GT3</h2>
+      <p>Atmosférico, manual o PDK y listo para circuito o carretera. Pregúntanos por el que tenemos ahora.</p>
+      <a class="boton js-wa" href="#" data-msg="Hola, me interesa el Porsche 911 GT3 que tenéis en stock.">Lo quiero ver</a>
+    </div>
+  </div>
+</section>
+
+<!-- STOCK: fichas en horizontal -->
+<section id="stock" aria-label="Stock destacado">
+  <div class="stock-pin">
+    <div class="stock-cab">
+      <h2>Stock destacado</h2>
+      <p class="aviso">Datos de ejemplo</p>
+    </div>
+    <div class="carril" id="carril"></div>
+  </div>
+</section>
+
+<!-- REVISADO -->
+<section id="revisado" aria-label="Cada coche revisado">
+  <div class="rev-foto"><img src="img/interior.webp" width="1920" height="1080" alt="Interior de cuero negro con costuras rojas" loading="lazy"></div>
+  <div class="rev-txt">
+    <h2>Revisado por dentro y por fuera.</h2>
+    <ol class="puntos">
+      <li><b>Kilómetros certificados</b><span>Comprobamos el historial y te damos el informe antes de firmar.</span></li>
+      <li><b>Garantía por escrito</b><span>Cada coche sale con su garantía y lo que cubre, sin letra pequeña.</span></li>
+      <li><b>Mantenimiento al día</b><span>Revisión hecha en el taller antes de la entrega.</span></li>
+    </ol>
+  </div>
+  <div class="rev-faro"><img src="img/faro.webp" width="1920" height="1080" alt="Faro LED encendido" loading="lazy"></div>
+</section>
+
+<!-- RESPUESTA AL MOMENTO (lo que monta Clipeya) -->
+<section id="respuesta" aria-label="Cómo contestamos">
+  <div class="resp-txt">
+    <p class="kick">Así te atendemos</p>
+    <h2>Cada consulta, contestada al momento. También a las 23:00.</h2>
+    <p>Nos escribes por WhatsApp, te contestamos con fotos y horas para la prueba, y tu cita queda apuntada sola en nuestro panel.</p>
+  </div>
+  <div class="resp-demo">
+    <div class="movil" aria-label="Ejemplo de conversación por WhatsApp">
+      <div class="movil-cab"><span class="av">N</span><div><b>Nocturna</b><small id="estado">en línea</small></div></div>
+      <div class="chat" id="chat"></div>
+    </div>
+    <div class="panelcrm" aria-label="Ejemplo de panel del concesionario">
+      <p class="pc-tit">Panel del concesionario <span>ejemplo</span></p>
+      <div class="cols">
+        <div class="col"><h4>Nuevos</h4><div class="tarj" id="tarj"><b>Marc R.</b><small>Mustang GT · WhatsApp</small></div></div>
+        <div class="col"><h4>Prueba agendada</h4><div class="hueco" id="hueco"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIACIÓN Y TASACIÓN -->
+<section id="financia" aria-label="Financiación y tasación">
+  <div class="fin">
+    <h2>Calcula tu cuota</h2>
+    <label>Precio del coche <output id="o-pre">89.900 €</output><input id="pre" type="range" min="30000" max="250000" step="500" value="89900"></label>
+    <label>Entrada <output id="o-ent">20.000 €</output><input id="ent" type="range" min="0" max="100000" step="500" value="20000"></label>
+    <label>Meses <output id="o-mes">60</output><input id="mes" type="range" min="12" max="96" step="12" value="60"></label>
+    <p class="cuota"><span id="cuota">0 €</span>/mes</p>
+    <p class="aviso">TIN de ejemplo 6,99 %. No es una oferta: es solo para hacerte una idea.</p>
+  </div>
+  <form class="tas" id="tas">
+    <h2>Tasamos tu coche</h2>
+    <p>Déjalo como parte del pago. Te damos una cifra sin compromiso.</p>
+    <label>Marca y modelo<input name="modelo" required placeholder="Audi RS3"></label>
+    <div class="dos"><label>Año<input name="anio" inputmode="numeric" required placeholder="2020"></label><label>Kilómetros<input name="km" inputmode="numeric" required placeholder="45.000"></label></div>
+    <button class="boton" type="submit">Pedir tasación por WhatsApp</button>
+  </form>
+</section>
+
+<!-- CIERRE -->
+<section id="cierre" aria-label="Visítanos">
+  <img src="img/fachada_noche.webp" width="1920" height="1080" alt="Exposición del concesionario de noche" loading="lazy">
+  <div class="cierre-txt">
+    <h2>Pide tu prueba privada.</h2>
+    <p>Te esperamos con el coche listo, a la hora que te venga bien.</p>
+    <a class="boton grande js-wa" href="#" data-msg="Hola, quiero pedir una prueba privada.">Escríbenos por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><span class="m">NOCTURNA</span> · Automóviles de alta gama</p>
+  <p class="aviso">Demo de Clipeya · concesionario, coches, precios y datos de ejemplo</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="paginas.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
