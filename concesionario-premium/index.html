@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deportivos y premium de ocasión · Web de muestra</title>
+<meta name="description" content="Web de muestra para concesionarios de deportivos y premium de ocasión: stock, cuota, tasación, prueba y WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/poster_movil.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/poster.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="skip" href="#stock">Saltar al stock</a>
+
+<!-- MUESTRA de Clipeya para enseñar a concesionarios. La marca, el stock, los precios, las reseñas, la garantía y el horario son EJEMPLO: se cambian por los datos reales del concesionario. -->
+<header class="nav" id="nav">
+  <a class="marca" href="#top" aria-label="Inicio">TU<span>CONCESIONARIO</span></a>
+  <nav class="nav-links" aria-label="Secciones">
+    <a href="#stock">Stock</a>
+    <a href="#cuota">Financiación</a>
+    <a href="#tasacion">Tasación</a>
+    <a href="#garantia">Garantía</a>
+    <a href="#dudas">Dudas</a>
+  </nav>
+  <a class="btn btn-sm btn-acc" href="#prueba">Reservar prueba</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 760px)" srcset="img/poster_movil.webp" width="720" height="1080">
+        <img class="hero-poster" src="img/poster.webp" width="1920" height="1080" alt="Deportivo rojo en un garaje en penumbra" fetchpriority="high">
+      </picture>
+      <video class="hero-video" muted loop playsinline preload="none" poster="img/poster.webp" aria-hidden="true" data-src="video/hero.mp4" data-src-movil="video/hero_movil.mp4"></video>
+      <div class="hero-velo"></div>
+    </div>
+    <div class="hero-txt">
+      <p class="kicker" data-in>Deportivos de ocasión · Vallès Occidental</p>
+      <h1 id="h1"><span class="ln"><span>Deportivos</span></span><span class="ln"><span>sin sorpresas.</span></span></h1>
+      <p class="hero-sub" data-in>Porsche, Mustang, Camaro, BMW&nbsp;M. Cada coche revisado, con historial verificado y garantía por escrito. Pruébalo el día que tú digas.</p>
+      <div class="hero-cta" data-in>
+        <a class="btn btn-acc" href="#stock">Ver el stock</a>
+        <a class="btn btn-ghost js-wa" href="https://wa.me/?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20vuestro%20stock" data-msg="Hola, quiero información de vuestro stock" target="_blank" rel="noopener">WhatsApp directo</a>
+      </div>
+    </div>
+    <ul class="hero-datos" aria-label="Lo que incluye cada coche">
+      <li><b>Historial</b>y kilómetros verificados</li>
+      <li><b>12 meses</b>de garantía por escrito</li>
+      <li><b>Cuota</b>calculada antes de venir</li>
+      <li><b>Tu coche</b>como parte del pago</li>
+    </ul>
+  </section>
+
+  <section class="sec stock" id="stock" aria-labelledby="h-stock">
+    <div class="cab">
+      <p class="kicker">Stock destacado</p>
+      <h2 id="h-stock">En exposición esta semana.</h2>
+      <p class="cab-sub">Seis coches elegidos uno a uno. Si no está aquí, te lo buscamos.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar el stock">
+      <button class="chip is" data-f="todos" aria-pressed="true">Todos</button>
+      <button class="chip" data-f="porsche" aria-pressed="false">Porsche</button>
+      <button class="chip" data-f="usa" aria-pressed="false">V8 USA</button>
+      <button class="chip" data-f="de" aria-pressed="false">M y RS</button>
+    </div>
+    <!-- EJEMPLO: coches, precios, km y fotos de muestra (fotos de banco libre). Se sustituyen por el stock real. -->
+    <div class="rejilla" id="rejilla"></div>
+    <p class="nota">Precios con IVA o REBU según el coche. Cuota orientativa con un 20&nbsp;% de entrada a 84 meses.</p>
+  </section>
+
+  <section class="sec compara" aria-labelledby="h-compara">
+    <div class="cab">
+      <p class="kicker">Antes de mirar portales</p>
+      <h2 id="h-compara">Un deportivo de particular es una lotería.</h2>
+      <p class="cab-sub">Mismo modelo, mismo año, otro precio. La diferencia está en lo que no sale en la foto.</p>
+    </div>
+    <div class="tabla" role="table" aria-label="Comparativa">
+      <div class="fila cabf" role="row"><span role="columnheader"></span><span role="columnheader">Particular en un portal</span><span role="columnheader">Aquí</span></div>
+      <div class="fila" role="row"><span role="rowheader">Kilómetros e historial</span><span role="cell" class="no">Su palabra</span><span role="cell" class="si">Informe de la DGT y libro revisados</span></div>
+      <div class="fila" role="row"><span role="rowheader">Garantía</span><span role="cell" class="no">Ninguna</span><span role="cell" class="si">12 meses por escrito, ampliable</span></div>
+      <div class="fila" role="row"><span role="rowheader">Financiación</span><span role="cell" class="no">Tú te buscas la vida</span><span role="cell" class="si">Estudio en el día</span></div>
+      <div class="fila" role="row"><span role="rowheader">Tu coche actual</span><span role="cell" class="no">Lo vendes tú aparte</span><span role="cell" class="si">Lo tasamos y entra en el pago</span></div>
+      <div class="fila" role="row"><span role="rowheader">Papeles</span><span role="cell" class="no">Transferencia por tu cuenta</span><span role="cell" class="si">Transferencia incluida</span></div>
+    </div>
+  </section>
+
+  <section class="sec cuota" id="cuota" aria-labelledby="h-cuota">
+    <div class="cuota-grid">
+      <div class="cab">
+        <p class="kicker">Financiación</p>
+        <h2 id="h-cuota">Calcula tu cuota antes de venir.</h2>
+        <p class="cab-sub">Mueve el precio, la entrada y los meses. Si te cuadra, te lo estudiamos hoy mismo.</p>
+      </div>
+      <form class="calc" id="calc" onsubmit="return false">
+        <label class="campo">
+          <span class="lbl">Precio del coche <output id="o-precio"></output></span>
+          <input type="range" id="c-precio" min="20000" max="200000" step="500" value="96900" aria-label="Precio del coche">
+        </label>
+        <label class="campo">
+          <span class="lbl">Entrada <output id="o-entrada"></output></span>
+          <input type="range" id="c-entrada" min="0" max="50" step="5" value="20" aria-label="Porcentaje de entrada">
+        </label>
+        <fieldset class="campo">
+          <legend class="lbl">Plazo</legend>
+          <div class="plazos" id="plazos">
+            <button type="button" class="chip" data-m="36">36</button><button type="button" class="chip" data-m="48">48</button><button type="button" class="chip" data-m="60">60</button><button type="button" class="chip" data-m="72">72</button><button type="button" class="chip is" data-m="84">84</button><button type="button" class="chip" data-m="96">96</button>
+          </div>
+        </fieldset>
+        <div class="res">
+          <p class="res-lbl">Tu cuota</p>
+          <p class="res-num"><span id="o-cuota">0</span><small>€/mes</small></p>
+          <p class="res-det">Financias <b id="o-fin">0 €</b> a <b id="o-meses">84</b> meses</p>
+        </div>
+        <a class="btn btn-acc btn-full js-wa" id="calc-wa" href="https://wa.me/?text=Hola" target="_blank" rel="noopener">Quiero esta cuota</a>
+        <!-- EJEMPLO: TIN de muestra. Se pone el de la financiera del concesionario. -->
+        <p class="nota">TIN de muestra 7,99&nbsp;%. Cálculo orientativo: la TAE y la aprobación dependen de la entidad financiera.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec tasa" id="tasacion" aria-labelledby="h-tasa">
+   <div class="cuota-grid">
+    <div class="cab">
+      <p class="kicker">Tasación en 3 pasos</p>
+      <h2 id="h-tasa">Tu coche, como entrada del siguiente.</h2>
+      <p class="cab-sub">Dinos qué tienes. Te llamamos con una cifra, no con un «ya veremos».</p>
+    </div>
+    <form class="pasos" id="tasa" novalidate>
+      <ol class="pasos-barra" aria-hidden="true"><li class="is"><span>1</span>Tu coche</li><li><span>2</span>Su estado</li><li><span>3</span>Tus datos</li></ol>
+      <fieldset class="paso is" data-p="1">
+        <legend class="sr">Paso 1 de 3: tu coche</legend>
+        <label class="campo"><span class="lbl">Marca y modelo</span><input name="modelo" required autocomplete="off" placeholder="Ej.: Audi S3 Sportback"></label>
+        <div class="dos">
+          <label class="campo"><span class="lbl">Año</span><input name="anio" required inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" placeholder="2019"></label>
+          <label class="campo"><span class="lbl">Matrícula <i>(opcional)</i></span><input name="matricula" autocomplete="off" maxlength="10" placeholder="1234 ABC"></label>
+        </div>
+        <button type="button" class="btn btn-acc js-sig">Siguiente</button>
+      </fieldset>
+      <fieldset class="paso" data-p="2">
+        <legend class="sr">Paso 2 de 3: su estado</legend>
+        <label class="campo"><span class="lbl">Kilómetros</span><input name="km" required inputmode="numeric" placeholder="65000"></label>
+        <div class="campo"><span class="lbl" id="l-estado">Estado</span>
+          <div class="plazos" role="radiogroup" aria-labelledby="l-estado">
+            <label class="chip"><input type="radio" name="estado" value="Como nuevo" required>Como nuevo</label>
+            <label class="chip"><input type="radio" name="estado" value="Bueno">Bueno</label>
+            <label class="chip"><input type="radio" name="estado" value="Con detalles">Con detalles</label>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" name="libro" value="sí">Tiene el libro de mantenimiento al día</label>
+        <div class="fila-btn"><button type="button" class="btn btn-ghost js-ant">Atrás</button><button type="button" class="btn btn-acc js-sig">Siguiente</button></div>
+      </fieldset>
+      <fieldset class="paso" data-p="3">
+        <legend class="sr">Paso 3 de 3: tus datos</legend>
+        <div class="dos">
+          <label class="campo"><span class="lbl">Nombre</span><input name="nombre" required autocomplete="given-name" placeholder="Tu nombre"></label>
+          <label class="campo"><span class="lbl">Teléfono</span><input name="tel" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9 +]{9,15}" placeholder="600 000 000"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="ok" required>Acepto que me llaméis para darme la tasación</label>
+        <div class="fila-btn"><button type="button" class="btn btn-ghost js-ant">Atrás</button><button type="submit" class="btn btn-acc">Pedir tasación por WhatsApp</button></div>
+      </fieldset>
+      <div class="paso hecho" data-p="4" role="status">
+        <p class="hecho-t">Listo. Ya tenemos tu coche.</p>
+        <p>Se ha abierto WhatsApp con los datos. Si no se abrió, <a class="js-wa-tasa" href="https://wa.me/?text=Tasaci%C3%B3n" target="_blank" rel="noopener">pulsa aquí</a>.</p>
+      </div>
+    </form>
+   </div>
+  </section>
+
+  <section class="sec garantia" id="garantia" aria-labelledby="h-gar">
+    <div class="gar-img"><img src="img/garantia.webp" width="1600" height="900" alt="Detalle de la rueda y la pinza de freno de un deportivo" loading="lazy" decoding="async"></div>
+    <div class="gar-txt">
+      <p class="kicker">Garantía y certificación</p>
+      <h2 id="h-gar">Lo revisamos como si fuera nuestro.</h2>
+      <!-- EJEMPLO: puntos de garantía de muestra; cada concesionario pone los suyos. -->
+      <ol class="gar-lista">
+        <li><b>Revisión multipunto</b><span>Motor, caja, frenos, neumáticos y electrónica, antes de exponerlo.</span></li>
+        <li><b>Historial comprobado</b><span>Informe de la DGT, kilómetros y libro de mantenimiento, a la vista.</span></li>
+        <li><b>12 meses de garantía</b><span>Por escrito y ampliable. Sin letra pequeña en la entrega.</span></li>
+        <li><b>Papeles incluidos</b><span>Transferencia, ITV al día y el coche listo para salir.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec resenas" aria-labelledby="h-res">
+    <div class="cab">
+      <p class="kicker">Opiniones · muestra</p>
+      <h2 id="h-res">Quien compra, repite.</h2>
+      <p class="cab-sub">Aquí van tus reseñas reales de Google, con nombre y fecha.</p>
+    </div>
+    <!-- EJEMPLO: reseñas de MUESTRA, inventadas para enseñar el formato. No son de clientes reales. Se cambian por reseñas reales de Google. -->
+    <div class="res-rejilla">
+      <figure class="resena" data-muestra="true"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«Fui a por un Mustang que había visto en un portal y acabé aquí: el mismo coche, con garantía y mi Golf como entrada. Me llamaron con la tasación esa misma tarde.»</blockquote><figcaption>Marc · Ford Mustang GT <i>muestra</i></figcaption></figure>
+      <figure class="resena" data-muestra="true"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«Escribí un domingo por WhatsApp y el lunes tenía la prueba reservada. Me enseñaron el historial antes de que lo pidiera.»</blockquote><figcaption>Laura · Porsche Cayman S <i>muestra</i></figcaption></figure>
+      <figure class="resena" data-muestra="true"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«La cuota que me salió en la web fue la que firmé. Sin sorpresas, como dicen.»</blockquote><figcaption>Jordi · BMW M4 <i>muestra</i></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec prueba" id="prueba" aria-labelledby="h-prueba">
+    <div class="prueba-grid">
+      <div class="cab">
+        <p class="kicker">Prueba de conducción</p>
+        <h2 id="h-prueba">Reserva tu prueba.</h2>
+        <p class="cab-sub">Elige coche y día. Te confirmamos por WhatsApp en horario de tienda.</p>
+        <!-- EJEMPLO: dirección y horario de muestra. -->
+        <dl class="datos-tienda">
+          <div><dt>Dónde</dt><dd>Tu exposición · Vallès Occidental</dd></div>
+          <div><dt>Horario</dt><dd>L-V 9:30-14:00 y 16:00-20:00 · S 10:00-14:00</dd></div>
+        </dl>
+        <a class="btn btn-ghost js-wa" href="https://wa.me/?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor" data-msg="Hola, quiero hablar con un asesor" target="_blank" rel="noopener">Hablar ahora por WhatsApp</a>
+      </div>
+      <form class="cita" id="cita" novalidate>
+        <label class="campo"><span class="lbl">Coche</span><select name="coche" id="cita-coche" required></select></label>
+        <div class="dos">
+          <label class="campo"><span class="lbl">Día</span><input type="date" name="dia" id="cita-dia" required></label>
+          <label class="campo"><span class="lbl">Franja</span><select name="franja" required><option>Mañana</option><option>Tarde</option></select></label>
+        </div>
+        <div class="dos">
+          <label class="campo"><span class="lbl">Nombre</span><input name="nombre" required autocomplete="given-name" placeholder="Tu nombre"></label>
+          <label class="campo"><span class="lbl">Teléfono</span><input name="tel" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9 +]{9,15}" placeholder="600 000 000"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="carnet" required>Tengo carné con más de 3 años de antigüedad</label>
+        <button type="submit" class="btn btn-acc btn-full">Reservar prueba por WhatsApp</button>
+        <p class="ok-msg" id="cita-ok" role="status" hidden>Hecho. Se ha abierto WhatsApp con tu reserva.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec dudas" id="dudas" aria-labelledby="h-dudas">
+    <div class="cab"><p class="kicker">Dudas</p><h2 id="h-dudas">Lo que nos preguntan siempre.</h2></div>
+    <!-- EJEMPLO: respuestas de muestra; las ajusta el concesionario. -->
+    <div class="faq">
+      <details><summary>¿Puedo reservar un coche con señal?</summary><p>Sí. Con una señal el coche sale de exposición a tu nombre durante unos días mientras cierras la financiación o la tasación del tuyo.</p></details>
+      <details><summary>¿Aceptáis mi coche como parte del pago?</summary><p>Sí, de cualquier marca. Rellena la tasación en tres pasos y te llamamos con una cifra; el día de la entrega se descuenta del precio.</p></details>
+      <details><summary>¿Financiáis a autónomos y empresas?</summary><p>Sí. Con la última renta o los últimos trimestres lo estudiamos en el día. Si lo quieres a nombre de la empresa, te lo explicamos con la factura.</p></details>
+      <details><summary>¿Qué cubre la garantía?</summary><p>Motor, caja de cambios y sistemas eléctricos durante 12 meses, por escrito. Se puede ampliar. Te damos el contrato antes de firmar para que lo leas con calma.</p></details>
+      <details><summary>¿Puedo llevar mi mecánico de confianza?</summary><p>Claro. Pide cita y vienes con quien quieras; también te pasamos el informe de la revisión y el historial antes de venir.</p></details>
+      <details><summary>¿Lo enviáis fuera de Barcelona?</summary><p>Sí, a toda la península con camión cerrado. Te damos el precio del transporte antes de reservar.</p></details>
+    </div>
+  </section>
+
+  <section class="sec final" aria-labelledby="h-final">
+    <h2 id="h-final">El coche que buscas,<br>ya revisado.</h2>
+    <div class="hero-cta">
+      <a class="btn btn-acc" href="#prueba">Reservar prueba</a>
+      <a class="btn btn-ghost js-wa" href="https://wa.me/?text=Hola%2C%20busco%20un%20coche%20concreto" data-msg="Hola, busco un coche concreto" target="_blank" rel="noopener">Pídenos uno por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p class="marca marca-pie">TU<span>CONCESIONARIO</span></p>
+  <p>Web de muestra hecha por Clipeya. Marca, coches, precios, reseñas, garantía y horario son de ejemplo.</p>
+  <p class="creditos">Vídeo: Mixkit (licencia libre). Fotos: Pexels (licencia libre).</p>
+</footer>
+
+<div class="barra-movil" aria-label="Contacto rápido">
+  <a class="btn btn-ghost js-wa" href="https://wa.me/?text=Hola%2C%20quiero%20informaci%C3%B3n" data-msg="Hola, quiero información" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-acc" href="#prueba">Reservar prueba</a>
+</div>
+
+<button class="muestra-chip" id="muestra-chip" aria-haspopup="dialog" aria-controls="panel-dealer">Muestra · qué hace por tu concesionario</button>
+<dialog class="panel" id="panel-dealer" aria-labelledby="h-panel">
+  <p class="kicker">Para el concesionario</p>
+  <h2 id="h-panel">Lo que hace esta web por ti.</h2>
+  <ol>
+    <li><b>Leads que llegan hechos.</b> Cada contacto entra por WhatsApp con el coche, la cuota y la franja de prueba ya elegidos. Se acabó el «¿sigue disponible?» que luego no contesta.</li>
+    <li><b>Tasaciones con datos.</b> Llamas sabiendo modelo, año, kilómetros y estado. Das cifra en la primera llamada.</li>
+    <li><b>Tu stock, con tu marca.</b> Fuera de coches.net y Wallapop, donde tu Porsche sale al lado del particular que lo vende más barato y sin garantía.</li>
+  </ol>
+  <button class="btn btn-acc" id="panel-cerrar">Entendido</button>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
