@@ -60,8 +60,61 @@ const cine = $('#cine');
 addEventListener('scroll', () => $('header').classList.toggle('solido', scrollY > cine.offsetHeight - innerHeight * .6), {passive: true});
 
 /* sin movimiento: todo quieto y visible */
-if (quieto || !window.gsap){ raiz.classList.add('quieto'); $$('.panel').forEach(p => p.classList.add('on')); }
-else arrancar();
+if (quieto || !window.gsap){ raiz.classList.add('quieto'); $$('.panel, .rec-txt').forEach(p => p.classList.add('on')); }
+else { arrancar(); recorrido(); }
+
+/* recorrido: fotogramas del vídeo (frente → lateral → puerta → interior) pintados en un canvas según el scroll */
+function recorrido(){
+  const sec = $('#recorrido'), lz = $('#rec-lienzo'), cx = lz.getContext('2d'), prog = $('#rec-prog');
+  const txts = $$('.rec-txt').map(el => ({el, a: +el.dataset.a, b: +el.dataset.b}));
+  const ahorro = navigator.connection?.saveData;
+  const dir = movil ? 'm' : 'd', total = movil ? 64 : 117;
+  const fr = new Array(total), listo = new Array(total).fill(false);
+  const carga = i => { if (fr[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { listo[i] = true; if (i === actual) pinta(i); }; im.src = `rec/${dir}/${String(i).padStart(3, '0')}.webp`; fr[i] = im; };
+  const idle = window.requestIdleCallback ?? (f => setTimeout(f, 200));
+  if (ahorro){ for (let i = 0; i < total; i += 4) carga(i); }
+  else {
+    for (let i = 0; i < Math.min(20, total); i++) carga(i);
+    let k = 20; const resto = () => { for (let n = 0; n < 8 && k < total; n++) carga(k++); if (k < total) idle(resto); };
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); idle(resto); } }, {rootMargin: '150% 0px'}).observe(sec);
+  }
+  let W = 0, H = 0, actual = 0, pObj = 0, pVis = 0;
+  function medida(){
+    const r = Math.min(devicePixelRatio || 1, 2); W = lz.clientWidth; H = lz.clientHeight;
+    lz.width = Math.round(W * r); lz.height = Math.round(H * r); cx.setTransform(r, 0, 0, r, 0, 0); pinta(actual);
+  }
+  function cercano(i){ for (let d = 0; d < total; d++){ if (listo[i - d]) return i - d; if (listo[i + d]) return i + d; } return -1; }
+  function pinta(i){
+    const j = cercano(i); if (j < 0) return; const im = fr[j];
+    // escritorio: llena la pantalla; móvil: el coche a 170 % del ancho para no recortarlo de más
+    let s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    if (movil) s = Math.min(s, 1.7 * W / im.naturalWidth);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    cx.fillStyle = '#050506'; cx.fillRect(0, 0, W, H);
+    const y = movil ? (H - h) * .4 : (H - h) / 2;
+    cx.drawImage(im, (W - w) / 2, y, w, h);
+    if (y > 0){ // móvil: funde los bordes de arriba y abajo de la imagen con el fondo
+      const f = h * .28;
+      let g = cx.createLinearGradient(0, y, 0, y + f); g.addColorStop(0, '#050506'); g.addColorStop(1, 'rgba(5,5,6,0)'); cx.fillStyle = g; cx.fillRect(0, y - 1, W, f + 1);
+      g = cx.createLinearGradient(0, y + h - f, 0, y + h); g.addColorStop(0, 'rgba(5,5,6,0)'); g.addColorStop(1, '#050506'); cx.fillStyle = g; cx.fillRect(0, y + h - f, W, f + 1);
+    }
+  }
+  const avance = () => clamp((scrollY - sec.offsetTop) / Math.max(1, sec.offsetHeight - innerHeight));
+  let visible = false;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(sec);
+  function bucle(){
+    requestAnimationFrame(bucle);
+    if (!visible) return;
+    pObj = avance(); if (!Number.isFinite(pObj)) return; if (!Number.isFinite(pVis)) pVis = pObj;
+    pVis += (pObj - pVis) * .16; if (Math.abs(pObj - pVis) < 1e-4) pVis = pObj;
+    const i = Math.round(pVis * (total - 1));
+    if (i !== actual){ actual = i; carga(i); pinta(i); }
+    prog.style.transform = `scaleX(${pVis.toFixed(4)})`;
+    txts.forEach(x => x.el.classList.toggle('on', pVis >= x.a && pVis < x.b));
+  }
+  addEventListener('resize', medida); medida(); requestAnimationFrame(bucle);
+  window.__rec = {salta(p){ scrollTo(0, sec.offsetTop + p * (sec.offsetHeight - innerHeight)); }};
+}
 
 function arrancar(){
   gsap.registerPlugin(ScrollTrigger);
