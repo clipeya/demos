@@ -52,11 +52,11 @@ const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset(
 $$('input[type=date]').forEach(d => { d.min = hoy.toISOString().slice(0, 10); });
 const fecha = s => new Date(s + 'T12:00').toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'});
 const MSG = {
-  prueba: d => [`Hola, quiero pedir una prueba privada del ${d.coche} el ${fecha(d.dia)} a las ${d.hora}. Me llamo ${d.nombre}.${d.nota ? ' ' + d.nota : ''}`,
+  prueba: d => [`Hola, quiero pedir una prueba privada del ${d.coche} el ${fecha(d.dia)} a las ${d.hora}. Me llamo ${d.nombre}, contacto: ${d.contacto}.${d.nota ? ' ' + d.nota : ''}`,
                `Solicitud lista: ${d.coche}, ${fecha(d.dia)} a las ${d.hora}. Envíala por WhatsApp y te confirmamos la cita en ese chat.`],
-  tasacion: d => [`Hola, quiero tasar mi coche: ${d.marca} ${d.modelo}, ${d.anio}, ${d.km} km, ${d.combustible.toLowerCase()}, cambio ${d.cambio.toLowerCase()}. Estado: ${d.estado.toLowerCase()}. Libro: ${d.libro.toLowerCase()}. CP ${d.cp}. ${d.parte === 'Sí' ? 'Lo dejaría como parte de pago.' : 'Solo quiero venderlo.'} Me llamo ${d.nombre}.`,
+  tasacion: d => [`Hola, quiero tasar mi coche: ${d.marca} ${d.modelo}, ${d.anio}, ${d.km} km, ${d.combustible.toLowerCase()}, cambio ${d.cambio.toLowerCase()}. Estado: ${d.estado.toLowerCase()}. Libro: ${d.libro.toLowerCase()}. CP ${d.cp}. ${d.parte === 'Sí' ? 'Lo dejaría como parte de pago.' : 'Solo quiero venderlo.'} Me llamo ${d.nombre}, contacto: ${d.contacto}.`,
                   `Tasación lista: ${d.marca} ${d.modelo} de ${d.anio}. Envíala por WhatsApp; te pediremos 4 fotos y te damos la horquilla en el día.`],
-  alerta: d => [`Hola, avisadme si entra un ${d.busca}${d.pres ? ', presupuesto ' + d.pres.toLowerCase() : ''}${d.anio ? ', del ' + d.anio + ' o más nuevo' : ''}. Me llamo ${d.nombre}.`,
+  alerta: d => [`Hola, avisadme si entra un ${d.busca}${d.pres ? ', presupuesto ' + d.pres.toLowerCase() : ''}${d.anio ? ', del ' + d.anio + ' o más nuevo' : ''}. Me llamo ${d.nombre}, contacto: ${d.contacto}.`,
                 `Alerta lista: ${d.busca}. Envíala por WhatsApp y te escribimos en cuanto entre una unidad así, antes de publicarla.`]
 };
 $$('form[data-form]').forEach(f => f.addEventListener('submit', ev => {
@@ -64,7 +64,7 @@ $$('form[data-form]').forEach(f => f.addEventListener('submit', ev => {
   let mal = null;
   $$('input,select,textarea', f).forEach(c => {
     const vacio = c.required && !c.value.trim();
-    const raro = (c.name === 'anio' && c.value && !/^(19|20)\d\d$/.test(c.value)) || (c.name === 'cp' && c.value && !/^\d{5}$/.test(c.value)) || (c.name === 'km' && c.value && !/^[\d.]+$/.test(c.value));
+    const raro = (c.name === 'anio' && c.value && !/^(19|20)\d\d$/.test(c.value)) || (c.name === 'cp' && c.value && !/^\d{5}$/.test(c.value)) || (c.name === 'km' && c.value && !/^[\d.]+$/.test(c.value)) || (c.name === 'contacto' && c.value && !(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.value.trim()) || c.value.replace(/\D/g, '').length >= 9));
     c.toggleAttribute('aria-invalid', vacio || raro); c.closest('label')?.classList.toggle('mal', vacio || raro);
     if ((vacio || raro) && !mal) mal = c;
   });

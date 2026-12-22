@@ -110,8 +110,19 @@ for c in build.STOCK:
     for clave in (c['ref'], c['descripcion'][:40]):
         if clave not in src: mal(f'{c["id"]}: falta texto propio o referencia')
 _ix = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
-for clave in ('name="comb"', 'name="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'Persona y foto de ejemplo'):
+for clave in ('data-f="comb"', 'data-f="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'f-abrir'):
     if clave not in _ix: mal(f'index.html: falta {clave}')
+import re as _re
+_fil = _ix[_ix.index('class="filtros-c"'):_ix.index('id="rejilla"')]
+if '<select' in _fil or 'type="checkbox"' in _fil: mal('index.html: los filtros usan controles del sistema')
+if _ix.count('name="contacto"') != 3: mal('index.html: faltan teléfono/email en los formularios')
+_disp = [c for c in build.STOCK if c['estado'] == 'disponible']
+if f'desde {build.eur(min(c["precio"] for c in _disp))}' not in _ix or f'Ver las {len(_disp)} disponibles' not in _ix: mal('index.html: precio de entrada o CTA del hero no cuadran con el stock')
+for _pg in paginas:
+    _src = open(os.path.join(BASE, _pg), encoding='utf-8').read()
+    _vis = _re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>', ' ', _src, flags=_re.S)
+    if _vis.lower().count('de ejemplo') != 1: mal(f'{_pg}: el aviso «de ejemplo» aparece {_vis.lower().count("de ejemplo")} veces (debe ser 1)')
+    if '[Razón social' in _src[_src.find('<footer'):]: mal(f'{_pg}: placeholder de razón social en el pie')
 print(f'{len(paginas)} páginas revisadas')
 if fallos:
     print(f'FALLAN {len(fallos)}:'); [print(' -', x) for x in fallos]; sys.exit(1)
