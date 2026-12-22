@@ -1,0 +1,621 @@
+{
+  "_nota": "Fuente única de la demo. Todo lo de «negocio» (contacto, cifras, reseñas, equipo, garantías, historial) es DE EJEMPLO hasta que el concesionario lo confirme; en la web se marca como tal. El número de WhatsApp/teléfono NO se muestra en pantalla: solo se usa en los enlaces.",
+  "negocio": {
+    "nombre": "Nocturna",
+    "lema": "Automóviles de alta gama",
+    "ciudad": "Sabadell (Barcelona)",
+    "zona": "Sabadell · Sant Cugat · Barcelona",
+    "direccion": "Showroom en Sabadell (Barcelona)",
+    "direccion_nota": "Dirección exacta y mapa: se configuran con los datos del concesionario.",
+    "mapa_q": "Sabadell, Barcelona",
+    "whatsapp": "34600235411",
+    "telefono": "34600235411",
+    "mostrar_numero": false,
+    "email": "hola@ejemplo-concesionario.es",
+    "horario": [
+      [
+        "Lunes a viernes",
+        "10:00-14:00 y 16:00-20:00"
+      ],
+      [
+        "Sábado",
+        "10:00-14:00"
+      ],
+      [
+        "Domingo",
+        "Solo con cita privada"
+      ]
+    ],
+    "razon_social": "[Razón social del concesionario]",
+    "cif": "[CIF]",
+    "domicilio_fiscal": "[Domicilio fiscal]",
+    "cifras": [
+      [
+        "12",
+        "años vendiendo alta gama"
+      ],
+      [
+        "1.400+",
+        "unidades entregadas"
+      ],
+      [
+        "4,9",
+        "valoración media en Google"
+      ],
+      [
+        "24",
+        "meses de garantía máxima"
+      ]
+    ],
+    "resenas": [
+      {
+        "nombre": "Jordi M.",
+        "coche": "Porsche 911 Carrera S",
+        "texto": "Me enseñaron el historial completo antes de hablar de precio. Firmé en una tarde y me lo llevaron a casa el viernes."
+      },
+      {
+        "nombre": "Laura P.",
+        "coche": "Audi RS 6 Avant",
+        "texto": "Tasaron mi coche anterior el mismo día y la cifra fue la que me dijeron por WhatsApp. Cero sorpresas en la firma."
+      },
+      {
+        "nombre": "Àlex R.",
+        "coche": "BMW M4 Competition",
+        "texto": "Prueba privada un sábado a primera hora, sin prisas. Garantía por escrito y todas las facturas de mantenimiento."
+      }
+    ],
+    "equipo": [
+      {
+        "nombre": "Marc Soler",
+        "cargo": "Director comercial",
+        "ini": "MS"
+      },
+      {
+        "nombre": "Núria Vidal",
+        "cargo": "Financiación y tasaciones",
+        "ini": "NV"
+      },
+      {
+        "nombre": "David Ruiz",
+        "cargo": "Taller y preparación",
+        "ini": "DR"
+      }
+    ],
+    "proceso": [
+      [
+        "Eliges y preguntas",
+        "Por WhatsApp o en la ficha: te mandamos fotos y vídeo de la unidad, el informe de historial y el precio cerrado."
+      ],
+      [
+        "Prueba privada",
+        "Con cita, a la hora que te venga bien. El coche te espera limpio, con depósito lleno y la ficha impresa."
+      ],
+      [
+        "Tasación y financiación",
+        "Tasamos tu coche el mismo día y te damos la cuota con TAE y coste total por escrito."
+      ],
+      [
+        "Reserva",
+        "Señal reembolsable si el coche no supera la revisión final. Te enviamos el contrato antes de firmar."
+      ],
+      [
+        "Entrega",
+        "En el showroom o en tu casa. Transferencia, ITV y papeles hechos; te explicamos el coche con calma."
+      ]
+    ],
+    "revision": [
+      [
+        "Informe de 120 puntos",
+        "Motor, caja, frenos, suspensión, electrónica y carrocería con medidor de pintura. Te damos el informe firmado."
+      ],
+      [
+        "Historial verificado",
+        "Kilómetros contrastados con el libro de mantenimiento y el informe oficial del vehículo antes de publicar la ficha."
+      ],
+      [
+        "Garantía por escrito",
+        "De 12 a 24 meses según la unidad, con lo que cubre detallado en la ficha. Sin letra pequeña."
+      ]
+    ],
+    "financiacion": {
+      "tin": 7.49,
+      "comision_apertura": 2.5,
+      "entrada_pct": 20,
+      "meses": 60,
+      "nota": "Ejemplo representativo con condiciones de ejemplo. Financiación sujeta a aprobación de la entidad financiera."
+    }
+  },
+  "stock": [
+    {
+      "id": "porsche-911-gt3-2022",
+      "marca": "Porsche",
+      "modelo": "911 GT3",
+      "version": "992 · PDK",
+      "tipo": "Coupé deportivo",
+      "anio": 2022,
+      "km": 9800,
+      "cv": 510,
+      "acel": "3,4",
+      "cambio": "Automático PDK 7v",
+      "combustible": "Gasolina",
+      "color": "Negro satinado",
+      "precio": 219900,
+      "estado": "disponible",
+      "fotos": [
+        [
+          "img/porsche_estudio_b.webp",
+          "Frontal tres cuartos en estudio"
+        ],
+        [
+          "img/gt3/frente.webp",
+          "Frontal"
+        ],
+        [
+          "img/gt3/perfil.webp",
+          "Perfil izquierdo"
+        ],
+        [
+          "img/gt3/trasera.webp",
+          "Trasera"
+        ],
+        [
+          "img/gt3/maletero.webp",
+          "Maletero delantero abierto"
+        ],
+        [
+          "img/gt3/puertas.webp",
+          "Puertas abiertas"
+        ],
+        [
+          "img/gt3/interior.webp",
+          "Interior con baquets de carbono"
+        ]
+      ],
+      "equipamiento": [
+        "Asientos baquet de carbono",
+        "Paquete Chrono",
+        "Sistema de elevación del eje delantero",
+        "Faros LED con PDLS Plus",
+        "Apple CarPlay y Porsche Connect",
+        "Cámara de marcha atrás",
+        "Climatizador bizona",
+        "Llantas de 20/21 pulgadas"
+      ],
+      "historial": [
+        "Mantenimiento en servicio oficial: 2 revisiones con factura",
+        "Libro de mantenimiento completo",
+        "Informe de historial sin siniestros declarados",
+        "Pintura original medida panel a panel"
+      ],
+      "propietarios": 1,
+      "garantia": {
+        "meses": 24,
+        "cubre": "Motor, caja de cambios, transmisión, electrónica y sistema de frenos. Sin límite de kilómetros."
+      },
+      "disponibilidad": "En el showroom. Entrega en 7 días."
+    },
+    {
+      "id": "mercedes-amg-gt-63-2024",
+      "marca": "Mercedes-AMG",
+      "modelo": "GT 63 4MATIC+ Coupé",
+      "version": "C192",
+      "tipo": "Coupé deportivo",
+      "anio": 2024,
+      "km": 6200,
+      "cv": 585,
+      "acel": "3,2",
+      "cambio": "Automático MCT 9v",
+      "combustible": "Gasolina",
+      "color": "Plata high-tech",
+      "precio": 189900,
+      "estado": "disponible",
+      "fotos": [
+        [
+          "img/amg_gt.webp",
+          "Frontal tres cuartos en estudio"
+        ],
+        [
+          "img/stock/nct_amg_lateral.webp",
+          "Perfil"
+        ],
+        [
+          "img/stock/nct_amg_trasera.webp",
+          "Trasera tres cuartos"
+        ],
+        [
+          "img/stock/nct_amg_interior.webp",
+          "Interior desde la puerta del conductor"
+        ],
+        [
+          "img/stock/nct_amg_volante.webp",
+          "Puesto de conducción"
+        ],
+        [
+          "img/stock/nct_amg_llanta.webp",
+          "Llanta y freno"
+        ]
+      ],
+      "equipamiento": [
+        "Tracción integral 4MATIC+ con eje trasero direccional",
+        "Suspensión AMG Active Ride Control",
+        "Asientos AMG Performance",
+        "Sonido Burmester",
+        "Head-up display",
+        "Paquete de conducción AMG Dynamic Plus",
+        "Faros Digital Light",
+        "Cámara 360°"
+      ],
+      "historial": [
+        "Primera revisión hecha en servicio oficial",
+        "Garantía de fábrica vigente",
+        "Informe de historial sin siniestros declarados"
+      ],
+      "propietarios": 1,
+      "garantia": {
+        "meses": 24,
+        "cubre": "Garantía oficial de fábrica en vigor más extensión hasta completar 24 meses."
+      },
+      "disponibilidad": "En el showroom. Entrega en 7 días."
+    },
+    {
+      "id": "audi-rs6-avant-performance-2023",
+      "marca": "Audi",
+      "modelo": "RS 6 Avant performance",
+      "version": "C8",
+      "tipo": "Familiar",
+      "anio": 2023,
+      "km": 18500,
+      "cv": 630,
+      "acel": "3,4",
+      "cambio": "Automático tiptronic 8v",
+      "combustible": "Gasolina (MHEV)",
+      "color": "Gris Nardo",
+      "precio": 139900,
+      "estado": "disponible",
+      "fotos": [
+        [
+          "img/stock/rs6/01.webp",
+          "Frontal tres cuartos en estudio"
+        ],
+        [
+          "img/stock/rs6/02.webp",
+          "Perfil"
+        ],
+        [
+          "img/stock/rs6/03.webp",
+          "Trasera tres cuartos"
+        ],
+        [
+          "img/stock/rs6/04.webp",
+          "Interior desde la puerta del conductor"
+        ],
+        [
+          "img/stock/rs6/05.webp",
+          "Puesto de conducción"
+        ],
+        [
+          "img/stock/rs6/06.webp",
+          "Llanta y freno"
+        ]
+      ],
+      "equipamiento": [
+        "Quattro con diferencial deportivo",
+        "Suspensión neumática adaptativa",
+        "Asientos RS con costura en panal",
+        "Bang & Olufsen 3D",
+        "Matrix LED láser",
+        "Head-up display",
+        "Techo panorámico",
+        "Paquete Dynamic plus"
+      ],
+      "historial": [
+        "Mantenimiento en servicio oficial con factura",
+        "Libro de mantenimiento completo",
+        "Informe de historial sin siniestros declarados"
+      ],
+      "propietarios": 1,
+      "garantia": {
+        "meses": 18,
+        "cubre": "Motor, caja de cambios, transmisión quattro y electrónica. Hasta 100.000 km."
+      },
+      "disponibilidad": "En el showroom. Entrega en 7 días."
+    },
+    {
+      "id": "lamborghini-urus-s-2023",
+      "marca": "Lamborghini",
+      "modelo": "Urus S",
+      "version": "4.0 V8 biturbo",
+      "tipo": "SUV",
+      "anio": 2023,
+      "km": 11200,
+      "cv": 666,
+      "acel": "3,5",
+      "cambio": "Automático 8v",
+      "combustible": "Gasolina",
+      "color": "Negro",
+      "precio": 259900,
+      "estado": "disponible",
+      "fotos": [
+        [
+          "img/stock/urus/01.webp",
+          "Frontal tres cuartos en estudio"
+        ],
+        [
+          "img/stock/urus/02.webp",
+          "Perfil"
+        ],
+        [
+          "img/stock/urus/03.webp",
+          "Trasera tres cuartos"
+        ],
+        [
+          "img/stock/urus/04.webp",
+          "Interior desde la puerta del conductor"
+        ],
+        [
+          "img/stock/urus/05.webp",
+          "Puesto de conducción"
+        ],
+        [
+          "img/stock/urus/06.webp",
+          "Llanta y freno"
+        ]
+      ],
+      "equipamiento": [
+        "Modos de conducción ANIMA",
+        "Suspensión neumática adaptativa",
+        "Eje trasero direccional",
+        "Asientos deportivos con ventilación",
+        "Sonido Bang & Olufsen",
+        "Head-up display",
+        "Cámara 360°",
+        "Llantas de 23 pulgadas"
+      ],
+      "historial": [
+        "Mantenimiento en servicio oficial con factura",
+        "Garantía de fábrica vigente",
+        "Informe de historial sin siniestros declarados"
+      ],
+      "propietarios": 1,
+      "garantia": {
+        "meses": 24,
+        "cubre": "Garantía oficial de fábrica en vigor más extensión hasta completar 24 meses."
+      },
+      "disponibilidad": "En el showroom. Entrega en 10 días."
+    },
+    {
+      "id": "porsche-taycan-turbo-s-2022",
+      "marca": "Porsche",
+      "modelo": "Taycan Turbo S",
+      "version": "93,4 kWh",
+      "tipo": "Berlina eléctrica",
+      "anio": 2022,
+      "km": 24600,
+      "cv": 761,
+      "acel": "2,8",
+      "cambio": "Automático 2v",
+      "combustible": "Eléctrico",
+      "color": "Blanco carrara",
+      "precio": 119900,
+      "estado": "reservado",
+      "fotos": [
+        [
+          "img/stock/taycan/01.webp",
+          "Frontal tres cuartos en estudio"
+        ],
+        [
+          "img/stock/taycan/02.webp",
+          "Perfil"
+        ],
+        [
+          "img/stock/taycan/03.webp",
+          "Trasera tres cuartos"
+        ],
+        [
+          "img/stock/taycan/04.webp",
+          "Interior desde la puerta del conductor"
+        ],
+        [
+          "img/stock/taycan/05.webp",
+          "Puesto de conducción"
+        ],
+        [
+          "img/stock/taycan/06.webp",
+          "Llanta y freno"
+        ]
+      ],
+      "equipamiento": [
+        "Suspensión neumática con PASM",
+        "Eje trasero direccional",
+        "Cargador a bordo de 22 kW",
+        "Asientos deportivos adaptativos",
+        "Sonido Burmester",
+        "Pantalla para el acompañante",
+        "Head-up display",
+        "Paquete Sport Chrono"
+      ],
+      "historial": [
+        "Mantenimiento en servicio oficial con factura",
+        "Informe de salud de la batería incluido",
+        "Informe de historial sin siniestros declarados"
+      ],
+      "propietarios": 1,
+      "garantia": {
+        "meses": 24,
+        "cubre": "Batería de alto voltaje según garantía de fábrica; motor eléctrico, transmisión y electrónica 24 meses."
+      },
+      "disponibilidad": "Reservado. Si se libera, te avisamos."
+    },
+    {
+      "id": "bmw-m4-competition-2023",
+      "marca": "BMW",
+      "modelo": "M4 Competition Coupé",
+      "version": "G82",
+      "tipo": "Coupé deportivo",
+      "anio": 2023,
+      "km": 12300,
+      "cv": 510,
+      "acel": "3,9",
+      "cambio": "Automático M Steptronic 8v",
+      "combustible": "Gasolina",
+      "color": "Azul Portimao",
+      "precio": 94900,
+      "estado": "disponible",
+      "fotos": [
+        [
+          "img/bmw_m4.webp",
+          "Frontal tres cuartos en estudio"
+        ],
+        [
+          "img/stock/nct_bmw_lateral.webp",
+          "Perfil"
+        ],
+        [
+          "img/stock/nct_bmw_trasera.webp",
+          "Trasera tres cuartos"
+        ],
+        [
+          "img/stock/nct_bmw_interior.webp",
+          "Interior desde la puerta del conductor"
+        ],
+        [
+          "img/stock/nct_bmw_volante.webp",
+          "Puesto de conducción"
+        ],
+        [
+          "img/stock/nct_bmw_llanta.webp",
+          "Llanta y freno"
+        ]
+      ],
+      "equipamiento": [
+        "Asientos M Carbon",
+        "Paquete M Driver",
+        "Suspensión adaptativa M",
+        "Faros láser",
+        "Sonido Harman Kardon",
+        "Head-up display",
+        "Asistente de aparcamiento Plus",
+        "Techo de fibra de carbono"
+      ],
+      "historial": [
+        "Mantenimiento en servicio oficial con factura",
+        "Garantía de fábrica vigente",
+        "Informe de historial sin siniestros declarados"
+      ],
+      "propietarios": 1,
+      "garantia": {
+        "meses": 18,
+        "cubre": "Garantía oficial de fábrica en vigor más extensión hasta completar 18 meses."
+      },
+      "disponibilidad": "En el showroom. Entrega en 7 días."
+    },
+    {
+      "id": "ford-mustang-gt-2021",
+      "marca": "Ford",
+      "modelo": "Mustang GT Fastback",
+      "version": "5.0 V8",
+      "tipo": "Coupé deportivo",
+      "anio": 2021,
+      "km": 21400,
+      "cv": 450,
+      "acel": "4,6",
+      "cambio": "Manual 6v",
+      "combustible": "Gasolina",
+      "color": "Gris Magnetic",
+      "precio": 52900,
+      "estado": "reservado",
+      "fotos": [
+        [
+          "img/mustang_perfil.webp",
+          "Perfil en estudio"
+        ],
+        [
+          "img/stock/nct_mustang_frente.webp",
+          "Frontal tres cuartos"
+        ],
+        [
+          "img/stock/nct_mustang_trasera.webp",
+          "Trasera tres cuartos"
+        ],
+        [
+          "img/stock/nct_mustang_interior.webp",
+          "Interior desde la puerta del conductor"
+        ],
+        [
+          "img/stock/nct_mustang_volante.webp",
+          "Puesto de conducción"
+        ],
+        [
+          "img/stock/nct_mustang_llanta.webp",
+          "Llanta y freno"
+        ]
+      ],
+      "equipamiento": [
+        "Escape activo de válvulas",
+        "Frenos Brembo de 6 pistones",
+        "Suspensión MagneRide",
+        "Cuadro digital de 12 pulgadas",
+        "Asientos Recaro",
+        "Sonido B&O",
+        "SYNC 3 con Apple CarPlay",
+        "Control de salida Line Lock"
+      ],
+      "historial": [
+        "Mantenimiento en servicio oficial con factura",
+        "Libro de mantenimiento completo",
+        "Informe de historial sin siniestros declarados"
+      ],
+      "propietarios": 2,
+      "garantia": {
+        "meses": 12,
+        "cubre": "Motor, caja de cambios, transmisión y electrónica. Hasta 100.000 km."
+      },
+      "disponibilidad": "Reservado. Si se libera, te avisamos."
+    },
+    {
+      "id": "chevrolet-camaro-zl1-1le-2020",
+      "marca": "Chevrolet",
+      "modelo": "Camaro ZL1 1LE",
+      "version": "6.2 V8 compresor",
+      "tipo": "Coupé deportivo",
+      "anio": 2020,
+      "km": 18200,
+      "cv": 659,
+      "acel": "3,9",
+      "cambio": "Manual 6v",
+      "combustible": "Gasolina",
+      "color": "Amarillo Shock",
+      "precio": 79900,
+      "estado": "vendido",
+      "fotos": [
+        [
+          "img/stock/nct_camaro_trasera.webp",
+          "Trasera tres cuartos en estudio"
+        ],
+        [
+          "img/stock/nct_camaro_interior.webp",
+          "Interior desde la puerta del conductor"
+        ]
+      ],
+      "equipamiento": [
+        "Paquete 1LE con alerón de fibra de carbono",
+        "Amortiguadores Multimatic DSSV",
+        "Frenos Brembo",
+        "Asientos Recaro",
+        "Neumáticos Goodyear Eagle F1 Supercar 3R",
+        "Sonido Bose"
+      ],
+      "historial": [
+        "Importación con homologación española",
+        "Libro de mantenimiento completo",
+        "Informe de historial sin siniestros declarados"
+      ],
+      "propietarios": 2,
+      "garantia": {
+        "meses": 12,
+        "cubre": "Motor, caja de cambios, transmisión y electrónica. Hasta 100.000 km."
+      },
+      "disponibilidad": "Vendido. Podemos buscarte uno igual."
+    }
+  ]
+}

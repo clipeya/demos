@@ -3,183 +3,265 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nocturna · Automóviles de alta gama</title>
-<meta name="description" content="Deportivos y coches de alta gama revisados, con historial y entrega a domicilio. Pide tu prueba privada.">
+<title>Nocturna · Deportivos y alta gama en Sabadell (Barcelona)</title>
+<meta name="description" content="Deportivos y coches de alta gama revisados, con historial verificado y garantía por escrito en Sabadell (Barcelona). Prueba privada con cita.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Nocturna · Deportivos y alta gama en Sabadell (Barcelona)"><meta property="og:description" content="Deportivos y coches de alta gama revisados, con historial verificado y garantía por escrito en Sabadell (Barcelona). Prueba privada con cita."><meta property="og:url" content="https://clipeya.github.io/demos/concesionario-elite/"><meta property="og:type" content="website"><meta property="og:image" content="https://clipeya.github.io/demos/concesionario-elite/rec/poster.webp">
+<link rel="canonical" href="https://clipeya.github.io/demos/concesionario-elite/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ece7de' stroke-width='5'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23c8102e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="rec/poster.webp" fetchpriority="high">
-<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="stylesheet" href="estilo.css?v=15">
 </head>
 <body>
-<a class="skip" href="#stock">Ir al stock</a>
-
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div id="grano" aria-hidden="true"></div>
-
-<header>
-  <a class="marca" href="#arranque" aria-label="Nocturna, al principio"><span class="m">NOCTURNA</span><span class="s">Automóviles de alta gama</span></a>
-  <nav aria-label="Secciones"><a href="#stock">Stock</a><a href="#financia">Financiación</a><a href="#cierre">Visítanos</a></nav>
-  <a class="cta js-wa" href="#" data-msg="Hola, quiero pedir una prueba privada.">Pide tu prueba</a>
+<header id="cab">
+  <a class="marca" href="./" aria-label="Nocturna, inicio"><span class="m">NOCTURNA</span><span class="s">Automóviles de alta gama</span></a>
+  <nav class="nav-d" aria-label="Secciones"><a href="#stock">Stock</a><a href="#proceso">Cómo compramos</a><a href="#financiacion">Financiación</a><a href="#tasacion">Tasación</a><a href="#visitanos">Visítanos</a></nav>
+  <div class="cab-acc">
+    <a class="cta" href="#prueba">Prueba privada</a>
+    <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
 </header>
-
-<main>
-<!-- RECORRIDO 3D: vídeo atado al scroll (vuelta entera, maletero, puertas, interior) -->
-<section id="recorrido" data-m="300" aria-label="Presentación: el coche por fuera y por dentro">
+<div id="menu" class="menu" hidden>
+  <nav aria-label="Menú"><a href="#stock">Stock</a><a href="#proceso">Cómo compramos</a><a href="#financiacion">Financiación</a><a href="#tasacion">Tasación</a><a href="#visitanos">Visítanos</a><a href="#prueba">Prueba privada</a><a href="#opiniones">Opiniones</a></nav>
+  <div class="menu-acc">
+    <a class="boton" href="https://wa.me/34600235411?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Nocturna." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="boton alt" href="tel:+34600235411">Llamar</a>
+  </div>
+  <p class="menu-h">Lunes a viernes: 10:00-14:00 y 16:00-20:00</p>
+</div>
+<main id="contenido">
+<section id="recorrido" data-m="300" aria-label="El Porsche 911 GT3 por fuera y por dentro">
   <div class="rec-pin">
+    <img class="rec-poster" src="rec/poster.webp" width="1600" height="900" alt="Porsche 911 GT3 negro en el estudio del showroom" fetchpriority="high">
     <canvas id="rec-lienzo" aria-hidden="true"></canvas>
-    <video id="rec-video" muted playsinline preload="auto" poster="rec/poster.webp" aria-hidden="true"></video>
-    <img class="rec-quieta" src="rec/poster.webp" width="1600" height="900" alt="Porsche 911 GT3 negro mate en el estudio" fetchpriority="high">
+    <video id="rec-video" muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="rec-velo" aria-hidden="true"></div>
-    <div class="rec-txt on" data-a="0" data-b=".1" id="arranque">
-      <p class="kick r">Sabadell · Sant Cugat · Barcelona</p>
-      <h1><span class="l"><i>No vendemos coches.</i></span><span class="l"><i>Entregamos llaves.</i></span></h1>
-      <p class="r">Deportivos y alta gama elegidos uno a uno, revisados y con historial. Listos para que te los lleves.</p>
-      <p class="pista r" aria-hidden="true"><b></b>Baja y da la vuelta al coche</p>
+    <div class="rec-txt on" data-a="0" data-b=".2" id="inicio">
+      <p class="kick">Concesionario de alta gama · Sabadell (Barcelona)</p>
+      <h1>Deportivos y alta gama, revisados y con garantía.</h1>
+      <p class="rec-sub">Cada unidad con historial verificado, informe de 120 puntos y hasta 24 meses de garantía. Pruébala con cita privada.</p>
+      <div class="rec-ctas"><a class="boton" href="#stock">Ver las 8 unidades</a><a class="boton alt" href="#prueba">Pedir prueba privada</a></div>
+      <p class="pista" aria-hidden="true"><b></b>Desliza para dar la vuelta al 911 GT3</p>
     </div>
-    <div class="rec-txt" data-a=".14" data-b=".5">
-      <p class="kick r">Porsche 911 GT3 · en stock</p>
-      <h2><span class="l"><i>Míralo por</i></span><span class="l"><i>todos lados.</i></span></h2>
-      <p class="r">Cada coche, entero y sin filtros, antes de que vengas a verlo.</p>
-    </div>
-    <div class="rec-txt" data-a=".6" data-b=".72">
-      <h2><span class="l"><i>Ábrelo.</i></span></h2>
-      <p class="r">Maletero, motor, papeles: te enseñamos todo lo que quieras ver.</p>
-    </div>
-    <div class="rec-txt" data-a=".76" data-b=".86">
-      <h2><span class="l"><i>Puertas</i></span><span class="l"><i>abiertas.</i></span></h2>
-      <p class="r">Ven a verlo cuando quieras. Te lo dejamos listo.</p>
-    </div>
-    <div class="rec-txt" data-a=".9" data-b="1.01">
-      <h2><span class="l"><i>Siéntate</i></span><span class="l"><i>dentro.</i></span></h2>
-      <p class="r">Baquets de carbono, cinturones rojos y el cuadro encendido. Así te lo vas a encontrar.</p>
-      <a class="boton r js-wa" href="#" data-msg="Hola, quiero sentarme en el Porsche 911 GT3 y pedir una prueba privada.">Pide tu prueba privada</a>
-    </div>
+    <div class="rec-txt" data-a=".3" data-b=".55"><p class="kick">Porsche 911 GT3 · 2022 · 9.800 km</p><h2>Cada unidad, por todos lados.</h2><p>Antes de que vengas te mandamos fotos y vídeo de la unidad real, no de catálogo.</p></div>
+    <div class="rec-txt" data-a=".62" data-b=".78"><h2>Maletero, motor, papeles.</h2><p>Te enseñamos todo: facturas de mantenimiento, informe de historial y medición de pintura.</p></div>
+    <div class="rec-txt" data-a=".86" data-b="1.01"><h2>Siéntate dentro.</h2><p>Baquets de carbono y paquete Chrono. 219.900 € o desde 3.524 €/mes.</p><a class="boton" href="stock/porsche-911-gt3-2022/">Ver la ficha del 911 GT3</a></div>
     <div class="rec-barra" aria-hidden="true"><b id="rec-prog"></b></div>
   </div>
 </section>
 
-<!-- PROFUNDIDAD: el titular queda detrás del coche -->
-<section id="fondo" aria-label="Destacado">
-  <div class="fondo-in">
-    <p class="kick">En stock esta semana</p>
-    <div class="capa">
-      <span class="gigante" aria-hidden="true">GT3</span>
-      <img class="coche" src="img/porsche_recorte.webp" width="1904" height="1078" alt="Porsche 911 GT3 negro" loading="lazy">
-    </div>
-    <div class="ficha-d">
-      <h2>Porsche 911 GT3</h2>
-      <p>Atmosférico, manual o PDK y listo para circuito o carretera. Pregúntanos por el que tenemos ahora.</p>
-      <a class="boton js-wa" href="#" data-msg="Hola, me interesa el Porsche 911 GT3 que tenéis en stock.">Lo quiero ver</a>
-    </div>
-  </div>
+<section id="cifras" aria-label="Nocturna en cifras">
+  <ul class="cifras"><li><b>12</b><span>años vendiendo alta gama</span></li><li><b>1.400+</b><span>unidades entregadas</span></li><li><b>4,9</b><span>valoración media en Google</span></li><li><b>24</b><span>meses de garantía máxima</span></li></ul>
+  <p class="aviso">Cifras de ejemplo</p>
 </section>
 
-<!-- STOCK: fichas en horizontal -->
-<section id="stock" aria-label="Stock destacado">
-  <div class="stock-pin">
-    <div class="stock-cab">
-      <h2>Stock destacado</h2>
-      <p class="aviso">Datos de ejemplo</p>
+<section id="stock" class="sec" aria-labelledby="stock-t">
+  <div class="sec-cab"><p class="kick">Stock</p><h2 id="stock-t">Unidades en el showroom</h2><p class="sec-sub"><span id="cuenta">8 unidades · 5 disponibles</span>. Fichas y precios de ejemplo.</p></div>
+  <form class="filtros" id="filtros" role="search" aria-label="Filtrar el stock">
+    <label class="f-busca">Buscar<input type="search" name="q" placeholder="Marca, modelo o color" autocomplete="off"></label>
+    <label>Marca<select name="marca"><option value="">Todas</option><option>Audi</option><option>BMW</option><option>Chevrolet</option><option>Ford</option><option>Lamborghini</option><option>Mercedes-AMG</option><option>Porsche</option></select></label>
+    <label>Tipo<select name="tipo"><option value="">Todos</option><option>Berlina eléctrica</option><option>Coupé deportivo</option><option>Familiar</option><option>SUV</option></select></label>
+    <label>Presupuesto<select name="pres"><option value="">Cualquiera</option><option value="0-80000">Hasta 80.000 €</option><option value="80000-150000">80.000-150.000 €</option><option value="150000-1e9">Más de 150.000 €</option></select></label>
+    <label>Ordenar<select name="orden"><option value="">Destacados</option><option value="precio-asc">Precio: de menor a mayor</option><option value="precio-desc">Precio: de mayor a menor</option><option value="anio-desc">Más recientes</option><option value="km-asc">Menos kilómetros</option></select></label>
+    <label class="f-check"><input type="checkbox" name="vendidos" checked> Mostrar vendidos</label>
+  </form>
+  <div class="rejilla" id="rejilla"><article class="tarjeta est-disponible" data-marca="Porsche" data-tipo="Coupé deportivo" data-precio="219900" data-anio="2022" data-km="9800" data-estado="disponible" data-texto="porsche 911 gt3 992 · pdk negro satinado coupé deportivo">
+  <a href="stock/porsche-911-gt3-2022/" aria-label="Ver ficha del Porsche 911 GT3 2022">
+    <figure><img src="img/porsche_estudio_b.webp" width="1280" height="720" alt="Porsche 911 GT3 negro satinado, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
+    <div class="t-in">
+      <p class="t-marca">Porsche</p>
+      <h3>911 GT3</h3>
+      <p class="t-ver">992 · PDK · Negro satinado</p>
+      <ul class="t-datos"><li>2022</li><li>9.800 km</li><li>510 CV</li><li>Automático</li></ul>
+      <div class="t-precio"><b>219.900 €</b><span>o desde 3.524 €/mes</span></div>
     </div>
-    <div class="filtro" role="group" aria-label="Filtrar por precio">
-      <button type="button" data-min="0" data-max="1e9" aria-pressed="true">Todos</button>
-      <button type="button" data-min="0" data-max="60000" aria-pressed="false">Hasta 60.000 €</button>
-      <button type="button" data-min="60000" data-max="100000" aria-pressed="false">60.000-100.000 €</button>
-      <button type="button" data-min="100000" data-max="1e9" aria-pressed="false">Más de 100.000 €</button>
+  </a>
+</article><article class="tarjeta est-disponible" data-marca="Mercedes-AMG" data-tipo="Coupé deportivo" data-precio="189900" data-anio="2024" data-km="6200" data-estado="disponible" data-texto="mercedes-amg gt 63 4matic+ coupé c192 plata high-tech coupé deportivo">
+  <a href="stock/mercedes-amg-gt-63-2024/" aria-label="Ver ficha del Mercedes-AMG GT 63 4MATIC+ Coupé 2024">
+    <figure><img src="img/amg_gt.webp" width="1280" height="720" alt="Mercedes-AMG GT 63 4MATIC+ Coupé plata high-tech, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
+    <div class="t-in">
+      <p class="t-marca">Mercedes-AMG</p>
+      <h3>GT 63 4MATIC+ Coupé</h3>
+      <p class="t-ver">C192 · Plata high-tech</p>
+      <ul class="t-datos"><li>2024</li><li>6.200 km</li><li>585 CV</li><li>Automático</li></ul>
+      <div class="t-precio"><b>189.900 €</b><span>o desde 3.043 €/mes</span></div>
     </div>
-    <div class="carril" id="carril"></div>
+  </a>
+</article><article class="tarjeta est-disponible" data-marca="Audi" data-tipo="Familiar" data-precio="139900" data-anio="2023" data-km="18500" data-estado="disponible" data-texto="audi rs 6 avant performance c8 gris nardo familiar">
+  <a href="stock/audi-rs6-avant-performance-2023/" aria-label="Ver ficha del Audi RS 6 Avant performance 2023">
+    <figure><img src="img/stock/rs6/01.webp" width="1280" height="720" alt="Audi RS 6 Avant performance gris nardo, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
+    <div class="t-in">
+      <p class="t-marca">Audi</p>
+      <h3>RS 6 Avant performance</h3>
+      <p class="t-ver">C8 · Gris Nardo</p>
+      <ul class="t-datos"><li>2023</li><li>18.500 km</li><li>630 CV</li><li>Automático</li></ul>
+      <div class="t-precio"><b>139.900 €</b><span>o desde 2.242 €/mes</span></div>
+    </div>
+  </a>
+</article><article class="tarjeta est-disponible" data-marca="Lamborghini" data-tipo="SUV" data-precio="259900" data-anio="2023" data-km="11200" data-estado="disponible" data-texto="lamborghini urus s 4.0 v8 biturbo negro suv">
+  <a href="stock/lamborghini-urus-s-2023/" aria-label="Ver ficha del Lamborghini Urus S 2023">
+    <figure><img src="img/stock/urus/01.webp" width="1280" height="720" alt="Lamborghini Urus S negro, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
+    <div class="t-in">
+      <p class="t-marca">Lamborghini</p>
+      <h3>Urus S</h3>
+      <p class="t-ver">4.0 V8 biturbo · Negro</p>
+      <ul class="t-datos"><li>2023</li><li>11.200 km</li><li>666 CV</li><li>Automático</li></ul>
+      <div class="t-precio"><b>259.900 €</b><span>o desde 4.165 €/mes</span></div>
+    </div>
+  </a>
+</article><article class="tarjeta est-reservado" data-marca="Porsche" data-tipo="Berlina eléctrica" data-precio="119900" data-anio="2022" data-km="24600" data-estado="reservado" data-texto="porsche taycan turbo s 93,4 kwh blanco carrara berlina eléctrica">
+  <a href="stock/porsche-taycan-turbo-s-2022/" aria-label="Ver ficha del Porsche Taycan Turbo S 2022">
+    <figure><img src="img/stock/taycan/01.webp" width="1280" height="720" alt="Porsche Taycan Turbo S blanco carrara, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-reservado">Reservado</span></figure>
+    <div class="t-in">
+      <p class="t-marca">Porsche</p>
+      <h3>Taycan Turbo S</h3>
+      <p class="t-ver">93,4 kWh · Blanco carrara</p>
+      <ul class="t-datos"><li>2022</li><li>24.600 km</li><li>761 CV</li><li>Automático</li></ul>
+      <div class="t-precio"><b>119.900 €</b><span>o desde 1.921 €/mes</span></div>
+    </div>
+  </a>
+</article><article class="tarjeta est-disponible" data-marca="BMW" data-tipo="Coupé deportivo" data-precio="94900" data-anio="2023" data-km="12300" data-estado="disponible" data-texto="bmw m4 competition coupé g82 azul portimao coupé deportivo">
+  <a href="stock/bmw-m4-competition-2023/" aria-label="Ver ficha del BMW M4 Competition Coupé 2023">
+    <figure><img src="img/bmw_m4.webp" width="1280" height="720" alt="BMW M4 Competition Coupé azul portimao, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
+    <div class="t-in">
+      <p class="t-marca">BMW</p>
+      <h3>M4 Competition Coupé</h3>
+      <p class="t-ver">G82 · Azul Portimao</p>
+      <ul class="t-datos"><li>2023</li><li>12.300 km</li><li>510 CV</li><li>Automático</li></ul>
+      <div class="t-precio"><b>94.900 €</b><span>o desde 1.521 €/mes</span></div>
+    </div>
+  </a>
+</article><article class="tarjeta est-reservado" data-marca="Ford" data-tipo="Coupé deportivo" data-precio="52900" data-anio="2021" data-km="21400" data-estado="reservado" data-texto="ford mustang gt fastback 5.0 v8 gris magnetic coupé deportivo">
+  <a href="stock/ford-mustang-gt-2021/" aria-label="Ver ficha del Ford Mustang GT Fastback 2021">
+    <figure><img src="img/mustang_perfil.webp" width="1280" height="720" alt="Ford Mustang GT Fastback gris magnetic, perfil en estudio" loading="lazy"><span class="estado e-reservado">Reservado</span></figure>
+    <div class="t-in">
+      <p class="t-marca">Ford</p>
+      <h3>Mustang GT Fastback</h3>
+      <p class="t-ver">5.0 V8 · Gris Magnetic</p>
+      <ul class="t-datos"><li>2021</li><li>21.400 km</li><li>450 CV</li><li>Manual</li></ul>
+      <div class="t-precio"><b>52.900 €</b><span>o desde 847 €/mes</span></div>
+    </div>
+  </a>
+</article><article class="tarjeta est-vendido" data-marca="Chevrolet" data-tipo="Coupé deportivo" data-precio="79900" data-anio="2020" data-km="18200" data-estado="vendido" data-texto="chevrolet camaro zl1 1le 6.2 v8 compresor amarillo shock coupé deportivo">
+  <a href="stock/chevrolet-camaro-zl1-1le-2020/" aria-label="Ver ficha del Chevrolet Camaro ZL1 1LE 2020">
+    <figure><img src="img/stock/nct_camaro_trasera.webp" width="1280" height="720" alt="Chevrolet Camaro ZL1 1LE amarillo shock, trasera tres cuartos en estudio" loading="lazy"><span class="estado e-vendido">Vendido</span></figure>
+    <div class="t-in">
+      <p class="t-marca">Chevrolet</p>
+      <h3>Camaro ZL1 1LE</h3>
+      <p class="t-ver">6.2 V8 compresor · Amarillo Shock</p>
+      <ul class="t-datos"><li>2020</li><li>18.200 km</li><li>659 CV</li><li>Manual</li></ul>
+      <div class="t-precio"><b>79.900 €</b></div>
+    </div>
+  </a>
+</article>
+    <article class="tarjeta pedido" id="bajo-pedido">
+      <div class="t-in"><p class="t-marca">Stock bajo pedido</p><h3>¿No está el que buscas?</h3><p>Lo buscamos por ti en España y Europa, lo revisamos con el mismo informe y te lo entregamos matriculado.</p><a class="boton alt" href="#alerta">Avísame si entra</a></div>
+    </article>
   </div>
+  <p class="sin" id="sin" hidden>No hay unidades con esos filtros. <a href="#alerta">Te avisamos cuando entre una.</a></p>
 </section>
 
-<!-- FICHA DE CADA COCHE -->
-<dialog id="ficha" aria-label="Ficha del coche">
-  <button type="button" class="cerrar" aria-label="Cerrar ficha">×</button>
-  <div class="fi-foto"><img id="fi-img" src="" alt="" width="1280" height="720"></div>
-  <div class="fi-miniaturas" id="fi-min"></div>
-  <div class="fi-in">
-    <h3 id="fi-n"></h3>
-    <dl class="datos" id="fi-datos"></dl>
-    <div class="precio"><b id="fi-p"></b><a class="boton" id="fi-wa" href="#" target="_blank" rel="noopener">Pide tu prueba</a></div>
-    <p class="aviso">Datos de ejemplo</p>
-  </div>
-</dialog>
-
-<!-- REVISADO (las promesas de «Kilómetros certificados» y «Garantía por escrito» las confirma cada concesionario antes de publicar) -->
-<section id="revisado" aria-label="Cada coche revisado">
-  <div class="rev-foto"><img src="img/interior.webp" width="1920" height="1080" alt="Interior de cuero negro con costuras rojas" loading="lazy"></div>
-  <div class="rev-txt">
-    <h2>Revisado por dentro y por fuera.</h2>
-    <ol class="puntos">
-      <li><b>Kilómetros certificados</b><span>Comprobamos el historial y te damos el informe antes de firmar.</span></li>
-      <li><b>Garantía por escrito</b><span>Cada coche sale con su garantía y lo que cubre, sin letra pequeña.</span></li>
-      <li><b>Mantenimiento al día</b><span>Revisión hecha en el taller antes de la entrega.</span></li>
-    </ol>
-  </div>
-  <div class="rev-faro"><img src="img/faro.webp" width="1920" height="1080" alt="Faro LED encendido" loading="lazy"></div>
+<section id="revision" class="sec" aria-labelledby="rev-t">
+  <div class="rev-foto"><img src="img/stock/rs6/05.webp" width="1600" height="900" alt="Puesto de conducción del Audi RS 6 Avant del stock" loading="lazy"></div>
+  <div class="rev-txt"><p class="kick">Antes de publicar una ficha</p><h2 id="rev-t">Revisado por dentro y por fuera.</h2><ol class="puntos"><li><b>Informe de 120 puntos</b><span>Motor, caja, frenos, suspensión, electrónica y carrocería con medidor de pintura. Te damos el informe firmado.</span></li><li><b>Historial verificado</b><span>Kilómetros contrastados con el libro de mantenimiento y el informe oficial del vehículo antes de publicar la ficha.</span></li><li><b>Garantía por escrito</b><span>De 12 a 24 meses según la unidad, con lo que cubre detallado en la ficha. Sin letra pequeña.</span></li></ol><p class="aviso">Condiciones de ejemplo: cada concesionario confirma las suyas.</p></div>
 </section>
 
-<!-- RESPUESTA AL MOMENTO (lo que monta Clipeya) -->
-<section id="respuesta" aria-label="Cómo contestamos">
-  <div class="resp-txt">
-    <p class="kick">Así te atendemos</p>
-    <h2>Cada consulta, contestada al momento. También a las 23:00.</h2>
-    <p>Nos escribes por WhatsApp, te contestamos con fotos y horas para la prueba, y tu cita queda apuntada sola en nuestro panel.</p>
-  </div>
-  <div class="resp-demo">
-    <div class="movil" aria-label="Ejemplo de conversación por WhatsApp">
-      <div class="movil-cab"><span class="av">N</span><div><b>Nocturna</b><small id="estado">en línea</small></div></div>
-      <div class="chat" id="chat"></div>
-    </div>
-    <div class="panelcrm" aria-label="Ejemplo de panel del concesionario">
-      <p class="pc-tit">Panel del concesionario <span>ejemplo</span></p>
-      <div class="cols">
-        <div class="col"><h4>Nuevos</h4><div class="tarj" id="tarj"><b>Marc R.</b><small>Mustang GT · WhatsApp</small></div></div>
-        <div class="col"><h4>Prueba agendada</h4><div class="hueco" id="hueco"></div></div>
-      </div>
-    </div>
-  </div>
+<section id="proceso" class="sec" aria-labelledby="proc-t">
+  <div class="sec-cab"><p class="kick">Cómo compramos contigo</p><h2 id="proc-t">De la ficha a tus llaves, en cinco pasos.</h2></div>
+  <ol class="proceso"><li><span class="n">01</span><div><b>Eliges y preguntas</b><p>Por WhatsApp o en la ficha: te mandamos fotos y vídeo de la unidad, el informe de historial y el precio cerrado.</p></div></li><li><span class="n">02</span><div><b>Prueba privada</b><p>Con cita, a la hora que te venga bien. El coche te espera limpio, con depósito lleno y la ficha impresa.</p></div></li><li><span class="n">03</span><div><b>Tasación y financiación</b><p>Tasamos tu coche el mismo día y te damos la cuota con TAE y coste total por escrito.</p></div></li><li><span class="n">04</span><div><b>Reserva</b><p>Señal reembolsable si el coche no supera la revisión final. Te enviamos el contrato antes de firmar.</p></div></li><li><span class="n">05</span><div><b>Entrega</b><p>En el showroom o en tu casa. Transferencia, ITV y papeles hechos; te explicamos el coche con calma.</p></div></li></ol>
 </section>
 
-<!-- FINANCIACIÓN Y TASACIÓN -->
-<section id="financia" aria-label="Financiación y tasación">
-  <div class="fin">
-    <h2>Calcula tu cuota</h2>
-    <label>Precio del coche <output id="o-pre">89.900 €</output><input id="pre" type="range" min="30000" max="250000" step="500" value="89900"></label>
-    <label>Entrada <output id="o-ent">20.000 €</output><input id="ent" type="range" min="0" max="100000" step="500" value="20000"></label>
-    <label>Meses <output id="o-mes">60</output><input id="mes" type="range" min="12" max="96" step="12" value="60"></label>
-    <p class="cuota"><span id="cuota">0 €</span>/mes</p>
-    <p class="aviso">TIN de ejemplo 6,99 %. No es una oferta: es solo para hacerte una idea.</p>
-  </div>
-  <form class="tas" id="tas">
-    <h2>Tasamos tu coche</h2>
-    <p>Déjalo como parte del pago. Te damos una cifra sin compromiso.</p>
-    <label>Marca y modelo<input name="modelo" required placeholder="Audi RS3"></label>
-    <div class="dos"><label>Año<input name="anio" inputmode="numeric" required placeholder="2020"></label><label>Kilómetros<input name="km" inputmode="numeric" required placeholder="45.000"></label></div>
-    <button class="boton" type="submit">Pedir tasación por WhatsApp</button>
+<section id="financiacion" class="sec dosc" aria-labelledby="fin-t">
+  <div class="sec-cab"><p class="kick">Financiación</p><h2 id="fin-t">Tu cuota, con TAE y coste total.</h2><p class="sec-sub">Mueve precio, entrada y plazo. Te la confirmamos por escrito con la entidad.</p></div>
+  <div class="fin" data-fin>
+  <label>Precio del coche <output data-o="precio">89.900 €</output><input data-i="precio" type="range" min="30000" max="300000" step="500" value="89900"></label>
+  <label>Entrada <output data-o="entrada">18.000 €</output><input data-i="entrada" type="range" min="0" max="180000" step="500" value="18000"></label>
+  <label>Plazo <output data-o="meses">60 meses</output><input data-i="meses" type="range" min="12" max="96" step="12" value="60"></label>
+  <p class="cuota"><span data-o="cuota">1.440 €</span><small>/mes</small></p>
+  <dl class="fin-d">
+    <div><dt>TIN</dt><dd>7,49 %</dd></div>
+    <div><dt>TAE</dt><dd data-o="tae">8,91 %</dd></div>
+    <div><dt>Importe financiado</dt><dd data-o="capital">71.900 €</dd></div>
+    <div><dt>Comisión de apertura (2,50 %)</dt><dd data-o="comision">1.797,50 €</dd></div>
+    <div><dt>Importe total adeudado</dt><dd data-o="total">88.220,71 €</dd></div>
+    <div><dt>Coste total del crédito</dt><dd data-o="coste">16.320,71 €</dd></div>
+    <div><dt>Precio total a plazos</dt><dd data-o="plazos">106.220,71 €</dd></div>
+  </dl>
+  <p class="aviso">Ejemplo representativo con condiciones de ejemplo. Financiación sujeta a aprobación de la entidad financiera.</p>
+</div>
+</section>
+
+<section id="tasacion" class="sec dosc" aria-labelledby="tas-t">
+  <div class="sec-cab"><p class="kick">Tu coche como parte del pago</p><h2 id="tas-t">Tasación en el día.</h2><p class="sec-sub">Con estos datos te damos una horquilla por WhatsApp; la cifra final, al verlo en el showroom.</p></div>
+  <form class="form" data-form="tasacion" novalidate>
+    <div class="dos"><label>Marca<input name="marca" required placeholder="Audi"></label><label>Modelo y versión<input name="modelo" required placeholder="RS 3 Sportback"></label></div>
+    <div class="dos"><label>Año<input name="anio" inputmode="numeric" required placeholder="2020" maxlength="4"></label><label>Kilómetros<input name="km" inputmode="numeric" required placeholder="45000"></label></div>
+    <div class="dos"><label>Combustible<select name="combustible" required><option value="">Elige</option><option>Gasolina</option><option>Diésel</option><option>Híbrido</option><option>Eléctrico</option></select></label><label>Cambio<select name="cambio" required><option value="">Elige</option><option>Automático</option><option>Manual</option></select></label></div>
+    <div class="dos"><label>Estado general<select name="estado" required><option value="">Elige</option><option>Como nuevo</option><option>Bueno, con algún detalle</option><option>Necesita reparaciones</option></select></label><label>Libro de mantenimiento<select name="libro" required><option value="">Elige</option><option>Completo, en oficial</option><option>Completo, fuera de oficial</option><option>Incompleto</option></select></label></div>
+    <div class="dos"><label>Código postal<input name="cp" inputmode="numeric" maxlength="5" required placeholder="08201"></label><label>¿Lo dejas como parte de pago?<select name="parte" required><option value="">Elige</option><option>Sí</option><option>Solo quiero venderlo</option></select></label></div>
+    <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
+    <button class="boton" type="submit">Pedir tasación</button>
+    <p class="form-ok" role="status" hidden></p>
   </form>
 </section>
 
-<!-- CIERRE -->
-<section id="cierre" aria-label="Visítanos">
-  <img src="img/fachada_noche.webp" width="1920" height="1080" alt="Exposición del concesionario de noche" loading="lazy">
-  <div class="cierre-txt">
-    <h2>Pide tu prueba privada.</h2>
-    <p>Te esperamos con el coche listo, a la hora que te venga bien.</p>
-    <a class="boton grande js-wa" href="#" data-msg="Hola, quiero pedir una prueba privada.">Escríbenos por WhatsApp</a>
+<section id="prueba-s" class="sec prueba" aria-labelledby="prueba-t">
+  <div id="prueba" class="ancla" aria-hidden="true"></div>
+  <img class="prueba-bg" src="img/fachada_noche.webp" width="1920" height="1080" alt="" loading="lazy">
+  <form class="form" data-form="prueba" novalidate>
+  <h2 id="prueba-t">Prueba privada</h2>
+  <p class="form-sub">Eliges coche, día y hora. Te lo dejamos preparado y te confirmamos la cita por WhatsApp.</p>
+  <label>Coche<select name="coche" required><option value="">Elige un coche</option><option value="Porsche 911 GT3">Porsche 911 GT3 · 2022 · 219.900 €</option><option value="Mercedes-AMG GT 63 4MATIC+ Coupé">Mercedes-AMG GT 63 4MATIC+ Coupé · 2024 · 189.900 €</option><option value="Audi RS 6 Avant performance">Audi RS 6 Avant performance · 2023 · 139.900 €</option><option value="Lamborghini Urus S">Lamborghini Urus S · 2023 · 259.900 €</option><option value="Porsche Taycan Turbo S">Porsche Taycan Turbo S · 2022 · 119.900 € (reservado)</option><option value="BMW M4 Competition Coupé">BMW M4 Competition Coupé · 2023 · 94.900 €</option><option value="Ford Mustang GT Fastback">Ford Mustang GT Fastback · 2021 · 52.900 € (reservado)</option><option value="Otro modelo">Otro modelo</option></select></label>
+  <div class="dos"><label>Día<input name="dia" type="date" required></label><label>Hora<select name="hora" required><option value="">Hora</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option></select></label></div>
+  <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
+  <label>Algo que debamos saber <span class="opc">(opcional)</span><textarea name="nota" rows="2" placeholder="Por ejemplo: vengo con mi coche para tasarlo"></textarea></label>
+  <button class="boton" type="submit">Solicitar la prueba</button>
+  <p class="form-ok" role="status" hidden></p>
+</form>
+</section>
+
+<section id="opiniones" class="sec" aria-labelledby="op-t">
+  <div class="sec-cab"><p class="kick">Opiniones</p><h2 id="op-t">Lo que dicen quienes ya tienen las llaves.</h2><p class="aviso">Reseñas de ejemplo: en la web real se conectan las de Google.</p></div>
+  <div class="resenas"><figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«Me enseñaron el historial completo antes de hablar de precio. Firmé en una tarde y me lo llevaron a casa el viernes.»</blockquote><figcaption><b>Jordi M.</b><span>Porsche 911 Carrera S</span></figcaption></figure><figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«Tasaron mi coche anterior el mismo día y la cifra fue la que me dijeron por WhatsApp. Cero sorpresas en la firma.»</blockquote><figcaption><b>Laura P.</b><span>Audi RS 6 Avant</span></figcaption></figure><figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«Prueba privada un sábado a primera hora, sin prisas. Garantía por escrito y todas las facturas de mantenimiento.»</blockquote><figcaption><b>Àlex R.</b><span>BMW M4 Competition</span></figcaption></figure></div>
+  <div class="equipo-c"><h3>Quién te atiende</h3><ul class="equipo"><li><span class="ini" aria-hidden="true">MS</span><b>Marc Soler</b><span>Director comercial</span></li><li><span class="ini" aria-hidden="true">NV</span><b>Núria Vidal</b><span>Financiación y tasaciones</span></li><li><span class="ini" aria-hidden="true">DR</span><b>David Ruiz</b><span>Taller y preparación</span></li></ul><p class="aviso">Equipo de ejemplo</p></div>
+</section>
+
+<section id="alerta-s" class="sec dosc" aria-labelledby="al-t">
+  <div id="alerta" class="ancla" aria-hidden="true"></div>
+  <div class="sec-cab"><p class="kick">Alerta de stock</p><h2 id="al-t">Avísame si entra un…</h2><p class="sec-sub">Nos dices qué buscas y te escribimos antes de publicarlo.</p></div>
+  <form class="form" data-form="alerta" novalidate>
+    <label>Coche que buscas<input name="busca" required placeholder="Porsche 911 Carrera 4S, gris"></label>
+    <div class="dos"><label>Presupuesto máximo<select name="pres" required><option value="">Elige</option><option>Hasta 60.000 €</option><option>Hasta 100.000 €</option><option>Hasta 150.000 €</option><option>Hasta 250.000 €</option><option>Más de 250.000 €</option></select></label><label>Año mínimo<input name="anio" inputmode="numeric" maxlength="4" placeholder="2020"></label></div>
+    <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
+    <button class="boton" type="submit">Crear alerta</button>
+    <p class="form-ok" role="status" hidden></p>
+  </form>
+</section>
+
+<section id="visitanos" class="sec dosc" aria-labelledby="vis-t">
+  <div class="vis-txt">
+    <p class="kick">Visítanos</p><h2 id="vis-t">Showroom en Sabadell (Barcelona)</h2>
+    <p class="aviso">Dirección exacta y mapa: se configuran con los datos del concesionario.</p>
+    <dl class="horario"><div><dt>Lunes a viernes</dt><dd>10:00-14:00 y 16:00-20:00</dd></div><div><dt>Sábado</dt><dd>10:00-14:00</dd></div><div><dt>Domingo</dt><dd>Solo con cita privada</dd></div></dl>
+    <div class="vis-acc"><a class="boton" href="https://wa.me/34600235411?text=Hola%2C%20quiero%20venir%20al%20showroom.%20%C2%BFQu%C3%A9%20d%C3%ADa%20os%20va%20bien%3F" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="boton alt" href="tel:+34600235411">Llamar</a></div>
   </div>
+  <div class="mapa"><iframe title="Mapa del showroom en Sabadell (Barcelona)" src="https://www.google.com/maps?q=Sabadell%2C%20Barcelona&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
 </main>
-
 <footer>
-  <p><span class="m">NOCTURNA</span> · Automóviles de alta gama</p>
-  <p class="aviso">Demo de Clipeya · concesionario, coches, precios y datos de ejemplo</p>
+  <div class="pie-in">
+    <p class="pie-m"><span class="m">NOCTURNA</span><span>Automóviles de alta gama · Sabadell (Barcelona)</span></p>
+    <nav class="pie-l" aria-label="Legal"><a href="legal/aviso-legal/">Aviso legal</a><a href="legal/privacidad/">Privacidad</a><a href="legal/cookies/">Cookies</a></nav>
+    <p class="aviso">Demo preparada por Clipeya. Concesionario, unidades, precios, reseñas, cifras y equipo son datos de ejemplo.</p>
+  </div>
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="paginas.js?v=7"></script>
-<script type="module" src="app.js?v=7"></script>
+<script src="datos.js?v=15"></script>
+<script src="comun.js?v=15"></script>
+<script src="inicio.js?v=15"></script>
 </body>
 </html>

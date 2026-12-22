@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Pruebas de la demo Nocturna. Uso: python3 build.py && python3 test_demo.py  (sale con 1 si algo falla)."""
+import os, re, json, sys, subprocess, unicodedata
+from html.parser import HTMLParser
+from urllib.parse import urlparse, unquote
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE)
+import build  # noqa: E402
+
+fallos = []
+def mal(m): fallos.append(m)
+
+class P(HTMLParser):
+    VACIOS = {'meta', 'link', 'img', 'input', 'br', 'source', 'hr', 'wbr'}
+    def __init__(s):
+        super().__init__(); s.pila = []; s.refs = []; s.imgs = []; s.ids = set(); s.texto = []; s.err = []; s.oculto = 0; s.tags = []
+    def handle_starttag(s, t, a):
+        a = dict(a); s.tags.append((t, a))
+        if 'id' in a:
+            if a['id'] in s.ids: s.err.append(f'id repetido {a["id"]}')
+            s.ids.add(a['id'])
+        if t in ('a', 'link') and a.get('href'): s.refs.append(a['href'])
+        if t in ('script', 'img', 'iframe') and a.get('src'): s.refs.append(a['src'])
+        if t == 'img': s.imgs.append(a)
+        if t in ('script', 'style'): s.oculto += 1
+        if t not in s.VACIOS: s.pila.append(t)
+    def handle_endtag(s, t):
+        if t in ('script', 'style'): s.oculto -= 1
+        if t in s.VACIOS: return
+        if not s.pila or s.pila[-1] != t: s.err.append(f'cierre </{t}> inesperado (abierto: {s.pila[-1] if s.pila else "nada"})'); return
+        s.pila.pop()
+    def handle_data(s, d):
+        if not s.oculto: s.texto.append(d)
+
+def es_emoji(ch):
+    return unicodedata.category(ch) == 'So' and ch not in '★©®°' or 0x1F000 <= ord(ch) <= 0x1FAFF
+
+paginas = ['index.html'] + [f'stock/{c["id"]}/index.html' for c in build.STOCK] + [f'legal/{s}/index.html' for s in build.LEGAL]
+PROHIBIDO = ['lo quiero ver', 'lorem', 'pon aquí', 'panel del concesionario', 'crm', 'automatiza']
+for pg in paginas:
+    ruta = os.path.join(BASE, pg)
+    if not os.path.exists(ruta): mal(f'{pg}: no existe'); continue
+    src = open(ruta, encoding='utf-8').read(); p = P(); p.feed(src)
+    if p.err: mal(f'{pg}: HTML mal formado: {p.err[:3]}')
+    if p.pila: mal(f'{pg}: etiquetas sin cerrar {p.pila}')
+    texto = ' '.join(p.texto); bajo = texto.lower()
+    # enlaces y recursos locales
+    for r in p.refs:
+        u = urlparse(r)
+        if u.scheme or r.startswith(('#', 'data:', 'mailto:', 'tel:', '//')):
+            if r.startswith('#') and len(r) > 1 and r[1:] not in p.ids: mal(f'{pg}: ancla rota {r}')
+            continue
+        destino = os.path.normpath(os.path.join(os.path.dirname(ruta), unquote(u.path)))
+        if u.path.endswith('/') or os.path.isdir(destino): destino = os.path.join(destino, 'index.html')
+        if not os.path.exists(destino): mal(f'{pg}: enlace/recurso roto {r}')
+        if u.fragment and destino.endswith('index.html') and os.path.exists(destino):
+            q = P(); q.feed(open(destino, encoding='utf-8').read())
+            if u.fragment not in q.ids: mal(f'{pg}: ancla rota en otra página {r}')
+    for im in p.imgs:
+        if 'alt' not in im: mal(f'{pg}: imagen sin alt {im.get("src")}')
+        if not im.get('width') or not im.get('height'): mal(f'{pg}: imagen sin width/height {im.get("src")}')
+    for t, a in p.tags:
+        if t in ('input', 'select', 'textarea') and a.get('type') not in ('hidden', 'checkbox'):
+            pass  # todos van dentro de <label> por construcción; se mira abajo
+    if re.search(r'<(input|select|textarea)(?![^>]*type="(hidden|range)")', src) and src.count('<label') < src.count('<select') : mal(f'{pg}: hay campos sin label')
+    # contenido
+    for ch in texto:
+        if es_emoji(ch): mal(f'{pg}: emoji en el texto visible {ch!r}'); break
+    for w in PROHIBIDO:
+        if re.search(r'\b' + re.escape(w) + r'\b', bajo): mal(f'{pg}: texto prohibido «{w}»')
+    if re.search(r'(\+?34[\s.]?)?[6789]\d{2}[\s.]?\d{3}[\s.]?\d{3}', texto): mal(f'{pg}: hay un número de teléfono visible')
+    if 'lang="es"' not in src: mal(f'{pg}: sin lang="es"')
+    if '<h1' not in src: mal(f'{pg}: sin h1')
+    if 'href="tel:+' not in src: mal(f'{pg}: sin teléfono clicable')
+    for leg in ('legal/aviso-legal/', 'legal/privacidad/', 'legal/cookies/'):
+        if leg not in src: mal(f'{pg}: falta enlace a {leg}')
+
+# fichas: todo lo que pide el encargo
+for c in build.STOCK:
+    pg = f'stock/{c["id"]}/index.html'; src = open(os.path.join(BASE, pg), encoding='utf-8').read()
+    for clave in ('Equipamiento', 'Historial y propietarios', 'Garantía de', c['disponibilidad'][:20], 'og:image', 'wa.me/'):
+        if clave not in src: mal(f'{pg}: falta «{clave}»')
+    if c['estado'] != 'vendido':
+        for clave in ('TAE', 'Coste total del crédito', 'Precio total a plazos', 'data-form="prueba"'):
+            if clave not in src: mal(f'{pg}: falta «{clave}»')
+    if c['modelo'].split()[0] not in unquote(src): mal(f'{pg}: el WhatsApp no nombra el coche')
+    if len(c['fotos']) < (2 if c['estado'] == 'vendido' else 6): mal(f'{pg}: solo {len(c["fotos"])} fotos')
+    for f, _ in c['fotos']:
+        if not os.path.exists(os.path.join(BASE, f)): mal(f'{pg}: falta la foto {f}')
+
+# financiación: comprobación contra un caso calculado a mano (100.000 €, 20.000 € de entrada, 60 meses, TIN 7,49 %, comisión 2,5 %)
+f = build.financia(100000, 20000, 60)
+if abs(f['cuota'] - 1602.66) > 0.01: mal(f'cuota mal: {f["cuota"]:.2f}')
+if not 8.8 < f['tae'] < 9.0: mal(f'TAE fuera de rango: {f["tae"]:.3f}')
+if abs(f['precio_plazos'] - (20000 + f['cuota'] * 60 + 2000)) > 0.01: mal('precio total a plazos mal')
+if build.eur(1602.594, 2) != '1.602,59 €' or build.eur(219900) != '219.900 €': mal('formato de euros mal')
+
+# JS: sintaxis y mismo cálculo que Python
+for js in ('comun.js', 'inicio.js', 'ficha.js', 'datos.js'):
+    r = subprocess.run(['node', '-e', f"new Function(require('fs').readFileSync({json.dumps(os.path.join(BASE, js))},'utf8'))"], capture_output=True, text=True)
+    if r.returncode: mal(f'{js}: error de sintaxis {r.stderr[:200]}')
+fn = re.search(r'function financia\(precio, entrada, meses\)\{.*?\n\}', open(os.path.join(BASE, 'comun.js'), encoding='utf-8').read(), re.S).group(0)
+r = subprocess.run(['node', '-e', 'const N={financiacion:' + json.dumps(build.N['financiacion']) + '};' + fn + ';const f=financia(100000,20000,60);console.log(JSON.stringify(f))'], capture_output=True, text=True)
+fj = json.loads(r.stdout)
+if abs(fj['cuota'] - f['cuota']) > 0.005 or abs(fj['tae'] - f['tae']) > 0.001: mal(f'JS y Python no calculan igual: {fj} vs {f}')
+
+print(f'{len(paginas)} páginas revisadas')
+if fallos:
+    print(f'FALLAN {len(fallos)}:'); [print(' -', x) for x in fallos]; sys.exit(1)
+print('TODO EN VERDE')
