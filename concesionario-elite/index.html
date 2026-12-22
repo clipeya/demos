@@ -10,26 +10,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ece7de' stroke-width='5'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23c8102e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/porsche_estudio.webp" fetchpriority="high">
-<link rel="prefetch" href="img/faro.webp">
+<link rel="preload" as="image" href="rec/d/000.webp" fetchpriority="high">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="skip" href="#stock">Ir al stock</a>
 
-<!-- capas fijas de la parte de cine -->
-<div id="escena" aria-hidden="true">
-  <img class="plano" data-p="0" src="img/porsche_estudio.webp" width="1920" height="1080" alt="" fetchpriority="high">
-  <img class="plano" data-p="1" src="img/faro.webp" width="1920" height="1080" alt="" loading="lazy">
-  <img class="plano estilo on-e" data-p="2" data-e="0" src="img/porsche_estudio_b.webp" width="1920" height="1080" alt="" loading="lazy">
-  <img class="plano estilo" data-p="2" data-e="1" src="img/mustang_perfil.webp" width="1920" height="1080" alt="" loading="lazy">
-  <img class="plano estilo" data-p="2" data-e="2" src="img/amg_gt.webp" width="1920" height="1080" alt="" loading="lazy">
-  <img class="plano estilo" data-p="2" data-e="3" src="img/bmw_m4.webp" width="1920" height="1080" alt="" loading="lazy">
-  <img class="plano" data-p="3" src="img/camaro_zl1.webp" width="1920" height="1080" alt="" loading="lazy">
-  <div id="barrido"></div>
-</div>
-<div id="sombra" aria-hidden="true"></div>
-<div id="iris" aria-hidden="true"></div>
 <div id="grano" aria-hidden="true"></div>
 
 <header>
@@ -39,51 +25,34 @@
 </header>
 
 <main>
-<!-- CINE: el scroll mueve la cámara y las luces del coche -->
-<section id="cine" aria-label="Presentación">
-  <div class="panel on" data-a="0" data-b=".2" id="arranque">
-    <p class="kick r">Sabadell · Sant Cugat · Barcelona</p>
-    <h1><span class="l"><i>No vendemos coches.</i></span><span class="l"><i>Entregamos llaves.</i></span></h1>
-    <p class="r">Deportivos y alta gama elegidos uno a uno, revisados y con historial. Listos para que te los lleves.</p>
-    <p class="pista r" aria-hidden="true"><b></b>Baja y enciende el motor</p>
-  </div>
-  <div class="panel" data-a=".24" data-b=".46">
-    <h2><span class="l"><i>Enciende.</i></span><span class="l"><i>Escucha.</i></span></h2>
-    <p class="r">Antes de que salga a la venta, cada coche pasa por el taller: motor, frenos, neumáticos y carrocería.</p>
-  </div>
-  <div class="panel der" data-a=".5" data-b=".74">
-    <h2><span class="l"><i>Tu estilo.</i></span><span class="l"><i>Tu coche.</i></span></h2>
-    <p class="r">Dinos qué te va y te enseñamos lo que tenemos en stock, o te lo buscamos.</p>
-    <div class="colores r" role="radiogroup" aria-label="Qué estilo te va">
-      <button type="button" role="radio" aria-checked="true" data-e="0"><span>Deportivo</span></button>
-      <button type="button" role="radio" aria-checked="false" data-e="1"><span>Americano</span></button>
-      <button type="button" role="radio" aria-checked="false" data-e="2"><span>Gran turismo</span></button>
-      <button type="button" role="radio" aria-checked="false" data-e="3"><span>Bávaro</span></button>
-    </div>
-  </div>
-  <div class="panel" data-a=".78" data-b="1.01">
-    <h2><span class="l"><i>Gama alta,</i></span><span class="l"><i>sin rodeos.</i></span></h2>
-    <p class="r">Precio cerrado, papeles hechos y entrega en tu puerta.</p>
-  </div>
-</section>
-
-<!-- RECORRIDO: vídeo atado al scroll (frente → lateral → puerta → interior) -->
-<section id="recorrido" aria-label="El coche por dentro">
+<!-- RECORRIDO 3D: vídeo atado al scroll (vuelta entera, maletero, puertas, interior) -->
+<section id="recorrido" aria-label="Presentación: el coche por fuera y por dentro">
   <div class="rec-pin">
     <canvas id="rec-lienzo" aria-hidden="true"></canvas>
-    <img class="rec-quieta" src="rec/d/116.webp" width="1280" height="720" alt="Interior de cuero negro con costuras rojas del Porsche 911 GT3" loading="lazy">
+    <img class="rec-quieta" src="rec/d/000.webp" width="1280" height="720" alt="Porsche 911 GT3 negro mate en el estudio" fetchpriority="high">
     <div class="rec-velo" aria-hidden="true"></div>
-    <div class="rec-txt on" data-a="0" data-b=".3">
+    <div class="rec-txt on" data-a="0" data-b=".13" id="arranque">
+      <p class="kick r">Sabadell · Sant Cugat · Barcelona</p>
+      <h1><span class="l"><i>No vendemos coches.</i></span><span class="l"><i>Entregamos llaves.</i></span></h1>
+      <p class="r">Deportivos y alta gama elegidos uno a uno, revisados y con historial. Listos para que te los lleves.</p>
+      <p class="pista r" aria-hidden="true"><b></b>Baja y da la vuelta al coche</p>
+    </div>
+    <div class="rec-txt" data-a=".17" data-b=".46">
       <p class="kick r">Porsche 911 GT3 · en stock</p>
-      <h2><span class="l"><i>Míralo</i></span><span class="l"><i>de cerca.</i></span></h2>
+      <h2><span class="l"><i>Míralo por</i></span><span class="l"><i>todos lados.</i></span></h2>
+      <p class="r">Cada coche, entero y sin filtros, antes de que vengas a verlo.</p>
     </div>
-    <div class="rec-txt" data-a=".36" data-b=".62">
-      <h2><span class="l"><i>Abre</i></span><span class="l"><i>la puerta.</i></span></h2>
-      <p class="r">Te lo enseñamos entero antes de que vengas: carrocería, llantas y habitáculo.</p>
+    <div class="rec-txt" data-a=".52" data-b=".66">
+      <h2><span class="l"><i>Ábrelo.</i></span></h2>
+      <p class="r">Maletero, motor, papeles: te enseñamos todo lo que quieras ver.</p>
     </div>
-    <div class="rec-txt" data-a=".7" data-b="1.01">
+    <div class="rec-txt" data-a=".7" data-b=".83">
+      <h2><span class="l"><i>Puertas</i></span><span class="l"><i>abiertas.</i></span></h2>
+      <p class="r">Ven a verlo cuando quieras. Te lo dejamos listo.</p>
+    </div>
+    <div class="rec-txt" data-a=".88" data-b="1.01">
       <h2><span class="l"><i>Siéntate</i></span><span class="l"><i>dentro.</i></span></h2>
-      <p class="r">Baquets de cuero, costuras rojas y el cuadro encendido. Así te lo vas a encontrar.</p>
+      <p class="r">Baquets de carbono, cinturones rojos y el cuadro encendido. Así te lo vas a encontrar.</p>
       <a class="boton r js-wa" href="#" data-msg="Hola, quiero sentarme en el Porsche 911 GT3 y pedir una prueba privada.">Pide tu prueba privada</a>
     </div>
     <div class="rec-barra" aria-hidden="true"><b id="rec-prog"></b></div>

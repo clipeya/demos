@@ -158,7 +158,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 footer{display:grid;gap:8px;padding:40px var(--px) calc(40px + env(safe-area-inset-bottom));border-top:1px solid rgba(236,231,222,.08);text-align:center}
 
 /* recorrido: secuencia de fotogramas atada al scroll */
-#recorrido{height:520svh;background:#050506}
+#recorrido{height:1300svh;background:#050506}
 .rec-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#050506}
 #rec-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rec-quieta{display:none}
@@ -175,6 +175,7 @@ footer{display:grid;gap:8px;padding:40px var(--px) calc(40px + env(safe-area-ins
   .rec-velo{background:linear-gradient(to right,rgba(5,5,6,.85) 0,rgba(5,5,6,.4) 30%,rgba(5,5,6,0) 55%),linear-gradient(to top,rgba(5,5,6,.6) 0,rgba(5,5,6,0) 25%)}
   .rec-txt{top:0;justify-content:center;padding-bottom:9vh}
   .rec-txt p{font-size:19px}
+  .rec-txt.der{align-items:flex-end;text-align:right}.rec-txt.der p{margin-left:auto}
 }
 .quieto #recorrido{height:auto}.quieto .rec-pin{position:relative;height:auto}
 .quieto #rec-lienzo,.quieto .rec-barra{display:none}

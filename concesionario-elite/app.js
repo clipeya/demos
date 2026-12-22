@@ -1,4 +1,4 @@
-/* Nocturna · demo de Clipeya (21-dic-2026). Escena 3D atada al scroll + secciones animadas con GSAP. */
+/* Nocturna · demo de Clipeya (22-dic-2026). Recorrido 3D en vídeo atado al scroll + secciones animadas con GSAP. */
 const N = window.NOCTURNA;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const raiz = document.documentElement;
@@ -55,20 +55,20 @@ function chat(){
 const visto = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ visto.unobserve(e.target); chat(); } }), {threshold: .35});
 visto.observe($('#respuesta'));
 
-/* cabecera sólida al salir del cine */
-const cine = $('#cine');
-addEventListener('scroll', () => $('header').classList.toggle('solido', scrollY > cine.offsetHeight - innerHeight * .6), {passive: true});
+/* cabecera sólida al salir del recorrido */
+const recSec = $('#recorrido');
+addEventListener('scroll', () => $('header').classList.toggle('solido', scrollY > recSec.offsetTop + recSec.offsetHeight - innerHeight * 1.1), {passive: true});
 
 /* sin movimiento: todo quieto y visible */
-if (quieto || !window.gsap){ raiz.classList.add('quieto'); $$('.panel, .rec-txt').forEach(p => p.classList.add('on')); }
+if (quieto || !window.gsap){ raiz.classList.add('quieto'); $$('.rec-txt').forEach(p => p.classList.add('on')); }
 else { arrancar(); recorrido(); }
 
-/* recorrido: fotogramas del vídeo (frente → lateral → puerta → interior) pintados en un canvas según el scroll */
+/* recorrido: fotogramas del vídeo (vuelta entera → maletero → puertas → interior) pintados en un canvas según el scroll */
 function recorrido(){
   const sec = $('#recorrido'), lz = $('#rec-lienzo'), cx = lz.getContext('2d'), prog = $('#rec-prog');
   const txts = $$('.rec-txt').map(el => ({el, a: +el.dataset.a, b: +el.dataset.b}));
   const ahorro = navigator.connection?.saveData;
-  const dir = movil ? 'm' : 'd', total = movil ? 64 : 117;
+  const dir = movil ? 'm' : 'd', total = movil ? 119 : 239;
   const fr = new Array(total), listo = new Array(total).fill(false);
   const carga = i => { if (fr[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { listo[i] = true; if (i === actual) pinta(i); }; im.src = `rec/${dir}/${String(i).padStart(3, '0')}.webp`; fr[i] = im; };
   const idle = window.requestIdleCallback ?? (f => setTimeout(f, 200));
@@ -118,16 +118,6 @@ function recorrido(){
 
 function arrancar(){
   gsap.registerPlugin(ScrollTrigger);
-  const paneles = $$('.panel').map(el => ({el, a: +el.dataset.a, b: +el.dataset.b}));
-  let pObj = 0, pVis = 0;
-  const progreso = () => clamp(scrollY / (cine.offsetHeight - innerHeight));
-  function paneles_(p){
-    paneles.forEach(x => x.el.classList.toggle('on', p >= x.a && p < x.b));
-    raiz.classList.toggle('lado-der', paneles.some(x => x.el.classList.contains('der') && p >= x.a && p < x.b));
-    raiz.classList.toggle('fin-cine', p >= .999);
-    $('#iris').style.opacity = clamp((p - .9) / .1);
-  }
-
   /* profundidad: el titular va más lento que el coche */
   gsap.fromTo('.gigante', {yPercent: 14, scale: .92}, {yPercent: -10, scale: 1.04, ease: 'none', scrollTrigger: {trigger: '#fondo', start: 'top bottom', end: 'bottom top', scrub: true}});
   gsap.fromTo('.coche', {xPercent: -16, scale: .9}, {xPercent: 8, scale: 1.04, ease: 'none', scrollTrigger: {trigger: '#fondo', start: 'top bottom', end: 'bottom top', scrub: true}});
@@ -142,44 +132,4 @@ function arrancar(){
   gsap.from('.puntos li', {y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .14, scrollTrigger: {trigger: '.puntos', start: 'top 80%'}});
   gsap.from(['.resp-txt > *', '.fin', '.tas'], {y: 30, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, scrollTrigger: {trigger: '#respuesta', start: 'top 75%'}});
   gsap.from('.cierre-txt > *', {y: 34, opacity: 0, duration: 1, ease: 'power3.out', stagger: .12, scrollTrigger: {trigger: '#cierre', start: 'top 60%'}});
-
-  /* cine con fotos: cada plano entra con un acercamiento lento atado al scroll y se funde con el siguiente */
-  const planos = $$('.plano').map(el => ({el, i: +el.dataset.p, e: el.dataset.e === undefined ? -1 : +el.dataset.e, w: (el.dataset.e === undefined || el.dataset.e === '0') ? 1 : 0}));
-  const TRAMOS = [[0, .25], [.25, .5], [.5, .76], [.76, 1]], F = .05;
-  let estilo = 0, activo = 0;
-  const bar = $('#barrido');
-  const barre = () => { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; };
-  $$('.colores button').forEach(b => b.addEventListener('click', () => {
-    $$('.colores button').forEach(x => x.setAttribute('aria-checked', x === b)); estilo = +b.dataset.e; barre();
-  }));
-  const suave = t => t * t * (3 - 2 * t);
-  function pintaCine(p, seg){
-    const intro = suave(clamp(seg / 2.4));
-    planos.forEach(x => {
-      const [a, b] = TRAMOS[x.i];
-      let o = clamp((p - (a - F)) / (2 * F)) * clamp((b + F - p) / (2 * F));
-      if (x.i === 0) o = clamp((b + F - p) / (2 * F));
-      if (x.i === 3) o = clamp((p - (a - F)) / (2 * F));
-      if (x.e >= 0){ x.w += ((x.e === estilo ? 1 : 0) - x.w) * .12; o *= x.w; }
-      const t = clamp((p - a) / (b - a));
-      let k = x.i === 1 ? 1.28 - .22 * suave(t) : 1.02 + .1 * t;
-      if (x.i === 0) k = 1.1 - .08 * intro + .1 * t;
-      const dx = x.i === 2 ? -2 + 4 * t : 0;
-      x.el.style.opacity = o.toFixed(3);
-      x.el.style.transform = `translate3d(${dx}%,0,0) scale(${k.toFixed(4)})`;
-    });
-    const ahora = TRAMOS.findIndex(([a, b]) => p >= a && p < b);
-    if (ahora >= 0 && ahora !== activo){ activo = ahora; barre(); }
-  }
-  window.__noct = {salta(p){ scrollTo(0, p * (cine.offsetHeight - innerHeight)); pObj = pVis = p; paneles_(p); pintaCine(p, 9); }};
-
-  const t0 = performance.now();
-  function bucle(t){
-    requestAnimationFrame(bucle);
-    pObj = progreso(); pVis += (pObj - pVis) * .1; if (Math.abs(pObj - pVis) < 1e-4) pVis = pObj;
-    paneles_(pVis);
-    if (pVis < .999) pintaCine(pVis, (t - t0) / 1000);
-  }
-  requestAnimationFrame(bucle);
 }
-
