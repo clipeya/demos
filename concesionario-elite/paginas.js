@@ -2,7 +2,7 @@
 window.NOCTURNA = {
   tel: '34600235411',
   stock: [
-    {n: 'Porsche 911 GT3', f: 'img/porsche_estudio_b.webp', a: '2022', km: '9.800', cv: '510', s: '3,4 s', p: '219.900 €'},
+    {n: 'Porsche 911 GT3', f: 'img/porsche_estudio_b.webp', g: ['img/gt3/frente.webp', 'img/gt3/trasera.webp', 'img/gt3/maletero.webp', 'img/gt3/puertas.webp', 'img/gt3/interior.webp'], a: '2022', km: '9.800', cv: '510', s: '3,4 s', p: '219.900 €'},
     {n: 'Ford Mustang GT', f: 'img/mustang_perfil.webp', a: '2021', km: '21.400', cv: '450', s: '4,6 s', p: '52.900 €'},
     {n: 'Chevrolet Camaro ZL1', f: 'img/camaro_zl1.webp', a: '2020', km: '18.200', cv: '659', s: '3,9 s', p: '79.900 €'},
     {n: 'Mercedes-AMG GT', f: 'img/amg_gt.webp', a: '2019', km: '27.600', cv: '476', s: '4,0 s', p: '98.500 €'},

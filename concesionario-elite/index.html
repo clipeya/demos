@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="rec/poster.webp" fetchpriority="high">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <a class="skip" href="#stock">Ir al stock</a>
@@ -26,8 +26,9 @@
 
 <main>
 <!-- RECORRIDO 3D: vídeo atado al scroll (vuelta entera, maletero, puertas, interior) -->
-<section id="recorrido" aria-label="Presentación: el coche por fuera y por dentro">
+<section id="recorrido" data-m="300" aria-label="Presentación: el coche por fuera y por dentro">
   <div class="rec-pin">
+    <canvas id="rec-lienzo" aria-hidden="true"></canvas>
     <video id="rec-video" muted playsinline preload="auto" poster="rec/poster.webp" aria-hidden="true"></video>
     <img class="rec-quieta" src="rec/poster.webp" width="1600" height="900" alt="Porsche 911 GT3 negro mate en el estudio" fetchpriority="high">
     <div class="rec-velo" aria-hidden="true"></div>
@@ -82,11 +83,30 @@
       <h2>Stock destacado</h2>
       <p class="aviso">Datos de ejemplo</p>
     </div>
+    <div class="filtro" role="group" aria-label="Filtrar por precio">
+      <button type="button" data-min="0" data-max="1e9" aria-pressed="true">Todos</button>
+      <button type="button" data-min="0" data-max="60000" aria-pressed="false">Hasta 60.000 €</button>
+      <button type="button" data-min="60000" data-max="100000" aria-pressed="false">60.000-100.000 €</button>
+      <button type="button" data-min="100000" data-max="1e9" aria-pressed="false">Más de 100.000 €</button>
+    </div>
     <div class="carril" id="carril"></div>
   </div>
 </section>
 
-<!-- REVISADO -->
+<!-- FICHA DE CADA COCHE -->
+<dialog id="ficha" aria-label="Ficha del coche">
+  <button type="button" class="cerrar" aria-label="Cerrar ficha">×</button>
+  <div class="fi-foto"><img id="fi-img" src="" alt="" width="1280" height="720"></div>
+  <div class="fi-miniaturas" id="fi-min"></div>
+  <div class="fi-in">
+    <h3 id="fi-n"></h3>
+    <dl class="datos" id="fi-datos"></dl>
+    <div class="precio"><b id="fi-p"></b><a class="boton" id="fi-wa" href="#" target="_blank" rel="noopener">Pide tu prueba</a></div>
+    <p class="aviso">Datos de ejemplo</p>
+  </div>
+</dialog>
+
+<!-- REVISADO (las promesas de «Kilómetros certificados» y «Garantía por escrito» las confirma cada concesionario antes de publicar) -->
 <section id="revisado" aria-label="Cada coche revisado">
   <div class="rev-foto"><img src="img/interior.webp" width="1920" height="1080" alt="Interior de cuero negro con costuras rojas" loading="lazy"></div>
   <div class="rev-txt">
@@ -159,7 +179,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="paginas.js?v=5"></script>
-<script type="module" src="app.js?v=5"></script>
+<script src="paginas.js?v=6"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>
