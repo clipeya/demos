@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipeya · ¿Cuántos clientes se te han ido hoy?</title>
+<meta name="description" content="Arreglamos los sitios por donde tu negocio pierde clientes. Ponte 20 segundos detrás del mostrador y cuéntalos.">
+<meta property="og:title" content="¿Cuántos clientes se te han ido hoy?"><meta property="og:description" content="Ponte 20 segundos detrás del mostrador y cuéntalos."><meta property="og:image" content="https://clipeya.com/img/og.jpg"><meta property="og:type" content="website"><meta name="robots" content="noindex"><meta name="theme-color" content="#C8F542">
+<link rel="icon" href="img/logo.svg"><link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head><body>
+<a class="salta" href="#cual">Saltar el juego</a>
+<header><a class="lg" href="#inicio" aria-label="Clipeya, inicio"><img src="img/logo.svg" width="30" height="30" alt="">Clipeya</a><a class="bt bt--n" href="#caso">Cuéntanos tu caso</a></header>
+<main>
+<section id="inicio" class="ju" data-e="espera">
+  <canvas id="c" aria-hidden="true"></canvas><div id="gl" aria-live="off"></div>
+  <div class="ju__t"><h1>¿Cuántos clientes se te han ido hoy?</h1><p>Ponte 20 segundos detrás del mostrador y cuéntalos.</p><button class="bt" id="ya">Abrir el negocio</button></div>
+  <div class="ju__m" hidden><b><span id="se">20</span>s</b><b class="ok"><span id="at">0</span> atendidos</b><b class="ko"><span id="pe">0</span> se han ido</b></div>
+  <p class="ju__a" id="av" hidden>Toca a cada cliente antes de que se canse</p>
+  <div class="ju__f" role="status" hidden><p class="n" id="fn"></p><p id="ff"></p><div><a class="bt" href="#cual">Que no se me vayan</a><button class="ot" id="ot">Jugar otra vez</button></div></div>
+</section>
+<section id="cual"><h2>¿Por dónde se te van a ti?</h2>
+<div class="do">
+ <details name="d" style="--b:#FF6A45;--t:#1B0A05" open><summary>«Vinieron una vez y no han vuelto.»</summary><div><p>Les escribimos uno a uno y les damos cita. Tú solo ves cómo se llena la agenda.</p><a class="bt" href="#caso" data-d="Vinieron una vez y no han vuelto">Es el mío</a></div><figure><img src="img/taller.webp" alt="Panel de un taller con las próximas citas, datos de muestra" loading="lazy"></figure></details>
+ <details name="d" style="--b:#BDE3FF;--t:#06202F"><summary>«Me escriben y no acaban en nada.»</summary><div><p>Ven lo que haces, eligen día y hora, y les recordamos la cita. Sin perseguir a nadie.</p><a class="bt" href="#caso" data-d="Me escriben y no acaban en nada">Es el mío</a></div><figure><img src="img/clinica_m.webp" alt="Web de una clínica: eliges área y pides cita" loading="lazy"></figure></details>
+ <details name="d" style="--b:#C8F542;--t:#14180A"><summary>«No doy abasto y se me pasan.»</summary><div><p>Todo lo que te entra, en un solo sitio. Abres el móvil y sabes a quién le toca hoy.</p><a class="bt" href="#caso" data-d="No doy abasto y se me pasan">Es el mío</a></div><figure><img src="img/s6.webp" alt="Resumen del día: mensajes recibidos, citas nuevas y quién espera, datos de ejemplo" loading="lazy"></figure></details>
+ <details name="d" style="--b:#FFD0E4;--t:#2C0718"><summary>«Trabajo bien, pero no me encuentran.»</summary><div><p>Una web que se entiende a la primera, contenido y anuncios que llevan a ella.</p><a class="bt" href="#caso" data-d="Trabajo bien, pero no me encuentran">Es el mío</a></div><figure><img src="img/unas_m.webp" alt="Web de un centro de uñas en el móvil" loading="lazy"></figure></details>
+</div></section>
+<section id="hecho"><h2>Míralo funcionando.</h2><p>Cinco demos nuestras y una tienda propia, grabadas tal cual.</p>
+<div class="tr" tabindex="0" aria-label="Trabajos, desliza a los lados">
+<figure class="an"><video muted loop playsinline preload="none" poster="img/reformas_w.webp" data-s="vid/reformas_w.mp4"></video><figcaption><b>Reformas</b> Entras en la casa y pides presupuesto.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="img/taller.webp" data-s="vid/taller.mp4"></video><figcaption><b>Taller</b> Citas, coches y caja en el móvil.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="img/unas_m.webp" data-s="vid/unas_m.mp4"></video><figcaption><b>Uñas</b> Eliges color y reservas.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="img/tatuajes_m.webp" data-s="vid/tatuajes_m.mp4"></video><figcaption><b>Tatuajes</b> Ves trabajos y pides cita.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="img/clinica_m.webp" data-s="vid/clinica_m.mp4"></video><figcaption><b>Clínica</b> Cita en un minuto.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="img/tienda_m.webp" data-s="vid/tienda_m.mp4"></video><figcaption><b>Tienda</b> De la portada al pago.</figcaption></figure>
+</div></section>
+<section id="caso"><div><h2>Cuéntanos qué se te escapa.</h2><p>Te contestamos nosotros, Gerard o Andy. Quedamos 15 minutos y te decimos qué arreglaríamos primero.</p></div>
+<form id="f"><fieldset><legend>Se me van porque…</legend>
+<label><input type="radio" name="d" value="Vinieron una vez y no han vuelto"><span>No vuelven</span></label><label><input type="radio" name="d" value="Me escriben y no acaban en nada"><span>Escriben y nada</span></label><label><input type="radio" name="d" value="No doy abasto y se me pasan"><span>No doy abasto</span></label><label><input type="radio" name="d" value="Trabajo bien, pero no me encuentran"><span>No me encuentran</span></label></fieldset>
+<label class="ca">¿Qué negocio tienes?<input name="n" autocomplete="organization" placeholder="Una clínica en Sabadell" required></label>
+<button class="bt">Enviar por WhatsApp</button><small>Se abre tu WhatsApp con el mensaje escrito. Aquí no se guarda nada.</small></form></section>
+</main>
+<footer><span>Clipeya</span><a href="https://www.instagram.com/clipeyaailab/">Instagram</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a></footer>
+<script src="config.js"></script><script src="pagina.js"></script><script type="module" src="juego.js"></script></body></html>
