@@ -5,9 +5,9 @@
     "lema": "Automóviles de alta gama",
     "ciudad": "Sabadell (Barcelona)",
     "zona": "Sabadell · Sant Cugat · Barcelona",
-    "direccion": "Showroom en Sabadell (Barcelona)",
-    "direccion_nota": "Dirección exacta y mapa: se configuran con los datos del concesionario.",
-    "mapa_q": "Sabadell, Barcelona",
+    "direccion": "Polígon Industrial Can Roqueta · 08202 Sabadell (Barcelona)",
+    "direccion_nota": "Dirección de ejemplo: se sustituye por la del concesionario.",
+    "mapa_q": "Polígon Industrial Can Roqueta, Sabadell",
     "whatsapp": "34600235411",
     "telefono": "34600235411",
     "mostrar_numero": false,
@@ -123,6 +123,12 @@
       "entrada_pct": 20,
       "meses": 60,
       "nota": "Ejemplo representativo con condiciones de ejemplo. Financiación sujeta a aprobación de la entidad financiera."
+    },
+    "fundador": {
+      "nombre": "Marc Soler",
+      "cargo": "Fundador y director comercial",
+      "foto": "img/equipo/fundador.webp",
+      "texto": "Abrí Nocturna en 2014 con tres coches y una regla: no publicar ninguna unidad que no compraría para mí. Cada ficha la reviso yo antes de que salga."
     }
   },
   "stock": [
@@ -169,6 +175,38 @@
         [
           "img/gt3/interior.webp",
           "Interior con baquets de carbono"
+        ],
+        [
+          "img/stock/gt3/v01.webp",
+          "Perfil derecho"
+        ],
+        [
+          "img/stock/gt3/v02.webp",
+          "Llanta de tuerca central y freno"
+        ],
+        [
+          "img/stock/gt3/v03.webp",
+          "Faro LED"
+        ],
+        [
+          "img/stock/gt3/v04.webp",
+          "Piloto trasero"
+        ],
+        [
+          "img/stock/gt3/v05.webp",
+          "Baquets de carbono"
+        ],
+        [
+          "img/stock/gt3/v06.webp",
+          "Alerón de cuello de cisne"
+        ],
+        [
+          "img/stock/gt3/v07.webp",
+          "Puesto de conducción"
+        ],
+        [
+          "img/stock/gt3/v08.webp",
+          "Retrovisor y línea del techo"
         ]
       ],
       "equipamiento": [
@@ -192,7 +230,10 @@
         "meses": 24,
         "cubre": "Motor, caja de cambios, transmisión, electrónica y sistema de frenos. Sin límite de kilómetros."
       },
-      "disponibilidad": "En el showroom. Entrega en 7 días."
+      "disponibilidad": "En el showroom. Entrega en 7 días.",
+      "ref": "NCT-2412-01",
+      "descripcion": "Motor 4.0 bóxer atmosférico de 510 CV que gira hasta 9.000 rpm, cambio PDK de 7 marchas y 9.800 km. Un solo propietario, baquets de carbono y paquete Chrono; las dos revisiones están hechas en servicio oficial y tienen factura.",
+      "caja": "Automático"
     },
     {
       "id": "mercedes-amg-gt-63-2024",
@@ -233,6 +274,42 @@
         [
           "img/stock/nct_amg_llanta.webp",
           "Llanta y freno"
+        ],
+        [
+          "img/stock/amg/v01.webp",
+          "Frontal"
+        ],
+        [
+          "img/stock/amg/v02.webp",
+          "Trasera"
+        ],
+        [
+          "img/stock/amg/v03.webp",
+          "Perfil derecho"
+        ],
+        [
+          "img/stock/amg/v04.webp",
+          "Faro delantero"
+        ],
+        [
+          "img/stock/amg/v05.webp",
+          "Piloto trasero"
+        ],
+        [
+          "img/stock/amg/v06.webp",
+          "Asientos AMG Performance"
+        ],
+        [
+          "img/stock/amg/v07.webp",
+          "Plazas traseras 2+2"
+        ],
+        [
+          "img/stock/amg/v08.webp",
+          "Maletero abierto"
+        ],
+        [
+          "img/stock/amg/v09.webp",
+          "Volante AMG"
         ]
       ],
       "equipamiento": [
@@ -255,7 +332,10 @@
         "meses": 24,
         "cubre": "Garantía oficial de fábrica en vigor más extensión hasta completar 24 meses."
       },
-      "disponibilidad": "En el showroom. Entrega en 7 días."
+      "disponibilidad": "En el showroom. Entrega en 7 días.",
+      "ref": "NCT-2412-02",
+      "descripcion": "V8 4.0 biturbo de 585 CV con tracción 4MATIC+ y eje trasero direccional. Matriculado en 2024, 6.200 km y garantía oficial de fábrica en vigor; se entrega con la primera revisión hecha en servicio oficial.",
+      "caja": "Automático"
     },
     {
       "id": "audi-rs6-avant-performance-2023",
@@ -296,6 +376,42 @@
         [
           "img/stock/rs6/06.webp",
           "Llanta y freno"
+        ],
+        [
+          "img/stock/rs6/v01.webp",
+          "Frontal"
+        ],
+        [
+          "img/stock/rs6/v02.webp",
+          "Trasera"
+        ],
+        [
+          "img/stock/rs6/v03.webp",
+          "Perfil derecho"
+        ],
+        [
+          "img/stock/rs6/v04.webp",
+          "Faro Matrix LED láser"
+        ],
+        [
+          "img/stock/rs6/v05.webp",
+          "Piloto trasero"
+        ],
+        [
+          "img/stock/rs6/v06.webp",
+          "Asientos RS"
+        ],
+        [
+          "img/stock/rs6/v07.webp",
+          "Plazas traseras"
+        ],
+        [
+          "img/stock/rs6/v08.webp",
+          "Maletero abierto"
+        ],
+        [
+          "img/stock/rs6/v09.webp",
+          "Puesto de conducción"
         ]
       ],
       "equipamiento": [
@@ -318,7 +434,10 @@
         "meses": 18,
         "cubre": "Motor, caja de cambios, transmisión quattro y electrónica. Hasta 100.000 km."
       },
-      "disponibilidad": "En el showroom. Entrega en 7 días."
+      "disponibilidad": "En el showroom. Entrega en 7 días.",
+      "ref": "NCT-2412-03",
+      "descripcion": "V8 4.0 TFSI biturbo con hibridación ligera: 630 CV, 0-100 en 3,4 s y 565 litros de maletero. 18.500 km, un propietario, suspensión neumática adaptativa y sonido Bang & Olufsen 3D.",
+      "caja": "Automático"
     },
     {
       "id": "lamborghini-urus-s-2023",
@@ -359,6 +478,42 @@
         [
           "img/stock/urus/06.webp",
           "Llanta y freno"
+        ],
+        [
+          "img/stock/urus/v01.webp",
+          "Frontal"
+        ],
+        [
+          "img/stock/urus/v02.webp",
+          "Trasera"
+        ],
+        [
+          "img/stock/urus/v03.webp",
+          "Perfil izquierdo"
+        ],
+        [
+          "img/stock/urus/v04.webp",
+          "Faro delantero"
+        ],
+        [
+          "img/stock/urus/v05.webp",
+          "Piloto trasero"
+        ],
+        [
+          "img/stock/urus/v06.webp",
+          "Asientos delanteros"
+        ],
+        [
+          "img/stock/urus/v07.webp",
+          "Plazas traseras"
+        ],
+        [
+          "img/stock/urus/v08.webp",
+          "Maletero abierto"
+        ],
+        [
+          "img/stock/urus/v09.webp",
+          "Puesto de conducción"
         ]
       ],
       "equipamiento": [
@@ -381,7 +536,10 @@
         "meses": 24,
         "cubre": "Garantía oficial de fábrica en vigor más extensión hasta completar 24 meses."
       },
-      "disponibilidad": "En el showroom. Entrega en 10 días."
+      "disponibilidad": "En el showroom. Entrega en 10 días.",
+      "ref": "NCT-2412-04",
+      "descripcion": "V8 4.0 biturbo de 666 CV, 0-100 en 3,5 s y modos de conducción ANIMA para asfalto, nieve y tierra. 11.200 km, garantía oficial de fábrica en vigor y llantas de 23 pulgadas con pinzas amarillas.",
+      "caja": "Automático"
     },
     {
       "id": "porsche-taycan-turbo-s-2022",
@@ -422,6 +580,42 @@
         [
           "img/stock/taycan/06.webp",
           "Llanta y freno"
+        ],
+        [
+          "img/stock/taycan/v01.webp",
+          "Frontal"
+        ],
+        [
+          "img/stock/taycan/v02.webp",
+          "Trasera"
+        ],
+        [
+          "img/stock/taycan/v03.webp",
+          "Perfil derecho"
+        ],
+        [
+          "img/stock/taycan/v04.webp",
+          "Faro de cuatro puntos"
+        ],
+        [
+          "img/stock/taycan/v05.webp",
+          "Barra de luz trasera"
+        ],
+        [
+          "img/stock/taycan/v06.webp",
+          "Volante Porsche"
+        ],
+        [
+          "img/stock/taycan/v07.webp",
+          "Plazas traseras"
+        ],
+        [
+          "img/stock/taycan/v08.webp",
+          "Maletero trasero abierto"
+        ],
+        [
+          "img/stock/taycan/v09.webp",
+          "Maletero delantero abierto"
         ]
       ],
       "equipamiento": [
@@ -444,7 +638,10 @@
         "meses": 24,
         "cubre": "Batería de alto voltaje según garantía de fábrica; motor eléctrico, transmisión y electrónica 24 meses."
       },
-      "disponibilidad": "Reservado. Si se libera, te avisamos."
+      "disponibilidad": "Reservado. Si se libera, te avisamos.",
+      "ref": "NCT-2412-05",
+      "descripcion": "Dos motores eléctricos, 761 CV con launch control y batería de 93,4 kWh brutos; se entrega con el informe de salud de la batería. 24.600 km, cargador a bordo de 22 kW y eje trasero direccional.",
+      "caja": "Automático"
     },
     {
       "id": "bmw-m4-competition-2023",
@@ -485,6 +682,42 @@
         [
           "img/stock/nct_bmw_llanta.webp",
           "Llanta y freno"
+        ],
+        [
+          "img/stock/m4/v01.webp",
+          "Frontal"
+        ],
+        [
+          "img/stock/m4/v02.webp",
+          "Trasera"
+        ],
+        [
+          "img/stock/m4/v03.webp",
+          "Perfil derecho"
+        ],
+        [
+          "img/stock/m4/v04.webp",
+          "Faro láser"
+        ],
+        [
+          "img/stock/m4/v05.webp",
+          "Piloto trasero"
+        ],
+        [
+          "img/stock/m4/v06.webp",
+          "Asientos M Carbon"
+        ],
+        [
+          "img/stock/m4/v07.webp",
+          "Plazas traseras"
+        ],
+        [
+          "img/stock/m4/v08.webp",
+          "Maletero abierto"
+        ],
+        [
+          "img/stock/m4/v09.webp",
+          "Puesto de conducción"
         ]
       ],
       "equipamiento": [
@@ -507,7 +740,10 @@
         "meses": 18,
         "cubre": "Garantía oficial de fábrica en vigor más extensión hasta completar 18 meses."
       },
-      "disponibilidad": "En el showroom. Entrega en 7 días."
+      "disponibilidad": "En el showroom. Entrega en 7 días.",
+      "ref": "NCT-2412-06",
+      "descripcion": "Seis cilindros en línea 3.0 biturbo de 510 CV, propulsión trasera y cambio M Steptronic de 8 marchas. 12.300 km, asientos M Carbon y paquete M Driver; garantía oficial de fábrica en vigor.",
+      "caja": "Automático"
     },
     {
       "id": "ford-mustang-gt-2021",
@@ -548,13 +784,49 @@
         [
           "img/stock/nct_mustang_llanta.webp",
           "Llanta y freno"
+        ],
+        [
+          "img/stock/mustang/v01.webp",
+          "Frontal"
+        ],
+        [
+          "img/stock/mustang/v02.webp",
+          "Trasera"
+        ],
+        [
+          "img/stock/mustang/v03.webp",
+          "Perfil derecho"
+        ],
+        [
+          "img/stock/mustang/v04.webp",
+          "Faro LED"
+        ],
+        [
+          "img/stock/mustang/v05.webp",
+          "Piloto trasero"
+        ],
+        [
+          "img/stock/mustang/v06.webp",
+          "Asientos delanteros"
+        ],
+        [
+          "img/stock/mustang/v07.webp",
+          "Plazas traseras"
+        ],
+        [
+          "img/stock/mustang/v08.webp",
+          "Maletero abierto"
+        ],
+        [
+          "img/stock/mustang/v09.webp",
+          "Puesto de conducción con cambio manual"
         ]
       ],
       "equipamiento": [
         "Escape activo de válvulas",
         "Frenos Brembo de 6 pistones",
         "Suspensión MagneRide",
-        "Cuadro digital de 12 pulgadas",
+        "Cuadro de instrumentos de dos esferas",
         "Asientos Recaro",
         "Sonido B&O",
         "SYNC 3 con Apple CarPlay",
@@ -570,7 +842,10 @@
         "meses": 12,
         "cubre": "Motor, caja de cambios, transmisión y electrónica. Hasta 100.000 km."
       },
-      "disponibilidad": "Reservado. Si se libera, te avisamos."
+      "disponibilidad": "Reservado. Si se libera, te avisamos.",
+      "ref": "NCT-2412-07",
+      "descripcion": "V8 5.0 atmosférico de 450 CV con cambio manual de 6 marchas y escape activo de válvulas. 21.400 km, dos propietarios y frenos Brembo de 6 pistones: un V8 manual por menos de 55.000 €.",
+      "caja": "Manual"
     },
     {
       "id": "chevrolet-camaro-zl1-1le-2020",
@@ -615,7 +890,10 @@
         "meses": 12,
         "cubre": "Motor, caja de cambios, transmisión y electrónica. Hasta 100.000 km."
       },
-      "disponibilidad": "Vendido. Podemos buscarte uno igual."
+      "disponibilidad": "Vendido. Podemos buscarte uno igual.",
+      "ref": "NCT-2411-08",
+      "descripcion": "V8 6.2 con compresor de 659 CV, paquete 1LE con amortiguadores Multimatic DSSV y alerón de fibra de carbono. Vendido en noviembre: si buscas uno igual, te lo localizamos.",
+      "caja": "Manual"
     }
   ]
 }

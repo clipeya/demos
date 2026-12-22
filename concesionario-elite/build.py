@@ -8,7 +8,7 @@ from urllib.parse import quote
 BASE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(BASE, 'datos.json'), encoding='utf-8'))
 N, STOCK = D['negocio'], D['stock']
-V = '15'  # versión de caché de css/js
+V = '17'  # versión de caché de css/js
 SITE = 'https://clipeya.github.io/demos/concesionario-elite/'
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -93,11 +93,16 @@ def cabecera(raiz, inicio=False):
 </div>'''
 
 def pie(raiz):
+    hor = ''.join(f'<li><span>{e(x)}</span><b>{e(y)}</b></li>' for x, y in N['horario'])
+    h = raiz
     return f'''<footer>
   <div class="pie-in">
-    <p class="pie-m"><span class="m">{e(N["nombre"]).upper()}</span><span>{e(N["lema"])} · {e(N["ciudad"])}</span></p>
-    <nav class="pie-l" aria-label="Legal"><a href="{raiz}legal/aviso-legal/">Aviso legal</a><a href="{raiz}legal/privacidad/">Privacidad</a><a href="{raiz}legal/cookies/">Cookies</a></nav>
-    <p class="aviso">Demo preparada por Clipeya. Concesionario, unidades, precios, reseñas, cifras y equipo son datos de ejemplo.</p>
+    <div class="pie-c pie-marca"><p class="pie-m"><span class="m">{e(N["nombre"]).upper()}</span><span>{e(N["lema"])}</span></p><p>{e(N["direccion"])}</p><p class="aviso">{e(N["direccion_nota"])}</p></div>
+    <div class="pie-c"><h3>Contacto</h3><a class="pie-a" href="{wa("Hola, os escribo desde la web de " + N["nombre"] + ".")}" target="_blank" rel="noopener">WhatsApp</a><a class="pie-a" href="tel:+{N["telefono"]}">Llamar</a><a class="pie-a" href="mailto:{N["email"]}">Email</a><a class="pie-a" href="{h}#visitanos">Cómo llegar</a></div>
+    <div class="pie-c"><h3>Horario</h3><ul class="pie-h">{hor}</ul></div>
+    <div class="pie-c"><h3>Comprar</h3><a class="pie-a" href="{h}#stock">Stock</a><a class="pie-a" href="{h}#financiacion">Financiación</a><a class="pie-a" href="{h}#tasacion">Tasación</a><a class="pie-a" href="{h}#alerta">Búsqueda por encargo</a></div>
+    <nav class="pie-l" aria-label="Legal"><a href="{raiz}legal/aviso-legal/">Aviso legal</a><a href="{raiz}legal/privacidad/">Privacidad</a><a href="{raiz}legal/cookies/">Cookies</a><span>© {datetime.date.today().year} {e(N["razon_social"])}</span></nav>
+    <p class="aviso pie-demo">Demo preparada por Clipeya. Concesionario, unidades, precios, reseñas, cifras, equipo y dirección son datos de ejemplo.</p>
   </div>
 </footer>'''
 
@@ -153,14 +158,14 @@ def bloque_fin(precio=None):
 def tarjeta(c, raiz=''):
     f = financia(c['precio'])
     est = c['estado']
-    return f'''<article class="tarjeta est-{est}" data-marca="{e(c["marca"])}" data-tipo="{e(c["tipo"])}" data-precio="{c["precio"]}" data-anio="{c["anio"]}" data-km="{c["km"]}" data-estado="{est}" data-texto="{e((nombre(c) + " " + c["version"] + " " + c["color"] + " " + c["tipo"]).lower())}">
+    return f'''<article class="tarjeta est-{est}" data-marca="{e(c["marca"])}" data-tipo="{e(c["tipo"])}" data-precio="{c["precio"]}" data-anio="{c["anio"]}" data-km="{c["km"]}" data-estado="{est}" data-comb="{e(c["combustible"].split(" ")[0])}" data-caja="{e(c["caja"])}" data-texto="{e((nombre(c) + " " + c["version"] + " " + c["color"] + " " + c["tipo"]).lower())}">
   <a href="{raiz}stock/{c["id"]}/" aria-label="Ver ficha del {e(nombre(c))} {c["anio"]}">
     <figure><img src="{raiz}{c["fotos"][0][0]}" width="1280" height="720" alt="{e(nombre(c))} {e(c["color"].lower())}, {e(c["fotos"][0][1].lower())}" loading="lazy"><span class="estado e-{est}">{ESTADO[est]}</span></figure>
     <div class="t-in">
       <p class="t-marca">{e(c["marca"])}</p>
       <h3>{e(c["modelo"])}</h3>
       <p class="t-ver">{e(c["version"])} · {e(c["color"])}</p>
-      <ul class="t-datos"><li>{c["anio"]}</li><li>{num(c["km"])} km</li><li>{c["cv"]} CV</li><li>{e(c["cambio"].split(" ")[0])}</li></ul>
+      <ul class="t-datos"><li>{c["anio"]}</li><li>{num(c["km"])} km</li><li>{c["cv"]} CV</li><li>{e(c["caja"])}</li><li>{e(c["combustible"].split(" ")[0])}</li></ul>
       <div class="t-precio"><b>{eur(c["precio"])}</b>{'' if est == 'vendido' else f'<span>o desde {eur(f["cuota"])}/mes</span>'}</div>
     </div>
   </a>
@@ -170,6 +175,12 @@ def tarjeta(c, raiz=''):
 def portada():
     marcas = sorted({c['marca'] for c in STOCK}); tipos = sorted({c['tipo'] for c in STOCK})
     disp = sum(c['estado'] == 'disponible' for c in STOCK)
+    combs = sorted({c['combustible'].split(' ')[0] for c in STOCK}); cajas = sorted({c['caja'] for c in STOCK})
+    venta = [c for c in STOCK if c['estado'] != 'vendido']
+    desde = min(c['precio'] for c in venta)
+    llegadas = [c for c in STOCK if c['estado'] == 'disponible'][:5]
+    carrusel = ''.join(f'''<a class="lleg" href="stock/{c["id"]}/"><img src="{c["fotos"][0][0]}" width="1600" height="900" alt="{e(nombre(c))} {e(c["color"].lower())}" loading="lazy"><span class="lleg-t"><b>{e(nombre(c))}</b><span>{c["anio"]} · {num(c["km"])} km · {eur(c["precio"])}</span></span></a>''' for c in llegadas)
+    F = N['fundador']
     cifras = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in N['cifras'])
     rev = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in N['revision'])
     proc = ''.join(f'<li><span class="n">{i+1:02d}</span><div><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (a, b) in enumerate(N['proceso']))
@@ -194,6 +205,7 @@ def portada():
       <p class="kick">Concesionario de alta gama · {e(N["ciudad"])}</p>
       <h1>Deportivos y alta gama, revisados y con garantía.</h1>
       <p class="rec-sub">Cada unidad con historial verificado, informe de 120 puntos y hasta 24 meses de garantía. Pruébala con cita privada.</p>
+      <p class="rec-dato"><b>{disp} unidades disponibles</b> · desde {eur(desde)} · entrega en 7 días</p>
       <div class="rec-ctas"><a class="boton" href="#stock">Ver las {len(STOCK)} unidades</a><a class="boton alt" href="#prueba">Pedir prueba privada</a></div>
       <p class="pista" aria-hidden="true"><b></b>Desliza para dar la vuelta al 911 GT3</p>
     </div>
@@ -211,10 +223,14 @@ def portada():
 
 <section id="stock" class="sec" aria-labelledby="stock-t">
   <div class="sec-cab"><p class="kick">Stock</p><h2 id="stock-t">Unidades en el showroom</h2><p class="sec-sub"><span id="cuenta">{len(STOCK)} unidades · {disp} disponibles</span>. Fichas y precios de ejemplo.</p></div>
+  <div class="carrusel-c"><div class="car-cab"><h3>Últimas llegadas</h3><div class="car-nav"><button type="button" class="car-b" data-d="-1" aria-label="Anteriores">‹</button><button type="button" class="car-b" data-d="1" aria-label="Siguientes">›</button></div></div>
+    <div class="carrusel" id="carrusel" tabindex="0" aria-label="Últimas llegadas">{carrusel}</div></div>
   <form class="filtros" id="filtros" role="search" aria-label="Filtrar el stock">
     <label class="f-busca">Buscar<input type="search" name="q" placeholder="Marca, modelo o color" autocomplete="off"></label>
     <label>Marca<select name="marca"><option value="">Todas</option>{''.join(f'<option>{e(m)}</option>' for m in marcas)}</select></label>
     <label>Tipo<select name="tipo"><option value="">Todos</option>{''.join(f'<option>{e(t)}</option>' for t in tipos)}</select></label>
+    <label>Combustible<select name="comb"><option value="">Todos</option>{''.join(f'<option>{e(t)}</option>' for t in combs)}</select></label>
+    <label>Caja<select name="caja"><option value="">Todas</option>{''.join(f'<option>{e(t)}</option>' for t in cajas)}</select></label>
     <label>Presupuesto<select name="pres"><option value="">Cualquiera</option><option value="0-80000">Hasta 80.000 €</option><option value="80000-150000">80.000-150.000 €</option><option value="150000-1e9">Más de 150.000 €</option></select></label>
     <label>Ordenar<select name="orden"><option value="">Destacados</option><option value="precio-asc">Precio: de menor a mayor</option><option value="precio-desc">Precio: de mayor a menor</option><option value="anio-desc">Más recientes</option><option value="km-asc">Menos kilómetros</option></select></label>
     <label class="f-check"><input type="checkbox" name="vendidos" checked> Mostrar vendidos</label>
@@ -265,6 +281,7 @@ def portada():
 <section id="opiniones" class="sec" aria-labelledby="op-t">
   <div class="sec-cab"><p class="kick">Opiniones</p><h2 id="op-t">Lo que dicen quienes ya tienen las llaves.</h2><p class="aviso">Reseñas de ejemplo: en la web real se conectan las de Google.</p></div>
   <div class="resenas">{res}</div>
+  <div class="fundador"><img src="{F["foto"]}" width="920" height="1150" alt="{e(F["nombre"])}, {e(F["cargo"].lower())}" loading="lazy"><div><p class="kick">{e(F["cargo"])}</p><blockquote>«{e(F["texto"])}»</blockquote><b>{e(F["nombre"])}</b><p class="aviso">Persona y foto de ejemplo</p></div></div>
   <div class="equipo-c"><h3>Quién te atiende</h3><ul class="equipo">{eq}</ul><p class="aviso">Equipo de ejemplo</p></div>
 </section>
 
@@ -282,7 +299,7 @@ def portada():
 
 <section id="visitanos" class="sec dosc" aria-labelledby="vis-t">
   <div class="vis-txt">
-    <p class="kick">Visítanos</p><h2 id="vis-t">{e(N["direccion"])}</h2>
+    <p class="kick">Visítanos</p><h2 id="vis-t">Showroom en Sabadell</h2><p class="vis-dir">{e(N["direccion"])}</p>
     <p class="aviso">{e(N["direccion_nota"])}</p>
     <dl class="horario">{hor}</dl>
     <div class="vis-acc"><a class="boton" href="{wa("Hola, quiero venir al showroom. ¿Qué día os va bien?")}" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="boton alt" href="tel:+{N["telefono"]}">Llamar</a></div>
@@ -323,12 +340,13 @@ def ficha(c):
     <div class="fi-res">
       <p class="t-marca">{e(c["marca"])}</p>
       <h1>{e(c["modelo"])}</h1>
-      <p class="t-ver">{e(c["version"])} · {e(c["tipo"])}</p>
+      <p class="t-ver">{e(c["version"])} · {e(c["tipo"])} · Ref. {e(c["ref"])}</p>
+      <p class="fi-desc">{e(c["descripcion"])}</p>
       <p class="fi-precio"><b>{eur(c["precio"])}</b>{'' if est == 'vendido' else f'<span>o desde {eur(f["cuota"])}/mes · TAE {pct(f["tae"])}</span>'}</p>
       <p class="fi-disp e-{est}t">{e(c["disponibilidad"])}</p>
       <div class="fi-acc"><a class="boton" href="{wa(cta[1])}" target="_blank" rel="noopener">{cta[0]}</a>{'' if est == 'vendido' else '<a class="boton alt" href="#prueba">Pedir prueba privada</a>'}</div>
       <dl class="fi-datos">{dd}</dl>
-      <p class="aviso">Ficha de ejemplo · Ref. {e(c["id"])}</p>
+      <p class="aviso">Ficha de ejemplo · Ref. {e(c["ref"])}</p>
     </div>
   </div>
   <div class="fi-cuerpo">

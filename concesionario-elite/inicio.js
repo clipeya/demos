@@ -125,6 +125,7 @@ function filtra(){
   const [pmin, pmax] = d.pres ? d.pres.split('-').map(Number) : [0, Infinity];
   const vis = tarjetas.filter(t => {
     const ok = (!q || t.dataset.texto.includes(q) || t.dataset.marca.toLowerCase().includes(q)) && (!d.marca || t.dataset.marca === d.marca) && (!d.tipo || t.dataset.tipo === d.tipo)
+      && (!d.comb || t.dataset.comb === d.comb) && (!d.caja || t.dataset.caja === d.caja)
       && +t.dataset.precio >= pmin && +t.dataset.precio < pmax && (d.vendidos || t.dataset.estado !== 'vendido');
     t.hidden = !ok; return ok;
   });
@@ -137,4 +138,8 @@ function filtra(){
 }
 f.addEventListener('input', filtra); f.addEventListener('change', filtra); f.addEventListener('submit', e => e.preventDefault());
 filtra();
+
+/* carrusel de últimas llegadas */
+const car = $('#carrusel');
+$$('.car-b').forEach(b => b.addEventListener('click', () => car.scrollBy({left: +b.dataset.d * car.clientWidth * .85, behavior: 'smooth'})));
 })();

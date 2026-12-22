@@ -85,7 +85,7 @@ for c in build.STOCK:
         for clave in ('TAE', 'Coste total del crédito', 'Precio total a plazos', 'data-form="prueba"'):
             if clave not in src: mal(f'{pg}: falta «{clave}»')
     if c['modelo'].split()[0] not in unquote(src): mal(f'{pg}: el WhatsApp no nombra el coche')
-    if len(c['fotos']) < (2 if c['estado'] == 'vendido' else 6): mal(f'{pg}: solo {len(c["fotos"])} fotos')
+    if len(c['fotos']) < (2 if c['estado'] == 'vendido' else 15): mal(f'{pg}: solo {len(c["fotos"])} fotos')
     for f, _ in c['fotos']:
         if not os.path.exists(os.path.join(BASE, f)): mal(f'{pg}: falta la foto {f}')
 
@@ -105,6 +105,13 @@ r = subprocess.run(['node', '-e', 'const N={financiacion:' + json.dumps(build.N[
 fj = json.loads(r.stdout)
 if abs(fj['cuota'] - f['cuota']) > 0.005 or abs(fj['tae'] - f['tae']) > 0.001: mal(f'JS y Python no calculan igual: {fj} vs {f}')
 
+for c in build.STOCK:
+    src = open(os.path.join(BASE, f'stock/{c["id"]}/index.html'), encoding='utf-8').read()
+    for clave in (c['ref'], c['descripcion'][:40]):
+        if clave not in src: mal(f'{c["id"]}: falta texto propio o referencia')
+_ix = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
+for clave in ('name="comb"', 'name="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'Persona y foto de ejemplo'):
+    if clave not in _ix: mal(f'index.html: falta {clave}')
 print(f'{len(paginas)} páginas revisadas')
 if fallos:
     print(f'FALLAN {len(fallos)}:'); [print(' -', x) for x in fallos]; sys.exit(1)

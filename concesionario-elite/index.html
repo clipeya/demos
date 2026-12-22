@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="rec/poster.webp" fetchpriority="high">
-<link rel="stylesheet" href="estilo.css?v=15">
+<link rel="stylesheet" href="estilo.css?v=17">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -45,6 +45,7 @@
       <p class="kick">Concesionario de alta gama · Sabadell (Barcelona)</p>
       <h1>Deportivos y alta gama, revisados y con garantía.</h1>
       <p class="rec-sub">Cada unidad con historial verificado, informe de 120 puntos y hasta 24 meses de garantía. Pruébala con cita privada.</p>
+      <p class="rec-dato"><b>5 unidades disponibles</b> · desde 52.900 € · entrega en 7 días</p>
       <div class="rec-ctas"><a class="boton" href="#stock">Ver las 8 unidades</a><a class="boton alt" href="#prueba">Pedir prueba privada</a></div>
       <p class="pista" aria-hidden="true"><b></b>Desliza para dar la vuelta al 911 GT3</p>
     </div>
@@ -62,99 +63,103 @@
 
 <section id="stock" class="sec" aria-labelledby="stock-t">
   <div class="sec-cab"><p class="kick">Stock</p><h2 id="stock-t">Unidades en el showroom</h2><p class="sec-sub"><span id="cuenta">8 unidades · 5 disponibles</span>. Fichas y precios de ejemplo.</p></div>
+  <div class="carrusel-c"><div class="car-cab"><h3>Últimas llegadas</h3><div class="car-nav"><button type="button" class="car-b" data-d="-1" aria-label="Anteriores">‹</button><button type="button" class="car-b" data-d="1" aria-label="Siguientes">›</button></div></div>
+    <div class="carrusel" id="carrusel" tabindex="0" aria-label="Últimas llegadas"><a class="lleg" href="stock/porsche-911-gt3-2022/"><img src="img/porsche_estudio_b.webp" width="1600" height="900" alt="Porsche 911 GT3 negro satinado" loading="lazy"><span class="lleg-t"><b>Porsche 911 GT3</b><span>2022 · 9.800 km · 219.900 €</span></span></a><a class="lleg" href="stock/mercedes-amg-gt-63-2024/"><img src="img/amg_gt.webp" width="1600" height="900" alt="Mercedes-AMG GT 63 4MATIC+ Coupé plata high-tech" loading="lazy"><span class="lleg-t"><b>Mercedes-AMG GT 63 4MATIC+ Coupé</b><span>2024 · 6.200 km · 189.900 €</span></span></a><a class="lleg" href="stock/audi-rs6-avant-performance-2023/"><img src="img/stock/rs6/01.webp" width="1600" height="900" alt="Audi RS 6 Avant performance gris nardo" loading="lazy"><span class="lleg-t"><b>Audi RS 6 Avant performance</b><span>2023 · 18.500 km · 139.900 €</span></span></a><a class="lleg" href="stock/lamborghini-urus-s-2023/"><img src="img/stock/urus/01.webp" width="1600" height="900" alt="Lamborghini Urus S negro" loading="lazy"><span class="lleg-t"><b>Lamborghini Urus S</b><span>2023 · 11.200 km · 259.900 €</span></span></a><a class="lleg" href="stock/bmw-m4-competition-2023/"><img src="img/bmw_m4.webp" width="1600" height="900" alt="BMW M4 Competition Coupé azul portimao" loading="lazy"><span class="lleg-t"><b>BMW M4 Competition Coupé</b><span>2023 · 12.300 km · 94.900 €</span></span></a></div></div>
   <form class="filtros" id="filtros" role="search" aria-label="Filtrar el stock">
     <label class="f-busca">Buscar<input type="search" name="q" placeholder="Marca, modelo o color" autocomplete="off"></label>
     <label>Marca<select name="marca"><option value="">Todas</option><option>Audi</option><option>BMW</option><option>Chevrolet</option><option>Ford</option><option>Lamborghini</option><option>Mercedes-AMG</option><option>Porsche</option></select></label>
     <label>Tipo<select name="tipo"><option value="">Todos</option><option>Berlina eléctrica</option><option>Coupé deportivo</option><option>Familiar</option><option>SUV</option></select></label>
+    <label>Combustible<select name="comb"><option value="">Todos</option><option>Eléctrico</option><option>Gasolina</option></select></label>
+    <label>Caja<select name="caja"><option value="">Todas</option><option>Automático</option><option>Manual</option></select></label>
     <label>Presupuesto<select name="pres"><option value="">Cualquiera</option><option value="0-80000">Hasta 80.000 €</option><option value="80000-150000">80.000-150.000 €</option><option value="150000-1e9">Más de 150.000 €</option></select></label>
     <label>Ordenar<select name="orden"><option value="">Destacados</option><option value="precio-asc">Precio: de menor a mayor</option><option value="precio-desc">Precio: de mayor a menor</option><option value="anio-desc">Más recientes</option><option value="km-asc">Menos kilómetros</option></select></label>
     <label class="f-check"><input type="checkbox" name="vendidos" checked> Mostrar vendidos</label>
   </form>
-  <div class="rejilla" id="rejilla"><article class="tarjeta est-disponible" data-marca="Porsche" data-tipo="Coupé deportivo" data-precio="219900" data-anio="2022" data-km="9800" data-estado="disponible" data-texto="porsche 911 gt3 992 · pdk negro satinado coupé deportivo">
+  <div class="rejilla" id="rejilla"><article class="tarjeta est-disponible" data-marca="Porsche" data-tipo="Coupé deportivo" data-precio="219900" data-anio="2022" data-km="9800" data-estado="disponible" data-comb="Gasolina" data-caja="Automático" data-texto="porsche 911 gt3 992 · pdk negro satinado coupé deportivo">
   <a href="stock/porsche-911-gt3-2022/" aria-label="Ver ficha del Porsche 911 GT3 2022">
     <figure><img src="img/porsche_estudio_b.webp" width="1280" height="720" alt="Porsche 911 GT3 negro satinado, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
     <div class="t-in">
       <p class="t-marca">Porsche</p>
       <h3>911 GT3</h3>
       <p class="t-ver">992 · PDK · Negro satinado</p>
-      <ul class="t-datos"><li>2022</li><li>9.800 km</li><li>510 CV</li><li>Automático</li></ul>
+      <ul class="t-datos"><li>2022</li><li>9.800 km</li><li>510 CV</li><li>Automático</li><li>Gasolina</li></ul>
       <div class="t-precio"><b>219.900 €</b><span>o desde 3.524 €/mes</span></div>
     </div>
   </a>
-</article><article class="tarjeta est-disponible" data-marca="Mercedes-AMG" data-tipo="Coupé deportivo" data-precio="189900" data-anio="2024" data-km="6200" data-estado="disponible" data-texto="mercedes-amg gt 63 4matic+ coupé c192 plata high-tech coupé deportivo">
+</article><article class="tarjeta est-disponible" data-marca="Mercedes-AMG" data-tipo="Coupé deportivo" data-precio="189900" data-anio="2024" data-km="6200" data-estado="disponible" data-comb="Gasolina" data-caja="Automático" data-texto="mercedes-amg gt 63 4matic+ coupé c192 plata high-tech coupé deportivo">
   <a href="stock/mercedes-amg-gt-63-2024/" aria-label="Ver ficha del Mercedes-AMG GT 63 4MATIC+ Coupé 2024">
     <figure><img src="img/amg_gt.webp" width="1280" height="720" alt="Mercedes-AMG GT 63 4MATIC+ Coupé plata high-tech, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
     <div class="t-in">
       <p class="t-marca">Mercedes-AMG</p>
       <h3>GT 63 4MATIC+ Coupé</h3>
       <p class="t-ver">C192 · Plata high-tech</p>
-      <ul class="t-datos"><li>2024</li><li>6.200 km</li><li>585 CV</li><li>Automático</li></ul>
+      <ul class="t-datos"><li>2024</li><li>6.200 km</li><li>585 CV</li><li>Automático</li><li>Gasolina</li></ul>
       <div class="t-precio"><b>189.900 €</b><span>o desde 3.043 €/mes</span></div>
     </div>
   </a>
-</article><article class="tarjeta est-disponible" data-marca="Audi" data-tipo="Familiar" data-precio="139900" data-anio="2023" data-km="18500" data-estado="disponible" data-texto="audi rs 6 avant performance c8 gris nardo familiar">
+</article><article class="tarjeta est-disponible" data-marca="Audi" data-tipo="Familiar" data-precio="139900" data-anio="2023" data-km="18500" data-estado="disponible" data-comb="Gasolina" data-caja="Automático" data-texto="audi rs 6 avant performance c8 gris nardo familiar">
   <a href="stock/audi-rs6-avant-performance-2023/" aria-label="Ver ficha del Audi RS 6 Avant performance 2023">
     <figure><img src="img/stock/rs6/01.webp" width="1280" height="720" alt="Audi RS 6 Avant performance gris nardo, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
     <div class="t-in">
       <p class="t-marca">Audi</p>
       <h3>RS 6 Avant performance</h3>
       <p class="t-ver">C8 · Gris Nardo</p>
-      <ul class="t-datos"><li>2023</li><li>18.500 km</li><li>630 CV</li><li>Automático</li></ul>
+      <ul class="t-datos"><li>2023</li><li>18.500 km</li><li>630 CV</li><li>Automático</li><li>Gasolina</li></ul>
       <div class="t-precio"><b>139.900 €</b><span>o desde 2.242 €/mes</span></div>
     </div>
   </a>
-</article><article class="tarjeta est-disponible" data-marca="Lamborghini" data-tipo="SUV" data-precio="259900" data-anio="2023" data-km="11200" data-estado="disponible" data-texto="lamborghini urus s 4.0 v8 biturbo negro suv">
+</article><article class="tarjeta est-disponible" data-marca="Lamborghini" data-tipo="SUV" data-precio="259900" data-anio="2023" data-km="11200" data-estado="disponible" data-comb="Gasolina" data-caja="Automático" data-texto="lamborghini urus s 4.0 v8 biturbo negro suv">
   <a href="stock/lamborghini-urus-s-2023/" aria-label="Ver ficha del Lamborghini Urus S 2023">
     <figure><img src="img/stock/urus/01.webp" width="1280" height="720" alt="Lamborghini Urus S negro, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
     <div class="t-in">
       <p class="t-marca">Lamborghini</p>
       <h3>Urus S</h3>
       <p class="t-ver">4.0 V8 biturbo · Negro</p>
-      <ul class="t-datos"><li>2023</li><li>11.200 km</li><li>666 CV</li><li>Automático</li></ul>
+      <ul class="t-datos"><li>2023</li><li>11.200 km</li><li>666 CV</li><li>Automático</li><li>Gasolina</li></ul>
       <div class="t-precio"><b>259.900 €</b><span>o desde 4.165 €/mes</span></div>
     </div>
   </a>
-</article><article class="tarjeta est-reservado" data-marca="Porsche" data-tipo="Berlina eléctrica" data-precio="119900" data-anio="2022" data-km="24600" data-estado="reservado" data-texto="porsche taycan turbo s 93,4 kwh blanco carrara berlina eléctrica">
+</article><article class="tarjeta est-reservado" data-marca="Porsche" data-tipo="Berlina eléctrica" data-precio="119900" data-anio="2022" data-km="24600" data-estado="reservado" data-comb="Eléctrico" data-caja="Automático" data-texto="porsche taycan turbo s 93,4 kwh blanco carrara berlina eléctrica">
   <a href="stock/porsche-taycan-turbo-s-2022/" aria-label="Ver ficha del Porsche Taycan Turbo S 2022">
     <figure><img src="img/stock/taycan/01.webp" width="1280" height="720" alt="Porsche Taycan Turbo S blanco carrara, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-reservado">Reservado</span></figure>
     <div class="t-in">
       <p class="t-marca">Porsche</p>
       <h3>Taycan Turbo S</h3>
       <p class="t-ver">93,4 kWh · Blanco carrara</p>
-      <ul class="t-datos"><li>2022</li><li>24.600 km</li><li>761 CV</li><li>Automático</li></ul>
+      <ul class="t-datos"><li>2022</li><li>24.600 km</li><li>761 CV</li><li>Automático</li><li>Eléctrico</li></ul>
       <div class="t-precio"><b>119.900 €</b><span>o desde 1.921 €/mes</span></div>
     </div>
   </a>
-</article><article class="tarjeta est-disponible" data-marca="BMW" data-tipo="Coupé deportivo" data-precio="94900" data-anio="2023" data-km="12300" data-estado="disponible" data-texto="bmw m4 competition coupé g82 azul portimao coupé deportivo">
+</article><article class="tarjeta est-disponible" data-marca="BMW" data-tipo="Coupé deportivo" data-precio="94900" data-anio="2023" data-km="12300" data-estado="disponible" data-comb="Gasolina" data-caja="Automático" data-texto="bmw m4 competition coupé g82 azul portimao coupé deportivo">
   <a href="stock/bmw-m4-competition-2023/" aria-label="Ver ficha del BMW M4 Competition Coupé 2023">
     <figure><img src="img/bmw_m4.webp" width="1280" height="720" alt="BMW M4 Competition Coupé azul portimao, frontal tres cuartos en estudio" loading="lazy"><span class="estado e-disponible">Disponible</span></figure>
     <div class="t-in">
       <p class="t-marca">BMW</p>
       <h3>M4 Competition Coupé</h3>
       <p class="t-ver">G82 · Azul Portimao</p>
-      <ul class="t-datos"><li>2023</li><li>12.300 km</li><li>510 CV</li><li>Automático</li></ul>
+      <ul class="t-datos"><li>2023</li><li>12.300 km</li><li>510 CV</li><li>Automático</li><li>Gasolina</li></ul>
       <div class="t-precio"><b>94.900 €</b><span>o desde 1.521 €/mes</span></div>
     </div>
   </a>
-</article><article class="tarjeta est-reservado" data-marca="Ford" data-tipo="Coupé deportivo" data-precio="52900" data-anio="2021" data-km="21400" data-estado="reservado" data-texto="ford mustang gt fastback 5.0 v8 gris magnetic coupé deportivo">
+</article><article class="tarjeta est-reservado" data-marca="Ford" data-tipo="Coupé deportivo" data-precio="52900" data-anio="2021" data-km="21400" data-estado="reservado" data-comb="Gasolina" data-caja="Manual" data-texto="ford mustang gt fastback 5.0 v8 gris magnetic coupé deportivo">
   <a href="stock/ford-mustang-gt-2021/" aria-label="Ver ficha del Ford Mustang GT Fastback 2021">
     <figure><img src="img/mustang_perfil.webp" width="1280" height="720" alt="Ford Mustang GT Fastback gris magnetic, perfil en estudio" loading="lazy"><span class="estado e-reservado">Reservado</span></figure>
     <div class="t-in">
       <p class="t-marca">Ford</p>
       <h3>Mustang GT Fastback</h3>
       <p class="t-ver">5.0 V8 · Gris Magnetic</p>
-      <ul class="t-datos"><li>2021</li><li>21.400 km</li><li>450 CV</li><li>Manual</li></ul>
+      <ul class="t-datos"><li>2021</li><li>21.400 km</li><li>450 CV</li><li>Manual</li><li>Gasolina</li></ul>
       <div class="t-precio"><b>52.900 €</b><span>o desde 847 €/mes</span></div>
     </div>
   </a>
-</article><article class="tarjeta est-vendido" data-marca="Chevrolet" data-tipo="Coupé deportivo" data-precio="79900" data-anio="2020" data-km="18200" data-estado="vendido" data-texto="chevrolet camaro zl1 1le 6.2 v8 compresor amarillo shock coupé deportivo">
+</article><article class="tarjeta est-vendido" data-marca="Chevrolet" data-tipo="Coupé deportivo" data-precio="79900" data-anio="2020" data-km="18200" data-estado="vendido" data-comb="Gasolina" data-caja="Manual" data-texto="chevrolet camaro zl1 1le 6.2 v8 compresor amarillo shock coupé deportivo">
   <a href="stock/chevrolet-camaro-zl1-1le-2020/" aria-label="Ver ficha del Chevrolet Camaro ZL1 1LE 2020">
     <figure><img src="img/stock/nct_camaro_trasera.webp" width="1280" height="720" alt="Chevrolet Camaro ZL1 1LE amarillo shock, trasera tres cuartos en estudio" loading="lazy"><span class="estado e-vendido">Vendido</span></figure>
     <div class="t-in">
       <p class="t-marca">Chevrolet</p>
       <h3>Camaro ZL1 1LE</h3>
       <p class="t-ver">6.2 V8 compresor · Amarillo Shock</p>
-      <ul class="t-datos"><li>2020</li><li>18.200 km</li><li>659 CV</li><li>Manual</li></ul>
+      <ul class="t-datos"><li>2020</li><li>18.200 km</li><li>659 CV</li><li>Manual</li><li>Gasolina</li></ul>
       <div class="t-precio"><b>79.900 €</b></div>
     </div>
   </a>
@@ -228,6 +233,7 @@
 <section id="opiniones" class="sec" aria-labelledby="op-t">
   <div class="sec-cab"><p class="kick">Opiniones</p><h2 id="op-t">Lo que dicen quienes ya tienen las llaves.</h2><p class="aviso">Reseñas de ejemplo: en la web real se conectan las de Google.</p></div>
   <div class="resenas"><figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«Me enseñaron el historial completo antes de hablar de precio. Firmé en una tarde y me lo llevaron a casa el viernes.»</blockquote><figcaption><b>Jordi M.</b><span>Porsche 911 Carrera S</span></figcaption></figure><figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«Tasaron mi coche anterior el mismo día y la cifra fue la que me dijeron por WhatsApp. Cero sorpresas en la firma.»</blockquote><figcaption><b>Laura P.</b><span>Audi RS 6 Avant</span></figcaption></figure><figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>«Prueba privada un sábado a primera hora, sin prisas. Garantía por escrito y todas las facturas de mantenimiento.»</blockquote><figcaption><b>Àlex R.</b><span>BMW M4 Competition</span></figcaption></figure></div>
+  <div class="fundador"><img src="img/equipo/fundador.webp" width="920" height="1150" alt="Marc Soler, fundador y director comercial" loading="lazy"><div><p class="kick">Fundador y director comercial</p><blockquote>«Abrí Nocturna en 2014 con tres coches y una regla: no publicar ninguna unidad que no compraría para mí. Cada ficha la reviso yo antes de que salga.»</blockquote><b>Marc Soler</b><p class="aviso">Persona y foto de ejemplo</p></div></div>
   <div class="equipo-c"><h3>Quién te atiende</h3><ul class="equipo"><li><span class="ini" aria-hidden="true">MS</span><b>Marc Soler</b><span>Director comercial</span></li><li><span class="ini" aria-hidden="true">NV</span><b>Núria Vidal</b><span>Financiación y tasaciones</span></li><li><span class="ini" aria-hidden="true">DR</span><b>David Ruiz</b><span>Taller y preparación</span></li></ul><p class="aviso">Equipo de ejemplo</p></div>
 </section>
 
@@ -245,23 +251,26 @@
 
 <section id="visitanos" class="sec dosc" aria-labelledby="vis-t">
   <div class="vis-txt">
-    <p class="kick">Visítanos</p><h2 id="vis-t">Showroom en Sabadell (Barcelona)</h2>
-    <p class="aviso">Dirección exacta y mapa: se configuran con los datos del concesionario.</p>
+    <p class="kick">Visítanos</p><h2 id="vis-t">Showroom en Sabadell</h2><p class="vis-dir">Polígon Industrial Can Roqueta · 08202 Sabadell (Barcelona)</p>
+    <p class="aviso">Dirección de ejemplo: se sustituye por la del concesionario.</p>
     <dl class="horario"><div><dt>Lunes a viernes</dt><dd>10:00-14:00 y 16:00-20:00</dd></div><div><dt>Sábado</dt><dd>10:00-14:00</dd></div><div><dt>Domingo</dt><dd>Solo con cita privada</dd></div></dl>
     <div class="vis-acc"><a class="boton" href="https://wa.me/34600235411?text=Hola%2C%20quiero%20venir%20al%20showroom.%20%C2%BFQu%C3%A9%20d%C3%ADa%20os%20va%20bien%3F" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="boton alt" href="tel:+34600235411">Llamar</a></div>
   </div>
-  <div class="mapa"><iframe title="Mapa del showroom en Sabadell (Barcelona)" src="https://www.google.com/maps?q=Sabadell%2C%20Barcelona&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="mapa"><iframe title="Mapa del showroom en Sabadell (Barcelona)" src="https://www.google.com/maps?q=Pol%C3%ADgon%20Industrial%20Can%20Roqueta%2C%20Sabadell&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
 </main>
 <footer>
   <div class="pie-in">
-    <p class="pie-m"><span class="m">NOCTURNA</span><span>Automóviles de alta gama · Sabadell (Barcelona)</span></p>
-    <nav class="pie-l" aria-label="Legal"><a href="legal/aviso-legal/">Aviso legal</a><a href="legal/privacidad/">Privacidad</a><a href="legal/cookies/">Cookies</a></nav>
-    <p class="aviso">Demo preparada por Clipeya. Concesionario, unidades, precios, reseñas, cifras y equipo son datos de ejemplo.</p>
+    <div class="pie-c pie-marca"><p class="pie-m"><span class="m">NOCTURNA</span><span>Automóviles de alta gama</span></p><p>Polígon Industrial Can Roqueta · 08202 Sabadell (Barcelona)</p><p class="aviso">Dirección de ejemplo: se sustituye por la del concesionario.</p></div>
+    <div class="pie-c"><h3>Contacto</h3><a class="pie-a" href="https://wa.me/34600235411?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Nocturna." target="_blank" rel="noopener">WhatsApp</a><a class="pie-a" href="tel:+34600235411">Llamar</a><a class="pie-a" href="mailto:hola@ejemplo-concesionario.es">Email</a><a class="pie-a" href="#visitanos">Cómo llegar</a></div>
+    <div class="pie-c"><h3>Horario</h3><ul class="pie-h"><li><span>Lunes a viernes</span><b>10:00-14:00 y 16:00-20:00</b></li><li><span>Sábado</span><b>10:00-14:00</b></li><li><span>Domingo</span><b>Solo con cita privada</b></li></ul></div>
+    <div class="pie-c"><h3>Comprar</h3><a class="pie-a" href="#stock">Stock</a><a class="pie-a" href="#financiacion">Financiación</a><a class="pie-a" href="#tasacion">Tasación</a><a class="pie-a" href="#alerta">Búsqueda por encargo</a></div>
+    <nav class="pie-l" aria-label="Legal"><a href="legal/aviso-legal/">Aviso legal</a><a href="legal/privacidad/">Privacidad</a><a href="legal/cookies/">Cookies</a><span>© 2026 [Razón social del concesionario]</span></nav>
+    <p class="aviso pie-demo">Demo preparada por Clipeya. Concesionario, unidades, precios, reseñas, cifras, equipo y dirección son datos de ejemplo.</p>
   </div>
 </footer>
-<script src="datos.js?v=15"></script>
-<script src="comun.js?v=15"></script>
-<script src="inicio.js?v=15"></script>
+<script src="datos.js?v=17"></script>
+<script src="comun.js?v=17"></script>
+<script src="inicio.js?v=17"></script>
 </body>
 </html>
