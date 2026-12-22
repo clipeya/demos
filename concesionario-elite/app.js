@@ -60,15 +60,17 @@ const recSec = $('#recorrido');
 addEventListener('scroll', () => $('header').classList.toggle('solido', scrollY > recSec.offsetTop + recSec.offsetHeight - innerHeight * 1.1), {passive: true});
 
 /* sin movimiento: todo quieto y visible */
-if (quieto || !window.gsap){ raiz.classList.add('quieto'); $$('.rec-txt').forEach(p => p.classList.add('on')); }
-else { arrancar(); recorrido(); }
+// el recorrido lo mueve el propio usuario con el dedo: va siempre (también con «reducir movimiento»)
+recorrido();
+if (quieto || !window.gsap) raiz.classList.add('quieto');
+else arrancar();
 
 /* recorrido: vídeo de 24 fps (vuelta entera → maletero → puertas → interior) que avanza y retrocede con el scroll.
    El vídeo se baja entero a memoria (blob) para que saltar de un punto a otro sea instantáneo; la gráfica lo decodifica. */
 function recorrido(){
   const sec = $('#recorrido'), v = $('#rec-video'), prog = $('#rec-prog');
   const txts = $$('.rec-txt').map(el => ({el, a: +el.dataset.a, b: +el.dataset.b}));
-  const src = `rec/${movil ? 'm' : 'd'}.mp4?v=4`;
+  const src = `rec/${movil ? 'm' : 'd'}.mp4?v=5`;
   v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
   let listo = false, tVis = 0, dur = 55.25;
   const arranca = () => {
@@ -77,9 +79,19 @@ function recorrido(){
     const p = v.play(); if (p && p.then) p.then(() => { v.pause(); v.currentTime = tVis; }).catch(() => {});
   };
   v.addEventListener('loadeddata', arranca, {once: true});
+  v.addEventListener('loadedmetadata', () => { dur = v.duration || dur; listo = true; }, {once: true});
   fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); })
-    .then(b => { v.src = URL.createObjectURL(b); })
-    .catch(() => { v.src = src; });
+    .then(b => { v.src = URL.createObjectURL(b); v.load(); })
+    .catch(() => { v.src = src; v.load(); });
+  // iPhone en ahorro de batería no carga el vídeo hasta que se toca la pantalla: al primer toque, lo despierta
+  const despierta = () => {
+    if (!v.src) return;
+    if (v.readyState < 2) v.load();
+    const p = v.play(); if (p && p.then) p.then(() => { v.pause(); v.currentTime = tVis; }).catch(() => {});
+  };
+  ['touchstart', 'touchend', 'pointerdown', 'click'].forEach(ev => addEventListener(ev, despierta, {passive: true, once: true}));
+  // si en 8 s no ha cargado desde memoria, se pide directo a la red
+  setTimeout(() => { if (!listo && v.src.startsWith('blob')){ v.src = src; v.load(); } }, 8000);
 
   const avance = () => clamp((scrollY - sec.offsetTop) / Math.max(1, sec.offsetHeight - innerHeight));
   let visible = true;
@@ -96,7 +108,7 @@ function recorrido(){
     txts.forEach(x => x.el.classList.toggle('on', pv >= x.a && pv < x.b));
   }
   requestAnimationFrame(bucle);
-  window.__rec = {salta(p){ scrollTo(0, sec.offsetTop + p * (sec.offsetHeight - innerHeight)); tVis = p * dur; }, listos: () => (listo ? 'video listo ' : 'cargando ') + (v.currentSrc.startsWith('blob') ? 'blob' : 'red')};
+  window.__rec = {salta(p){ scrollTo(0, sec.offsetTop + p * (sec.offsetHeight - innerHeight)); tVis = p * dur; }, listos: () => (listo ? 'video listo ' : 'cargando ') + v.readyState + ' ' + (v.currentSrc.startsWith('blob') ? 'blob' : 'red')};
 }
 
 function arrancar(){
