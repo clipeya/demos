@@ -340,3 +340,96 @@ footer{border-top:1px solid var(--linea);padding:40px var(--px) calc(40px + env(
   .filtros{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start}
   .f-barra{max-width:560px}
 }
+
+/* ===== v20 (23-dic): hero de coches que pasan, visor 3D, tarjetas simples, ficha con precio antes de las miniaturas ===== */
+.hero{position:relative;background:#050506;padding-top:var(--cab);overflow:hidden}
+.h-pista{position:relative;aspect-ratio:16/10;overflow:hidden;background:#050506}
+.h-pista::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,#050506,rgba(5,5,6,0));pointer-events:none}
+.h-coche{position:absolute;inset:0;opacity:0;transform:translateX(14%);transition:opacity .9s var(--e),transform 1.2s var(--e)}
+.h-coche.on{opacity:1;transform:none}
+.h-coche.sale{opacity:0;transform:translateX(-14%)}
+.h-coche img{width:100%;height:100%;object-fit:cover}
+.h-coche figcaption{position:absolute;left:var(--px);right:var(--px);bottom:12px;z-index:2;display:grid;gap:2px;max-width:34ch}
+.h-coche figcaption b{font:700 13px/1 var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
+.h-coche figcaption span{font-size:15px;font-weight:600;color:#fff;line-height:1.35}
+.h-txt{position:relative;padding:14px var(--px) 30px}
+.h-txt h1{font-size:clamp(32px,8.8vw,44px);max-width:13ch;margin-top:10px}
+.h-txt .rec-dato{margin-top:12px!important}
+.h-txt .rec-ctas{margin-top:16px}
+.h-puntos{display:flex;gap:6px;margin-top:20px}
+.h-punto{flex:1;min-height:36px;padding-top:10px;border-top:2px solid rgba(236,231,222,.18);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--gris);text-align:left;transition:color .3s,border-color .3s}
+.h-punto[aria-pressed=true]{border-color:var(--rojo);color:#fff}
+@media(prefers-reduced-motion:reduce){.h-coche{transition:none}}
+@media(max-width:899px){.h-txt .rec-ctas{display:grid;grid-template-columns:1fr 1fr;width:100%}.h-txt .rec-ctas .boton{min-height:48px;padding:0 10px;font-size:14px}}
+@media(min-width:900px){
+  .hero{min-height:min(100svh,900px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}
+  .h-pista{order:2;aspect-ratio:16/10;margin-right:calc(-1 * var(--px) / 2)}
+  .h-pista::after{inset:0 auto 0 0;width:26%;height:auto;background:linear-gradient(to right,#050506,rgba(5,5,6,0))}
+  .h-txt{order:1;padding:40px 0 40px var(--px)}
+  .h-txt h1{font-size:clamp(44px,4.6vw,72px)}
+  .h-coche figcaption{left:auto;right:28px;bottom:28px;text-align:right}
+  .h-coche figcaption span{font-size:17px}
+}
+/* carrusel: tarjetas enteras, sin asomar texto cortado de la siguiente */
+.carrusel{grid-auto-columns:100%}
+@media(min-width:700px){.carrusel{grid-auto-columns:calc((100% - 14px) / 2)}}
+@media(min-width:1100px){.carrusel{grid-auto-columns:calc((100% - 28px) / 3)}}
+.lleg-t b{font-size:22px;line-height:1.05;overflow-wrap:anywhere}
+/* tarjetas: con ficha completa / simples con WhatsApp */
+.t-simple{display:block}
+.t-mas{padding:0 20px 18px;font-size:13px;font-weight:700;color:var(--hueso)}.t-mas span::after{content:" →";color:var(--rojo)}
+.t-wa{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 20px 20px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(236,231,222,.25);font-size:14px;font-weight:700;text-decoration:none;color:var(--hueso)}
+.t-wa:hover{background:rgba(236,231,222,.08)}
+.tarjeta:not(.con-ficha):hover{transform:none}
+.tarjeta:not(.con-ficha):hover figure img{transform:none}
+/* contacto visible */
+.vis-con{display:grid;gap:4px;margin-top:10px;font-size:16px;color:var(--suave)}.vis-con b{color:var(--hueso)}
+.pie-t{color:var(--suave);font-size:15px;min-height:32px;display:flex;align-items:center}
+.pie-demo b{color:var(--hueso)}
+.form-nota{font-size:13px;color:var(--gris)}
+/* ficha: foto, precio y botón; luego las miniaturas */
+.fi-top{grid-template-areas:"g" "r" "m"}
+.galeria{grid-area:g}.fi-res{grid-area:r}.fi-top>.g-mins{grid-area:m}
+@media(max-width:899px){.fi-top>.g-mins{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:96px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.fi-top>.g-mins::-webkit-scrollbar{display:none}}
+@media(min-width:900px){.fi-top{grid-template-areas:"g r" "m r";row-gap:10px}}
+/* visor 3D: en la página solo póster y botón (no toca el scroll); al abrir, capa a pantalla completa */
+.v3d{margin-top:clamp(36px,6vw,64px)}
+.v3d-cab{display:grid;gap:8px;margin-bottom:16px}.v3d-cab h2{font-size:clamp(32px,5vw,52px)}.v3d-cab p:not(.kick){color:var(--suave);max-width:60ch}
+.v3d-abrir{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0e0e10;box-shadow:0 0 0 1px var(--linea)}
+.v3d-abrir img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+.v3d-abrir:hover img{transform:scale(1.03)}
+.v3d-boton{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--hueso);color:#0b0b0c;font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.v3d-boton::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-left-color:transparent}
+.v3d-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:14px}
+.v3d-chip{min-height:40px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(236,231,222,.18);font-size:14px;font-weight:600;color:var(--suave)}
+.v3d-chip:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(236,231,222,.4)}
+.v3d-cred{margin-top:10px;font-size:12px;color:var(--gris)}
+html.v3d-on{overflow:hidden}
+.v3d-capa{position:fixed;inset:0;z-index:200;background:#060607}
+.v3d-escena{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden}
+.v3d-escena:active{cursor:grabbing}
+.v3d-escena canvas{display:block;width:100%;height:100%}
+.v3d-sec{position:absolute;max-width:none;transform-origin:center;user-select:none;-webkit-user-select:none;pointer-events:none;filter:brightness(1.08)}
+.v3d-puntos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.v3d-p{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;margin:-11px 0 0 -11px;pointer-events:auto;will-change:transform}
+.v3d-p-d{width:22px;height:22px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 6px rgba(200,16,46,.28),0 0 0 1px rgba(255,255,255,.5) inset;flex:none}
+.v3d-p-t{padding:5px 11px;border-radius:999px;background:rgba(11,11,12,.85);font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.v3d-salir{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--hueso);color:#0b0b0c;font-weight:800;font-size:15px}
+.v3d-salir span{font-size:22px;line-height:1}
+.v3d-pista{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;font-size:13px;font-weight:600;color:var(--suave);pointer-events:none}
+.v3d-carga{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--suave);pointer-events:none}
+.v3d-carga.mal{color:#fff;pointer-events:auto}
+.v3d-det{position:absolute;left:12px;right:12px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:3;max-width:520px;margin:0 auto;display:grid;border-radius:16px;overflow:hidden;background:var(--tarj);box-shadow:0 0 0 1px var(--linea),0 20px 60px rgba(0,0,0,.6)}
+.v3d-det img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.v3d-det>div{padding:14px 52px 16px 16px;display:grid;gap:4px}.v3d-det b{font:700 22px/1 var(--tit);text-transform:uppercase}.v3d-det p{color:var(--suave);font-size:15px}
+.v3d-det-c{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:rgba(11,11,12,.8);color:#fff;font-size:24px;line-height:1}
+@media(min-width:900px){.v3d-det{left:24px;right:auto;bottom:24px;grid-template-columns:260px 1fr;max-width:640px}.v3d-det img{height:100%}.v3d-det-c{top:auto;bottom:10px}}
+@media(max-width:899px){.h-pista{aspect-ratio:4/3}.h-coche img{object-position:50% 55%}}
+.h-coche figcaption{opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.h-coche.on figcaption{opacity:1;transform:none;transition:opacity .5s .45s,transform .6s .45s var(--e)}
+.h-coche.sale{transition:opacity .55s var(--e),transform 1s var(--e)}
+@media(min-width:900px){
+  .hero{min-height:0;padding-bottom:24px}
+  .h-pista{margin-right:0}
+  .h-coche figcaption{right:var(--px);left:28%;bottom:24px;max-width:none}
+}

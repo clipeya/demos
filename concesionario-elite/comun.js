@@ -54,8 +54,8 @@ const fecha = s => new Date(s + 'T12:00').toLocaleDateString('es-ES', {weekday: 
 const MSG = {
   prueba: d => [`Hola, quiero pedir una prueba privada del ${d.coche} el ${fecha(d.dia)} a las ${d.hora}. Me llamo ${d.nombre}, contacto: ${d.contacto}.${d.nota ? ' ' + d.nota : ''}`,
                `Solicitud lista: ${d.coche}, ${fecha(d.dia)} a las ${d.hora}. Envíala por WhatsApp y te confirmamos la cita en ese chat.`],
-  tasacion: d => [`Hola, quiero tasar mi coche: ${d.marca} ${d.modelo}, ${d.anio}, ${d.km} km, ${d.combustible.toLowerCase()}, cambio ${d.cambio.toLowerCase()}. Estado: ${d.estado.toLowerCase()}. Libro: ${d.libro.toLowerCase()}. CP ${d.cp}. ${d.parte === 'Sí' ? 'Lo dejaría como parte de pago.' : 'Solo quiero venderlo.'} Me llamo ${d.nombre}, contacto: ${d.contacto}.`,
-                  `Tasación lista: ${d.marca} ${d.modelo} de ${d.anio}. Envíala por WhatsApp; te pediremos 4 fotos y te damos la horquilla en el día.`],
+  tasacion: d => [`Hola, quiero tasar mi coche: ${d.coche}, ${d.anio}, ${d.km} km. Me llamo ${d.nombre}, contacto: ${d.contacto}.`,
+                  `Tasación lista: ${d.coche} de ${d.anio}. Envíala por WhatsApp y te damos la horquilla en el día.`],
   alerta: d => [`Hola, avisadme si entra un ${d.busca}${d.pres ? ', presupuesto ' + d.pres.toLowerCase() : ''}${d.anio ? ', del ' + d.anio + ' o más nuevo' : ''}. Me llamo ${d.nombre}, contacto: ${d.contacto}.`,
                 `Alerta lista: ${d.busca}. Envíala por WhatsApp y te escribimos en cuanto entre una unidad así, antes de publicarla.`]
 };
