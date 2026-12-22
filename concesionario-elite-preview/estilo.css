@@ -31,7 +31,7 @@ img{display:block;max-width:100%;height:auto}
 
 /* cabecera: transparente arriba, con fondo y desenfoque en cuanto hay scroll; nunca tapa titulares (todo deja --cab de margen) */
 header{position:fixed;z-index:40;left:0;right:0;top:0;height:calc(var(--cab) + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:env(safe-area-inset-top) var(--px) 0;background:linear-gradient(to bottom,rgba(5,5,6,.75),rgba(5,5,6,0));transition:background .35s,box-shadow .35s}
-header.solido,header.abierto{background:rgba(11,11,12,.82);-webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px);box-shadow:0 1px 0 var(--linea)}
+header.solido,header.abierto{background:rgba(11,11,12,.97);-webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px);box-shadow:0 1px 0 var(--linea)}
 .marca{display:flex;flex-direction:column;text-decoration:none;line-height:1;flex:none}
 .marca .m,.pie-m .m{font:400 15px/1 var(--logo);letter-spacing:.3em}
 .marca .s{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);margin-top:6px}
@@ -309,3 +309,34 @@ footer{border-top:1px solid var(--linea);padding:40px var(--px) calc(40px + env(
 @media(min-width:700px){.pie-in{grid-template-columns:1.4fr 1fr 1fr 1fr!important}.pie-l,.pie-demo{grid-column:1/-1}.fundador{grid-template-columns:minmax(220px,320px) 1fr}}
 @media(min-width:900px){.carrusel{grid-auto-columns:calc((100% - 28px)/3)}}
 .vis-dir{font-size:18px;font-weight:600;color:var(--hueso)}
+
+/* v18: filtros con controles propios; en móvil plegados tras «Filtrar» */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.filtros-c{margin-bottom:24px;display:grid;gap:12px}
+.f-barra{display:flex;gap:10px}
+.f-barra .f-busca{flex:1;display:block}
+.f-barra input{width:100%;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(236,231,222,.16);background:#0e0e10;font-size:16px;color:var(--hueso)}
+.f-barra input::placeholder{color:#7d7870}
+.f-abrir{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(236,231,222,.3);font-weight:700;color:var(--hueso)}
+.f-abrir[aria-expanded=true]{background:var(--hueso);color:var(--bg)}
+.f-n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--rojo);color:#fff;font-size:12px}
+.filtros{display:none!important;grid-template-columns:1fr!important;gap:16px!important;margin:0!important;padding:18px;border-radius:18px;background:var(--tarj);box-shadow:0 0 0 1px var(--linea)}
+.filtros.abierto{display:grid!important}
+.f-grupo{display:grid;gap:8px}
+.f-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(236,231,222,.18);font-size:14px;font-weight:600;color:var(--suave);transition:background .2s,color .2s,box-shadow .2s}
+.chip:hover{box-shadow:inset 0 0 0 1px rgba(236,231,222,.4);color:#fff}
+.chip[aria-pressed=true]{background:var(--hueso);color:var(--bg);box-shadow:none}
+.f-sw{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;font-weight:600;color:var(--suave);justify-self:start}
+.f-sw-t{position:relative;width:44px;height:26px;border-radius:999px;background:var(--grafito);transition:background .2s}
+.f-sw-t:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--hueso);transition:transform .25s var(--e)}
+.f-sw[aria-checked=true] .f-sw-t{background:var(--rojo)}.f-sw[aria-checked=true] .f-sw-t:after{transform:translateX(18px)}
+.f-pie{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding-top:6px;border-top:1px solid var(--linea)}
+.f-pie .boton{min-height:48px;padding:0 14px}
+.fi-ref{font-size:13px;color:var(--gris)}
+@media(min-width:900px){
+  .f-abrir,.f-pie{display:none!important}
+  .filtros{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start}
+  .f-barra{max-width:560px}
+}
