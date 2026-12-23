@@ -13,7 +13,7 @@ const {$, $$} = window.NC;
   const ver = matchMedia('(max-width: 699px)').matches ? 'v' : 'h', F = JSON.parse(sec.dataset.frames)[ver], cfg = JSON.parse(capa.dataset.pistas).versiones[ver];
   const N = F.n, img = new Array(N), listo = new Array(N).fill(false);
   const carga = i => new Promise(ok => { const im = new Image(); im.decoding = 'async';
-    im.onload = () => { img[i] = im; listo[i] = true; ok(); }; im.onerror = ok; im.src = F.ruta.replace('{n}', String(i).padStart(2, '0')); });
+    im.onload = () => { img[i] = im; listo[i] = true; ok(); }; im.onerror = ok; im.src = F.ruta.replace('{n}', String(i).padStart(3, '0')); });
   /* orden de carga: primero uno de cada 4, luego los pares, luego el resto (se puede avanzar enseguida) */
   const orden = [...Array(N).keys()].sort((a, b) => (a % 4 ? (a % 2 ? 2 : 1) : 0) - (b % 4 ? (b % 2 ? 2 : 1) : 0) || a - b);
   (async () => { await carga(0); sec.classList.add('vivo'); for (let k = 1; k < orden.length; k += 4) await Promise.all(orden.slice(k, k + 4).map(carga)); })();
@@ -38,7 +38,7 @@ const {$, $$} = window.NC;
     const dt = Math.min(.1, (t - prev) / 1000); prev = t;
     if (!visible || !sec.classList.contains('vivo')) return;
     if (t - ultimoScroll > 1200) auto += dt * 2.6;            // sin deslizar: avance lento (fotogramas por segundo)
-    const objetivo = auto + recorrido() * N * 1.6;            // deslizar todo el hero = algo más de una vuelta
+    const objetivo = auto + recorrido() * N;                  // deslizar todo el hero = una vuelta al showroom
     f += (objetivo - f) * Math.min(1, dt * 7);               // suavizado: sin tirones
     const pos = ((f % N) + N) % N, i = Math.floor(pos), fr = pos - i, a0 = cerca(i), j = (i + 1) % N;
     if (a0 < 0) return;
@@ -54,7 +54,7 @@ const {$, $$} = window.NC;
       const xc = dx + q[1] * cfg.ancho * k, y = dy + q[2] * cfg.alto * k, w = a.offsetWidth, h = a.offsetHeight, m = w / 2 + 8;
       if (xc < 0 || xc > W) return esconde();
       const x = Math.max(m, Math.min(W - m, xc)), r = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
-      if (choca(r)) return esconde();
+      if (Math.abs(x - xc) > 40 || choca(r)) return esconde();  // nunca despegado de su coche
       ocupado.push(r); a.style.opacity = q[3]; a.style.pointerEvents = q[3] < .5 ? 'none' : 'auto';
       a.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
     });
