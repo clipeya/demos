@@ -8,7 +8,7 @@ from urllib.parse import quote
 BASE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(BASE, 'datos.json'), encoding='utf-8'))
 N, STOCK = D['negocio'], D['stock']
-V = '26'  # versión de caché de css/js
+V = '27'  # versión de caché de css/js
 SITE = 'https://clipeya.github.io/demos/concesionario-elite/'
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -76,7 +76,7 @@ def cabecera(raiz, inicio=False):
     nav = ''.join(f'<a href="{h}{a}">{t}</a>' for t, a in enl)
     navm = ''.join(f'<a href="{h}{a}">{t}</a>' for t, a in enl + [('Prueba privada', '#prueba'), ('Opiniones', '#opiniones')])
     return f'''<header id="cab">
-  <a class="marca" href="{raiz or './'}" aria-label="{e(N["nombre"])}, inicio"><span class="m">{e(N["nombre"]).upper()}</span><span class="s">{e(N["lema"])}</span></a>
+  <a class="marca" href="{raiz or './'}" aria-label="{e(N["nombre"])}, inicio"><span class="m">{e(N["nombre"]).upper()}</span><span class="s"><i class="demo">Demo</i>{e(N["lema"])}</span></a>
   <nav class="nav-d" aria-label="Secciones">{nav}</nav>
   <div class="cab-acc">
     <a class="cta" href="{h}#prueba">Prueba privada</a>
@@ -135,9 +135,11 @@ def form_prueba(sel=None, titulo='Prueba privada', ide='prueba'):
 </form>'''
 
 def bloque_fin(precio=None):
-    f = financia(precio or 89900)
+    disp = sorted((c for c in STOCK if c['estado'] == 'disponible'), key=lambda c: c['precio'])
+    f = financia(precio or disp[0]['precio'])
     fijo = f' data-precio="{precio}"' if precio else ''
-    pre = '' if precio else f'<label>Precio del coche <output data-o="precio">{eur(f["precio"])}</output><input data-i="precio" type="range" min="30000" max="300000" step="500" value="{f["precio"]}"></label>'
+    ops = ''.join(f'<option value="{c["precio"]}"{" selected" if k == 0 else ""}>{e(nombre(c))} · {eur(c["precio"])}</option>' for k, c in enumerate(disp))
+    pre = '' if precio else f'<label>Coche del stock <output data-o="precio">{eur(f["precio"])}</output><select data-i="precio">{ops}</select></label>'
     return f'''<div class="fin" data-fin{fijo}>
   {pre}
   <label>Entrada <output data-o="entrada">{eur(f["entrada"])}</output><input data-i="entrada" type="range" min="0" max="{int((precio or 300000) * .6)}" step="500" value="{f["entrada"]}"></label>
@@ -164,7 +166,7 @@ def tarjeta(c, raiz=''):
     msg = 'Hola, me interesa el ' + nombre(c) + ' ' + str(c['anio']) + ' (' + eur(c['precio']) + '). ¿Me pasáis fotos y datos? Ref. ' + c['ref']
     pie = ('<p class="t-mas"><span>Ficha completa y visor 3D</span></p>' if ficha else
            ('' if est == 'vendido' else f'<a class="t-wa" href="{wa(msg)}" target="_blank" rel="noopener">Pedir fotos y datos por WhatsApp</a>'))
-    return f'''<article class="tarjeta est-{est}{' con-ficha' if ficha else ''}" data-marca="{e(c["marca"])}" data-tipo="{e(c["tipo"])}" data-precio="{c["precio"]}" data-anio="{c["anio"]}" data-km="{c["km"]}" data-estado="{est}" data-comb="{e(c["combustible"].split(" ")[0])}" data-caja="{e(c["caja"])}" data-texto="{e((nombre(c) + " " + c["version"] + " " + c["color"] + " " + c["tipo"]).lower())}">
+    return f'''<article id="u-{c["id"]}" class="tarjeta est-{est}{' con-ficha' if ficha else ''}" data-marca="{e(c["marca"])}" data-tipo="{e(c["tipo"])}" data-precio="{c["precio"]}" data-anio="{c["anio"]}" data-km="{c["km"]}" data-estado="{est}" data-comb="{e(c["combustible"].split(" ")[0])}" data-caja="{e(c["caja"])}" data-texto="{e((nombre(c) + " " + c["version"] + " " + c["color"] + " " + c["tipo"]).lower())}">
   {abre}
     <figure><img src="{raiz}{c["fotos"][0][0]}" width="1280" height="720" alt="{e(nombre(c))} {e(c["color"].lower())}, {e(c["fotos"][0][1].lower())}" loading="lazy"><span class="estado e-{est}">{ESTADO[est]}</span></figure>
     <div class="t-in">
@@ -182,6 +184,8 @@ def grupo(clave, titulo, opciones):
     chips = ''.join(f'<button type="button" class="chip" data-v="{e(v)}" aria-pressed="{str(i == 0).lower()}">{e(t)}</button>' for i, (v, t) in enumerate(opciones))
     return f'<div class="f-grupo" data-f="{clave}" role="group" aria-label="{e(titulo)}"><p class="f-t">{e(titulo)}</p><div class="chips">{chips}</div></div>'
 
+IMPORTMAP = '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>\n'
+
 # ---------- portada ----------
 def portada():
     marcas = sorted({c['marca'] for c in STOCK}); tipos = sorted({c['tipo'] for c in STOCK})
@@ -198,7 +202,17 @@ def portada():
     hero_caras = ''.join(caras)
     hero_puntos = ''.join(f'<button type="button" class="h-punto" aria-pressed="{str(k == 0).lower()}" aria-label="{e(t)}"><span>{e(t)}</span></button>' for k, (_, _, t, _) in enumerate(N['hero']))
     enlace = lambda c: (f'href="stock/{c["id"]}/"' if c.get('ficha') else f'href="{wa("Hola, me interesa el " + nombre(c) + " " + str(c["anio"]) + ". ¿Me pasáis fotos y datos? Ref. " + c["ref"])}" target="_blank" rel="noopener"')
-    carrusel = ''.join(f'''<a class="lleg" {enlace(c)}><img src="{c["fotos"][0][0]}" width="1600" height="900" alt="{e(nombre(c))} {e(c["color"].lower())}" loading="lazy"><span class="lleg-t"><b>{e(c["marca"])} {e(c["modelo"])}</b><span>{c["anio"]} · {num(c["km"])} km · {eur(c["precio"])}</span></span></a>''' for c in llegadas)
+    est_txt = lambda c: eur(c['precio']) if c['estado'] == 'disponible' else ESTADO[c['estado']]
+    sr = {'glb': dict(porid['ferrari-458-spider-2013']['visor']),
+          'coches': [{'n': nombre(c), 'p': est_txt(c), 'f': c['fotos'][0][0], 'h': f'stock/{c["id"]}/' if c.get('ficha') else f'#u-{c["id"]}',
+                      'glb': c.get('visor', {}).get('tipo') == 'glb'} for c in STOCK]}
+    showroom = f'''<section id="showroom" class="sec sala" aria-labelledby="sr-t">
+  <div class="sec-cab"><p class="kick">Showroom 3D</p><h2 id="sr-t">Recorre el showroom.</h2><p class="sec-sub">Avanzas por la nave y los coches del stock quedan a los lados, con su nombre y su precio. Toca uno y vas a su ficha.</p></div>
+  <div data-showroom='{e(json.dumps(sr, ensure_ascii=False))}'>
+    <button type="button" class="sr-abrir"><picture><source media="(max-width: 699px)" srcset="img/showroom_v.webp" width="900" height="1125"><img src="img/showroom.webp" width="1600" height="900" alt="Nave del showroom: pasillo con suelo de espejo y los coches del stock a los lados"></picture><span class="v3d-boton">Entrar al showroom 3D</span></button>
+  </div>
+</section>'''
+    carrusel = ''.join(f'''<a class="lleg" {enlace(c)}><span class="lleg-f"><img src="{c["fotos"][0][0]}" width="1600" height="900" alt="{e(nombre(c))} {e(c["color"].lower())}" loading="lazy"></span><span class="lleg-t"><b>{e(c["marca"])} {e(c["modelo"])}</b><span>{c["anio"]} · {num(c["km"])} km · {eur(c["precio"])}</span></span></a>''' for c in llegadas)
     F = N['fundador']
     cifras = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in N['cifras'])
     rev = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in N['revision'])
@@ -210,20 +224,23 @@ def portada():
     gt3 = STOCK[0]
     return head(f'{N["nombre"]} · Deportivos y alta gama en {N["ciudad"]}',
                 f'Deportivos y coches de alta gama revisados, con historial verificado y garantía por escrito en {N["ciudad"]}. Prueba privada con cita.',
-                '', 'img/porsche_estudio_b.webp', extra='<link rel="preload" as="image" href="img/porsche_estudio_b.webp" fetchpriority="high">\n') + f'''
+                '', 'img/porsche_estudio_b.webp', extra='<link rel="preload" as="image" href="img/porsche_estudio_b.webp" fetchpriority="high">\n' + IMPORTMAP) + f'''
 <div id="grano" aria-hidden="true"></div>
 {cabecera('', True)}
 <main id="contenido">
 <section id="hero" class="hero" aria-labelledby="inicio-t">
-  <div class="h-pista">{hero_caras}</div>
+  <div class="h-pista">{hero_caras}<p class="h-demo">Demo de Clipeya</p></div>
   <div class="h-txt" id="inicio">
     <p class="kick">Concesionario de alta gama · {e(N["ciudad"])}</p>
     <h1 id="inicio-t">Deportivos y alta gama, revisados y con garantía.</h1>
     <p class="rec-dato"><b>{disp} unidades disponibles</b> · desde {eur(desde)} · entrega en 7 días</p>
     <div class="rec-ctas"><a class="boton" href="#stock">Ver las {disp} disponibles</a><a class="boton alt" href="#prueba">Pedir prueba privada</a></div>
+    <p class="h-con"><a href="{wa("Hola, os escribo desde la web de " + N["nombre"] + ".")}" target="_blank" rel="noopener">WhatsApp</a><span>Tel. <b>{e(N["telefono_visible"])}</b></span></p>
     <div class="h-puntos" role="group" aria-label="Qué te damos">{hero_puntos}</div>
   </div>
 </section>
+
+{showroom}
 
 <section id="cifras" aria-label="{e(N["nombre"])} en cifras">
   <ul class="cifras">{cifras}</ul>
@@ -243,7 +260,7 @@ def portada():
       {grupo('tipo', 'Tipo', [('', 'Todos')] + [(t, t) for t in tipos])}
       {grupo('comb', 'Combustible', [('', 'Todos')] + [(t, t) for t in combs])}
       {grupo('caja', 'Caja', [('', 'Todas')] + [(t, t) for t in cajas])}
-      {grupo('pres', 'Presupuesto', [('', 'Cualquiera'), ('0-80000', 'Hasta 80.000 €'), ('80000-150000', '80.000-150.000 €'), ('150000-1e9', 'Más de 150.000 €')])}
+      {grupo('pres', 'Presupuesto', [('', 'Cualquiera'), ('0-100000', 'Hasta 100.000 €'), ('100000-200000', '100.000-200.000 €'), ('200000-1e9', 'Más de 200.000 €')])}
       {grupo('orden', 'Ordenar', [('', 'Destacados'), ('precio-asc', 'Precio ↑'), ('precio-desc', 'Precio ↓'), ('anio-desc', 'Más recientes'), ('km-asc', 'Menos km')])}
       <button type="button" class="f-sw" role="switch" aria-checked="true" id="f-vend"><span class="f-sw-t" aria-hidden="true"></span>Mostrar vendidos</button>
       <div class="f-pie"><button type="button" class="boton alt" id="f-limpiar">Limpiar</button><button type="button" class="boton" id="f-ver">Ver resultados</button></div>
@@ -268,7 +285,7 @@ def portada():
 </section>
 
 <section id="financiacion" class="sec dosc" aria-labelledby="fin-t">
-  <div class="sec-cab"><p class="kick">Financiación</p><h2 id="fin-t">Tu cuota, con TAE y coste total.</h2><p class="sec-sub">Mueve precio, entrada y plazo. Te la confirmamos por escrito con la entidad.</p></div>
+  <div class="sec-cab"><p class="kick">Financiación</p><h2 id="fin-t">Tu cuota, con TAE y coste total.</h2><p class="sec-sub">Elige un coche del stock y mueve entrada y plazo. Te la confirmamos por escrito con la entidad.</p></div>
   {bloque_fin()}
 </section>
 
@@ -302,7 +319,7 @@ def portada():
   <div class="sec-cab"><p class="kick">Alerta de stock</p><h2 id="al-t">Avísame si entra un…</h2><p class="sec-sub">Nos dices qué buscas y te escribimos antes de publicarlo.</p></div>
   <form class="form" data-form="alerta" novalidate>
     <label>Coche que buscas<input name="busca" required placeholder="Porsche 911 Carrera 4S, gris"></label>
-    <div class="dos"><label>Presupuesto máximo<select name="pres" required><option value="">Elige</option><option>Hasta 60.000 €</option><option>Hasta 100.000 €</option><option>Hasta 150.000 €</option><option>Hasta 250.000 €</option><option>Más de 250.000 €</option></select></label><label>Año mínimo<input name="anio" inputmode="numeric" maxlength="4" placeholder="2020"></label></div>
+    <div class="dos"><label>Presupuesto máximo<select name="pres" required><option value="">Elige</option><option>Hasta 100.000 €</option><option>Hasta 150.000 €</option><option>Hasta 200.000 €</option><option>Hasta 260.000 €</option><option>Más de 260.000 €</option></select></label><label>Año mínimo<input name="anio" inputmode="numeric" maxlength="4" placeholder="2020"></label></div>
     <div class="dos"><label>Nombre<input name="nombre" autocomplete="given-name" required></label><label>Teléfono o email<input name="contacto" autocomplete="email" inputmode="email" required placeholder="Para avisarte"></label></div>
     <button class="boton" type="submit">Crear alerta</button>
     <p class="form-ok" role="status" hidden></p>
@@ -320,10 +337,9 @@ def portada():
 </section>
 </main>
 {pie('')}
-''' + scripts('', 'inicio.js')
+''' + scripts('', 'inicio.js').replace('</body>', f'<script type="module" src="showroom.js?v={V}"></script>\n</body>')
 
 # ---------- visor 3D (misma plantilla para cualquier coche) ----------
-IMPORTMAP = '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>\n'
 def visor_html(c, raiz):
     v = c.get('visor')
     if not v: return ''
@@ -391,9 +407,9 @@ def ficha(c):
 </main>
 <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Fotos del {e(n)}">
   <button type="button" class="v-cerrar" aria-label="Cerrar">×</button>
-  <button type="button" class="v-ant" aria-label="Foto anterior">‹</button>
-  <figure><img alt="" width="1280" height="720"><figcaption></figcaption></figure>
-  <button type="button" class="v-sig" aria-label="Foto siguiente">›</button>
+  <figure><img alt="" width="1280" height="720" draggable="false"></figure>
+  <div class="v-barra"><button type="button" class="v-ant" aria-label="Foto anterior">‹</button><button type="button" class="v-zoom">Ampliar</button><button type="button" class="v-sig" aria-label="Foto siguiente">›</button></div>
+  <p class="v-pie"><span class="v-txt"></span><span class="v-ayuda">Pellizca o toca dos veces para ampliar</span></p>
 </div>
 {pie(raiz)}
 ''' + scripts(raiz, 'ficha.js').replace('</body>', f'<script type="module" src="{raiz}visor.js?v={V}"></script>\n</body>' if c.get('visor') else '</body>')

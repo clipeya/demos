@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="../../estilo.css?v=26">
+<link rel="stylesheet" href="../../estilo.css?v=27">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header id="cab">
-  <a class="marca" href="../../" aria-label="Nocturna, inicio"><span class="m">NOCTURNA</span><span class="s">Automóviles de alta gama</span></a>
+  <a class="marca" href="../../" aria-label="Nocturna, inicio"><span class="m">NOCTURNA</span><span class="s"><i class="demo">Demo</i>Automóviles de alta gama</span></a>
   <nav class="nav-d" aria-label="Secciones"><a href="../../#stock">Stock</a><a href="../../#proceso">Cómo compramos</a><a href="../../#financiacion">Financiación</a><a href="../../#tasacion">Tasación</a><a href="../../#visitanos">Visítanos</a></nav>
   <div class="cab-acc">
     <a class="cta" href="../../#prueba">Prueba privada</a>
@@ -90,9 +90,9 @@
 </main>
 <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Fotos del Ferrari 458 Spider">
   <button type="button" class="v-cerrar" aria-label="Cerrar">×</button>
-  <button type="button" class="v-ant" aria-label="Foto anterior">‹</button>
-  <figure><img alt="" width="1280" height="720"><figcaption></figcaption></figure>
-  <button type="button" class="v-sig" aria-label="Foto siguiente">›</button>
+  <figure><img alt="" width="1280" height="720" draggable="false"></figure>
+  <div class="v-barra"><button type="button" class="v-ant" aria-label="Foto anterior">‹</button><button type="button" class="v-zoom">Ampliar</button><button type="button" class="v-sig" aria-label="Foto siguiente">›</button></div>
+  <p class="v-pie"><span class="v-txt"></span><span class="v-ayuda">Pellizca o toca dos veces para ampliar</span></p>
 </div>
 <footer>
   <div class="pie-in">
@@ -104,9 +104,9 @@
     <p class="aviso pie-demo"><b>Esto es una demo de Clipeya.</b> Concesionario, unidades, precios, reseñas, cifras, equipo, teléfono, email, dirección y datos legales son de ejemplo; las fotos y el 3D son generados.</p>
   </div>
 </footer>
-<script src="../../datos.js?v=26"></script>
-<script src="../../comun.js?v=26"></script>
-<script src="../../ficha.js?v=26"></script>
-<script type="module" src="../../visor.js?v=26"></script>
+<script src="../../datos.js?v=27"></script>
+<script src="../../comun.js?v=27"></script>
+<script src="../../ficha.js?v=27"></script>
+<script type="module" src="../../visor.js?v=27"></script>
 </body>
 </html>

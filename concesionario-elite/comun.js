@@ -7,9 +7,9 @@ const pct = v => v.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFra
 const wa = msg => `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(msg)}`;
 window.NC = {$, $$, eur, pct, wa};
 
-/* cabecera: fondo con desenfoque en cuanto hay scroll (y siempre fuera de la portada) */
-const cab = $('#cab'), portada = !!$('#recorrido');
-const pinta = () => cab.classList.toggle('solido', !portada || scrollY > 8);
+/* cabecera: siempre opaca (nada se lee a través) */
+const cab = $('#cab');
+const pinta = () => cab.classList.add('solido');
 addEventListener('scroll', pinta, {passive: true}); pinta();
 
 /* menú móvil */
@@ -44,7 +44,10 @@ $$('[data-fin]').forEach(b => {
     o('comision').textContent = eur(f.com, 2); o('total').textContent = eur(f.total, 2); o('coste').textContent = eur(f.coste, 2); o('plazos').textContent = eur(f.plazos, 2);
     $$('input[type=range]', b).forEach(r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
   }
-  $$('input', b).forEach(r => r.addEventListener('input', calc)); calc();
+  $$('input', b).forEach(r => r.addEventListener('input', calc));
+  /* al cambiar de coche, la entrada vuelve al 20 % de su precio */
+  $$('select', b).forEach(r => r.addEventListener('change', () => { const ent = i('entrada'); ent.max = Math.round(+r.value * .6 / 500) * 500; ent.value = Math.round(+r.value * N.financiacion.entrada_pct / 100 / 500) * 500; calc(); }));
+  calc();
 });
 
 /* formularios: validan, enseñan la confirmación y abren WhatsApp con el mensaje ya escrito */

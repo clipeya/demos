@@ -4,7 +4,7 @@
    En la página solo hay un póster y un botón: el scroll del móvil no se toca hasta que la persona abre el visor. */
 const TRES = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 let libs = null;
-async function cargaTres(){
+export async function cargaTres(){
   if (libs) return libs;
   const [T, {OrbitControls}, {GLTFLoader}, {DRACOLoader}, {RoomEnvironment}, {Reflector}] = await Promise.all([
     import('three'),
@@ -23,6 +23,29 @@ function fondo(T){
   r.addColorStop(0, '#3a3c42'); r.addColorStop(.45, '#1b1c20'); r.addColorStop(1, '#060607');
   g.fillStyle = r; g.fillRect(0, 0, 1024, 576);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+}
+
+/* carga el modelo y le pone los acabados de la unidad (lo usan el visor de la ficha y el showroom de la portada) */
+export async function cargaCoche(cfg){
+  const {T, GLTFLoader, DRACOLoader} = await cargaTres();
+  const draco = new DRACOLoader(); draco.setDecoderPath(TRES + 'examples/jsm/libs/draco/gltf/');
+  const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+  const gltf = await loader.loadAsync(cfg.modelo);
+  const coche = gltf.scene.children[0];
+  const pintura = new T.MeshPhysicalMaterial({color: cfg.color, metalness: .55, roughness: .32, clearcoat: 1, clearcoatRoughness: .04});
+  const llanta = new T.MeshStandardMaterial({color: cfg.llanta, metalness: 1, roughness: .38});
+  const cristal = new T.MeshPhysicalMaterial({color: 0x9aa3ad, metalness: .2, roughness: 0, transmission: .92, transparent: true, opacity: .55});
+  coche.getObjectByName('body').material = pintura;
+  ['rim_fl', 'rim_fr', 'rim_rr', 'rim_rl'].forEach(n => coche.getObjectByName(n)?.traverse(o => { if (o.isMesh) o.material = llanta; }));
+  const g = coche.getObjectByName('glass'); if (g) g.material = cristal;
+  /* acabados del modelo original (gris claro de maqueta) -> los de la unidad: interior negro, plásticos y carbono oscuros */
+  const acabado = Object.assign({Carpet: 0x1c1c1e, Interior_light: 0x2e2e31, Interior_dark: 0x161618, Leather: 0x242427, Carbon_Fiber: 0x151517, plastic_gray: 0x141416, Tires: 0x0d0d0e}, cfg.acabados || {});
+  coche.traverse(o => { if (o.isMesh && acabado[o.material.name] != null){ o.material = o.material.clone(); o.material.color.setHex(acabado[o.material.name]); o.material.envMapIntensity = .5; } });
+  if (cfg.sombra){
+    const s = new T.Mesh(new T.PlaneGeometry(.655 * 4, 1.3 * 4), new T.MeshBasicMaterial({map: new T.TextureLoader().load(cfg.sombra), blending: T.MultiplyBlending, toneMapped: false, transparent: true}));
+    s.rotation.x = -Math.PI / 2; s.position.y = .002; s.renderOrder = 2; coche.add(s);
+  }
+  return {coche, draco};
 }
 
 /* escena del modelo: la misma para el visor y para las fotos de la ficha (así coinciden siempre) */
@@ -48,23 +71,7 @@ export async function escenaGLB(lienzo, cfg, {foto = false} = {}){
   Object.assign(controls, {enableDamping: true, dampingFactor: .08, enablePan: false, rotateSpeed: .55, zoomSpeed: .6,
     minDistance: cfg.dmin || 3.4, maxDistance: cfg.dmax || 8.5, maxPolarAngle: T.MathUtils.degToRad(86), minPolarAngle: T.MathUtils.degToRad(20)});
   controls.update();
-  const draco = new DRACOLoader(); draco.setDecoderPath(TRES + 'examples/jsm/libs/draco/gltf/');
-  const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
-  const gltf = await loader.loadAsync(cfg.modelo);
-  const coche = gltf.scene.children[0];
-  const pintura = new T.MeshPhysicalMaterial({color: cfg.color, metalness: .55, roughness: .32, clearcoat: 1, clearcoatRoughness: .04});
-  const llanta = new T.MeshStandardMaterial({color: cfg.llanta, metalness: 1, roughness: .38});
-  const cristal = new T.MeshPhysicalMaterial({color: 0x9aa3ad, metalness: .2, roughness: 0, transmission: .92, transparent: true, opacity: .55});
-  coche.getObjectByName('body').material = pintura;
-  ['rim_fl', 'rim_fr', 'rim_rr', 'rim_rl'].forEach(n => coche.getObjectByName(n)?.traverse(o => { if (o.isMesh) o.material = llanta; }));
-  const g = coche.getObjectByName('glass'); if (g) g.material = cristal;
-  /* acabados del modelo original (gris claro de maqueta) -> los de la unidad: interior negro, plásticos y carbono oscuros */
-  const acabado = Object.assign({Carpet: 0x1c1c1e, Interior_light: 0x2e2e31, Interior_dark: 0x161618, Leather: 0x242427, Carbon_Fiber: 0x151517, plastic_gray: 0x141416, Tires: 0x0d0d0e}, cfg.acabados || {});
-  coche.traverse(o => { if (o.isMesh && acabado[o.material.name] != null){ o.material = o.material.clone(); o.material.color.setHex(acabado[o.material.name]); o.material.envMapIntensity = .5; } });
-  if (cfg.sombra){
-    const s = new T.Mesh(new T.PlaneGeometry(.655 * 4, 1.3 * 4), new T.MeshBasicMaterial({map: new T.TextureLoader().load(cfg.sombra), blending: T.MultiplyBlending, toneMapped: false, transparent: true}));
-    s.rotation.x = -Math.PI / 2; s.position.y = .002; s.renderOrder = 2; coche.add(s);
-  }
+  const {coche, draco} = await cargaCoche(cfg);
   scene.add(coche);
   /* en pantallas verticales se abre el ángulo para que el coche quepa de lado a lado (mismo ancho visible que en 16:9) */
   const fov0 = cfg.fov || 32, ancho = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(fov0) / 2) * 16 / 9);
@@ -77,14 +84,15 @@ export async function escenaGLB(lienzo, cfg, {foto = false} = {}){
 
 /* ---------- interfaz común (póster en la página, capa a pantalla completa al abrir) ---------- */
 const capa = document.createElement('div');
+const conVisor = !!document.querySelector('[data-visor]');
 capa.className = 'v3d-capa'; capa.hidden = true;
 capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-modal', 'true');
 capa.innerHTML = `<div class="v3d-escena"></div><div class="v3d-puntos"></div>
-  <p class="v3d-pista">Arrastra para girar · pellizca o usa la rueda para ampliar</p>
+  <p class="v3d-pista">Gira sola: arrastra para girarla tú · pellizca o usa la rueda para ampliar</p>
   <button type="button" class="v3d-salir">Salir del visor <span aria-hidden="true">×</span></button>
   <div class="v3d-carga" role="status">Cargando el visor…</div>
   <div class="v3d-det" hidden><img alt="" width="1280" height="720"><div><b></b><p></p></div><button type="button" class="v3d-det-c" aria-label="Cerrar el detalle">×</button></div>`;
-document.body.append(capa);
+if (conVisor) document.body.append(capa);
 const $ = s => capa.querySelector(s), escena = $('.v3d-escena'), puntosC = $('.v3d-puntos'), carga = $('.v3d-carga'), det = $('.v3d-det');
 let activo = null, volverA = null;
 
@@ -135,8 +143,17 @@ async function abreGLB(cfg){
   const lienzo = document.createElement('canvas'); escena.append(lienzo);
   const s = await escenaGLB(lienzo, cfg);
   const {T, camera, controls} = s, botones = puntosDom(cfg), v = new T.Vector3(), n = new T.Vector3(), aCam = new T.Vector3();
-  const ajusta = () => s.tam(escena.clientWidth, escena.clientHeight);
+  /* encuadre: la distancia se calcula para que el coche entero (unos 5,5 m de lado a lado en tres cuartos) quepa en cualquier pantalla */
+  const dir0 = camera.position.clone().sub(controls.target).normalize(), d0 = camera.position.distanceTo(controls.target);
+  let tocado = false;
+  const ajusta = () => { s.tam(escena.clientWidth, escena.clientHeight);
+    const hf = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(camera.fov) / 2) * camera.aspect), d = Math.max(d0, 3 / Math.tan(hf / 2));
+    controls.maxDistance = Math.max(cfg.dmax || 9, d * 1.15);
+    if (!tocado) camera.position.copy(controls.target).addScaledVector(dir0, d); };
   const ro = new ResizeObserver(ajusta); ro.observe(escena); ajusta();
+  /* gira solo hasta que la persona lo toca: así se ve desde el primer segundo que es 3D */
+  Object.assign(controls, {autoRotate: true, autoRotateSpeed: -.7});
+  controls.addEventListener('start', () => { tocado = true; controls.autoRotate = false; });
   let vivo = true, anim = null;
   (function bucle(){
     if (!vivo) return;
@@ -152,7 +169,7 @@ async function abreGLB(cfg){
     requestAnimationFrame(bucle);
   })();
   return {
-    ir(i){ const p = cfg.puntos[i]; anim = {t0: performance.now(), de: camera.position.clone(), a: new T.Vector3(...p.vista)}; setTimeout(() => detalle(p), 750); },
+    ir(i){ tocado = true; controls.autoRotate = false; const p = cfg.puntos[i]; anim = {t0: performance.now(), de: camera.position.clone(), a: new T.Vector3(...p.vista)}; setTimeout(() => detalle(p), 750); },
     parar(){ vivo = false; ro.disconnect(); s.controls.dispose(); s.cerrar(); }
   };
 }
@@ -169,8 +186,8 @@ async function abreSecuencia(cfg){
   const pinta = async () => {
     const i = Math.round(pos);
     const src = await carga1(i).catch(() => null); if (src && Math.round(pos) === i) img.src = src;
-    /* el coche ocupa el 60 % central del fotograma: en vertical se amplía hasta llenar el ancho (se recortan los lados vacíos) */
-    const W = escena.clientWidth, H = escena.clientHeight, w = Math.min(Math.max(W, W / .8), Math.max(W, H * 16 / 9)) , h = w * 9 / 16, x0 = (W - w) / 2, y0 = (H - h) / 2;
+    /* el coche ocupa el 60 % central del fotograma: se ajusta al ancho para que se vea entero en cualquier pantalla */
+    const W = escena.clientWidth, H = escena.clientHeight, w = Math.min(W / .92, H * 16 / 9) , h = w * 9 / 16, x0 = (W - w) / 2, y0 = (H - h) / 2;
     Object.assign(img.style, {width: w + 'px', height: h + 'px', left: x0 + 'px', top: y0 + 'px', transform: `translate(${ox}px, ${oy}px) scale(${zoom})`});
     cfg.puntos.forEach((p, k) => {
       const b = botones[k], cerca = Math.abs(i - p.f) <= 2 && zoom < 1.2;
@@ -198,8 +215,15 @@ async function abreSecuencia(cfg){
   const teclas = e => { if (e.key === 'ArrowLeft') fija(pos - 1); if (e.key === 'ArrowRight') fija(pos + 1); };
   addEventListener('keydown', teclas);
   pinta();
+  /* da la vuelta sola (ida y vuelta, son unos 315°) hasta que la persona toca: los 4 puntos aparecen al pasar por su ángulo */
+  let auto = true, sentido = 1;
+  const paraAuto = () => { auto = false; };
+  escena.addEventListener('pointerdown', paraAuto); escena.addEventListener('wheel', paraAuto);
+  (function gira(){ if (!vivo || !auto) return; const cerca = cfg.puntos.some(q => Math.abs(pos - q.f) < 2.5); let p = pos + sentido * (cerca ? .05 : .22);
+    if (p >= total - 1 || p <= 0){ sentido = -sentido; p = Math.max(0, Math.min(total - 1, p)); }
+    fija(p); requestAnimationFrame(gira); })();
   return {
-    ir(k){ const p = cfg.puntos[k], de = pos, t0 = performance.now(); zoom = 1; ox = oy = 0;
+    ir(k){ auto = false; const p = cfg.puntos[k], de = pos, t0 = performance.now(); zoom = 1; ox = oy = 0;
       (function paso(){ const q = Math.min(1, (performance.now() - t0) / 600); fija(de + (p.f - de) * (1 - Math.pow(1 - q, 3))); if (q < 1 && vivo) requestAnimationFrame(paso); else setTimeout(() => detalle(p), 120); })(); },
     parar(){ vivo = false; removeEventListener('keydown', teclas); }
   };
