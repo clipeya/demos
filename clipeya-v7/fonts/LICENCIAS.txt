@@ -1,0 +1,4 @@
+Instrument Serif (Rodrigo Fuenzalida, Jordan Egstad) y Geist / Geist Mono (Vercel): SIL Open Font License 1.1.
+Descargadas de fontsource (Google Fonts) el 29-nov; se sirven en local, sin CDN.
+
+Archivo (Omnibus-Type, Google Fonts), variable wght 100-900 / wdth 62-125, SIL Open Font License 1.1. Copia local de ENTREGAS_28NOV_CLIPEYA/DEMO_AUTO_LESSEPS/recursos (29-nov, V5 vuelta 2).

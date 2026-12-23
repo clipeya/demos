@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clipeya · Tu web, tu tienda y lo que te trae clientes</title>
+<meta name="description" content="Montamos webs, tiendas y sistemas para negocios que trabajan bien y quieren que se note.">
+<meta property="og:title" content="Clipeya · Tu web, tu tienda y lo que te trae clientes">
+<meta property="og:description" content="Montamos webs, tiendas y sistemas para negocios que trabajan bien y quieren que se note.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="img/logo.svg">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-300.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="estilo.css?v=39">
+<script>document.documentElement.classList.add('js','monta');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('cargado')){h.classList.remove('monta');h.classList.add('cargado')}},4000)</script>
+<link rel="stylesheet" href="c.css?v=39">
+<script>window.GAL={"obras": {"nocturna": {"src": "obras/nocturna.webp", "video": "obras/nocturna.mp4", "soloFoco": false}, "nolessia": {"src": "obras/nolessia.webp", "video": "obras/nolessia.mp4", "soloFoco": true}, "cobari": {"src": "obras/cobari.webp", "video": "obras/cobari.mp4", "soloFoco": true}, "john": {"src": "obras/john.webp", "video": "obras/john.mp4", "soloFoco": false}, "softb": {"src": "obras/softb.webp", "video": "obras/softb.mp4", "soloFoco": true}, "crm": {"src": "media/crm_pc_poster.webp", "video": "media/crm_pc.mp4", "soloFoco": true}, "john2": {"src": "obras/john2.webp", "de": "john"}, "cobari2": {"src": "obras/cobari2.webp", "de": "cobari"}, "nocturna2": {"src": "obras/nocturna2.webp", "de": "nocturna"}, "softb2": {"src": "obras/softb2.webp", "de": "softb"}, "nolessia2": {"src": "obras/nolessia2.webp", "de": "nolessia"}, "cobari_servicios": {"src": "obras/cobari_servicios.webp", "de": "cobari"}}, "filaA": ["nolessia", "nocturna", "john", "softb", "cobari", "crm", "hueco"], "filaB": ["softb2", "nolessia2", "john2", "cobari2", "nocturna2", "nolessia", "cobari_servicios"], "tunel": ["nocturna", "john2", "nolessia", "softb", "cobari2", "crm", "nolessia2", "nocturna2"], "suelo": 0.32, "pc": [[0, 3, 4.5], [0, 2.2, 0]], "movil": [[0, 3, 4.5], [0, 1.9, 0]]}</script>
+</head>
+<body>
+<a class="saltar" href="#inicio">Saltar al contenido</a>
+
+<!-- Fondo fijo: negro cálido y burdeos con luz rosa y oro, grano y viñeta. Encima, el lienzo 3D (si el equipo puede) -->
+<div class="cielo" aria-hidden="true"><i class="g g1"></i><i class="g g2"></i><i class="g g3"></i><i class="g g4"></i></div>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+
+<!-- Carga: anillo de 12 agentes, contador y pastillas (calco del reel DgSvGphgqiP) -->
+<div class="carga" role="status" aria-live="polite">
+  <div class="anillo" aria-hidden="true"><svg class="cur-ico" viewBox="0 0 16 20"><path d="M1 1v15.5l4.2-3.9 2.7 6.2 2.6-1.1-2.7-6.1H14z"/></svg></div>
+  <p class="carga-num"><span id="pct">0</span><small>%</small></p>
+  <p class="carga-txt">MONTANDO LA PÁGINA <span id="pct-ag">00</span>/05</p>
+  <div class="carga-barra"><i id="barra"></i></div>
+  <ul class="carga-chips" aria-hidden="true"></ul>
+</div>
+
+<header class="cab">
+  <div class="caja cab-in">
+    <a class="logo" href="#inicio" aria-label="Clipeya, inicio"><svg viewBox="0 0 150 150" aria-hidden="true"><path d="M110.83 37.17A53.5 53.5 0 1 0 110.83 112.83L94.92 96.92A31 31 0 1 1 94.92 53.08Z" fill="currentColor"/><rect x="99" y="63" width="24" height="24" rx="1.5" fill="#FF4A1C"/></svg><span>Clipeya</span></a>
+    <nav class="menu" aria-label="Secciones"><a href="#nocturna">Trabajos</a><a href="#hacemos">Qué hacemos</a><a href="#como">Cómo va</a><a href="#contacto">Contacto</a></nav>
+    <a class="cab-cta" href="https://wa.me/34600235411?text=Hola%2C%20os%20cuento%20mi%20negocio%3A" target="_blank" rel="noopener">Escríbenos</a>
+    <button class="pcompleta" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="sec inicio" data-vista="arriba"><div class="caja inicio-in"><div class="inicio-txt">
+      <h1 class="nombre b"><span>Trabajas bien.</span> <span class="rosa">Que se note.</span></h1>
+      <p class="lead b">Montamos tu web, tu tienda y lo que te trae clientes. Gira, elige una pantalla y entra.</p>
+      <p class="botones b"><a class="btn btn-oro" href="https://wa.me/34600235411?text=Hola%2C%20os%20cuento%20mi%20negocio%3A" target="_blank" rel="noopener">Cuéntanos tu negocio <span class="btn-f" aria-hidden="true">↗</span></a><a class="btn btn-linea" href="#nocturna">Ver trabajos <span class="btn-f" aria-hidden="true">↓</span></a></p>
+  </div></div></section>
+  <section id="nocturna" class="sec obra" data-vista="obra:nocturna:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Concesionario · Demo</p>
+      <h2 class="h-obra b">El coche se vende antes de verlo</h2>
+      <p class="obra-p b">Gira mientras bajas y termina en un botón: pedir la prueba.</p>
+      <p class="botones b"><a class="lnk" href="https://clipeya.github.io/demos/concesionario-elite/" target="_blank" rel="noopener">Abrir la web <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Web de un concesionario con el coche girando. Arrastra o usa las flechas para girarla"><img src="obras/nocturna.webp" alt="Web de un concesionario con el coche girando" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="john" class="sec obra" data-vista="obra:john:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Jhon · Entrenador</p>
+      <h2 class="h-obra b">Te eligen a ti</h2>
+      <p class="obra-p b">Una cara, una idea clara y una forma de escribirle.</p>
+      <p class="botones b"><a class="lnk" href="https://clipeya.github.io/demos/jhon-fitcoach-v6/" target="_blank" rel="noopener">Abrir la web <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Web de un entrenador personal. Arrastra o usa las flechas para girarla"><img src="obras/john.webp" alt="Web de un entrenador personal" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="softb" class="sec obra" data-vista="obra:softb:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Soft.B Masta · Productor</p>
+      <h2 class="h-obra b">Tu trabajo, en el centro</h2>
+      <p class="obra-p b">El disco sale de la funda y acaba sonando. Se queda en la cabeza.</p>
+      <p class="botones b"><a class="lnk" href="https://clipeya.github.io/demos/softb-masta-v6/" target="_blank" rel="noopener">Abrir la web <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Web de un productor musical con un vinilo. Arrastra o usa las flechas para girarla"><img src="obras/softb.webp" alt="Web de un productor musical con un vinilo" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="cobari" class="sec obra" data-vista="obra:cobari:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Cobari · Electricidad y reformas</p>
+      <h2 class="h-obra b">La visita empieza en el móvil</h2>
+      <p class="obra-p b">Recorren la casa cuarto a cuarto y piden presupuesto de lo que necesitan.</p>
+      <p class="botones b"><a class="lnk" href="https://clipeya.github.io/demos/cobari/" target="_blank" rel="noopener">Abrir la web <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Web de un electricista que se recorre por habitaciones. Arrastra o usa las flechas para girarla"><img src="obras/cobari.webp" alt="Web de un electricista que se recorre por habitaciones" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="tienda" class="sec obra" data-vista="obra:nolessia:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Nolessia · Tienda propia</p>
+      <h2 class="h-obra b">Se entiende y se compra</h2>
+      <p class="obra-p b">Una foto grande, una frase y el botón. Lo demás sobra.</p>
+      <p class="botones b"><a class="lnk" href="https://nolessia.com" target="_blank" rel="noopener">Ver la tienda <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Portada de la tienda Nolessia. Arrastra o usa las flechas para girarla"><img src="obras/nolessia.webp" alt="Portada de la tienda Nolessia" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="hacemos" class="sec sala" data-vista="sala:300:1"><div class="caja"><div class="velo sala-txt">
+    <h2 class="h-grande b">¿Qué te hace falta ahora?</h2><ul class="dolor"><li class="b"><b>Una web</b> que explique lo que haces y haga que te llamen.</li><li class="b"><b>Una tienda</b> donde comprar sea fácil.</li><li class="b"><b>Un sistema</b> para que ningún cliente se quede sin respuesta.</li></ul><p class="botones b mt"><a class="btn btn-linea" href="https://wa.me/34600235411?text=Hola%2C%20no%20s%C3%A9%20qu%C3%A9%20me%20hace%20falta.%20Mi%20negocio%20es%3A" target="_blank" rel="noopener">No lo sé, ayudadme <span class="btn-f" aria-hidden="true">↗</span></a></p></div></div></section>
+  <section id="como" class="sec tunel" data-vista="tunel"><div class="tunel-fijo"><div class="caja"><div class="tunel-txt velo">
+    <h2 class="h-tunel b">Así va</h2><ol class="pasos"><li class="paso b"><span class="paso-n">1</span><span class="paso-t">Nos cuentas tu <em>negocio</em>.</span></li><li class="paso b"><span class="paso-n">2</span><span class="paso-t">Lo dejamos por <em>escrito</em>.</span></li><li class="paso b"><span class="paso-n">3</span><span class="paso-t">Lo ves <em>antes</em> de publicarlo.</span></li></ol></div></div></div></section>
+  <section id="contacto" class="sec contacto" data-vista="portal"><div class="caja"><div class="con-bloque velo">
+    <h2 class="h-contacto b">Cuéntanos qué vendes</h2><p class="lead-sec b">Con eso ya te decimos por dónde empezaríamos.</p>
+    <p class="botones b"><a class="btn btn-oro" href="https://wa.me/34600235411?text=Hola%2C%20os%20cuento%20mi%20negocio%3A" target="_blank" rel="noopener">Escribir a Clipeya <span class="btn-f" aria-hidden="true">↗</span></a></p></div>
+    <div class="flota-zona" aria-hidden="true"><div class="cara marca"><svg viewBox="0 0 150 150" aria-hidden="true"><path d="M110.83 37.17A53.5 53.5 0 1 0 110.83 112.83L94.92 96.92A31 31 0 1 1 94.92 53.08Z" fill="currentColor"/><rect x="99" y="63" width="24" height="24" rx="1.5" fill="#FF4A1C"/></svg></div></div>
+    <footer class="pie"><span>Clipeya · Gerard León y Andy Cabrera</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a></span></footer></div></section>
+</main>
+
+<!-- Capa de construcción: cajas de selección (se mueven con la página) y cursores (fijos) -->
+<div class="cajas-sel" aria-hidden="true"></div>
+<div class="cursores" aria-hidden="true"></div>
+
+<!-- Barra de abajo -->
+<div class="barra" role="group" aria-label="Agentes">
+  <span class="online"><i></i><b>5</b> del equipo montando</span>
+  <button type="button" class="bb bb-rosa" id="b-parar" aria-pressed="false">Parar</button>
+  <button type="button" class="bb" id="b-vel" aria-label="Velocidad">1x</button>
+  <button type="button" class="bb" id="b-tour" aria-pressed="false">Tour</button>
+  <button type="button" class="bb bb-ico" id="b-otra" aria-label="Volver a montar esta sección"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v4h-4"/></svg></button>
+</div>
+
+<script type="module" src="app.js?v=39"></script>
+</body>
+</html>

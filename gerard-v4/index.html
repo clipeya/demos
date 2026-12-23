@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerard León · Te enseño a montar tu negocio con Claude</title>
+<meta name="description" content="Webs, tiendas y sistemas para tu negocio. Aprende a montarlos con Claude o te los monto yo.">
+<meta property="og:title" content="Gerard León · Te enseño a montar tu negocio con Claude">
+<meta property="og:description" content="Webs, tiendas y sistemas para tu negocio. Aprende a montarlos con Claude o te los monto yo.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0708">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230C0708%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial Narrow,Arial%22 font-weight=%22800%22 font-size=%2215%22 fill=%22%23C93A6E%22 text-anchor=%22middle%22%3EGL%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/heroA.webp" media="(min-width:821px)" fetchpriority="high"><link rel="preload" as="image" href="media/heroA_m.webp" media="(max-width:820px)" fetchpriority="high">
+<link rel="stylesheet" href="estilo.css?v=39">
+<script>document.documentElement.classList.add('js','monta');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('cargado')){h.classList.remove('monta');h.classList.add('cargado')}},4000)</script>
+<link rel="stylesheet" href="c.css?v=39">
+<script>window.GAL={"obras": {"nocturna": {"src": "obras/nocturna.webp", "video": "obras/nocturna.mp4", "soloFoco": false}, "nolessia": {"src": "obras/nolessia.webp", "video": "obras/nolessia.mp4", "soloFoco": true}, "cobari": {"src": "obras/cobari.webp", "video": "obras/cobari.mp4", "soloFoco": true}, "john": {"src": "obras/john.webp", "video": "obras/john.mp4", "soloFoco": false}, "softb": {"src": "obras/softb.webp", "video": "obras/softb.mp4", "soloFoco": true}, "crm": {"src": "media/crm_pc_poster.webp", "video": "media/crm_pc.mp4", "soloFoco": true}, "john2": {"src": "obras/john2.webp", "de": "john"}, "cobari2": {"src": "obras/cobari2.webp", "de": "cobari"}, "nocturna2": {"src": "obras/nocturna2.webp", "de": "nocturna"}, "softb2": {"src": "obras/softb2.webp", "de": "softb"}, "nolessia2": {"src": "obras/nolessia2.webp", "de": "nolessia"}, "cobari_servicios": {"src": "obras/cobari_servicios.webp", "de": "cobari"}}, "filaA": ["nolessia", "nocturna", "john", "softb", "cobari", "crm", "hueco"], "filaB": ["softb2", "nolessia2", "john2", "cobari2", "nocturna2", "nolessia", "cobari_servicios"], "tunel": ["nocturna", "john2", "nolessia", "softb", "cobari2", "crm", "nolessia2", "nocturna2"], "suelo": 1, "pc": [[0, 3.4, 4.9], [0, 2.9, 0]], "movil": [[0, 3.4, 4.9], [0, 3.6, 0]]}</script>
+</head>
+<body>
+<a class="saltar" href="#inicio">Saltar al contenido</a>
+
+<!-- Fondo fijo: negro cálido y burdeos con luz rosa y oro, grano y viñeta. Encima, el lienzo 3D (si el equipo puede) -->
+<div class="cielo" aria-hidden="true"><i class="g g1"></i><i class="g g2"></i><i class="g g3"></i><i class="g g4"></i></div>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+
+<!-- Carga: anillo de 12 agentes, contador y pastillas (calco del reel DgSvGphgqiP) -->
+<div class="carga" role="status" aria-live="polite">
+  <div class="anillo" aria-hidden="true"><svg class="cur-ico" viewBox="0 0 16 20"><path d="M1 1v15.5l4.2-3.9 2.7 6.2 2.6-1.1-2.7-6.1H14z"/></svg></div>
+  <p class="carga-num"><span id="pct">0</span><small>%</small></p>
+  <p class="carga-txt">MONTANDO LA PÁGINA <span id="pct-ag">00</span>/06</p>
+  <div class="carga-barra"><i id="barra"></i></div>
+  <ul class="carga-chips" aria-hidden="true"></ul>
+</div>
+
+<header class="cab">
+  <div class="caja cab-in">
+    <a class="logo" href="#inicio" aria-label="Gerard León, inicio">GL</a>
+    <nav class="menu" aria-label="Secciones"><a href="#nocturna">Trabajos</a><a href="#gratis">Guías gratis</a><a href="#como">Cómo empezamos</a><a href="#contacto">Contacto</a></nav>
+    <a class="cab-cta" href="https://wa.me/34623581270?text=Hola%20Gerard%2C%20te%20cuento%20mi%20negocio%3A" target="_blank" rel="noopener">Escríbeme</a>
+    <button class="pcompleta" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="sec inicio" data-vista="arriba">
+    <div class="hero-foto" aria-hidden="true"><div class="hf-lienzo hf-d"><img class="hf-a" src="media/heroA.webp" alt="" width="1800" height="1012" fetchpriority="high" decoding="async"><img class="hf-b" src="media/heroB.webp" alt="" width="1800" height="1012" decoding="async"><video class="hf-v" data-src="media/heroV_d.mp4" muted playsinline preload="none" aria-hidden="true"></video><div class="hf-neon"><img class="hn hn-luz_capucha" src="media/neon_luz_capucha_d.webp" alt="" decoding="async"><img class="hn hn-ojos" src="media/neon_ojos_d.webp" alt="" decoding="async"><img class="hn hn-boca" src="media/neon_boca_d.webp" alt="" decoding="async"><img class="hn hn-logo" src="media/neon_logo_d.webp" alt="" decoding="async"></div></div><div class="hf-lienzo hf-m"><img class="hf-a" src="media/heroA_m.webp" alt="" width="1280" height="1600" decoding="async"><img class="hf-b" src="media/heroB_m.webp" alt="" width="1280" height="1600" decoding="async"><video class="hf-v" data-src="media/heroV_m.mp4" muted playsinline preload="none" aria-hidden="true"></video><div class="hf-neon"><img class="hn hn-luz_capucha" src="media/neon_luz_capucha_m.webp" alt="" decoding="async"><img class="hn hn-ojos" src="media/neon_ojos_m.webp" alt="" decoding="async"><img class="hn hn-boca" src="media/neon_boca_m.webp" alt="" decoding="async"><img class="hn hn-logo" src="media/neon_logo_m.webp" alt="" decoding="async"></div></div></div>
+    <div class="caja inicio-in"><div class="inicio-txt velo">
+      <h1 class="nombre b"><span>Gerard</span><span class="rosa">León</span></h1>
+      <p class="lema b">Te enseño a montar tu negocio con Claude. <span class="rosa">O te lo monto yo.</span></p>
+      <p class="botones b"><a class="btn btn-oro" href="https://wa.me/34623581270?text=Hola%20Gerard%2C%20te%20cuento%20mi%20negocio%3A" target="_blank" rel="noopener">Cuéntame tu negocio <span class="btn-f" aria-hidden="true">↗</span></a><a class="btn btn-linea" href="#gratis">Empezar gratis <span class="btn-f" aria-hidden="true">↓</span></a></p>
+    </div></div>
+  </section>
+  <section id="problema" class="sec sala" data-vista="sala:200:0"><div class="caja"><div class="velo sala-txt">
+    <h2 class="h-grande b">Trabajas bien.<br><span class="rosa">Y no se nota.</span></h2><ul class="dolor"><li class="b">Te buscan en el móvil y no entienden qué haces.</li><li class="b">Te preguntan lo mismo cada día.</li><li class="b">Lo tienes todo en la cabeza, y ya no cabe más.</li></ul></div></div></section>
+  <section id="nocturna" class="sec obra" data-vista="obra:nocturna:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Concesionario · Demo</p>
+      <h2 class="h-obra b">Que entren<br>a verlo</h2>
+      <p class="obra-p b">El coche gira mientras bajas. Quien llega hasta el final ya quiere probarlo.</p>
+      <p class="botones b"><a class="lnk" href="https://clipeya.github.io/demos/concesionario-elite/" target="_blank" rel="noopener">Abrir la web <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Web de un concesionario con el coche girando. Arrastra o usa las flechas para girarla"><img src="obras/nocturna.webp" alt="Web de un concesionario con el coche girando" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="john" class="sec obra" data-vista="obra:john:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Jhon · Entrenador</p>
+      <h2 class="h-obra b">Que sepan<br>quién eres</h2>
+      <p class="obra-p b">Su cara, su voz y un solo botón para escribirle.</p>
+      <p class="botones b"><a class="lnk" href="https://clipeya.github.io/demos/jhon-fitcoach-v6/" target="_blank" rel="noopener">Abrir la web <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Web de un entrenador personal. Arrastra o usa las flechas para girarla"><img src="obras/john.webp" alt="Web de un entrenador personal" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="cobari" class="sec obra" data-vista="obra:cobari:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Cobari · Electricidad y reformas</p>
+      <h2 class="h-obra b">Que te pidan<br>presupuesto</h2>
+      <p class="obra-p b">Recorres la casa cuarto a cuarto y pides lo que necesitas.</p>
+      <p class="botones b"><a class="lnk" href="https://clipeya.github.io/demos/cobari/" target="_blank" rel="noopener">Abrir la web <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Web de un electricista que se recorre por habitaciones. Arrastra o usa las flechas para girarla"><img src="obras/cobari.webp" alt="Web de un electricista que se recorre por habitaciones" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="panel" class="sec obra" data-vista="obra:crm:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Panel de clientes · Datos tapados</p>
+      <h2 class="h-obra b">Que no se<br>te olvide nadie</h2>
+      <p class="obra-p b">Cada cliente, en qué punto está y qué toca hoy.</p>
+      <p class="botones b"><a class="lnk" href="https://wa.me/34623581270?text=Hola%20Gerard%2C%20quiero%20un%20panel%20de%20clientes%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero uno así <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Panel de clientes con los datos difuminados. Arrastra o usa las flechas para girarla"><img src="obras/../media/crm_pc_poster.webp" alt="Panel de clientes con los datos difuminados" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="tienda" class="sec obra" data-vista="obra:nolessia:0"><div class="caja obra-in">
+    <div class="obra-txt velo">
+      <p class="meta b">Nolessia · Tienda nuestra</p>
+      <h2 class="h-obra b">Que compren<br>en dos toques</h2>
+      <p class="obra-p b">Se entiende en dos segundos y se paga desde el móvil.</p>
+      <p class="botones b"><a class="lnk" href="https://nolessia.com" target="_blank" rel="noopener">Ver la tienda <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <figure class="obra-pantalla" tabindex="0" aria-label="Portada de la tienda Nolessia. Arrastra o usa las flechas para girarla"><img src="obras/nolessia.webp" alt="Portada de la tienda Nolessia" width="1200" height="750" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section id="gratis" class="sec sala" data-vista="sala:300:1"><div class="caja gratis-in"><div class="velo">
+    <h2 class="h-grande b">Empieza<br><span class="rosa">gratis.</span></h2><p class="lead-sec b">Las mismas guías que uso yo. Las abres, las copias y hoy ya tienes algo montado.</p></div>
+    <ol class="guias velo"><li class="b"><a href="https://arboogerard-design.github.io/regalos/web/" target="_blank" rel="noopener"><span>Monta tu web con Claude</span><i aria-hidden="true">↗</i></a></li><li class="b"><a href="https://arboogerard-design.github.io/regalos/prompts/" target="_blank" rel="noopener"><span>Los prompts que uso a diario</span><i aria-hidden="true">↗</i></a></li><li class="b"><a href="https://arboogerard-design.github.io/regalos/responde/" target="_blank" rel="noopener"><span>Contesta a tus clientes sin perder la tarde</span><i aria-hidden="true">↗</i></a></li><li class="b"><a href="https://arboogerard-design.github.io/regalos/crm/" target="_blank" rel="noopener"><span>Tus clientes, ordenados</span><i aria-hidden="true">↗</i></a></li><li class="b"><a href="https://arboogerard-design.github.io/regalos/ventas/" target="_blank" rel="noopener"><span>Escribe para vender</span><i aria-hidden="true">↗</i></a></li><li class="b"><a href="https://arboogerard-design.github.io/regalos/memoria/" target="_blank" rel="noopener"><span>Que Claude se acuerde de tu negocio</span><i aria-hidden="true">↗</i></a></li></ol></div></section>
+  <section id="como" class="sec tunel" data-vista="tunel"><div class="tunel-fijo"><div class="caja"><div class="tunel-txt velo">
+    <h2 class="h-tunel b">Así empezamos</h2><ol class="pasos"><li class="paso b"><span class="paso-n">1</span><span class="paso-t">Me cuentas tu <em>negocio</em>.</span></li><li class="paso b"><span class="paso-n">2</span><span class="paso-t">Vemos qué va <em>primero</em>.</span></li><li class="paso b"><span class="paso-n">3</span><span class="paso-t">Lo aprendes, o lo <em>monto</em>.</span></li></ol></div></div></div></section>
+  <section id="contacto" class="sec contacto" data-vista="portal"><div class="caja"><div class="con-bloque velo">
+    <h2 class="h-contacto b">¿Hablamos?</h2><p class="lead-sec b">Me escribes a mí y te contesto yo.</p>
+    <p class="botones b"><a class="btn btn-oro" href="https://wa.me/34623581270?text=Hola%20Gerard%2C%20te%20cuento%20mi%20negocio%3A" target="_blank" rel="noopener">Cuéntame tu negocio <span class="btn-f" aria-hidden="true">↗</span></a><a class="lnk" href="https://www.instagram.com/gerardleon.ai/" target="_blank" rel="noopener">@gerardleon.ai <span aria-hidden="true">↗</span></a></p></div>
+    <div class="flota-zona" aria-hidden="true"><img class="cara" src="media/gerard_real_720.webp" alt="" width="720" height="720" loading="lazy"></div>
+    <footer class="pie"><span>Gerard León · Cofundador de Clipeya</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a></span></footer></div></section>
+</main>
+
+<!-- Capa de construcción: cajas de selección (se mueven con la página) y cursores (fijos) -->
+<div class="cajas-sel" aria-hidden="true"></div>
+<div class="cursores" aria-hidden="true"></div>
+
+<!-- Barra de abajo -->
+<div class="barra" role="group" aria-label="Agentes">
+  <span class="online"><i></i><b>6</b> agentes montando</span>
+  <button type="button" class="bb bb-rosa" id="b-parar" aria-pressed="false">Parar</button>
+  <button type="button" class="bb" id="b-vel" aria-label="Velocidad">1x</button>
+  <button type="button" class="bb" id="b-tour" aria-pressed="false">Tour</button>
+  <button type="button" class="bb bb-ico" id="b-otra" aria-label="Volver a montar esta sección"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v4h-4"/></svg></button>
+</div>
+
+<script type="module" src="app.js?v=39"></script>
+</body>
+</html>
