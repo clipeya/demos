@@ -548,3 +548,6 @@ main>section:not(.hv),footer{position:relative;background-color:var(--bg)}
 .hv.vivo .hv-fa{opacity:1}
 .hv-f:not([src]){display:none}
 .hv.oculto .hv-fondo{visibility:visible}
+.hv{height:calc(100svh + 260svh)}
+@media(prefers-reduced-motion:reduce){.hv{height:auto}}
+.hv.quieto{height:auto}

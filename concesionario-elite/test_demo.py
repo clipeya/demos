@@ -167,5 +167,5 @@ if fallos:
     print(f'FALLAN {len(fallos)}:'); [print(' -', x) for x in fallos]; sys.exit(1)
 print('TODO EN VERDE')
 
-for _f in ('video/h/00.webp', 'video/h/58.webp', 'video/v/00.webp', 'video/v/58.webp', 'video/pistas.json', 'stock/ferrari-458-spider-2013/index.html', 'img/showroom.webp', 'img/showroom_v.webp'):
+for _f in ('video/h/000.webp', 'video/h/079.webp', 'video/v/000.webp', 'video/v/134.webp', 'video/pistas.json', 'stock/ferrari-458-spider-2013/index.html', 'img/showroom.webp', 'img/showroom_v.webp'):
     if not os.path.exists(os.path.join(BASE, _f)): print('FALTA', _f); sys.exit(1)

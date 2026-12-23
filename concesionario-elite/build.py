@@ -8,7 +8,7 @@ from urllib.parse import quote
 BASE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(BASE, 'datos.json'), encoding='utf-8'))
 N, STOCK = D['negocio'], D['stock']
-V = '30'  # versión de caché de css/js
+V = '31'  # versión de caché de css/js
 SITE = 'https://clipeya.github.io/demos/concesionario-elite/'
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -220,7 +220,7 @@ def portada():
 <div id="grano" aria-hidden="true"></div>
 {cabecera('', True)}
 <main id="contenido">
-<section id="hero" class="hv" aria-labelledby="inicio-t" data-frames='{{"h": {{"ruta": "video/h/{{n}}.webp", "n": 59, "fps": 12}}, "v": {{"ruta": "video/v/{{n}}.webp", "n": 59, "fps": 12}}}}'>
+<section id="hero" class="hv" aria-labelledby="inicio-t" data-frames='{e(json.dumps({k: {"ruta": f"video/{k}/{{n}}.webp", "n": v["n"], "fps": 10} for k, v in pistas["versiones"].items()}))}'>
   <div class="hv-pegado">
     <div class="hv-fondo" aria-hidden="true">
       <picture><source media="(max-width: 699px)" srcset="img/showroom_v.webp" width="720" height="1280"><img class="hv-poster" src="img/showroom.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
