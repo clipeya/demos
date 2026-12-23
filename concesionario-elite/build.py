@@ -368,6 +368,19 @@ def miniatura(p):
 
 # ---------- unidades retiradas: su URL antigua lleva a una página con marca y salida clara ----------
 RETIRADAS = {'ferrari-458-spider-2013': 'Ferrari 458 Spider'}
+def sin_ficha(c):
+    raiz = '../../'; n = nombre(c); dest = f'{raiz}#u-{c["id"]}'
+    return head(f'{n} · {N["nombre"]}', f'{n} en el stock de {N["nombre"]}.', raiz, url=SITE,
+                extra=f'<meta http-equiv="refresh" content="2;url={dest}">\n') + f'''
+{cabecera(raiz)}
+<main id="contenido" class="pag-legal pag-retirada">
+  <p class="kick">Stock</p>
+  <h1>El {e(n)} está en el stock.</h1>
+  <p>Esta unidad no tiene ficha propia: te llevamos a su tarjeta, con precio, datos y contacto por WhatsApp.</p>
+  <div class="fi-acc"><a class="boton" href="{dest}">Ver su tarjeta en el stock</a><a class="boton alt" href="{raiz}">Volver al inicio</a></div>
+</main>
+{pie(raiz)}
+''' + scripts(raiz)
 def retirada(cid, nom):
     raiz = '../../'
     return head(f'{nom} · ya no está en el stock · {N["nombre"]}', f'El {nom} ya no está en el stock de {N["nombre"]}.', raiz, url=SITE,
@@ -485,7 +498,7 @@ def main():
     import shutil
     for c in STOCK:
         if c.get('ficha'): escribe(f'stock/{c["id"]}/index.html', ficha(c))
-        elif os.path.isdir(os.path.join(BASE, 'stock', c['id'])): shutil.rmtree(os.path.join(BASE, 'stock', c['id']))  # páginas generadas antes; se regeneran si vuelve a tener ficha
+        else: escribe(f'stock/{c["id"]}/index.html', sin_ficha(c))  # su antigua URL de ficha lleva a su tarjeta (nunca al 404 de GitHub)
     for cid, nom in RETIRADAS.items(): escribe(f'stock/{cid}/index.html', retirada(cid, nom))
     for slug, (t, partes) in LEGAL.items(): escribe(f'legal/{slug}/index.html', legal(slug, t, partes))
     print(f'ok: portada, {sum(1 for c in STOCK if c.get("ficha"))} fichas, {len(LEGAL)} legales')

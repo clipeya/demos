@@ -135,7 +135,8 @@ for _pg in paginas:
 # solo las unidades con ficha enlazan a su página; ninguna otra ficha queda suelta
 for c in build.STOCK:
     hay = os.path.exists(os.path.join(BASE, f'stock/{c["id"]}/index.html'))
-    if bool(c.get('ficha')) != hay: mal(f'{c["id"]}: ficha {"sobrante" if hay else "que falta"}')
+    if not hay: mal(f'{c["id"]}: su URL /stock/{c["id"]}/ no tiene página (caería en el 404 de GitHub)')
+    if not c.get('ficha') and hay and 'http-equiv="refresh"' not in open(os.path.join(BASE, f'stock/{c["id"]}/index.html'), encoding='utf-8').read(): mal(f'{c["id"]}: su URL antigua no lleva a la tarjeta')
     if not c.get('ficha') and f'stock/{c["id"]}/' in _ix: mal(f'index.html: enlaza a la ficha retirada de {c["id"]}')
 # visor 3D en cada ficha, con póster que existe y fotos de sus puntos
 for c in FICHAS:
