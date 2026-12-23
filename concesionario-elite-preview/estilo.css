@@ -542,3 +542,9 @@ main>section:not(.hv),footer{position:relative;background-color:var(--bg)}
 .g-m{background:#141416}
 .pag-retirada{min-height:60svh}.pag-retirada .fi-acc{margin:22px 0}
 @media(min-width:700px){.hv-txt{padding:22px 26px 20px;border-radius:20px;background:rgba(8,8,9,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(236,231,222,.08),0 20px 60px rgba(0,0,0,.45)}.hv-txt>*{width:auto}.hv-txt h1{font-size:clamp(38px,4vw,54px)}}
+
+/* v24: fotogramas en dos capas de imagen sobre el póster (sin lienzo: nada puede quedar en negro) */
+.hv-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0}
+.hv.vivo .hv-fa{opacity:1}
+.hv-f:not([src]){display:none}
+.hv.oculto .hv-fondo{visibility:visible}
