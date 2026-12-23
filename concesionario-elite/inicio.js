@@ -37,13 +37,13 @@ const {$, $$} = window.NC;
     requestAnimationFrame(bucle);
     const dt = Math.min(.1, (t - prev) / 1000); prev = t;
     if (!visible || !sec.classList.contains('vivo')) return;
-    if (t - ultimoScroll > 1200) auto += dt * 2.6;            // sin deslizar: avance lento (fotogramas por segundo)
+    if (t - ultimoScroll > 1200) auto += dt * 3.5;            // sin deslizar: avance lento (fotogramas por segundo)
     const objetivo = auto + recorrido() * N;                  // deslizar todo el hero = una vuelta al showroom
     f += (objetivo - f) * Math.min(1, dt * 7);               // suavizado: sin tirones
-    const pos = ((f % N) + N) % N, i = Math.floor(pos), fr = pos - i, a0 = cerca(i), j = (i + 1) % N;
+    const pos = ((f % N) + N) % N, i = Math.round(pos) % N, a0 = cerca(i);
     if (a0 < 0) return;
     enA = pon(capaA, a0, enA);
-    if (a0 === i && listo[j]){ enB = pon(capaB, j, enB); capaB.style.opacity = fr.toFixed(3); } else capaB.style.opacity = 0;
+    capaB.style.opacity = 0;  // sin mezclar fotogramas (mezclarlos dejaba doble imagen en los coches cercanos)
     /* rótulos */
     const u = pos / F.fps, k = Math.max(W / cfg.ancho, H / cfg.alto), dx = (W - cfg.ancho * k) / 2, dy = (H - cfg.alto * k) / 2, base = caja.getBoundingClientRect();
     const ocupado = obst.map(el => { const r = el.getBoundingClientRect(); return [r.left - base.left - 6, r.top - base.top - 6, r.right - base.left + 6, r.bottom - base.top + 6]; });
@@ -53,10 +53,10 @@ const {$, $$} = window.NC;
       if (!q) return esconde();
       const xc = dx + q[1] * cfg.ancho * k, y = dy + q[2] * cfg.alto * k, w = a.offsetWidth, h = a.offsetHeight, m = w / 2 + 8;
       if (xc < 0 || xc > W) return esconde();
-      const x = Math.max(m, Math.min(W - m, xc)), r = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+      const x = Math.max(m, Math.min(W - m, xc)), r = [x - w / 2, y - 14 - h, x + w / 2, y - 14];  // justo encima del coche, sin taparlo
       if (Math.abs(x - xc) > 40 || choca(r)) return esconde();  // nunca despegado de su coche
       ocupado.push(r); a.style.opacity = q[3]; a.style.pointerEvents = q[3] < .5 ? 'none' : 'auto';
-      a.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      a.style.transform = `translate(${x}px, ${y - 14}px) translate(-50%, -100%)`;
     });
   })(performance.now());
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }).observe(sec);  // la última notificación es la buena
