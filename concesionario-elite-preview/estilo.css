@@ -490,3 +490,40 @@ header.solido,header.abierto{background:#0b0b0c;-webkit-backdrop-filter:none;bac
 @media(max-width:380px){.marca .s{display:block;font-size:0;margin-top:5px}.marca .s .demo{font-size:9px;margin:0}}
 
 .fin select{margin-top:8px}
+.fin-tipo{margin:-4px 0 14px;font-size:15px;color:var(--suave)}.fin-tipo b{color:#fff}
+
+/* v22 (auditoría 7,9): portada con el showroom de fondo en vídeo */
+.hv{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(var(--cab) + env(safe-area-inset-top) + 18px) var(--px) 28px;overflow:hidden}
+.hv-fondo{position:fixed;inset:0;z-index:-1;background:#050506;pointer-events:none}
+.hv.oculto .hv-fondo{visibility:hidden}
+.hv-fondo picture,.hv-poster,.hv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hv-video{opacity:0;transition:opacity .6s}
+.hv.vivo .hv-video{opacity:1}
+/* velo: oscurece arriba (texto y cabecera) y abajo, deja los coches limpios en el centro */
+.hv-velo{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,6,.92) 0,rgba(5,5,6,.72) 30%,rgba(5,5,6,0) 52%,rgba(5,5,6,0) 82%,rgba(5,5,6,.75) 100%)}
+.hv-txt{position:relative;z-index:2;max-width:620px;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hv-txt h1{font-size:clamp(38px,6.2vw,72px)}
+.hv-demo{display:inline-block;margin-bottom:14px;padding:7px 11px;border-radius:999px;background:var(--rojo);font:800 11px/1 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:none}
+.hv-etis{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hv-eti{position:absolute;left:0;top:0;display:grid;gap:2px;padding:7px 12px 8px;border-radius:10px;background:rgba(11,11,12,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(236,231,222,.22),0 8px 24px rgba(0,0,0,.4);text-align:center;text-decoration:none;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.hv-eti b{font:700 13px/1.1 var(--txt);color:#fff}.hv-eti span{font-size:12px;font-weight:700;color:var(--hueso)}
+.hv-eti:hover{box-shadow:inset 0 0 0 1px rgba(236,231,222,.6)}
+@media(max-width:699px){
+  .hv-txt h1{font-size:clamp(34px,10vw,44px)}
+  .hv .rec-dato{font-size:14px}
+  .hv .rec-ctas{gap:8px}.hv .rec-ctas .boton{flex:1 1 auto;padding:0 16px}
+  .hv-velo{background:linear-gradient(to bottom,rgba(5,5,6,.94) 0,rgba(5,5,6,.8) 38%,rgba(5,5,6,0) 54%,rgba(5,5,6,0) 85%,rgba(5,5,6,.7) 100%)}
+}
+/* el contenido entra sobre el fondo: todo lo que va después del hero es opaco */
+main>section:not(.hv),footer{position:relative;background-color:var(--bg)}
+@media(max-width:699px){
+  .hv-txt{flex:1;display:flex;flex-direction:column;max-width:none}
+  .hv-txt .kick{display:none}
+  .hv-txt h1{margin-top:2px}
+  .hv .h-con{margin-top:auto;padding:10px 14px;border-radius:14px;background:rgba(11,11,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);justify-content:space-between}
+  .hv .h-con a{min-height:40px}
+}
+.hv-demo{align-self:flex-start}
+@media(min-width:700px){.hv-txt h1{font-size:clamp(40px,4.6vw,60px)}.hv-txt{max-width:540px}}
+.hv-txt>*{width:fit-content;max-width:100%}
+@media(max-width:699px){.hv .h-con{width:auto}}
