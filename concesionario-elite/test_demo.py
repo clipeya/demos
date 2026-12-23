@@ -119,7 +119,7 @@ for c in FICHAS:
     for clave in (c['ref'], c['descripcion'][:40]):
         if clave not in src: mal(f'{c["id"]}: falta texto propio o referencia')
 _ix = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
-for clave in ('data-f="comb"', 'data-f="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'f-abrir', 'class="hv-lienzo"', 'data-frames=', 'data-pistas=', 'fetchpriority="high"', 'Esto es una demo de Clipeya'):
+for clave in ('data-f="comb"', 'data-f="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'f-abrir', 'class="hv-poster"', 'class="hv-f hv-fa"', 'data-frames=', 'data-pistas=', 'fetchpriority="high"', 'Esto es una demo de Clipeya'):
     if clave not in _ix: mal(f'index.html: falta {clave}')
 import re as _re
 _fil = _ix[_ix.index('class="filtros-c"'):_ix.index('id="rejilla"')]

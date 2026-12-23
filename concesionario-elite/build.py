@@ -8,7 +8,7 @@ from urllib.parse import quote
 BASE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(BASE, 'datos.json'), encoding='utf-8'))
 N, STOCK = D['negocio'], D['stock']
-V = '29'  # versión de caché de css/js
+V = '30'  # versión de caché de css/js
 SITE = 'https://clipeya.github.io/demos/concesionario-elite/'
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -224,7 +224,7 @@ def portada():
   <div class="hv-pegado">
     <div class="hv-fondo" aria-hidden="true">
       <picture><source media="(max-width: 699px)" srcset="img/showroom_v.webp" width="720" height="1280"><img class="hv-poster" src="img/showroom.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
-      <canvas class="hv-lienzo"></canvas>
+      <img class="hv-f hv-fa" alt="" width="1280" height="720" decoding="sync"><img class="hv-f hv-fb" alt="" width="1280" height="720" decoding="sync">
       <div class="hv-velo"></div>
     </div>
     <div class="hv-etis" data-pistas='{e(json.dumps(pistas, ensure_ascii=False))}'></div>

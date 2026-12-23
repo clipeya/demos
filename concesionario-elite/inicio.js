@@ -2,13 +2,14 @@
 (() => {
 const {$, $$} = window.NC;
 
-/* fondo de la portada: el showroom avanza al deslizar (fotogramas del vídeo en un lienzo, con fundido entre fotogramas).
+/* fondo de la portada: el showroom avanza al deslizar (fotogramas del vídeo en dos capas <img> encima del póster, con fundido).
+   Nunca hay fondo negro: el póster está debajo siempre y una capa solo se enseña cuando su fotograma ha cargado.
    Sin deslizar, avanza solo y despacio. El póster (primer fotograma) ya está en el HTML: se ve sin JS, si los fotogramas
    tardan o fallan, y con movimiento reducido o ahorro de datos se queda fijo. Rótulos pegados a cada coche con sus pistas. */
 (function fondo(){
   const sec = $('#hero'); if (!sec) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData){ sec.classList.add('quieto'); return; }
-  const caja = $('.hv-pegado', sec), lienzo = $('.hv-lienzo', sec), ctx = lienzo.getContext('2d'), capa = $('.hv-etis', sec);
+  const caja = $('.hv-pegado', sec), capaA = $('.hv-fa', sec), capaB = $('.hv-fb', sec), capa = $('.hv-etis', sec);
   const ver = matchMedia('(max-width: 699px)').matches ? 'v' : 'h', F = JSON.parse(sec.dataset.frames)[ver], cfg = JSON.parse(capa.dataset.pistas).versiones[ver];
   const N = F.n, img = new Array(N), listo = new Array(N).fill(false);
   const carga = i => new Promise(ok => { const im = new Image(); im.decoding = 'async';
@@ -18,10 +19,10 @@ const {$, $$} = window.NC;
   (async () => { await carga(0); sec.classList.add('vivo'); for (let k = 1; k < orden.length; k += 4) await Promise.all(orden.slice(k, k + 4).map(carga)); })();
   const cerca = i => { for (let d = 0; d < N; d++){ if (listo[(i - d + N) % N]) return (i - d + N) % N; } return -1; };
   let W = 0, H = 0;
-  const tam = () => { const r = Math.min(devicePixelRatio || 1, 1.5); W = caja.clientWidth; H = caja.clientHeight; lienzo.width = Math.round(W * r); lienzo.height = Math.round(H * r); };
+  const tam = () => { W = caja.clientWidth; H = caja.clientHeight; };
   addEventListener('resize', tam); tam();
-  const pinta1 = (im, alfa) => { const k = Math.max(lienzo.width / im.naturalWidth, lienzo.height / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
-    ctx.globalAlpha = alfa; ctx.drawImage(im, (lienzo.width - w) / 2, (lienzo.height - h) / 2, w, h); };
+  let enA = -1, enB = -1;
+  const pon = (el, i, cual) => { if (cual === i) return i; el.src = img[i].src; return i; };
   /* posición: avance automático lento + lo deslizado dentro del hero (todo el recorrido = una vuelta al showroom) */
   let auto = 0, f = 0, ultimoScroll = -1e9, prev = performance.now(), visible = true;
   addEventListener('scroll', () => { ultimoScroll = performance.now(); }, {passive: true});
@@ -41,9 +42,8 @@ const {$, $$} = window.NC;
     f += (objetivo - f) * Math.min(1, dt * 7);               // suavizado: sin tirones
     const pos = ((f % N) + N) % N, i = Math.floor(pos), fr = pos - i, a0 = cerca(i), j = (i + 1) % N;
     if (a0 < 0) return;
-    ctx.clearRect(0, 0, lienzo.width, lienzo.height); pinta1(img[a0], 1);
-    if (a0 === i && listo[j] && fr > .01) pinta1(img[j], fr);
-    ctx.globalAlpha = 1;
+    enA = pon(capaA, a0, enA);
+    if (a0 === i && listo[j]){ enB = pon(capaB, j, enB); capaB.style.opacity = fr.toFixed(3); } else capaB.style.opacity = 0;
     /* rótulos */
     const u = pos / F.fps, k = Math.max(W / cfg.ancho, H / cfg.alto), dx = (W - cfg.ancho * k) / 2, dy = (H - cfg.alto * k) / 2, base = caja.getBoundingClientRect();
     const ocupado = obst.map(el => { const r = el.getBoundingClientRect(); return [r.left - base.left - 6, r.top - base.top - 6, r.right - base.left + 6, r.bottom - base.top + 6]; });
@@ -59,7 +59,7 @@ const {$, $$} = window.NC;
       a.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
     });
   })(performance.now());
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; sec.classList.toggle('oculto', !visible); }).observe(sec);
+  new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }).observe(sec);  // la última notificación es la buena
 })();
 
 /* catálogo: buscador y filtros con controles propios (chips y un interruptor); en móvil, plegados tras «Filtrar» */
