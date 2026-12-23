@@ -74,19 +74,21 @@ F.onsubmit=function(e){e.preventDefault();monta()};
 $('#otra').onclick=function(){limpia();esc.classList.remove('montando');M.hidden=true;cHero.que='';N.value='';N.focus()};
 
 /* ---------- servicios ---------- */
-var S=[['Páginas web que venden','La tuya, dibujada desde cero. Con pago, reservas o formulario, y rápida en el móvil.','web'],
+var S=[['Tu web, hecha para que te escriban','Diseñada desde cero para tu negocio. Con pago, reservas o formulario, y rápida en el móvil.','web'],
 ['Tiendas online','Shopify montada entera: fichas, fotos, pagos, envíos y los correos que recuperan carritos.','tie'],
-['WhatsApp e Instagram que contestan','Responde, pregunta lo que hace falta y deja la cita apuntada. Tú entras cuando quieras.','chat'],
-['Agendas que se llenan','Recordatorios, huecos que se vuelven a ofrecer y avisos a clientes que hace meses que no vienen.','cal'],
+['WhatsApp e Instagram que contestan','Responde, pregunta lo que hace falta y deja la cita apuntada. Lo que no sabe, te lo pasa a ti.','chat'],
+['Agendas que se apuntan solas','Recordatorios, huecos que se vuelven a ofrecer y avisos a clientes que hace meses que no vienen.','cal'],
 ['Tu propio CRM','Tus clientes, tus fases y tus avisos en un programa hecho a tu forma de trabajar.','gente'],
 ['Portales para tus clientes','Entran con su clave, ven cómo va lo suyo, aprueban, piden cambios y descargan sus facturas.','caja'],
 ['Programas a medida','Presupuestos en un minuto, generadores de contenido, calculadoras o el Excel ese que ya no puede más.','cod'],
 ['Paneles con tus números','Ventas, anuncios y llamadas en una pantalla, y un resumen cada mañana en el móvil.','num'],
-['Fábrica de vídeos y publicaciones','De tus grabaciones a piezas listas, con un sitio para darles el visto bueno y su calendario.','play'],
-['Tareas que se hacen solas','Facturas que se archivan, datos que pasan de un programa a otro y avisos cuando algo falla.','rayo']];
+['Tus grabaciones, en vídeos listos','Cortados, con texto y música, y un sitio para darles el visto bueno y su calendario.','play'],
+['Lo repetitivo, sin tocarlo','Facturas que se archivan, datos que pasan de un programa a otro y avisos cuando algo falla.','rayo'],
+['Mantenimiento y cambios','Después de entregar sigo ahí: copias, arreglos y lo que quieras añadir.','ok']];
+var GR={0:'Que te encuentren y te compren',2:'Que nadie se quede esperando',4:'Que todo esté en un sitio',8:'Que no dependa de ti'};
 var U=$('#lista'),act=-1;
 function abre(i){if(i===act)return;act=i;$$('button',U).forEach(function(b,j){b.setAttribute('aria-expanded',j===i)});cMon.que=S[i][2]}
-S.forEach(function(s,i){var l=el('li'),b=el('button'),d=el('span');b.type='button';d.append(el('i','',s[1]));b.append(el('strong','',s[0]),d);b.onclick=function(){abre(i)};if(matchMedia('(hover:hover)').matches)b.onmouseenter=function(){abre(i)};l.append(b);U.append(l)});abre(0);
+S.forEach(function(s,i){if(GR[i])U.append(el('li','grupo',GR[i]));var l=el('li'),b=el('button'),d=el('span');b.type='button';d.append(el('i','',s[1]));b.append(el('strong','',s[0]),d);b.onclick=function(){abre(i)};if(matchMedia('(hover:hover)').matches)b.onmouseenter=function(){abre(i)};l.append(b);U.append(l)});abre(0);
 if(!matchMedia('(hover:hover)').matches){var oy=0;addEventListener('scroll',function(){if(oy)return;oy=requestAnimationFrame(function(){oy=0;var m=innerHeight*.52,b=$$('strong',U),k=-1,dm=1e9;b.forEach(function(x,i){var d=Math.abs(x.getBoundingClientRect().top-m);if(d<dm){dm=d;k=i}});if(dm<160&&Date.now()-tq>900)abre(k)})},{passive:true})}
 var tq=0;U.addEventListener('click',function(){tq=Date.now()});
 
