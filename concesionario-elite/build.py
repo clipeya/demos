@@ -8,7 +8,7 @@ from urllib.parse import quote
 BASE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(BASE, 'datos.json'), encoding='utf-8'))
 N, STOCK = D['negocio'], D['stock']
-V = '27'  # versión de caché de css/js
+V = '28'  # versión de caché de css/js
 SITE = 'https://clipeya.github.io/demos/concesionario-elite/'
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -27,22 +27,23 @@ def wa(msg):
 
 # ---------- financiación (mismo cálculo que comun.js) ----------
 def financia(precio, entrada=None, meses=None, f=N['financiacion']):
-    entrada = round(precio * f['entrada_pct'] / 100 / 100) * 100 if entrada is None else entrada
+    # la comisión de apertura se financia: va dentro de la cuota, así cuota × meses = total adeudado
+    entrada = round(precio * f['entrada_pct'] / 100 / 500) * 500 if entrada is None else entrada
     meses = meses or f['meses']
-    cap = max(0, precio - entrada)
+    cap = max(0, precio - entrada)                      # lo que pagas del coche a plazos
+    com = round(cap * f['comision_apertura'] / 100, 2)  # comisión de apertura
+    fin = cap + com                                     # importe financiado
     r = f['tin'] / 100 / 12
-    cuota = cap * r / (1 - (1 + r) ** -meses) if cap else 0
-    com = cap * f['comision_apertura'] / 100
-    # TAE: tipo mensual i tal que (cap - com) = sum(cuota / (1+i)^k)
-    neto = cap - com
+    cuota = round(fin * r / (1 - (1 + r) ** -meses), 2) if cap else 0
+    # TAE: tipo mensual i tal que lo que recibes (cap) = valor actual de las cuotas
     lo, hi = 0.0, 0.05
     for _ in range(200):
         mid = (lo + hi) / 2
         va = cuota * (1 - (1 + mid) ** -meses) / mid if mid else cuota * meses
-        lo, hi = (mid, hi) if va > neto else (lo, mid)
+        lo, hi = (mid, hi) if va > cap else (lo, mid)
     tae = ((1 + lo) ** 12 - 1) * 100 if cap else 0
-    total_adeudado = cuota * meses + com
-    return dict(precio=precio, entrada=entrada, meses=meses, capital=cap, cuota=cuota, comision=com, tae=tae,
+    total_adeudado = round(cuota * meses, 2)
+    return dict(precio=precio, entrada=entrada, meses=meses, capital=cap, financiado=fin, cuota=cuota, comision=com, tae=tae,
                 total_adeudado=total_adeudado, coste_credito=total_adeudado - cap, precio_plazos=entrada + total_adeudado)
 
 ESTADO = {'disponible': 'Disponible', 'reservado': 'Reservado', 'vendido': 'Vendido'}
@@ -138,21 +139,21 @@ def bloque_fin(precio=None):
     disp = sorted((c for c in STOCK if c['estado'] == 'disponible'), key=lambda c: c['precio'])
     f = financia(precio or disp[0]['precio'])
     fijo = f' data-precio="{precio}"' if precio else ''
-    ops = ''.join(f'<option value="{c["precio"]}"{" selected" if k == 0 else ""}>{e(nombre(c))} · {eur(c["precio"])}</option>' for k, c in enumerate(disp))
+    ops = ''.join(f'<option value="{c["precio"]}"{" selected" if k == 0 else ""}>{e(nombre(c))}</option>' for k, c in enumerate(disp))
     pre = '' if precio else f'<label>Coche del stock <output data-o="precio">{eur(f["precio"])}</output><select data-i="precio">{ops}</select></label>'
     return f'''<div class="fin" data-fin{fijo}>
   {pre}
   <label>Entrada <output data-o="entrada">{eur(f["entrada"])}</output><input data-i="entrada" type="range" min="0" max="{int((precio or 300000) * .6)}" step="500" value="{f["entrada"]}"></label>
   <label>Plazo <output data-o="meses">{f["meses"]} meses</output><input data-i="meses" type="range" min="12" max="96" step="12" value="{f["meses"]}"></label>
-  <p class="cuota"><span data-o="cuota">{eur(f["cuota"])}</span><small>/mes</small></p>
+  <p class="cuota"><span data-o="cuota">{eur(f["cuota"], 2)}</span><small>/mes · <span data-o="n">{f["meses"]}</span> cuotas</small></p>
+  <p class="fin-tipo">TIN <b>{pct(N["financiacion"]["tin"])}</b> · TAE <b data-o="tae">{pct(f["tae"])}</b></p>
   <dl class="fin-d">
-    <div><dt>TIN</dt><dd>{pct(N["financiacion"]["tin"])}</dd></div>
-    <div><dt>TAE</dt><dd data-o="tae">{pct(f["tae"])}</dd></div>
-    <div><dt>Importe financiado</dt><dd data-o="capital">{eur(f["capital"])}</dd></div>
-    <div><dt>Comisión de apertura ({pct(N["financiacion"]["comision_apertura"])})</dt><dd data-o="comision">{eur(f["comision"], 2)}</dd></div>
-    <div><dt>Importe total adeudado</dt><dd data-o="total">{eur(f["total_adeudado"], 2)}</dd></div>
+    <div><dt>Precio del coche menos la entrada</dt><dd data-o="capital">{eur(f["capital"])}</dd></div>
+    <div><dt>Comisión de apertura ({pct(N["financiacion"]["comision_apertura"])}), incluida en la cuota</dt><dd data-o="comision">{eur(f["comision"], 2)}</dd></div>
+    <div><dt>Importe financiado</dt><dd data-o="financiado">{eur(f["financiado"], 2)}</dd></div>
+    <div><dt>Importe total adeudado (cuota × plazo)</dt><dd data-o="total">{eur(f["total_adeudado"], 2)}</dd></div>
     <div><dt>Coste total del crédito</dt><dd data-o="coste">{eur(f["coste_credito"], 2)}</dd></div>
-    <div><dt>Precio total a plazos</dt><dd data-o="plazos">{eur(f["precio_plazos"], 2)}</dd></div>
+    <div><dt>Precio total a plazos (entrada + total adeudado)</dt><dd data-o="plazos">{eur(f["precio_plazos"], 2)}</dd></div>
   </dl>
   <p class="aviso">{e(N["financiacion"]["nota"])}</p>
 </div>'''
@@ -164,7 +165,8 @@ def tarjeta(c, raiz=''):
     abre = f'<a href="{raiz}stock/{c["id"]}/" aria-label="Ver ficha del {e(nombre(c))} {c["anio"]}">' if ficha else '<div class="t-simple">'
     cierra = '</a>' if ficha else '</div>'
     msg = 'Hola, me interesa el ' + nombre(c) + ' ' + str(c['anio']) + ' (' + eur(c['precio']) + '). ¿Me pasáis fotos y datos? Ref. ' + c['ref']
-    pie = ('<p class="t-mas"><span>Ficha completa y visor 3D</span></p>' if ficha else
+    mas = 'Ficha completa y vuelta de 360°' if c.get('visor') else f'Ficha completa con {len(c["fotos"])} fotos'
+    pie = (f'<p class="t-mas"><span>{mas}</span></p>' if ficha else
            ('' if est == 'vendido' else f'<a class="t-wa" href="{wa(msg)}" target="_blank" rel="noopener">Pedir fotos y datos por WhatsApp</a>'))
     return f'''<article id="u-{c["id"]}" class="tarjeta est-{est}{' con-ficha' if ficha else ''}" data-marca="{e(c["marca"])}" data-tipo="{e(c["tipo"])}" data-precio="{c["precio"]}" data-anio="{c["anio"]}" data-km="{c["km"]}" data-estado="{est}" data-comb="{e(c["combustible"].split(" ")[0])}" data-caja="{e(c["caja"])}" data-texto="{e((nombre(c) + " " + c["version"] + " " + c["color"] + " " + c["tipo"]).lower())}">
   {abre}
@@ -174,7 +176,7 @@ def tarjeta(c, raiz=''):
       <h3>{e(c["modelo"])}</h3>
       <p class="t-ver">{e(c["version"])} · {e(c["color"])}</p>
       <ul class="t-datos"><li>{c["anio"]}</li><li>{num(c["km"])} km</li><li>{c["cv"]} CV</li><li>{e(c["caja"])}</li><li>{e(c["combustible"].split(" ")[0])}</li></ul>
-      <div class="t-precio"><b>{eur(c["precio"])}</b>{f'<span>o desde {eur(f["cuota"])}/mes</span>' if est == 'disponible' else ''}</div>
+      <div class="t-precio"><b>{eur(c["precio"])}</b>{f'<span>o {eur(f["cuota"], 2)}/mes con {eur(f["entrada"])} de entrada · {f["meses"]} meses</span>' if est == 'disponible' else ''}</div>
     </div>
   {cierra}
   {pie}
@@ -195,23 +197,13 @@ def portada():
     desde = min(c['precio'] for c in STOCK if c['estado'] == 'disponible')
     llegadas = [c for c in STOCK if c['estado'] == 'disponible'][:5]
     porid = {c['id']: c for c in STOCK}
-    caras = []
-    for k, (cid, foto, tit, frase) in enumerate(N['hero']):
-        c = porid[cid]; foto = foto or c['fotos'][0][0]
-        caras.append(f'''<figure class="h-coche{' on' if k == 0 else ''}"><img src="{foto}" width="1600" height="900" alt="{e(nombre(c))} {e(c["color"].lower())} en el estudio"{' fetchpriority="high"' if k == 0 else ' loading="lazy"'}><figcaption><b>{e(tit)}</b><span>{e(frase.format(n=len(STOCK)))}</span></figcaption></figure>''')
-    hero_caras = ''.join(caras)
-    hero_puntos = ''.join(f'<button type="button" class="h-punto" aria-pressed="{str(k == 0).lower()}" aria-label="{e(t)}"><span>{e(t)}</span></button>' for k, (_, _, t, _) in enumerate(N['hero']))
     enlace = lambda c: (f'href="stock/{c["id"]}/"' if c.get('ficha') else f'href="{wa("Hola, me interesa el " + nombre(c) + " " + str(c["anio"]) + ". ¿Me pasáis fotos y datos? Ref. " + c["ref"])}" target="_blank" rel="noopener"')
     est_txt = lambda c: eur(c['precio']) if c['estado'] == 'disponible' else ESTADO[c['estado']]
-    sr = {'glb': dict(porid['ferrari-458-spider-2013']['visor']),
-          'coches': [{'n': nombre(c), 'p': est_txt(c), 'f': c['fotos'][0][0], 'h': f'stock/{c["id"]}/' if c.get('ficha') else f'#u-{c["id"]}',
-                      'glb': c.get('visor', {}).get('tipo') == 'glb'} for c in STOCK]}
-    showroom = f'''<section id="showroom" class="sec sala" aria-labelledby="sr-t">
-  <div class="sec-cab"><p class="kick">Showroom 3D</p><h2 id="sr-t">Recorre el showroom.</h2><p class="sec-sub">Avanzas por la nave y los coches del stock quedan a los lados, con su nombre y su precio. Toca uno y vas a su ficha.</p></div>
-  <div data-showroom='{e(json.dumps(sr, ensure_ascii=False))}'>
-    <button type="button" class="sr-abrir"><picture><source media="(max-width: 699px)" srcset="img/showroom_v.webp" width="900" height="1125"><img src="img/showroom.webp" width="1600" height="900" alt="Nave del showroom: pasillo con suelo de espejo y los coches del stock a los lados"></picture><span class="v3d-boton">Entrar al showroom 3D</span></button>
-  </div>
-</section>'''
+    # vídeo de fondo: pistas de cada coche (posición en el vídeo, sacada con seguimiento óptico) -> rótulo con nombre y precio
+    pistas = json.load(open(os.path.join(BASE, 'video', 'pistas.json'), encoding='utf-8'))
+    for v in pistas['versiones'].values():
+        for k in v['coches']:
+            c = porid[k['id']]; k['n'] = nombre(c); k['p'] = est_txt(c); k['h'] = f'stock/{c["id"]}/' if c.get('ficha') else f'#u-{c["id"]}'
     carrusel = ''.join(f'''<a class="lleg" {enlace(c)}><span class="lleg-f"><img src="{c["fotos"][0][0]}" width="1600" height="900" alt="{e(nombre(c))} {e(c["color"].lower())}" loading="lazy"></span><span class="lleg-t"><b>{e(c["marca"])} {e(c["modelo"])}</b><span>{c["anio"]} · {num(c["km"])} km · {eur(c["precio"])}</span></span></a>''' for c in llegadas)
     F = N['fundador']
     cifras = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in N['cifras'])
@@ -224,23 +216,26 @@ def portada():
     gt3 = STOCK[0]
     return head(f'{N["nombre"]} · Deportivos y alta gama en {N["ciudad"]}',
                 f'Deportivos y coches de alta gama revisados, con historial verificado y garantía por escrito en {N["ciudad"]}. Prueba privada con cita.',
-                '', 'img/porsche_estudio_b.webp', extra='<link rel="preload" as="image" href="img/porsche_estudio_b.webp" fetchpriority="high">\n' + IMPORTMAP) + f'''
+                '', 'img/showroom.webp', extra='<link rel="preload" as="image" href="img/showroom.webp" media="(min-width: 700px)">\n<link rel="preload" as="image" href="img/showroom_v.webp" media="(max-width: 699px)">\n') + f'''
 <div id="grano" aria-hidden="true"></div>
 {cabecera('', True)}
 <main id="contenido">
-<section id="hero" class="hero" aria-labelledby="inicio-t">
-  <div class="h-pista">{hero_caras}<p class="h-demo">Demo de Clipeya</p></div>
-  <div class="h-txt" id="inicio">
+<section id="hero" class="hv" aria-labelledby="inicio-t">
+  <div class="hv-fondo" aria-hidden="true">
+    <picture><source media="(max-width: 699px)" srcset="img/showroom_v.webp" width="720" height="1280"><img class="hv-poster" src="img/showroom.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
+    <video class="hv-video" muted playsinline loop preload="none" data-h="video/showroom.mp4" data-v="video/showroom_v.mp4" tabindex="-1"></video>
+    <div class="hv-velo"></div>
+  </div>
+  <div class="hv-etis" data-pistas='{e(json.dumps(pistas, ensure_ascii=False))}'></div>
+  <div class="hv-txt" id="inicio">
+    <p class="hv-demo">Demo de Clipeya</p>
     <p class="kick">Concesionario de alta gama · {e(N["ciudad"])}</p>
     <h1 id="inicio-t">Deportivos y alta gama, revisados y con garantía.</h1>
     <p class="rec-dato"><b>{disp} unidades disponibles</b> · desde {eur(desde)} · entrega en 7 días</p>
     <div class="rec-ctas"><a class="boton" href="#stock">Ver las {disp} disponibles</a><a class="boton alt" href="#prueba">Pedir prueba privada</a></div>
     <p class="h-con"><a href="{wa("Hola, os escribo desde la web de " + N["nombre"] + ".")}" target="_blank" rel="noopener">WhatsApp</a><span>Tel. <b>{e(N["telefono_visible"])}</b></span></p>
-    <div class="h-puntos" role="group" aria-label="Qué te damos">{hero_puntos}</div>
   </div>
 </section>
-
-{showroom}
 
 <section id="cifras" aria-label="{e(N["nombre"])} en cifras">
   <ul class="cifras">{cifras}</ul>
@@ -337,7 +332,7 @@ def portada():
 </section>
 </main>
 {pie('')}
-''' + scripts('', 'inicio.js').replace('</body>', f'<script type="module" src="showroom.js?v={V}"></script>\n</body>')
+''' + scripts('', 'inicio.js')
 
 # ---------- visor 3D (misma plantilla para cualquier coche) ----------
 def visor_html(c, raiz):
@@ -389,7 +384,7 @@ def ficha(c):
       <h1>{e(c["modelo"])}</h1>
       <p class="t-ver">{e(c["version"])} · {e(c["tipo"])} · Ref. {e(c["ref"])}</p>
       <p class="fi-desc">{e(c["descripcion"])}</p>
-      <p class="fi-precio"><b>{eur(c["precio"])}</b>{f'<span>o desde {eur(f["cuota"])}/mes · TAE {pct(f["tae"])}</span>' if est == 'disponible' else ''}</p>
+      <p class="fi-precio"><b>{eur(c["precio"])}</b>{f'<span>o {eur(f["cuota"], 2)}/mes con {eur(f["entrada"])} de entrada · {f["meses"]} meses · TIN {pct(N["financiacion"]["tin"])} · TAE {pct(f["tae"])}</span>' if est == 'disponible' else ''}</p>
       <p class="fi-disp e-{est}t">{e(c["disponibilidad"])}</p>
       <div class="fi-acc"><a class="boton" href="{wa(cta[1])}" target="_blank" rel="noopener">{cta[0]}</a>{'' if est == 'vendido' else '<a class="boton alt" href="#prueba">Pedir prueba privada</a>'}</div>
       <dl class="fi-datos">{dd}</dl>

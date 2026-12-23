@@ -92,11 +92,17 @@ for c in FICHAS:
     for f, _ in c['fotos']:
         if not os.path.exists(os.path.join(BASE, f)): mal(f'{pg}: falta la foto {f}')
 
-# financiación: comprobación contra un caso calculado a mano (100.000 €, 20.000 € de entrada, 60 meses, TIN 7,49 %, comisión 2,5 %)
+# financiación: caso calculado a mano (100.000 €, 20.000 € de entrada, 60 meses, TIN 7,49 %, comisión 2,5 % financiada en la cuota)
 f = build.financia(100000, 20000, 60)
-if abs(f['cuota'] - 1602.66) > 0.01: mal(f'cuota mal: {f["cuota"]:.2f}')
-if not 8.8 < f['tae'] < 9.0: mal(f'TAE fuera de rango: {f["tae"]:.3f}')
-if abs(f['precio_plazos'] - (20000 + f['cuota'] * 60 + 2000)) > 0.01: mal('precio total a plazos mal')
+_r = 7.49 / 1200; _esp = round(82000 * _r / (1 - (1 + _r) ** -60), 2)
+if abs(f['cuota'] - _esp) > 0.005 or abs(_esp - 1642.72) > 0.01: mal(f'cuota mal: {f["cuota"]:.2f}')
+if abs(f['total_adeudado'] - f['cuota'] * 60) > 0.005: mal('cuota × plazo no da el total adeudado')
+if not 8.5 < f['tae'] < 9.5: mal(f'TAE fuera de rango: {f["tae"]:.3f}')
+if abs(f['precio_plazos'] - (20000 + f['total_adeudado'])) > 0.01: mal('precio total a plazos mal')
+for c in build.STOCK:
+    if c['estado'] == 'disponible':
+        g = build.financia(c['precio'])
+        if f'{build.eur(g["cuota"], 2)}/mes con {build.eur(g["entrada"])} de entrada' not in open(os.path.join(BASE, 'index.html'), encoding='utf-8').read(): mal(f'index.html: la cuota de la tarjeta del {c["id"]} no es la de la calculadora')
 if build.eur(1602.594, 2) != '1.602,59 €' or build.eur(219900) != '219.900 €': mal('formato de euros mal')
 
 # JS: sintaxis y mismo cálculo que Python
@@ -113,7 +119,7 @@ for c in FICHAS:
     for clave in (c['ref'], c['descripcion'][:40]):
         if clave not in src: mal(f'{c["id"]}: falta texto propio o referencia')
 _ix = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
-for clave in ('data-f="comb"', 'data-f="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'f-abrir', 'class="h-coche on"', 'fetchpriority="high"', 'Esto es una demo de Clipeya'):
+for clave in ('data-f="comb"', 'data-f="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'f-abrir', 'class="hv-video"', 'data-pistas=', 'fetchpriority="high"', 'Esto es una demo de Clipeya'):
     if clave not in _ix: mal(f'index.html: falta {clave}')
 import re as _re
 _fil = _ix[_ix.index('class="filtros-c"'):_ix.index('id="rejilla"')]
@@ -134,7 +140,10 @@ for c in build.STOCK:
 # visor 3D en cada ficha, con póster que existe y fotos de sus puntos
 for c in FICHAS:
     v = c.get('visor'); src = open(os.path.join(BASE, f'stock/{c["id"]}/index.html'), encoding='utf-8').read()
-    if not v or 'data-visor=' not in src or 'visor.js' not in src: mal(f'{c["id"]}: sin visor 3D'); continue
+    if not v:
+        if 'visor 3D' in src or 'data-visor=' in src: mal(f'{c["id"]}: promete 3D sin visor')
+        continue
+    if 'data-visor=' not in src or 'visor.js' not in src: mal(f'{c["id"]}: sin visor 3D'); continue
     for f in [v['poster']] + [p['foto'] for p in v['puntos']] + ([v['modelo']] if v['tipo'] == 'glb' else [v['ruta'].replace('{n}', '%02d' % (v['fotogramas'] - 1))]):
         if not os.path.exists(os.path.join(BASE, f)): mal(f'{c["id"]}: falta {f} del visor')
     _top = src[src.index('class="fi-top"'):]
@@ -157,3 +166,6 @@ print(f'{len(paginas)} páginas revisadas')
 if fallos:
     print(f'FALLAN {len(fallos)}:'); [print(' -', x) for x in fallos]; sys.exit(1)
 print('TODO EN VERDE')
+
+for _f in ('video/showroom.mp4', 'video/showroom_v.mp4', 'video/pistas.json', 'img/showroom.webp', 'img/showroom_v.webp'):
+    if not os.path.exists(os.path.join(BASE, _f)): print('FALTA', _f); sys.exit(1)

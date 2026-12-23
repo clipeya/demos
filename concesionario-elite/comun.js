@@ -24,12 +24,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) abre(
 
 /* financiación: mismo cálculo que build.py (cuota francesa, comisión de apertura, TAE por tipo interno) */
 function financia(precio, entrada, meses){
+  /* la comisión de apertura se financia: va dentro de la cuota, así cuota × meses = total adeudado */
   const F = N.financiacion, cap = Math.max(0, precio - entrada), r = F.tin / 100 / 12;
-  const cuota = cap ? cap * r / (1 - Math.pow(1 + r, -meses)) : 0, com = cap * F.comision_apertura / 100, neto = cap - com;
+  const com = Math.round(cap * F.comision_apertura) / 100, fin = cap + com;
+  const cuota = cap ? Math.round(fin * r / (1 - Math.pow(1 + r, -meses)) * 100) / 100 : 0;
   let lo = 0, hi = .05;
-  for (let k = 0; k < 200; k++){ const m = (lo + hi) / 2, va = cuota * (1 - Math.pow(1 + m, -meses)) / m; if (va > neto) lo = m; else hi = m; }
-  const tae = cap ? (Math.pow(1 + lo, 12) - 1) * 100 : 0, total = cuota * meses + com;
-  return {cap, cuota, com, tae, total, coste: total - cap, plazos: entrada + total};
+  for (let k = 0; k < 200; k++){ const m = (lo + hi) / 2, va = cuota * (1 - Math.pow(1 + m, -meses)) / m; if (va > cap) lo = m; else hi = m; }
+  const tae = cap ? (Math.pow(1 + lo, 12) - 1) * 100 : 0, total = Math.round(cuota * meses * 100) / 100;
+  return {cap, com, fin, cuota, tae, total, coste: total - cap, plazos: entrada + total};
 }
 window.NC.financia = financia;
 $$('[data-fin]').forEach(b => {
@@ -40,7 +42,7 @@ $$('[data-fin]').forEach(b => {
     const f = financia(precio, entrada, meses);
     if (!fijo) o('precio').textContent = eur(precio);
     o('entrada').textContent = eur(entrada); o('meses').textContent = meses + ' meses';
-    o('cuota').textContent = eur(f.cuota); o('tae').textContent = pct(f.tae); o('capital').textContent = eur(f.cap);
+    o('cuota').textContent = eur(f.cuota, 2); o('n').textContent = meses; o('tae').textContent = pct(f.tae); o('capital').textContent = eur(f.cap); o('financiado').textContent = eur(f.fin, 2);
     o('comision').textContent = eur(f.com, 2); o('total').textContent = eur(f.total, 2); o('coste').textContent = eur(f.coste, 2); o('plazos').textContent = eur(f.plazos, 2);
     $$('input[type=range]', b).forEach(r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
   }
