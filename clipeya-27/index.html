@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clipeya · Webs, tiendas y agendas que siguen trabajando a las 23:59</title>
+<meta name="description" content="Hacemos la web, la tienda y el sistema que contesta y apunta las citas de tu negocio. Mira un día entero y elige lo que te falta.">
+<meta name="theme-color" content="#0c1024"><meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.svg"><link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css"></head><body>
+<a class="salta" href="#falta">Saltar al contenido</a>
+<header class="cab"><a class="marca" href="#dia"><img src="img/logo.svg" alt="" width="30" height="30">Clipeya</a><nav aria-label="Secciones"><a href="#falta">Qué hacemos</a><a href="#trabajos">Trabajos</a><a href="#precio">Precio</a></nav><a class="bt bt-s" href="#falta">Pedir precio</a></header>
+<main>
+<section class="dia" id="dia" aria-label="Un día en un negocio"><div class="cielo"><div class="sol" aria-hidden="true"></div><div class="estrellas" aria-hidden="true"></div>
+  <div class="reloj" aria-hidden="true"><span id="hh">23</span><i>:</i><span id="mm">59</span></div>
+  <div class="textos"></div><div class="movil" aria-hidden="true"><div class="m-cab"><b id="m-t"></b><small id="m-s"></small></div><div class="m-c"></div></div>
+  <div class="calle" aria-hidden="true"></div><div class="linea" aria-hidden="true"><i></i></div></div></section>
+
+<section class="falta" id="falta"><div class="caja"><h2>¿Qué te está pasando?</h2><p class="ent">Toca lo que te suene. Debajo te decimos qué le haríamos a tu negocio.</p>
+  <div class="dolor"></div><div class="piezas"><h3 id="p-t"></h3><ul></ul></div></div></section>
+
+<section class="obras" id="trabajos"><div class="caja"><h2>Míralo funcionando</h2></div><div class="tira" tabindex="0" aria-label="Trabajos, desliza a los lados"></div></section>
+
+<section class="precio" id="precio"><div class="caja pr-in"><div><h2>Tu precio, por escrito y antes de empezar</h2><p>Depende de lo que elijas, así que no ponemos una tarifa para todos. Nos mandas la lista, hablamos quince minutos y te llega el precio cerrado.</p></div>
+  <div class="hoja"><header><b>Tu lista</b><span id="cu">vacía</span></header><ul id="lista"></ul><label for="neg">¿Cómo se llama tu negocio?</label><input id="neg" maxlength="40" autocomplete="organization"><button class="bt" id="pide" type="button">Mandar la lista por WhatsApp</button><small>Lo abres en tu WhatsApp y lo envías tú. Aquí no guardamos nada.</small></div></div></section>
+
+<section class="dudas"><div class="caja du-in"><h2>Lo que nos preguntan antes</h2><div class="qs">
+<details open><summary>¿Con quién hablo?</summary><p>Con Gerard o con Andy. Somos dos socios y lo que pides lo hacemos nosotros, sin comerciales por medio.</p></details>
+<details><summary>¿Tengo que cambiar los programas que uso?</summary><p>Solo si te hacen perder tiempo. Lo normal es conectar lo que ya tienes y hacer la parte que falta.</p></details>
+<details><summary>¿Y si no sé explicar lo que necesito?</summary><p>Cuéntanos qué haces a mano cada semana. Con eso nos basta para decirte qué se puede quitar de en medio.</p></details>
+<details><summary>¿Cuándo se paga?</summary><p>Al empezar. En la propuesta pone qué incluye, qué no y la fecha de entrega.</p></details>
+<details><summary>¿De quién es lo que hacéis?</summary><p>Tuyo. Va en tus cuentas y con tu nombre, y te enseñamos a usarlo.</p></details></div></div></section>
+
+<section class="fin"><p class="fin-h" aria-hidden="true">00:00</p><h2>Mañana abres otra vez.<br>Que te pille con esto hecho.</h2><a class="bt" href="#falta">Elegir lo que me falta</a></section>
+</main>
+<a class="flota" href="#precio" hidden><b id="fl-n">1</b><span>en tu lista. Pedir precio</span></a>
+<footer class="pie caja"><span>Clipeya</span><nav aria-label="Legal"><a href="legal.html">Aviso legal y privacidad</a></nav></footer>
+<script src="app.js" defer></script></body></html>

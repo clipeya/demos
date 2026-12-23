@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerard León · Escribe tu negocio y mira cómo se monta</title>
+<meta name="description" content="Webs, tiendas, agendas que se llenan solas y programas a medida para negocios. Escribe el nombre del tuyo y míralo montado.">
+<meta name="theme-color" content="#0b0709"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0709'/%3E%3Cg fill='%23ff5c8f'%3E%3Crect x='7' y='11' width='5' height='9' rx='1.5'/%3E%3Crect x='20' y='11' width='5' height='9' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<a class="salta" href="#monto">Saltar al contenido</a>
+<header class="cab"><a class="marca" href="#inicio">Gerard León</a>
+  <nav aria-label="Secciones"><a href="#monto">Qué monto</a><a href="#trabajos">Trabajos</a><a href="#aprende">Aprende</a></nav>
+  <a class="bt bt-c" data-wa="Hola Gerard, te cuento mi negocio:">Cuéntame tu caso</a></header>
+<main>
+<section class="escena" id="inicio" data-paso="0">
+  <div class="figura" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="img/capucha_m.webp"><img src="img/capucha.webp" alt="" width="1280" height="1600" fetchpriority="high"></picture><canvas class="led" width="294" height="238"></canvas></div>
+  <div class="pregunta">
+    <h1>Escribe tu negocio.<br>Lo monto aquí.</h1>
+    <form id="f"><label class="oculto" for="n">Nombre de tu negocio</label>
+      <div class="campo"><input id="n" maxlength="22" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Clínica Alba"><button class="bt" type="submit">Montarlo</button></div>
+      <fieldset class="tipos"><legend class="oculto">Qué tipo de negocio es</legend></fieldset></form>
+    <p class="sub">Webs, tiendas, agendas que se llenan solas y programas a medida.</p>
+  </div>
+  <div class="montaje" hidden>
+    <ol class="pasos"></ol>
+    <div class="mesa" aria-live="off">
+      <article class="p p-web"><div class="barra"><i></i><i></i><i></i><span class="dir"></span></div><div class="web"><div class="w-cab"><b class="nom"></b><span class="w-men"></span></div><h3></h3><p></p><span class="w-bt"></span><div class="w-ser"></div></div></article>
+      <article class="p p-chat"><header><b class="nom"></b><small>WhatsApp</small></header><div class="burb"></div></article>
+      <article class="p p-age"><header><b>Mañana</b><small class="n-citas"></small></header><ul></ul></article>
+      <article class="p p-num"><header><b>Tu panel</b><small>hoy</small></header><div class="cifras"></div><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path/></svg></article>
+    </div>
+    <div class="cierre"><p>Es una demostración: los mensajes y los números son inventados. El tuyo se hace con lo tuyo.</p><div><a class="bt" id="quiero">Quiero el mío</a><button class="lk" type="button" id="otra">Probar otro negocio</button></div></div>
+  </div>
+</section>
+
+<section class="monto" id="monto"><div class="caja m-in">
+  <div class="m-fig" aria-hidden="true"><div class="fg"><img src="img/capucha_m.webp" alt="" width="720" height="900" loading="lazy"><canvas class="led" width="294" height="238"></canvas></div></div>
+  <div class="m-lista"><h2>Lo que se puede programar para tu negocio</h2><ul id="lista"></ul>
+  <p class="nota">¿Lo tuyo no está? Si lo haces a mano todas las semanas, seguramente se puede programar.</p></div>
+</div></section>
+
+<section class="obras" id="trabajos"><div class="caja"><h2>Páginas que ya he hecho</h2></div><div class="tira" tabindex="0" aria-label="Trabajos, desliza a los lados"></div></section>
+
+<section class="como"><div class="caja c-in">
+  <h2>Cómo trabajo</h2>
+  <dl><div><dt>Me cuentas qué te quita horas</dt><dd>Por WhatsApp, con tus palabras o en un audio. No hace falta que sepas qué herramienta necesitas.</dd></div>
+  <div><dt>Te digo el precio por escrito</dt><dd>Qué incluye, qué no y cuándo está. Pagas al empezar y el precio ya no cambia.</dd></div>
+  <div><dt>Te lo entrego funcionando</dt><dd>Con tu nombre, en tus cuentas y probado contigo. Lo que se hace es tuyo.</dd></div></dl>
+</div></section>
+
+<section class="aprende" id="aprende"><div class="caja a-in">
+  <div><h2>¿Prefieres hacerlo tú?</h2><p>En Instagram enseño cómo lo monto con Claude Code, paso a paso. Estas guías son gratis y no te piden el correo.</p><a class="bt bt-c" href="https://www.instagram.com/gerardleon.ai/" target="_blank" rel="noopener">Ver @gerardleon.ai</a></div>
+  <ul class="guias"></ul>
+</div></section>
+
+<section class="final"><canvas class="led" width="294" height="238" aria-hidden="true"></canvas><h2 id="fin-t">¿Qué haces a mano que ya te cansa?</h2>
+  <form id="g"><label class="oculto" for="q">Lo que haces a mano</label><textarea id="q" rows="2" maxlength="400" placeholder="Contestar siempre lo mismo por WhatsApp…"></textarea><button class="bt" type="submit">Mandármelo por WhatsApp</button></form></section>
+</main>
+<footer class="pie caja"><span>Gerard León</span><nav aria-label="Legal"><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a></nav></footer>
+<script src="app.js" defer></script>
+</body></html>
