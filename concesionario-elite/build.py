@@ -8,7 +8,7 @@ from urllib.parse import quote
 BASE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(BASE, 'datos.json'), encoding='utf-8'))
 N, STOCK = D['negocio'], D['stock']
-V = '32'  # versión de caché de css/js
+V = '35'  # versión de caché de css/js
 SITE = 'https://clipeya.github.io/demos/concesionario-elite/'
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -203,7 +203,7 @@ def portada():
     pistas = json.load(open(os.path.join(BASE, 'video', 'pistas.json'), encoding='utf-8'))
     for v in pistas['versiones'].values():
         for k in v['coches']:
-            c = porid[k['id']]; k['n'] = nombre(c); k['p'] = est_txt(c); k['h'] = f'stock/{c["id"]}/' if c.get('ficha') else f'#u-{c["id"]}'
+            c = porid[k['id']]; k['n'] = nombre(c); k['c'] = ' '.join(c['modelo'].split()[:2]); k['p'] = est_txt(c); k['h'] = f'stock/{c["id"]}/' if c.get('ficha') else f'#u-{c["id"]}'
     carrusel = ''.join(f'''<a class="lleg" {enlace(c)}><span class="lleg-f"><img src="{c["fotos"][0][0]}" width="1600" height="900" alt="{e(nombre(c))} {e(c["color"].lower())}" loading="lazy"></span><span class="lleg-t"><b>{e(c["marca"])} {e(c["modelo"])}</b><span>{c["anio"]} · {num(c["km"])} km · {eur(c["precio"])}</span></span></a>''' for c in llegadas)
     F = N['fundador']
     cifras = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in N['cifras'])
