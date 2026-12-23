@@ -119,7 +119,7 @@ for c in FICHAS:
     for clave in (c['ref'], c['descripcion'][:40]):
         if clave not in src: mal(f'{c["id"]}: falta texto propio o referencia')
 _ix = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
-for clave in ('data-f="comb"', 'data-f="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'f-abrir', 'class="hv-video"', 'data-pistas=', 'fetchpriority="high"', 'Esto es una demo de Clipeya'):
+for clave in ('data-f="comb"', 'data-f="caja"', 'id="carrusel"', 'rec-dato', 'img/equipo/fundador.webp', 'f-abrir', 'class="hv-lienzo"', 'data-frames=', 'data-pistas=', 'fetchpriority="high"', 'Esto es una demo de Clipeya'):
     if clave not in _ix: mal(f'index.html: falta {clave}')
 import re as _re
 _fil = _ix[_ix.index('class="filtros-c"'):_ix.index('id="rejilla"')]
@@ -167,5 +167,5 @@ if fallos:
     print(f'FALLAN {len(fallos)}:'); [print(' -', x) for x in fallos]; sys.exit(1)
 print('TODO EN VERDE')
 
-for _f in ('video/showroom.mp4', 'video/showroom_v.mp4', 'video/pistas.json', 'img/showroom.webp', 'img/showroom_v.webp'):
+for _f in ('video/h/00.webp', 'video/h/58.webp', 'video/v/00.webp', 'video/v/58.webp', 'video/pistas.json', 'stock/ferrari-458-spider-2013/index.html', 'img/showroom.webp', 'img/showroom_v.webp'):
     if not os.path.exists(os.path.join(BASE, _f)): print('FALTA', _f); sys.exit(1)

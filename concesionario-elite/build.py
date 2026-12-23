@@ -8,7 +8,7 @@ from urllib.parse import quote
 BASE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(BASE, 'datos.json'), encoding='utf-8'))
 N, STOCK = D['negocio'], D['stock']
-V = '28'  # versión de caché de css/js
+V = '29'  # versión de caché de css/js
 SITE = 'https://clipeya.github.io/demos/concesionario-elite/'
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -220,20 +220,23 @@ def portada():
 <div id="grano" aria-hidden="true"></div>
 {cabecera('', True)}
 <main id="contenido">
-<section id="hero" class="hv" aria-labelledby="inicio-t">
-  <div class="hv-fondo" aria-hidden="true">
-    <picture><source media="(max-width: 699px)" srcset="img/showroom_v.webp" width="720" height="1280"><img class="hv-poster" src="img/showroom.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
-    <video class="hv-video" muted playsinline loop preload="none" data-h="video/showroom.mp4" data-v="video/showroom_v.mp4" tabindex="-1"></video>
-    <div class="hv-velo"></div>
-  </div>
-  <div class="hv-etis" data-pistas='{e(json.dumps(pistas, ensure_ascii=False))}'></div>
-  <div class="hv-txt" id="inicio">
-    <p class="hv-demo">Demo de Clipeya</p>
-    <p class="kick">Concesionario de alta gama · {e(N["ciudad"])}</p>
-    <h1 id="inicio-t">Deportivos y alta gama, revisados y con garantía.</h1>
-    <p class="rec-dato"><b>{disp} unidades disponibles</b> · desde {eur(desde)} · entrega en 7 días</p>
-    <div class="rec-ctas"><a class="boton" href="#stock">Ver las {disp} disponibles</a><a class="boton alt" href="#prueba">Pedir prueba privada</a></div>
-    <p class="h-con"><a href="{wa("Hola, os escribo desde la web de " + N["nombre"] + ".")}" target="_blank" rel="noopener">WhatsApp</a><span>Tel. <b>{e(N["telefono_visible"])}</b></span></p>
+<section id="hero" class="hv" aria-labelledby="inicio-t" data-frames='{{"h": {{"ruta": "video/h/{{n}}.webp", "n": 59, "fps": 12}}, "v": {{"ruta": "video/v/{{n}}.webp", "n": 59, "fps": 12}}}}'>
+  <div class="hv-pegado">
+    <div class="hv-fondo" aria-hidden="true">
+      <picture><source media="(max-width: 699px)" srcset="img/showroom_v.webp" width="720" height="1280"><img class="hv-poster" src="img/showroom.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
+      <canvas class="hv-lienzo"></canvas>
+      <div class="hv-velo"></div>
+    </div>
+    <div class="hv-etis" data-pistas='{e(json.dumps(pistas, ensure_ascii=False))}'></div>
+    <div class="hv-txt" id="inicio">
+      <p class="hv-demo">Demo de Clipeya</p>
+      <p class="kick">Concesionario de alta gama · {e(N["ciudad"])}</p>
+      <h1 id="inicio-t">Deportivos y alta gama, revisados y con garantía.</h1>
+      <p class="rec-dato"><b>{disp} unidades disponibles</b> · desde {eur(desde)} · entrega en 7 días</p>
+      <div class="rec-ctas"><a class="boton" href="#stock">Ver las {disp} disponibles</a><a class="boton alt" href="#prueba">Pedir prueba privada</a></div>
+      <p class="h-con"><a href="{wa("Hola, os escribo desde la web de " + N["nombre"] + ".")}" target="_blank" rel="noopener">WhatsApp</a><span>Tel. <b>{e(N["telefono_visible"])}</b></span></p>
+    </div>
+    <p class="hv-pista" aria-hidden="true">Desliza para recorrer el showroom</p>
   </div>
 </section>
 
@@ -353,13 +356,41 @@ def visor_html(c, raiz):
     <ul class="v3d-chips" aria-label="Detalles destacados">{puntos}</ul>{cred}
   </section>'''
 
+# ---------- miniaturas de la galería (se generan una vez) ----------
+def miniatura(p):
+    dest = 'img/min/' + p[len('img/'):].replace('/', '_').rsplit('.', 1)[0] + '.webp'
+    full = os.path.join(BASE, dest)
+    if not os.path.exists(full):
+        from PIL import Image
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        im = Image.open(os.path.join(BASE, p)).convert('RGB'); im.thumbnail((360, 360 * im.height // im.width)); im.save(full, 'WEBP', quality=74, method=6)
+    return dest
+
+# ---------- unidades retiradas: su URL antigua lleva a una página con marca y salida clara ----------
+RETIRADAS = {'ferrari-458-spider-2013': 'Ferrari 458 Spider'}
+def retirada(cid, nom):
+    raiz = '../../'
+    return head(f'{nom} · ya no está en el stock · {N["nombre"]}', f'El {nom} ya no está en el stock de {N["nombre"]}.', raiz, url=SITE,
+                extra=f'<meta http-equiv="refresh" content="8;url={raiz}#stock">\n') + f'''
+{cabecera(raiz)}
+<main id="contenido" class="pag-legal pag-retirada">
+  <p class="kick">Unidad retirada</p>
+  <h1>El {e(nom)} ya no está en el stock.</h1>
+  <p>Esta unidad se ha retirado de la venta. Te llevamos al stock disponible en unos segundos.</p>
+  <div class="fi-acc"><a class="boton" href="{raiz}#stock">Ver el stock disponible</a><a class="boton alt" href="{raiz}">Volver al inicio</a></div>
+  <p class="aviso">Si buscas un coche así, <a href="{raiz}#alerta">te avisamos cuando entre uno</a>.</p>
+</main>
+{pie(raiz)}
+''' + scripts(raiz)
+
 # ---------- ficha de cada coche ----------
 def ficha(c):
     raiz = '../../'
     f = financia(c['precio'])
     n = nombre(c); est = c['estado']
     fotos = c['fotos']
-    gal = ''.join(f'<button type="button" class="g-m" data-i="{i}" aria-label="Ver foto {i+1}: {e(t)}"><img src="{raiz}{p}" width="1280" height="720" alt="" loading="{"eager" if i < 3 else "lazy"}"></button>' for i, (p, t) in enumerate(fotos))
+    baja = ' fetchpriority="low"'
+    gal = ''.join(f'<button type="button" class="g-m" data-i="{i}" aria-label="Ver foto {i+1}: {e(t)}"><img src="{raiz}{miniatura(p)}" width="360" height="203" alt="" decoding="async"{baja if i > 5 else ""}></button>' for i, (p, t) in enumerate(fotos))
     lista = lambda xs: ''.join(f'<li>{e(x)}</li>' for x in xs)
     msg = f'Hola, me interesa el {n} {c["anio"]} ({num(c["km"])} km, {eur(c["precio"])}). ¿Sigue disponible? Ref. {c["id"]}'
     cta = {'disponible': ('Consultar esta unidad por WhatsApp', msg),
@@ -455,6 +486,7 @@ def main():
     for c in STOCK:
         if c.get('ficha'): escribe(f'stock/{c["id"]}/index.html', ficha(c))
         elif os.path.isdir(os.path.join(BASE, 'stock', c['id'])): shutil.rmtree(os.path.join(BASE, 'stock', c['id']))  # páginas generadas antes; se regeneran si vuelve a tener ficha
+    for cid, nom in RETIRADAS.items(): escribe(f'stock/{cid}/index.html', retirada(cid, nom))
     for slug, (t, partes) in LEGAL.items(): escribe(f'legal/{slug}/index.html', legal(slug, t, partes))
     print(f'ok: portada, {sum(1 for c in STOCK if c.get("ficha"))} fichas, {len(LEGAL)} legales')
 
