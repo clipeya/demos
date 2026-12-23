@@ -17,35 +17,38 @@ const {$, $$} = window.NC;
   /* orden de carga: primero uno de cada 4, luego los pares, luego el resto (se puede avanzar enseguida) */
   const orden = [...Array(N).keys()].sort((a, b) => (a % 4 ? (a % 2 ? 2 : 1) : 0) - (b % 4 ? (b % 2 ? 2 : 1) : 0) || a - b);
   (async () => { await carga(0); sec.classList.add('vivo'); for (let k = 1; k < orden.length; k += 4) await Promise.all(orden.slice(k, k + 4).map(carga)); })();
-  const cerca = i => { for (let d = 0; d < N; d++){ if (listo[(i - d + N) % N]) return (i - d + N) % N; } return -1; };
+  const cerca = i => { for (let d = 0; d < N; d++){ if (i - d >= 0 && listo[i - d]) return i - d; if (i + d < N && listo[i + d]) return i + d; } return -1; };
   let W = 0, H = 0;
   const tam = () => { W = caja.clientWidth; H = caja.clientHeight; };
   addEventListener('resize', tam); tam();
   let enA = -1, enB = -1;
   const pon = (el, i, cual) => { if (cual === i) return i; el.src = img[i].src; return i; };
-  /* posición: avance automático lento + lo deslizado dentro del hero (todo el recorrido = una vuelta al showroom) */
+  /* posición: avance automático lento + lo deslizado dentro del hero. Un solo recorrido de principio a fin, sin vuelta:
+     deslizar todo el hero = del primer al último fotograma; el avance solo nunca pasa del final. */
   let auto = 0, f = 0, ultimoScroll = -1e9, prev = performance.now(), visible = true;
   addEventListener('scroll', () => { ultimoScroll = performance.now(); }, {passive: true});
   const recorrido = () => { const r = sec.getBoundingClientRect(), largo = sec.offsetHeight - innerHeight; return largo > 0 ? Math.max(0, Math.min(1, -r.top / largo)) : 0; };
   const obst = $$(ver === 'h' ? '.hv-txt' : '.hv-demo, #inicio-t, .rec-dato, .rec-ctas, .h-con', sec);
   const etis = cfg.coches.map(c => { const a = document.createElement('a'); a.className = 'hv-eti'; a.href = c.h;
-    a.innerHTML = `<b>${c.n}</b><span>${c.p}</span>`; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); capa.append(a); return {a, s: c.s}; });
-  const enPunto = (s, u) => { if (u < s[0][0] - .06 || u > s[s.length - 1][0] + .06) return null;
+    a.innerHTML = `<b>${ver === 'v' ? c.c : c.n}</b><span>${c.p}</span>`; a.title = c.n; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); capa.append(a); return {a, s: c.s}; });
+  const enPunto = (s, u) => { if (u < s[0][0] || u > s[s.length - 1][0]) return null;  // fuera de su pista, sin rótulo (nada de fantasmas)
     let k = s.findIndex(q => q[0] >= u); if (k <= 0) return s[Math.max(0, k)];
     const A = s[k - 1], B = s[k], t = (u - A[0]) / (B[0] - A[0] || 1); return [u, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t, A[3] + (B[3] - A[3]) * t]; };
   (function bucle(t){
     requestAnimationFrame(bucle);
     const dt = Math.min(.1, (t - prev) / 1000); prev = t;
     if (!visible || !sec.classList.contains('vivo')) return;
+    const rec = recorrido() * (N - 1);
     if (t - ultimoScroll > 1200) auto += dt * 3.5;            // sin deslizar: avance lento (fotogramas por segundo)
-    const objetivo = auto + recorrido() * N;                  // deslizar todo el hero = una vuelta al showroom
+    auto = Math.min(auto, N - 1 - rec);                       // nunca pasa del último fotograma ni vuelve a empezar
+    const objetivo = auto + rec;
     f += (objetivo - f) * Math.min(1, dt * 7);               // suavizado: sin tirones
-    const pos = ((f % N) + N) % N, i = Math.round(pos) % N, a0 = cerca(i);
+    const pos = Math.max(0, Math.min(N - 1, f)), i = Math.round(pos), a0 = cerca(i);
     if (a0 < 0) return;
     enA = pon(capaA, a0, enA);
     capaB.style.opacity = 0;  // sin mezclar fotogramas (mezclarlos dejaba doble imagen en los coches cercanos)
     /* rótulos */
-    const u = pos / F.fps, k = Math.max(W / cfg.ancho, H / cfg.alto), dx = (W - cfg.ancho * k) / 2, dy = (H - cfg.alto * k) / 2, base = caja.getBoundingClientRect();
+    const u = a0 / F.fps, k = Math.max(W / cfg.ancho, H / cfg.alto), dx = (W - cfg.ancho * k) / 2, dy = (H - cfg.alto * k) / 2, base = caja.getBoundingClientRect();
     const ocupado = obst.map(el => { const r = el.getBoundingClientRect(); return [r.left - base.left - 6, r.top - base.top - 6, r.right - base.left + 6, r.bottom - base.top + 6]; });
     const choca = r => ocupado.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
     etis.map(e => ({e, q: enPunto(e.s, u)})).sort((A, B) => (B.q ? B.q[2] : -1) - (A.q ? A.q[2] : -1)).forEach(({e: {a}, q}) => {
@@ -53,10 +56,17 @@ const {$, $$} = window.NC;
       if (!q) return esconde();
       const xc = dx + q[1] * cfg.ancho * k, y = dy + q[2] * cfg.alto * k, w = a.offsetWidth, h = a.offsetHeight, m = w / 2 + 8;
       if (xc < 0 || xc > W) return esconde();
-      const x = Math.max(m, Math.min(W - m, xc)), r = [x - w / 2, y - 14 - h, x + w / 2, y - 14];  // justo encima del coche, sin taparlo
-      if (Math.abs(x - xc) > 40 || choca(r)) return esconde();  // nunca despegado de su coche
-      ocupado.push(r); a.style.opacity = q[3]; a.style.pointerEvents = q[3] < .5 ? 'none' : 'auto';
-      a.style.transform = `translate(${x}px, ${y - 14}px) translate(-50%, -100%)`;
+      /* justo encima del coche; si choca con el texto u otro rótulo, se prueba corrido hasta 40 px o un piso más arriba (siempre pegado a su coche) */
+      const x0 = Math.max(m, Math.min(W - m, xc));
+      let sitio = null;
+      for (const sy of [0, h + 6]) for (const sx of [0, -24, 24, -40, 40]){
+        if (sitio) break;
+        const x = Math.max(m, Math.min(W - m, x0 + sx)), yb = y - 14 - sy, r = [x - w / 2, yb - h, x + w / 2, yb];
+        if (Math.abs(x - xc) <= 40 && yb - h > 0 && !choca(r)) sitio = {x, yb, r};
+      }
+      if (!sitio) return esconde();  // sin hueco: mejor sin rótulo que despegado o encima de otro
+      ocupado.push(sitio.r); a.style.opacity = q[3]; a.style.pointerEvents = q[3] < .5 ? 'none' : 'auto';
+      a.style.transform = `translate(${sitio.x}px, ${sitio.yb}px) translate(-50%, -100%)`;
     });
   })(performance.now());
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }).observe(sec);  // la última notificación es la buena

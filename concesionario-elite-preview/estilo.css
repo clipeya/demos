@@ -551,3 +551,7 @@ main>section:not(.hv),footer{position:relative;background-color:var(--bg)}
 .hv{height:calc(100svh + 260svh)}
 @media(prefers-reduced-motion:reduce){.hv{height:auto}}
 .hv.quieto{height:auto}
+
+/* v25: un solo recorrido largo y seguido (sin vuelta): más hero para que cada coche se vea con calma */
+.hv{height:calc(100svh + 360svh)}
+@media (max-width:699px){.hv-eti{display:flex;align-items:baseline;gap:6px;padding:5px 9px 6px;border-radius:8px}.hv-eti b{font-size:12px}.hv-eti span{font-size:11px}}
