@@ -4,7 +4,7 @@ const {$, $$} = window.NC;
 
 /* fondo de la portada: el showroom avanza al deslizar (fotogramas del vídeo en dos capas <img> encima del póster, con fundido).
    Nunca hay fondo negro: el póster está debajo siempre y una capa solo se enseña cuando su fotograma ha cargado.
-   Sin deslizar, avanza solo y despacio. El póster (primer fotograma) ya está en el HTML: se ve sin JS, si los fotogramas
+   Sin deslizar no se mueve: el hero se queda quieto en su fotograma. El póster (primer fotograma) ya está en el HTML: se ve sin JS, si los fotogramas
    tardan o fallan, y con movimiento reducido o ahorro de datos se queda fijo. Rótulos pegados a cada coche con sus pistas. */
 (function fondo(){
   const sec = $('#hero'); if (!sec) return;
@@ -23,10 +23,9 @@ const {$, $$} = window.NC;
   addEventListener('resize', tam); tam();
   let enA = -1, enB = -1;
   const pon = (el, i, cual) => { if (cual === i) return i; el.src = img[i].src; return i; };
-  /* posición: avance automático lento + lo deslizado dentro del hero. Un solo recorrido de principio a fin, sin vuelta:
-     deslizar todo el hero = del primer al último fotograma; el avance solo nunca pasa del final. */
-  let auto = 0, f = 0, ultimoScroll = -1e9, prev = performance.now(), visible = true;
-  addEventListener('scroll', () => { ultimoScroll = performance.now(); }, {passive: true});
+  /* posición: solo lo deslizado dentro del hero (sin avance automático). Un solo recorrido de principio a fin, sin vuelta:
+     deslizar todo el hero = del primer al último fotograma. */
+  let f = 0, prev = performance.now(), visible = true;
   const recorrido = () => { const r = sec.getBoundingClientRect(), largo = sec.offsetHeight - innerHeight; return largo > 0 ? Math.max(0, Math.min(1, -r.top / largo)) : 0; };
   const obst = $$(ver === 'h' ? '.hv-txt' : '.hv-demo, #inicio-t, .rec-dato, .rec-ctas, .h-con', sec);
   const etis = cfg.coches.map(c => { const a = document.createElement('a'); a.className = 'hv-eti'; a.href = c.h;
@@ -39,9 +38,7 @@ const {$, $$} = window.NC;
     const dt = Math.min(.1, (t - prev) / 1000); prev = t;
     if (!visible || !sec.classList.contains('vivo')) return;
     const rec = recorrido() * (N - 1);
-    if (t - ultimoScroll > 1200) auto += dt * 3.5;            // sin deslizar: avance lento (fotogramas por segundo)
-    auto = Math.min(auto, N - 1 - rec);                       // nunca pasa del último fotograma ni vuelve a empezar
-    const objetivo = auto + rec;
+    const objetivo = rec;
     f += (objetivo - f) * Math.min(1, dt * 7);               // suavizado: sin tirones
     const pos = Math.max(0, Math.min(N - 1, f)), i = Math.round(pos), a0 = cerca(i);
     if (a0 < 0) return;

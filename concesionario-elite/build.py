@@ -8,7 +8,7 @@ from urllib.parse import quote
 BASE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(BASE, 'datos.json'), encoding='utf-8'))
 N, STOCK = D['negocio'], D['stock']
-V = '35'  # versión de caché de css/js
+V = '36'  # versión de caché de css/js
 SITE = 'https://clipeya.github.io/demos/concesionario-elite/'
 e = lambda s: html.escape(str(s), quote=True)
 
