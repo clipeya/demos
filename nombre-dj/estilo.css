@@ -17,7 +17,7 @@ a{color:inherit}
 #gl{opacity:0}.gl #gl{opacity:1}
 .sin-gl #fondo img{object-fit:fill;opacity:1;max-width:none;transform-origin:0 0;filter:brightness(1.25)}.suelto{position:absolute;left:0;top:0;transform-origin:0 0;display:none}
 
-#velo{position:fixed;z-index:4;left:0;right:0;bottom:0;height:44vh;opacity:0;pointer-events:none;background:linear-gradient(to top,rgba(5,6,5,.985) 0,rgba(5,6,5,.98) 70%,rgba(5,6,5,0))}
+#velo{position:fixed;z-index:4;left:0;right:0;bottom:0;height:44vh;opacity:0;pointer-events:none;background:linear-gradient(to top,rgba(5,6,5,.985) 0,rgba(5,6,5,.98) var(--vq,70%),rgba(5,6,5,0))}
 main{position:relative}
 section{height:200vh;height:calc(var(--h)*100svh);position:relative}
 .lam{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:0 var(--mx) calc(98px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}

@@ -338,10 +338,12 @@ function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch
 var W = innerWidth, H = innerHeight, HL = H, DPR = 1, vert = true, cv = $('#gl'), cam = {}, S = 0, meta = 0, tramos = [], raton = [0, 0], rat = [0, 0];
 function mide_() {
   W = innerWidth; H = innerHeight; HL = $('#fondo').clientHeight || H; vert = W / HL < .85; var y = 0, h = Math.max(1, $('#sala').offsetHeight / 2.35);
-  tramos = $$('main section').map(function (s) { var t = { id: s.id, a: s.offsetTop / h, b: (s.offsetTop + s.offsetHeight) / h }; return t; }); mide_.h = h;
+  tramos = $$('main section').map(function (s) { var t = { id: s.id, a: s.offsetTop / h, b: (s.offsetTop + s.offsetHeight) / h }; return t; }); mide_.h = h; mideT();
   var q = window.__escala || escala; DPR = Math.min(window.devicePixelRatio || 1, vert ? 2 : 1.5) * q; if (W * HL * DPR * DPR > 1.75e6) DPR = Math.sqrt(1.75e6 / (W * HL)); var nw = Math.round(W * DPR), nh = Math.round(HL * DPR); if (cv.width !== nw || cv.height !== nh) { cv.width = nw; cv.height = nh; }
 }
 var escala = 1;
+// dónde empieza el titular de cada escena (px desde arriba, sin contar transformaciones) y dónde acaba la foto con el nombre en la web
+var LT = {}, LTo = {}, YB = 470, YC = 0; function mideT() { LAM.forEach(function (l) { var h = l.querySelector('h1,h2'), id = l.parentNode.id; if (h && !(id === 'sala' && R.classList.contains('escribe'))) { LTo[id] = l.offsetTop + h.offsetTop; if (LT[id] === undefined) LT[id] = LTo[id]; } }); var f = $('.w-foto'); YB = f.offsetTop + f.offsetHeight; }
 function T(id) { for (var i = 0; i < tramos.length; i++) if (tramos[i].id === id) return tramos[i]; }
 function L(id, s) { var t = T(id); return (s - t.a) / (t.b - t.a); }
 // encuadre: el punto F de la foto (0-1) cae en el punto P de la ventana (px) con aumento z
@@ -361,7 +363,7 @@ function camSala(p, modo) { // p = pantallas bajadas; modo 'fin' = vuelta del fi
   var al = (q[2][1] - q[0][1]) * g.h * s0 * z0, vv = window.visualViewport ? visualViewport.height : H, py = esc ? (SALA_B = lim(vv - 106 - al, 50, 96) + al) - al / 2 : HL * (vert ? .285 : .335), d = modo ? 0 : sua(seg(p, 0, 1.05)); LEV += ((esc ? 1 : 0) - LEV) * .22;
   if (modo === 'foto') return encuadra(g, [C[0], C[1]], [W * .5, HL * (vert ? .405 : .40)], Math.max(1.02, (vert ? .86 : .62) * W / (lw * g.w * s0)), 0);
   if (modo && !vert) return encuadra(g, C, [W * .655, HL * .37], Math.max(1.02, .53 * W / (lw * g.w * s0)), 0);
-  if (esc) PESC = py; var zf = z0 * (1 + .13 * d + (modo ? .05 : 0)), P = encuadra(g, C, [W * .5, HL * (vert ? .285 : .335)], zf, 0, false).P; if (!modo && LEV > .004) P[1] = mez(P[1], PESC, LEV); return encuadra(g, C, P, zf, 0, true);
+  if (esc) PESC = py; var zf = z0 * (1 + .13 * d + (modo ? .05 : 0)), P = encuadra(g, C, [W * .5, vert ? Math.min(HL * .285, (LT[modo ? 'cierre' : 'sala'] || 9e3) - al * zf / z0 / 2 - 8) : HL * .335], zf, 0, false).P; if (!modo && LEV > .004) P[1] = mez(P[1], PESC, LEV); return encuadra(g, C, P, zf, 0, true);
 }
 var LEV = 0, PESC = 0;
 function luces(t) { var n = LED.on, r = new Float32Array(24); for (var i = 0; i < 24; i++) { var d = t - n[i]; r[i] = d < 0 ? 0 : d < .05 ? 1.9 : d < .10 ? .15 : d < .17 ? 1.7 : d < .21 ? .5 : d < .5 ? 1.35 - (d - .21) * 1.2 : 1; } return r; }
@@ -397,7 +399,7 @@ function pintaCalle(u, t, gol, al) {
   var n = vert ? 'calle_9' : 'calle_16'; if (!GEO[n]) n = 'calle_9'; var g = GEO[n], k = sua(seg(u, .04, .80)), en = quieto ? 0 : 1 - sale3(seg(u, -.06, .10)), q0 = centro(g.qs[0]), F = vert ? [mez(q0[0] - .02, .50, k), mez(q0[1] + .02, .485, k)] : [mez(q0[0] + .02, .5, k), mez(q0[1], .48, k)], z = vert ? mez(1.62, 1.045, k) : mez(1.75, 1.04, k);
   var Pc = encuadra(g, F, [W * .5, HL * (vert ? mez(.40, .50, k) : .46)], z, 0, false).P; Pc[0] += en * W * .9; var e = encuadra(g, F, Pc, z, (1 - k) * -.018, true), fl = quieto ? 0 : Math.pow(seg(u, .93, 1.0), 2.2);
   if (!g._hh) g._hh = [].concat.apply([], g.qs.map(function (q) { return porCol(inversa(homo(q))); }));
-  img.pinta('calle', { tF: n, tA: n + 'a', tR: 'ruido', tC: 'car' }, comunes(e, { t: t, gol: gol, al: al, amb: .80, par: [mez(.05, -.045, seg(u, 0, 1)) + rat[0] * .02, 0], dol: .06 * k, som: 1 - fl, lad: 1, so2: vert ? [.46, .72] : [.45, .70], C: [.9, .45], mas: { uH4: g._hh, uN: g.qs.length, uFar: quieto ? -3 : (t * .24 % 2.1) - .5, uSer: 1, uFla: fl, uBor: en * .5 } }));
+  img.pinta('calle', { tF: n, tA: n + 'a', tR: 'ruido', tC: 'car' }, comunes(e, { t: t, gol: gol, al: al, amb: .80, par: [mez(.05, -.045, seg(u, 0, 1)) + rat[0] * .02, 0], dol: .06 * k, som: 1 - fl, lad: 1, so2: vert ? [Math.min(.72, (LT.calle || 9e3) / HL - .01) - .26, Math.min(.72, (LT.calle || 9e3) / HL - .01)] : [.45, .70], C: [.9, .45], mas: { uH4: g._hh, uN: g.qs.length, uFar: quieto ? -3 : (t * .24 % 2.1) - .5, uSer: 1, uFla: fl, uBor: en * .5 } }));
 }
 function pantallaEn(el, e, w, h, op) { if (SIN) SIN[w === 340 ? 'm' : 'p'] = e; el.style.transform = matrizCss(e.g.q.map(e.a), w, h); el.style.opacity = op; }
 function pintaPlano(n, e, t, gol, al, x) { if (!img) return; img.pinta('plano', { tF: n, tA: n + 'a', tR: 'ruido' }, comunes(e, { t: t, gol: gol, al: al, amb: x.amb, par: x.par, dol: x.dol || 0, som: x.som, C: x.C, mas: { uUi: x.ui, uDes: x.des || 0 } })); }
@@ -406,6 +408,7 @@ function mano(t, a) { return quieto ? [0, 0, 0] : [a * (Math.sin(t * .9) * 2.2 +
 function pintaMovil(u, t, gol, al) {
   var n = vert ? 'movil_9' : 'movil_16'; if (!GEO[n]) n = 'movil_9'; var g = GEO[n], q = g.q, C = centro(q), s0 = Math.max(W / g.w, HL / g.h), lw = (q[1][0] - q[0][0]) * g.w * s0, lh = (q[2][1] - q[0][1]) * g.h * s0, k = sua(seg(u, .16, .32)), fin = quieto ? 0 : ent(seg(u, .90, 1)), sube = quieto ? 0 : 1 - sale3(seg(u, 0, .11));
   var z1 = vert ? Math.min(W * .80 / lw, (HL - 158) / lh) : Math.min((HL - 60) / lh, 1.9), z0 = mez(vert ? 1.17 : 1.03, Math.max(1.02, z1), k), z = z0 * (1 + fin * 1.6), m = mano(t, 1 - .8 * k), P = encuadra(g, C, [W * (vert ? .5 : mez(.68, .60, k)) + m[0], mez(HL * (vert ? .36 : .5), vert ? 66 + lh * z1 / 2 : HL * .5, k) + m[1]], z0, 0, false).P;
+  if (vert && LT.movil) P[1] = Math.min(P[1], mez(LT.movil - 14 - (YB - 375.5) * lh * z0 / 751, P[1], k));
   P[1] += sube * HL * .5; var e = encuadra(g, C, P, z, m[2] + sube * .10, true); if (!altoWeb) altoWeb = Math.max(0, web.offsetHeight - 751);
   var b = sua(seg(u, .30, .60)) ; web.style.transform = 'translate3d(0,' + (-altoWeb * b).toFixed(2) + 'px,0)';
   if (!tocado) { manda(u > .795); $('.w-pide').classList.toggle('pulsa', u > .755 && u < .795); }
@@ -415,8 +418,8 @@ function pintaMovil(u, t, gol, al) {
 function pintaPortatil(u, t, gol, al) {
   var n = vert ? 'portatil_9' : 'portatil_16'; if (!GEO[n]) n = 'portatil_16'; var g = GEO[n], q = g.q, H0 = g._d || (g._d = homo(q)), s0 = Math.max(W / g.w, HL / g.h), lw = (q[1][0] - q[0][0]) * g.w * s0;
   var pt = function (x, y) { var w = H0[6] * x + H0[7] * y + 1; return [(H0[0] * x + H0[1] * y + H0[2]) / w, (H0[3] * x + H0[4] * y + H0[5]) / w]; };
-  var a = pt(.168, .36), b = pt(.545, .52), c = pt(.5, vert ? .62 : .54), k1 = sua(seg(u, .34, .56)), k2 = sua(seg(u, .70, .92)), en = quieto ? 0 : 1 - sale3(seg(u, 0, .12)), zo = Math.min(.73 * W, 1.17 * HL), za = (vert ? 2.32 * W : zo) / lw, zb = (vert ? 2.02 * W : zo * 1.05) / lw, zc = Math.max(1.02, (vert ? .97 * W : .56 * W) / lw);
-  var F = [0, 1].map(function (i) { return mez(mez(a[i], b[i], k1), c[i], k2); }), z = mez(mez(za, zb, k1), zc, k2) * (1 + en * .8), m = mano(t, .35), px = vert ? .5 : mez(mez(.53, .66, k1), .63, k2), e = encuadra(g, F, [W * px + m[0], HL * (vert ? mez(.36, .375, k2) : mez(mez(.345, .40, k1), .45, k2)) + m[1]], z, 0, false);
+  var a = pt(.168, .36), b = pt(.545, .52), c = pt(.5, vert ? .62 : .54), k1 = sua(seg(u, .34, .56)), k2 = sua(seg(u, .70, .92)), en = quieto ? 0 : 1 - sale3(seg(u, 0, .12)), zo = Math.min(.73 * W, 1.17 * HL), sc = vert ? lim(((LT.portatil || 9e3) - 128) / (.748 * W), .6, 1) : 1, ya = Math.max(.36 * HL, 100 + .485 * W * sc), za = (vert ? 2.32 * W * sc : zo) / lw, zb = (vert ? 2.02 * W * sc : zo * 1.05) / lw, zc = Math.max(1.02, (vert ? .97 * W : .56 * W) / lw); YC = ya + .263 * W * sc;
+  var F = [0, 1].map(function (i) { return mez(mez(a[i], b[i], k1), c[i], k2); }), z = mez(mez(za, zb, k1), zc, k2) * (1 + en * .8), m = mano(t, .35), px = vert ? .5 : mez(mez(.53, .66, k1), .63, k2), e = encuadra(g, F, [W * px + m[0], (vert ? mez(ya, .375 * HL, k2) : HL * mez(mez(.345, .40, k1), .45, k2)) + m[1]], z, 0, false);
   if (!tocadoP) acepta(u > .60); var ap = 1 - seg(u, .965, 1);
   pintaPlano(n, e, t, gol, al, { amb: mez(1.0, vert ? 2.1 : 1.35, k2) * ap, par: [rat[0] * .012 + mez(-.02, .02, u), 0], dol: .2 * k2, som: vert ? .9 : .8, lad: 1, ui: u > .60 ? [LIMA[0] * .62, LIMA[1] * .62, LIMA[2] * .62] : [.30, .42, .12], C: centro(q), des: 1 });
   pantallaEn(por, e, 1200, 754, seg(u, 0, .05) * ap);
@@ -432,6 +435,7 @@ function escena() { // qué se ve: [escena, opacidad] de atrás a delante
 }
 function cuadro() {
   var t = ahora(), dt = lim(t - antes, 0, .06); antes = t; meta = scrollY / mide_.h; if (window.__reloj !== undefined && window.__pegado) S = meta; else S += (meta - S) * (quieto ? 1 : 1 - Math.exp(-dt * 9)); if (Math.abs(meta - S) < .0004) S = meta;
+  for (var kt in LTo) { var dl = LTo[kt] - LT[kt]; if (dl) LT[kt] += Math.abs(dl) < .4 || quieto || window.__reloj !== undefined ? dl : dl * (1 - Math.exp(-dt * 6)); }
   if (R.classList.contains('escribe')) altoCampo();
   rat[0] += (raton[0] - rat[0]) * .06; rat[1] += (raton[1] - rat[1]) * .06;
   var fase = AUD.on ? AUD.fase(t) : t * 124 / 60 % 1, gol = quieto ? .4 : Math.exp(-fase * 5.2); R.style.setProperty('--g', gol.toFixed(2));
@@ -442,7 +446,7 @@ function cuadro() {
     es.forEach(function (x) { var n = x[0], o = x[1]; if (o <= 0) return; if (n === 'sala') pintaSala(S, t, gol, o); else if (n === 'fin') pintaSala(0, t, gol, o, 'fin'); else if (n === 'disco') pintaDisco(ud, t, gol, o); else if (n === 'calle') pintaCalle(L('calle', S), t, gol, o); else if (n === 'movil') { hayT = true; pintaMovil(L('movil', S), t, gol, o); } else { hayP = true; pintaPortatil(L('portatil', S), t, gol, o); } });
   }
   else if (SIN) { es.forEach(function (x) { var n = x[0]; if (n === 'movil') { hayT = true; pintaMovil(L('movil', S), t, gol, 1); } else if (n === 'portatil') { hayP = true; pintaPortatil(L('portatil', S), t, gol, 1); } }); pintaSin(es); }
-  interruptor(tel, hayT); interruptor(por, hayP); var vu = L('movil', S), vl = hayP ? (hayT ? 0 : 1) * sua(seg(L('portatil', S), .03, .11)) : hayT && vert ? sua(seg(vu, .03, .09)) * (1 - sua(seg(vu, .27, .36))) : 0; if (vl !== arr.vl) { arr.vl = vl; $('#velo').style.opacity = vl.toFixed(3); } $('#plato').classList.toggle('on', ud > .12 && ud < .84);
+  interruptor(tel, hayT); interruptor(por, hayP); var vu = L('movil', S), vl = hayP ? (hayT ? 0 : 1) * sua(seg(L('portatil', S), .03, .11)) : hayT && vert ? sua(seg(vu, .03, .09)) * (1 - sua(seg(vu, .27, .36))) : SIN && arr.i === 2 ? 1 : 0; var hv = 0, vq = 70; if (vert) { var yt = (LT[hayP ? 'portatil' : hayT ? 'movil' : 'calle'] || .71 * innerHeight) - 12, op = innerHeight - yt; hv = op / .7; if (hv < .44 * innerHeight) hv = .44 * innerHeight; else if (hayP) { hv = op + Math.min(op * .43, Math.max(26, yt - YC)); vq = op / hv * 100; } hv = Math.round(hv); vq = Math.round(vq); } if (hv !== arr.hv || vq !== arr.vq) { arr.hv = hv; arr.vq = vq; $('#velo').style.height = hv ? hv + 'px' : ''; $('#velo').style.setProperty('--vq', vq + '%'); } if (vl !== arr.vl) { arr.vl = vl; $('#velo').style.opacity = vl.toFixed(3); } $('#plato').classList.toggle('on', ud > .12 && ud < .84);
   LAM.forEach(function (l) { var u = L(l.parentNode.id, S), id = l.parentNode.id, on = id === 'sala' ? S < +l.dataset.a : u > +l.dataset.de && u < +l.dataset.a; if (l._on !== on) { l._on = on; l.classList.toggle('on', on); } });
   var i = 0; tramos.forEach(function (x, k) { if (S >= x.a - .02) i = k; }); if (arr.i !== i) { arr.i = i; $('#cuenta').textContent = (i + 1) + '/6'; AUD.sitio(i); R.classList.toggle('tapa', i === 2 || i === 4); $('#aviso').classList.remove('on'); }
   if (dt > 0 && window.__reloj === undefined && !document.hidden) { cuadros++; if (dt > .0215) lentos++; if (cuadros > 50) { if (lentos > 26 && escala > .62) { escala *= .84; mide_(); } cuadros = lentos = 0; } }
