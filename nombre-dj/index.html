@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pon tu nombre de DJ · Clipeya</title>
+<meta name="description" content="Escribe tu nombre de DJ y míralo en la pantalla de la sala, en tu disco, en la calle, en tu web y en tu panel.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050605">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Pon tu nombre de DJ">
+<meta property="og:description" content="Escríbelo y míralo en la pantalla de la sala, en tu disco, en la calle, en tu web y en tu panel.">
+<meta property="og:url" content="https://clipeya.github.io/demos/nombre-dj/">
+<meta property="og:image" content="https://clipeya.github.io/demos/nombre-dj/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una sala llena con «Pon tu nombre» en la pantalla gigante">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="clipeya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="f/titular.woff2" crossorigin>
+<link rel="preload" as="image" href="i/sala_9.webp" media="(max-aspect-ratio: 17/20)" fetchpriority="high">
+<link rel="preload" as="image" href="i/sala_16.webp" media="(min-aspect-ratio: 17/20)" fetchpriority="high">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#nombre">Ir a escribir tu nombre</a>
+
+<div id="fondo" aria-hidden="true">
+  <picture><source media="(max-aspect-ratio: 17/20)" srcset="i/sala_9.webp" width="1242" height="2208"><img src="i/sala_16.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
+  <canvas id="gl"></canvas>
+</div>
+
+<div id="tel" class="pant" inert>
+  <div class="w" id="web">
+    <div class="w-top"><b id="w-marca"></b><button type="button" data-ir=".46">Fechas</button><button type="button" data-ir=".66">Contratar</button></div>
+    <div class="w-foto"><img src="i/dj.webp" width="900" height="1200" alt="" decoding="async" fetchpriority="low"><div class="nom" id="w-nom"></div></div>
+    <button class="w-set" type="button" data-bombo><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4.5v15l12.5-7.5z"/><path class="pa" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><span>Último set<small>[Ejemplo]</small></span><i class="onda" aria-hidden="true"></i></button>
+    <h3>Próximas fechas <small>[Ejemplo]</small></h3>
+    <ul id="w-fechas"></ul>
+    <h3 class="w-con" id="w-con"></h3>
+    <form id="w-form">
+      <fieldset><legend>¿Qué noche?</legend><div class="fichas" id="w-dias"></div></fieldset>
+      <fieldset><legend>¿Dónde?</legend><div class="fichas" id="w-tipos"></div></fieldset>
+      <button class="w-pide" type="submit">Pedir fecha</button>
+    </form>
+    <div class="w-ok" role="status"><b>Petición enviada</b><span id="w-res"></span><em>Sigue bajando: ya está en tu panel.</em></div>
+  </div>
+</div>
+
+<div id="por" class="pant" inert>
+  <div class="p" id="panel">
+    <header><b id="p-marca"></b><span>Panel</span><em>[Ejemplo]</em></header>
+    <div class="p-col p-pet">
+      <h3>Peticiones</h3>
+      <article class="nueva" id="p-nueva"><small>Nueva</small><b id="p-dia"></b><span id="p-tipo"></span><div class="p-bot"><button type="button" id="p-si">Aceptar</button><button type="button" id="p-no">Ahora no</button></div><i id="p-hecho">Aceptada. Señal pedida.</i></article>
+      <article><b id="p-v1"></b><span>Festival · [Ejemplo]</span></article>
+      <article><b id="p-v2"></b><span>Evento privado · [Ejemplo]</span></article>
+    </div>
+    <div class="p-col p-cal"><h3 id="p-mes"></h3><div class="p-sem" aria-hidden="true"><i>L</i><i>M</i><i>X</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="p-dias" id="p-dias"></div></div>
+    <div class="p-col p-cob">
+      <h3>Cobros</h3>
+      <div class="cob" id="p-c0"><b class="p-cd"></b><span>Señal pedida</span><u style="--k:.08"></u></div>
+      <div class="cob"><b class="p-cv1"></b><span>Señal cobrada</span><u style="--k:.5"></u></div>
+      <div class="cob"><b class="p-cv2"></b><span>Cobrado entero</span><u style="--k:1"></u></div>
+    </div>
+  </div>
+</div>
+
+<div id="velo" aria-hidden="true"></div>
+
+<header id="cab">
+  <a href="#sala" aria-label="Clipeya, al principio"><img src="clipeya_h.svg" width="80" height="30" alt="Clipeya"></a>
+  <span id="cuenta" aria-hidden="true">1/6</span>
+  <button id="bombo" type="button" data-bombo aria-pressed="false"><i aria-hidden="true"></i><span>Bombo</span></button>
+</header>
+
+<main>
+<section id="sala" style="--h:2.35"><div class="lam on" data-de="0" data-a=".62">
+  <h1><span><i>Pon tu nombre</i></span><span><i>de DJ</i></span></h1>
+  <div class="pide"><div class="campo">
+    <label for="nombre">Tu nombre de DJ</label>
+    <input id="nombre" name="nombre" type="text" maxlength="18" placeholder="Tu nombre de DJ" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    <button id="borra" type="button" aria-label="Borrar el nombre" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="nota">Tu nombre va solo en el enlace, detrás del #. No se guarda ni se manda.</p>
+  <p class="baja">Ahora baja: disco, calle, web y panel.</p>
+  <button class="hist" id="hist1" type="button" hidden>Llévatelo a tu historia</button></div>
+</div></section>
+
+<section id="disco" style="--h:2.35"><div class="lam" data-de=".22" data-a=".84">
+  <h2><span><i>En tu disco.</i></span></h2>
+  <p id="pista">Pásale el dedo por encima.</p>
+</div></section>
+
+<section id="calle" style="--h:2.1"><div class="lam" data-de=".12" data-a=".88">
+  <h2><span><i>En la calle.</i></span></h2>
+  <p>Disco, cartel y web con la misma letra.</p>
+</div></section>
+
+<section id="movil" style="--h:3.3"><div class="lam" data-de=".07" data-a=".235">
+  <h2><span><i>En tu web.</i></span></h2>
+  <p>Con tu foto, tus fechas y un formulario para contratarte. Tócalo: funciona.</p>
+</div></section>
+
+<section id="portatil" style="--h:2.7"><div class="lam" data-de=".10" data-a=".93">
+  <h2><span><i>En tu panel.</i></span></h2>
+  <p>La petición que acabas de ver ya está dentro, con tus fechas y tus cobros.</p>
+</div></section>
+
+<section id="cierre" style="--h:2"><div class="lam fin" data-de=".22" data-a="9">
+  <h2 id="fin-t"></h2>
+  <p>Te hacemos la web y el panel con tu nombre, tu música y tus fechas.</p>
+  <button class="hist" id="hist2" type="button">Llévatelo a tu historia</button>
+  <p class="nota">Fechas, peticiones y cobros son un ejemplo. Tu nombre va solo en el enlace: no se guarda ni se manda. <a href="#sala" id="otro">Cambiar el nombre</a></p>
+</div></section>
+</main>
+
+<div id="plato" aria-hidden="true"></div>
+<a id="cta" href="#" target="_blank" rel="noopener">Me interesa</a>
+<div id="aviso" role="status" aria-live="polite"></div>
+<noscript><style>.lam{position:relative!important;opacity:1!important;transform:none!important}</style></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
