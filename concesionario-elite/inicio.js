@@ -37,7 +37,8 @@ const {$, $$} = window.NC;
     requestAnimationFrame(bucle);
     const dt = Math.min(.1, (t - prev) / 1000); prev = t;
     if (!visible || !sec.classList.contains('vivo')) return;
-    const rec = recorrido() * (N - 1);
+    const r01 = recorrido(), rec = r01 * (N - 1);
+    const corre = r01 > .015; if (corre !== sec.classList.contains('recorre')) sec.classList.toggle('recorre', corre);  // al deslizar, el panel se queda en titular + Demo + contacto: no tapa los coches
     const objetivo = rec;
     f += (objetivo - f) * Math.min(1, dt * 7);               // suavizado: sin tirones
     const pos = Math.max(0, Math.min(N - 1, f)), i = Math.round(pos), a0 = cerca(i);
@@ -46,7 +47,7 @@ const {$, $$} = window.NC;
     capaB.style.opacity = 0;  // sin mezclar fotogramas (mezclarlos dejaba doble imagen en los coches cercanos)
     /* rótulos */
     const u = a0 / F.fps, k = Math.max(W / cfg.ancho, H / cfg.alto), dx = (W - cfg.ancho * k) / 2, dy = (H - cfg.alto * k) / 2, base = caja.getBoundingClientRect();
-    const ocupado = obst.map(el => { const r = el.getBoundingClientRect(); return [r.left - base.left - 6, r.top - base.top - 6, r.right - base.left + 6, r.bottom - base.top + 6]; });
+    const ocupado = obst.filter(el => !(corre && el.matches('.rec-dato, .rec-ctas'))).map(el => { const r = el.getBoundingClientRect(); return [r.left - base.left - 6, r.top - base.top - 6, r.right - base.left + 6, r.bottom - base.top + 6]; });
     const choca = r => ocupado.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
     etis.map(e => ({e, q: enPunto(e.s, u)})).sort((A, B) => (B.q ? B.q[2] : -1) - (A.q ? A.q[2] : -1)).forEach(({e: {a}, q}) => {
       const esconde = () => { a.style.opacity = 0; a.style.pointerEvents = 'none'; };

@@ -555,3 +555,10 @@ main>section:not(.hv),footer{position:relative;background-color:var(--bg)}
 /* v25: un solo recorrido largo y seguido (sin vuelta): más hero para que cada coche se vea con calma */
 .hv{height:calc(100svh + 360svh)}
 @media (max-width:699px){.hv-eti{display:flex;align-items:baseline;gap:6px;padding:5px 9px 6px;border-radius:8px}.hv-eti b{font-size:12px}.hv-eti span{font-size:11px}}
+
+/* v26: al deslizar el hero, fuera el dato y los botones (quedan titular, distintivo Demo y contacto) para no tapar los coches */
+.hv .rec-dato,.hv .rec-ctas{transition:opacity .35s,transform .35s}
+.hv.recorre .rec-dato,.hv.recorre .rec-ctas{opacity:0;transform:translateY(-6px);pointer-events:none}
+@media (prefers-reduced-motion: reduce){.hv .rec-dato,.hv .rec-ctas{transition:none}}
+/* v27: en móvil el recorrido tiene 143 fotogramas: hero algo más corto para que cada deslizamiento avance lo mismo */
+@media (max-width:699px){.hv:not(.quieto){height:calc(100svh + 250svh)}}

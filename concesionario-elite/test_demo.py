@@ -168,5 +168,6 @@ if fallos:
     print(f'FALLAN {len(fallos)}:'); [print(' -', x) for x in fallos]; sys.exit(1)
 print('TODO EN VERDE')
 
-for _f in ('video/h/000.webp', 'video/h/120.webp', 'video/v/000.webp', 'video/v/201.webp', 'video/pistas.json', 'stock/ferrari-458-spider-2013/index.html', 'img/showroom.webp', 'img/showroom_v.webp'):
+_pv = json.load(open(os.path.join(BASE, 'video/pistas.json')))['versiones']  # último fotograma de cada versión, según sus pistas
+for _f in ('video/h/000.webp', f"video/h/{_pv['h']['n'] - 1:03d}.webp", 'video/v/000.webp', f"video/v/{_pv['v']['n'] - 1:03d}.webp", 'video/pistas.json', 'stock/ferrari-458-spider-2013/index.html', 'img/showroom.webp', 'img/showroom_v.webp'):
     if not os.path.exists(os.path.join(BASE, _f)): print('FALTA', _f); sys.exit(1)
