@@ -28,7 +28,8 @@ const {$, $$} = window.NC;
   let f = 0, prev = performance.now(), visible = true;
   const recorrido = () => { const r = sec.getBoundingClientRect(), largo = sec.offsetHeight - innerHeight; return largo > 0 ? Math.max(0, Math.min(1, -r.top / largo)) : 0; };
   const obst = $$(ver === 'h' ? '.hv-txt' : '.hv-demo, #inicio-t, .rec-dato, .rec-ctas, .h-con', sec);
-  const etis = cfg.coches.map(c => { const a = document.createElement('a'); a.className = 'hv-eti'; a.href = c.h;
+  const ROTULOS = false;  // 25-dic, Andy: en el hero no salen nombres ni precios (solo el recorrido)
+  const etis = (ROTULOS ? cfg.coches : []).map(c => { const a = document.createElement('a'); a.className = 'hv-eti'; a.href = c.h;
     a.innerHTML = `<b>${ver === 'v' ? c.c : c.n}</b><span>${c.p}</span>`; a.title = c.n; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); capa.append(a); return {a, s: c.s}; });
   const enPunto = (s, u) => { if (u < s[0][0] || u > s[s.length - 1][0]) return null;  // fuera de su pista, sin rótulo (nada de fantasmas)
     let k = s.findIndex(q => q[0] >= u); if (k <= 0) return s[Math.max(0, k)];
