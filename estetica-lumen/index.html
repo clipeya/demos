@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#02151b">
+<title>Estética Lumen [Ejemplo]</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<canvas id="vaho" aria-hidden="true"></canvas>
+<img id="fija" src="img/portada.jpg" alt="" width="1800" height="1200">
+
+<header id="cab">
+  <a class="logo" href="#portada">Lumen</a>
+  <span class="ej">[Ejemplo]</span>
+  <nav><a href="#tratamientos">Tratamientos</a><a href="#manos">Manos</a><a href="#cabina">Cabina</a><a class="mini" href="#cita">Pedir cita</a></nav>
+</header>
+
+<main>
+<section id="portada" class="abierta">
+  <div class="pie">
+    <h1>Una hora que<br>es solo tuya.</h1>
+    <a class="btn" href="#cita">Pedir cita</a>
+  </div>
+</section>
+
+<section id="tratamientos" aria-label="Tratamientos"><div class="fijo">
+  <article class="capa" data-t="facial"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/facial-m.jpg"><img src="img/facial.jpg" alt="Mujer con mascarilla blanca y los ojos cerrados" width="1800" height="1125"></picture>
+    <div class="tx"><h2>Limpieza<br>facial</h2><p><b>60 min</b> Vapor, mascarilla y tiempo para que haga su trabajo.</p><button class="btn" data-pide="facial">Pedir esta cita</button></div></article>
+  <article class="capa" data-t="masaje"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/masaje-m.jpg"><img src="img/masaje.jpg" alt="Manos dando un masaje en la espalda" width="1800" height="1125"></picture>
+    <div class="tx"><h2>Masaje</h2><p><b>50 min</b> Aceite templado, espalda y hombros. Sin hablar, si quieres.</p><button class="btn" data-pide="masaje">Pedir esta cita</button></div></article>
+  <article class="capa" data-t="unas"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/unas-m.jpg"><img src="img/unas.jpg" alt="Manos pintando las uñas de otra mano" width="1800" height="1125"></picture>
+    <div class="tx"><h2>Uñas</h2><p><b>45 min</b> Limar, cuidar y pintar. El color lo eliges allí.</p><button class="btn" data-pide="unas">Pedir esta cita</button></div></article>
+  <article class="capa" data-t="depi"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/piernas-m.jpg"><img src="img/piernas.jpg" alt="Dos piernas en luz baja" width="1800" height="1125"></picture>
+    <div class="tx"><h2>Depilación</h2><p><b>30 min</b> Entras, sales y sigues con tu día.</p><button class="btn" data-pide="depi">Pedir esta cita</button></div></article>
+</div></section>
+
+<section id="manos" aria-label="Las manos que te atienden"><div class="fijo">
+  <h2 class="rotulo">Estas son <br>tus manos</h2>
+  <div class="tira">
+    <figure class="ancha"><img src="img/aceite.jpg" alt="Manos vertiendo aceite" width="1500" height="938" loading="lazy"><figcaption><b>Alba</b> Facial y masaje</figcaption></figure>
+    <figure><img src="img/brazo.jpg" alt="Manos masajeando un antebrazo" width="1000" height="1333" loading="lazy"><figcaption><b>Nuria</b> Manos y uñas</figcaption></figure>
+    <figure><img src="img/espalda.jpg" alt="Manos trabajando una espalda" width="1000" height="1333" loading="lazy"><figcaption><b>Inés</b> Masaje y depilación</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="cabina" aria-label="La cabina"><div class="fijo">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/cabina-off-m.jpg"><img src="img/cabina-off.jpg" alt="Cabina a oscuras" width="1800" height="1125"></picture>
+  <picture class="on"><source media="(max-aspect-ratio:1/1)" srcset="img/cabina-on-m.jpg"><img src="img/cabina-on.jpg" alt="La misma cabina con la lámpara encendida" width="1800" height="1125"></picture>
+  <div class="tx"><h2>Llegas tú,<br>se enciende.</h2><p>Una cabina, una clienta. Nadie entra, nadie espera al otro lado.</p></div>
+</div></section>
+
+<section id="cita" aria-label="Pedir cita"><div class="caja">
+  <div class="frase" aria-live="polite"></div>
+  <div class="paso"></div>
+</div></section>
+
+<section id="cierre" class="abierta">
+  <div class="pie"><h2 class="h1">¿Cuándo<br>vienes?</h2><a class="btn" href="#cita">Pedir cita</a>
+  <p class="nota">Estética Lumen es un centro inventado para enseñar esta web.</p></div>
+</section>
+</main>
+
+<button id="ver">Ver como dueña</button>
+
+<div id="duena" role="dialog" aria-modal="true" aria-label="Vista de la dueña" hidden>
+  <div class="d-cab"><b>Lumen, por dentro</b><span class="ej">[Ejemplo]</span><button id="salir">Volver a la web</button></div>
+  <div class="d-cuerpo">
+    <section class="d-hoy"><p class="d-dia">Hoy, jueves 14 de enero</p><h2 id="d-tit"></h2><div id="d-nueva"></div><ol id="d-agenda"></ol></section>
+    <section class="d-dorm"><h3>Hace 3 meses o más que no vienen</h3><ul id="d-lista"></ul>
+      <p class="d-per">Solo salen las que aceptaron recibir avisos.</p>
+      <div class="d-acc"><button id="escribir" class="btn">Escribirles</button></div></section>
+    <section id="d-chat" aria-live="polite" hidden></section>
+  </div>
+</div>
+<div id="dedo" hidden></div>
+<script src="portada.js"></script><script src="web.js"></script>
+</body></html>
