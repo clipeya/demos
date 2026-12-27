@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#050b08">
+<title>Navaja Norte [Ejemplo]</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header id="cab">
+  <a class="logo" href="#puesto" aria-label="Navaja Norte, inicio"><b>Navaja</b><i></i><b>Norte</b></a>
+  <span class="ej">[Ejemplo]</span>
+  <button id="ver">Ver como dueño</button>
+</header>
+
+<main>
+<section id="puesto" aria-label="Portada y servicios"><div class="fijo">
+  <article class="capa portada" data-corte="62,34">
+    <div class="foto"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-m.jpg"><img src="img/portada.jpg" alt="Sillón de barbero a contraluz de un espejo encendido" width="2000" height="1143" fetchpriority="high"></picture>
+      <picture class="luz"><source media="(max-aspect-ratio:1/1)" srcset="img/portada-luz-m.jpg"><img src="img/portada-luz.jpg" alt="" width="2000" height="1143"></picture></div>
+    <div class="tx"><h1>Siéntate.</h1><button class="btn" data-cita>Pedir hora</button></div>
+  </article>
+  <article class="capa corte" data-corte="30,64">
+    <div class="foto"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/corte-m.jpg"><img src="img/corte.jpg" alt="Una máquina de cortar apurando la nuca con luz lateral" width="1900" height="1188"></picture></div>
+    <div class="tx"><h2>Corte</h2><div class="dur"><p><b>30</b> min</p><span class="peine" style="--n:30"></span></div><button class="btn" data-pide="corte">Pedir este</button></div>
+  </article>
+  <article class="capa barba" data-corte="70,46">
+    <div class="foto"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/barba-m.jpg"><img src="img/barba.jpg" alt="Tijeras perfilando una barba" width="1900" height="1188"></picture></div>
+    <div class="tx"><h2>Barba</h2><div class="dur"><p><b>20</b> min</p><span class="peine" style="--n:20"></span></div><button class="btn" data-pide="barba">Pedir esta</button></div>
+  </article>
+  <article class="capa completo" data-corte="50,50">
+    <div class="foto"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/completo-m.jpg"><img src="img/completo.jpg" alt="Afeitado a navaja con la cara llena de espuma" width="1900" height="1188"></picture></div>
+    <div class="tx"><h2>Arreglo<br>completo</h2><div class="dur"><p><b>50</b> min</p><span class="peine" style="--n:50"></span></div><button class="btn" data-pide="completo">Pedir este</button></div>
+  </article>
+  <i class="filo" aria-hidden="true"></i>
+  <canvas id="pelo" aria-hidden="true"></canvas>
+</div></section>
+
+<section id="cita" aria-label="Pedir hora"><div class="caja"></div></section>
+
+<section id="cierre">
+  <div class="foto"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-m.jpg"><img src="img/portada.jpg" alt="El sillón vacío, con el espejo encendido" width="2000" height="1143" loading="lazy"></picture>
+    <picture class="luz"><source media="(max-aspect-ratio:1/1)" srcset="img/portada-luz-m.jpg"><img src="img/portada-luz.jpg" alt="" width="2000" height="1143" loading="lazy"></picture></div>
+  <div class="tx"><h2>Te está<br>esperando.</h2><button class="btn" data-cita>Pedir hora</button>
+  <p class="nota">Navaja Norte es una barbería inventada para enseñar esta web.</p></div>
+</section>
+</main>
+
+<div id="dueno" role="dialog" aria-modal="true" aria-label="Vista del barbero" hidden>
+  <div class="d-cab"><span class="logo"><b>Tu</b><i></i><b>sillón</b></span><span class="ej">[Ejemplo]</span><button id="salir">Volver a la web</button></div>
+  <p id="d-nueva" role="status"></p>
+  <div class="d-cuerpo">
+    <section class="ahora" aria-label="Ahora en el sillón"><img src="img/corte-m.jpg" alt="" width="1000" height="1613">
+      <p class="hoy">Jueves 14 de enero, 16:12</p>
+      <div><h3>Ahora en el sillón</h3><p class="nom">Iván</p><p class="que">Corte. Le quedan 18 minutos.</p><span class="peine" style="--n:24"></span></div></section>
+    <section class="sig" aria-live="polite"></section>
+    <section class="resto"><h3>El resto de la tarde</h3><ol id="d-resto"></ol></section>
+  </div>
+  <div class="d-pie"><button id="falla" class="btn"></button></div>
+</div>
+<div id="tajo" aria-hidden="true"><i></i><i></i></div>
+<div id="dedo" hidden></div>
+<script src="web.js"></script>
+</body></html>
